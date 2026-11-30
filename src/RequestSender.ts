@@ -53,6 +53,8 @@ interface RequestOutcome {
   request_id?: string;
   http_status?: number;
   error?: ClientRequestError;
+  request_start_ms?: number;
+  retry_count?: number;
 }
 
 const STRIPE_NOTICE_SUPPRESSION_MESSAGE =
@@ -151,6 +153,7 @@ export class RequestSender {
   _streamingResponseHandler(
     requestEvent: RequestEvent,
     usage: Array<string>,
+    requestRetries: number,
     callback: RequestCallback
   ): (res: HttpClientResponseInterface) => RequestCallbackReturn {
     return (res: HttpClientResponseInterface): RequestCallbackReturn => {
@@ -168,6 +171,8 @@ export class RequestSender {
           {
             request_id: this._getRequestId(headers),
             http_status: res.getStatusCode(),
+            request_start_ms: requestEvent.request_start_time,
+            retry_count: requestRetries,
           },
           responseEvent.elapsed,
           usage
@@ -206,6 +211,8 @@ export class RequestSender {
       const outcome: RequestOutcome = {
         request_id: requestId,
         http_status: statusCode,
+        request_start_ms: requestEvent.request_start_time,
+        retry_count: requestRetries,
       };
 
       const responseEvent = this._makeResponseEvent(
@@ -606,6 +613,8 @@ export class RequestSender {
         request_id: outcome.request_id || undefined,
         http_status: outcome.http_status,
         error: outcome.error,
+        request_start_ms: outcome.request_start_ms,
+        retry_count: outcome.retry_count,
         request_duration_ms: requestDurationMs,
         request_metric_id: requestMetricId,
         usage: usage && usage.length > 0 ? usage : undefined,
@@ -799,6 +808,7 @@ export class RequestSender {
                 return this._streamingResponseHandler(
                   requestEvent,
                   usage,
+                  requestRetries,
                   callback
                 )(res);
               } else {
@@ -834,7 +844,11 @@ export class RequestSender {
                   );
                 } else {
                   this._recordRequestMetrics(
-                    {error: RequestSender._classifyConnectionError(error)},
+                    {
+                      error: RequestSender._classifyConnectionError(error),
+                      request_start_ms: requestStartTime,
+                      retry_count: requestRetries,
+                    },
                     Date.now() - requestStartTime,
                     usage
                   );

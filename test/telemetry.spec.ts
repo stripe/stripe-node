@@ -140,6 +140,8 @@ describe('Client Telemetry', () => {
             'http_status',
             'request_duration_ms',
             'request_metric_id',
+            'request_start_ms',
+            'retry_count',
             ...(scenario.error ? ['error'] : []),
             ...(scenario.requestId ? ['request_id'] : []),
           ]);
@@ -270,6 +272,8 @@ describe('Client Telemetry', () => {
         http_status: recovered ? 201 : 502,
         request_id: 'req_attempt_2',
       });
+      expect(client._prevRequestMetrics[0].retry_count).to.equal(1);
+      expect(client._prevRequestMetrics[0].request_start_ms).to.be.a('number');
       expect(client._prevRequestMetrics[0].error).to.equal(
         recovered ? undefined : 'invalid_response'
       );
