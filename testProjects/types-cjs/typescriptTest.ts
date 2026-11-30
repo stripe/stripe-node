@@ -103,6 +103,17 @@ stripe = new Stripe('sk_test_123', {unknownProperty: true});
     expand: ['customer'],
   });
 
+  // TODO(DEVSDK-3434): remove once the root-namespace resources are removed
+  const rootCustomer: Stripe.Customer = await stripe.customers.create(
+    params,
+    opts
+  );
+  let rootProduct = await stripe.products.retrieve('prod_123', undefined, opts);
+  rootProduct = await stripe.products.retrieve('prod_123', {expand: []}, opts);
+  const rootCharge: Stripe.Charge = await stripe.charges.retrieve('ch_123', {
+    expand: ['customer'],
+  });
+
   // Ignore null case.
   if (!charge.customer) throw Error('guard');
 
