@@ -190,6 +190,8 @@ export const getSpyableStripe = (config: Record<string, unknown>): Stripe => {
         // API-key authenticators set the header synchronously, so probing one
         // recovers its key for assertions. The probe ignores failures because
         // the real request below runs the authenticator again and reports them.
+        // This machinery exists so that we don't need to store _apiKey on the
+        // Authenticator object itself.
         const probe = {headers: {}} as StripeRequest;
         try {
           authenticator(probe).catch(() => {});
