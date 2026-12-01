@@ -80,7 +80,7 @@ export class RequestSender {
   _makeResponseEvent(
     requestEvent: RequestEvent,
     statusCode: number,
-    headers: RequestHeaders
+    headers: ResponseHeaders
   ): ResponseEvent {
     const requestEndTime = Date.now();
     const requestDurationMs = requestEndTime - requestEvent.request_start_time;
@@ -99,7 +99,7 @@ export class RequestSender {
     });
   }
 
-  _getRequestId(headers: RequestHeaders): string {
+  _getRequestId(headers: ResponseHeaders): string {
     return headers['request-id'] as string;
   }
 
