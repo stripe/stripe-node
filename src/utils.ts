@@ -398,15 +398,10 @@ export function detectAIAgent(env: Record<string, string | undefined>): string {
 export function createApiKeyAuthenticator(
   apiKey: string
 ): RequestAuthenticator {
-  const authenticator = (request: StripeRequest): Promise<void> => {
+  return (request: StripeRequest): Promise<void> => {
     request.headers.Authorization = 'Bearer ' + apiKey;
     return Promise.resolve();
   };
-
-  // For testing
-  authenticator._apiKey = apiKey;
-
-  return authenticator;
 }
 
 /**
