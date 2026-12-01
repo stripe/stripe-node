@@ -4,6 +4,56 @@ import {StripeError} from '../src/Error.js';
 import {expect} from 'chai';
 
 describe('utils', () => {
+  describe('detectRuntime', () => {
+    const nodeProcess = {versions: {node: '22.0.0'}};
+
+    it('detects Node.js', () => {
+      expect(utils.detectRuntime({process: nodeProcess})).to.deep.equal({
+        name: 'node',
+        version: '22.0.0',
+      });
+    });
+
+    it('detects Bun even though it exposes a Node-compatible process', () => {
+      expect(
+        utils.detectRuntime({process: nodeProcess, Bun: {version: '1.2.3'}})
+      ).to.deep.equal({name: 'bun', version: '1.2.3'});
+    });
+
+    it('detects Deno even though it exposes a Node-compatible process', () => {
+      expect(
+        utils.detectRuntime({
+          process: nodeProcess,
+          Deno: {version: {deno: '2.1.0'}},
+        })
+      ).to.deep.equal({name: 'deno', version: '2.1.0'});
+    });
+
+    it('detects Vercel Edge', () => {
+      expect(utils.detectRuntime({EdgeRuntime: 'edge-runtime'})).to.deep.equal({
+        name: 'edge-light',
+        version: null,
+      });
+    });
+
+    it('detects Cloudflare Workers', () => {
+      expect(
+        utils.detectRuntime({navigator: {userAgent: 'Cloudflare-Workers'}})
+      ).to.deep.equal({name: 'workerd', version: null});
+    });
+
+    it('returns null for an unknown runtime', () => {
+      expect(utils.detectRuntime({})).to.be.null;
+    });
+
+    it('detects the current runtime by default', () => {
+      expect(utils.detectRuntime()).to.deep.equal({
+        name: 'node',
+        version: process.versions.node,
+      });
+    });
+  });
+
   describe('makeURLInterpolator', () => {
     it('Interpolates values into a prepared template', () => {
       const template = utils.makeURLInterpolator('/some/url/{foo}/{baz}?ok=1');
