@@ -616,7 +616,7 @@ describe('Stripe Module', function() {
   });
 
   describe('lastResponse', () => {
-    it('Will expose HTTP response object', async () => {
+    it('Will expose the response headers', async () => {
       const customer = await stripe.customers.create(CUSTOMER_DETAILS);
       const headers = customer.lastResponse.headers;
       expect(headers).to.contain.keys('request-id');

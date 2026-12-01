@@ -262,25 +262,14 @@ export class RequestSender {
 
             this._recordRequestMetrics(requestId, responseEvent.elapsed, usage);
 
-            // Expose raw response object.
-            const rawResponse = res.getRawResponse();
-            if (
-              rawResponse !== null &&
-              typeof rawResponse === 'object' &&
-              !('statusCode' in rawResponse)
-            ) {
-              Object.defineProperty(rawResponse, 'statusCode', {
-                value: statusCode,
-                enumerable: true,
-                writable: true,
-                configurable: true,
-              });
-            }
-            this._addHeadersDirectlyToObject(rawResponse, headers);
+            // The raw response stays internal: on Node it links back to the
+            // request, whose headers include the API key.
+            const lastResponse = {headers, statusCode};
+            this._addHeadersDirectlyToObject(lastResponse, headers);
             Object.defineProperty(jsonResponse, 'lastResponse', {
               enumerable: false,
               writable: false,
-              value: rawResponse,
+              value: lastResponse,
             });
 
             callback(null, jsonResponse);
