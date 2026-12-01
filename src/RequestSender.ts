@@ -66,7 +66,7 @@ export class RequestSender {
     return clientContext?.toString() || null; // return null for empty strings
   }
 
-  _addHeadersDirectlyToObject(obj: any, headers: RequestHeaders): void {
+  _addHeadersDirectlyToObject(obj: any, headers: ResponseHeaders): void {
     // For convenience, make some headers easily accessible on
     // lastResponse.
 
@@ -265,6 +265,8 @@ export class RequestSender {
             // The raw response stays internal: on Node it links back to the
             // request, whose headers include the API key.
             const lastResponse = {headers, statusCode};
+            // Adds requestId, stripeAccount, apiVersion and idempotencyKey,
+            // read from the headers.
             this._addHeadersDirectlyToObject(lastResponse, headers);
             Object.defineProperty(jsonResponse, 'lastResponse', {
               enumerable: false,
