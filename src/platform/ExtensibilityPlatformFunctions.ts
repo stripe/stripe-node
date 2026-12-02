@@ -40,8 +40,8 @@ export class ExtensibilityPlatformFunctions extends PlatformFunctions {
   }
 
   /** @override */
-  getRuntime(): null {
-    return null;
+  getRuntime(): {name: string; version: string | null} | null {
+    return {name: 'extensibility', version: null};
   }
 
   /** @override */

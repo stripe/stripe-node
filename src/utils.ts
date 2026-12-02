@@ -399,8 +399,8 @@ export function detectAIAgent(env: Record<string, string | undefined>): string {
  * Identifies the JS runtime from its globals, using WinterTC runtime keys
  * (https://runtime-keys.proposal.wintertc.org/).
  *
- * Deno and Bun both expose a Node-compatible `process.version`, so runtime-
- * specific globals are checked before falling back to Node.
+ * Because Node-compatible runtimes try to present as Node (e.g. by populating `process.versions`), we can't determine if it's true Node or not.
+ * As a result, we only return `null` if it's a totally non-Node runtime (like a browser). A result of `name: 'node'` may be a false positive.
  */
 export function detectRuntime(
   globalObj: any = globalThis
