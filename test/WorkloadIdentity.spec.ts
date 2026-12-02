@@ -272,10 +272,7 @@ describe('workload identity', () => {
 
       await client.customers.list();
 
-      expect(client._authMethod).to.deep.equal({
-        mode: 'api_key',
-        apiKey: FAKE_API_KEY,
-      });
+      expect(client._authMethod).to.deep.equal({mode: 'api_key'});
       expect(client._workloadIdentityCredentials).to.equal(null);
       expect(http.authorizations()[0]).to.equal(`Bearer ${FAKE_API_KEY}`);
     });
@@ -292,17 +289,22 @@ describe('workload identity', () => {
       ).to.throw(/Neither apiKey nor config.authenticator provided/);
     });
 
-    it('does not inspect the shape of a key it was given', () => {
+    it('does not inspect the shape of a key it was given', async () => {
       // Credential shapes are deliberately not pre-validated: Stripe is the
       // authority on whether a credential is usable, so anything non-empty is
       // accepted here and sent as-is.
+      const http = new FakeApiHttpClient(okHandler);
       const client = new StripeConstructor(FAKE_LIVE_CLIENT_ID, {
-        httpClient: new FakeApiHttpClient(okHandler),
+        httpClient: http,
+        telemetry: false,
       });
-      expect(client._authMethod).to.deep.equal({
-        mode: 'api_key',
-        apiKey: FAKE_LIVE_CLIENT_ID,
-      });
+
+      await client.customers.list();
+
+      expect(client._authMethod).to.deep.equal({mode: 'api_key'});
+      expect(http.authorizations()[0]).to.equal(
+        `Bearer ${FAKE_LIVE_CLIENT_ID}`
+      );
     });
 
     it('keeps a custom authenticator in its own mode', () => {
