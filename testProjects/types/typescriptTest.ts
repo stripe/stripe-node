@@ -674,10 +674,7 @@ const workloadIdentityProvider: Stripe.WorkloadIdentityProvider = {
   getIdentityAssertion: () => Promise.resolve('fake.assertion'),
 };
 const _cloudProvider: Stripe.WorkloadIdentityCloudProvider = 'aws';
-const _authenticationMethod: Stripe.AuthenticationMethod = {
-  mode: 'api_key',
-  apiKey: 'sk_test_123',
-};
+const _authenticationMethod: Stripe.AuthenticationMethod = {mode: 'api_key'};
 
 const workloadIdentityClient: Stripe = Stripe.forWorkloadIdentity(
   'oacli_test_123',

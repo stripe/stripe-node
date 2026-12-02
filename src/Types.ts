@@ -115,7 +115,6 @@ export type RequestAuthenticator = (request: StripeRequest) => Promise<void>;
 export type AuthenticationMethod =
   | {
       mode: 'api_key';
-      apiKey: string;
     }
   | {
       mode: 'workload_identity';
