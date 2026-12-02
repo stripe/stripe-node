@@ -395,6 +395,34 @@ export function detectAIAgent(env: Record<string, string | undefined>): string {
   return '';
 }
 
+/**
+ * Identifies the JS runtime from its globals, using WinterTC runtime keys
+ * (https://runtime-keys.proposal.wintertc.org/).
+ *
+ * Because Node-compatible runtimes try to present as Node (e.g. by populating `process.versions`), we can't determine if it's true Node or not.
+ * As a result, we only return `null` if it's a totally non-Node runtime (like a browser). A result of `name: 'node'` may be a false positive.
+ */
+export function detectRuntime(
+  globalObj: any = globalThis
+): {name: string; version: string | null} | null {
+  if (globalObj.Bun) {
+    return {name: 'bun', version: globalObj.Bun.version ?? null};
+  }
+  if (globalObj.Deno) {
+    return {name: 'deno', version: globalObj.Deno.version?.deno ?? null};
+  }
+  if (typeof globalObj.EdgeRuntime === 'string') {
+    return {name: 'edge-light', version: null};
+  }
+  if (globalObj.navigator?.userAgent === 'Cloudflare-Workers') {
+    return {name: 'workerd', version: null};
+  }
+  if (globalObj.process?.versions?.node) {
+    return {name: 'node', version: globalObj.process.versions.node};
+  }
+  return null;
+}
+
 export function createApiKeyAuthenticator(
   apiKey: string
 ): RequestAuthenticator {

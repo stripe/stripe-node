@@ -1134,7 +1134,8 @@ export class Stripe {
       platformFunctions.createSubtleCryptoProvider;
 
     const env = platformFunctions.getEnv();
-    const runtimeVersion = platformFunctions.getRuntimeVersion();
+    const langVersion = platformFunctions.getRuntimeVersion();
+    const runtime = platformFunctions.getRuntime();
 
     if (env?.CLAUDECODE || env?.CLAUDE_CODE_CHILD_SESSION) {
       try {
@@ -1152,7 +1153,12 @@ export class Stripe {
       bindings_version: Stripe.PACKAGE_VERSION,
       lang: 'node',
       typescript: false,
-      ...(runtimeVersion ? {lang_version: runtimeVersion} : {}),
+      // the version of Node.js (or the version of node a runtime is compatible with) like 26.0.0
+      ...(langVersion ? {lang_version: langVersion} : {}),
+      // 'node', 'bun', etc
+      ...(runtime ? {runtime: runtime.name} : {}),
+      // Identical to lang_version for true node environments. Otherwise, similar to `bun --version` or `deno --version`
+      ...(runtime?.version ? {runtime_version: runtime.version} : {}),
       ...(Stripe.aiAgent ? {ai_agent: Stripe.aiAgent} : {}),
     };
   }

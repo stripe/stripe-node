@@ -173,6 +173,11 @@ describe('Stripe Module', function() {
       });
 
       expect(userAgent).to.have.property('lang_version', process.version);
+      expect(userAgent).to.have.property('runtime', 'node');
+      expect(userAgent).to.have.property(
+        'runtime_version',
+        process.versions.node
+      );
       // platform is populated from getPlatformInfo() and URI-encoded
       expect(userAgent).to.have.property('platform');
       expect(decodeURIComponent(userAgent.platform)).to.contain(
@@ -412,6 +417,41 @@ describe('Stripe Module', function() {
       expect(StripeCore.AI_AGENT).to.equal('');
       expect(StripeCore.USER_AGENT).to.not.have.property('ai_agent');
       expect(StripeCore.USER_AGENT).to.not.have.property('lang_version');
+    });
+
+    it('sets runtime and runtime_version from platform runtime', () => {
+      const mockPlatform = new NodePlatformFunctions();
+      mockPlatform.getRuntimeVersion = () => 'v26.3.0';
+      mockPlatform.getRuntime = () => ({name: 'bun', version: '1.4.2'});
+
+      StripeCore.initialize(mockPlatform);
+
+      expect(StripeCore.USER_AGENT).to.have.property('lang_version', 'v26.3.0');
+      expect(StripeCore.USER_AGENT).to.have.property('runtime', 'bun');
+      expect(StripeCore.USER_AGENT).to.have.property(
+        'runtime_version',
+        '1.4.2'
+      );
+    });
+
+    it('omits runtime_version when the runtime has no version', () => {
+      const mockPlatform = new NodePlatformFunctions();
+      mockPlatform.getRuntime = () => ({name: 'workerd', version: null});
+
+      StripeCore.initialize(mockPlatform);
+
+      expect(StripeCore.USER_AGENT).to.have.property('runtime', 'workerd');
+      expect(StripeCore.USER_AGENT).to.not.have.property('runtime_version');
+    });
+
+    it('omits runtime fields when the platform reports no runtime', () => {
+      const mockPlatform = new NodePlatformFunctions();
+      mockPlatform.getRuntime = () => null;
+
+      StripeCore.initialize(mockPlatform);
+
+      expect(StripeCore.USER_AGENT).to.not.have.property('runtime');
+      expect(StripeCore.USER_AGENT).to.not.have.property('runtime_version');
     });
 
     it('emits claude-code-hint to stderr when CLAUDECODE is set', () => {

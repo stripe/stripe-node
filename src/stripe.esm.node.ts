@@ -1134,7 +1134,8 @@ export class Stripe {
       platformFunctions.createSubtleCryptoProvider;
 
     const env = platformFunctions.getEnv();
-    const runtimeVersion = platformFunctions.getRuntimeVersion();
+    const langVersion = platformFunctions.getRuntimeVersion();
+    const runtime = platformFunctions.getRuntime();
 
     if (env?.CLAUDECODE || env?.CLAUDE_CODE_CHILD_SESSION) {
       try {
@@ -1152,7 +1153,9 @@ export class Stripe {
       bindings_version: Stripe.PACKAGE_VERSION,
       lang: 'node',
       typescript: false,
-      ...(runtimeVersion ? {lang_version: runtimeVersion} : {}),
+      ...(langVersion ? {lang_version: langVersion} : {}),
+      ...(runtime ? {runtime: runtime.name} : {}),
+      ...(runtime?.version ? {runtime_version: runtime.version} : {}),
       ...(Stripe.aiAgent ? {ai_agent: Stripe.aiAgent} : {}),
     };
   }
