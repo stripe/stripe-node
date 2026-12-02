@@ -3,6 +3,7 @@ title: Update generated code
 pr_url: https://github.com/stripe/stripe-node/pull/2935
 semver_level: major
 is_stripe_api_change: true
+released_in_version: 23.3.0-alpha.2
 ---
 
 * Add support for new resources `V2.MoneyManagement.DisputeAdjustment`, `V2.MoneyManagement.Dispute`, and `V2.Risk.EvaluationOutcome`
