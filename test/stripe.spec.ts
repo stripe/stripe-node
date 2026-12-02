@@ -18,6 +18,7 @@ import {
   getTestServerStripe,
 } from './testUtils.js';
 import crypto = require('crypto');
+import util = require('util');
 import {StripeContext} from '../src/StripeContext.js';
 import {FetchHttpClient} from '../src/net/FetchHttpClient.js';
 
@@ -122,8 +123,24 @@ describe('Stripe Module', function() {
   });
 
   describe('setApiKey', () => {
-    it('uses Bearer auth', () => {
-      expect(stripe._authenticator._apiKey).to.equal(`${FAKE_API_KEY}`);
+    it('uses Bearer auth', async () => {
+      const request = {headers: {}};
+      await stripe._authenticator(request);
+      expect(request.headers).to.deep.equal({
+        Authorization: `Bearer ${FAKE_API_KEY}`,
+      });
+    });
+
+    it('does not expose the API key when inspected', () => {
+      const apiKey = 'sk_test_inspected_client_key';
+      const newStripe = Stripe(apiKey);
+
+      expect(
+        util.inspect(newStripe, {showHidden: true, depth: null})
+      ).to.not.contain(apiKey);
+      expect(
+        util.inspect(newStripe._authenticator, {showHidden: true, depth: null})
+      ).to.not.contain(apiKey);
     });
 
     it('should throw if no api key or authenticator provided', () => {
@@ -656,7 +673,7 @@ describe('Stripe Module', function() {
   });
 
   describe('lastResponse', () => {
-    it('Will expose HTTP response object', async () => {
+    it('Will expose the response headers', async () => {
       const customer = await stripe.customers.create(CUSTOMER_DETAILS);
       const headers = customer.lastResponse.headers;
       expect(headers).to.contain.keys('request-id');

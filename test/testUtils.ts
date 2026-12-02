@@ -16,6 +16,7 @@ import {
   RequestHeaders,
   InternalRequestOptions,
   RequestSettings,
+  StripeRequest,
 } from '../src/Types.js';
 import {StripeConfig} from '../src/lib.js';
 import {NodeHttpClient} from '../src/net/NodeHttpClient.js';
@@ -186,9 +187,23 @@ export const getSpyableStripe = (config: Record<string, unknown>): Stripe => {
         req.usage = usage;
       }
       if (authenticator) {
-        // Extract API key from the api-key authenticator
-        if ((authenticator as any)._apiKey) {
-          req.auth = (authenticator as any)._apiKey;
+        // API-key authenticators set the header synchronously, so probing one
+        // recovers its key for assertions. The probe ignores failures because
+        // the real request below runs the authenticator again and reports them.
+        // This machinery exists so that we don't need to store _apiKey on the
+        // Authenticator object itself.
+        const probe = {headers: {}} as StripeRequest;
+        try {
+          authenticator(probe).catch(() => {});
+        } catch (e) {
+          // See above.
+        }
+        const authorization = probe.headers.Authorization;
+        if (
+          typeof authorization === 'string' &&
+          authorization.startsWith('Bearer ')
+        ) {
+          req.auth = authorization.slice('Bearer '.length);
         } else {
           req.authenticator = authenticator;
         }

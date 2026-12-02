@@ -2,6 +2,7 @@
 import {expect} from 'chai';
 import nock = require('nock');
 import {Readable} from 'stream';
+import util = require('util');
 
 import {
   StripeAPIError,
@@ -42,13 +43,13 @@ const IDEMPOTENCY_KEY = /^stripe-node-retry-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}
 describe('RequestSender', () => {
   const sender = new RequestSender(stripe, 0);
 
-  describe('lastResponse statusCode', () => {
+  describe('lastResponse', () => {
     for (const [name, ResponseClass] of [
       ['native fetch', Response],
       ['node-fetch', require('node-fetch').Response],
     ]) {
       for (const statusCode of [200, 201]) {
-        it(`exposes HTTP ${statusCode} with ${name} without replacing the raw response`, async () => {
+        it(`exposes HTTP ${statusCode} with ${name} without modifying the raw response`, async () => {
           const rawResponse = new ResponseClass(
             JSON.stringify({object: 'balance'}),
             {
@@ -64,7 +65,9 @@ describe('RequestSender', () => {
           const result = await client.balance.retrieve();
 
           expect(result.lastResponse.statusCode).to.equal(statusCode);
-          expect(result.lastResponse).to.equal(rawResponse);
+          expect(result.lastResponse).to.not.equal(rawResponse);
+          expect(rawResponse).to.not.have.ownProperty('statusCode');
+          expect(rawResponse).to.not.have.ownProperty('requestId');
           expect(rawResponse.status).to.equal(statusCode);
           expect(rawResponse.headers).to.equal(originalHeaders);
           expect(rawResponse.headers.get('request-id')).to.equal(
@@ -76,7 +79,7 @@ describe('RequestSender', () => {
           expect(
             Object.getOwnPropertyDescriptor(result, 'lastResponse')
           ).to.deep.equal({
-            value: rawResponse,
+            value: result.lastResponse,
             enumerable: false,
             writable: false,
             configurable: false,
@@ -88,7 +91,7 @@ describe('RequestSender', () => {
 
     for (const location of ['own', 'inherited']) {
       for (const existingStatusCode of [201, undefined]) {
-        it(`preserves an ${location} read-only statusCode of ${existingStatusCode}`, async () => {
+        it(`reports the HTTP status and leaves an ${location} read-only statusCode of ${existingStatusCode} untouched`, async () => {
           const rawResponse = new Response(
             JSON.stringify({object: 'balance'}),
             {
@@ -115,8 +118,7 @@ describe('RequestSender', () => {
 
           const result = await client.balance.retrieve();
 
-          expect(result.lastResponse).to.equal(rawResponse);
-          expect(result.lastResponse.statusCode).to.equal(existingStatusCode);
+          expect(result.lastResponse.statusCode).to.equal(201);
           expect(
             Object.getOwnPropertyDescriptor(propertyHolder, 'statusCode')
           ).to.deep.equal(originalDescriptor);
@@ -157,6 +159,110 @@ describe('RequestSender', () => {
             });
         }
       );
+    });
+
+    [
+      {name: 'the Node client', httpClient: undefined},
+      {
+        name: 'the fetch client',
+        httpClient: require('../src/stripe.cjs.node.js').createFetchHttpClient(),
+      },
+    ].forEach(({name, httpClient}) => {
+      const requestAgainstTestServer = (
+        body: Record<string, unknown>,
+        makeRequest: (client) => Promise<unknown>
+      ): Promise<{result: any; authorization: string | undefined}> =>
+        new Promise((resolve, reject) => {
+          let authorization: string | undefined;
+          getTestServerStripe(
+            {httpClient},
+            (req, res) => {
+              authorization = req.headers.authorization;
+              res.writeHead(201, {
+                'Content-Type': 'application/json',
+                'request-id': 'req_test_last_response',
+                'stripe-account': 'acct_test_last_response',
+                'stripe-version': '2020-01-01',
+                'idempotency-key': 'idem_test_last_response',
+              });
+              res.end(JSON.stringify(body));
+            },
+            (err, client, closeServer) => {
+              if (err) {
+                closeServer();
+                return reject(err);
+              }
+              makeRequest(client).then(
+                (result) => {
+                  closeServer();
+                  resolve({result, authorization});
+                },
+                (error) => {
+                  closeServer();
+                  reject(error);
+                }
+              );
+            }
+          );
+        });
+
+      it(`does not expose the API key through lastResponse with ${name}`, async () => {
+        const {result, authorization} = await requestAgainstTestServer(
+          {object: 'balance'},
+          (client) => client.balance.retrieve()
+        );
+
+        expect(authorization).to.equal(`Bearer ${FAKE_API_KEY}`);
+        expect(
+          util.inspect(result.lastResponse, {showHidden: true, depth: null})
+        ).to.not.contain(FAKE_API_KEY);
+        expect(JSON.stringify(result.lastResponse)).to.not.contain(
+          FAKE_API_KEY
+        );
+      });
+
+      it(`exposes only the documented lastResponse fields with ${name}`, async () => {
+        const {result} = await requestAgainstTestServer(
+          {object: 'balance'},
+          (client) => client.balance.retrieve()
+        );
+        const lastResponse = result.lastResponse;
+
+        expect(Object.keys(lastResponse).sort()).to.deep.equal([
+          'apiVersion',
+          'headers',
+          'idempotencyKey',
+          'requestId',
+          'statusCode',
+          'stripeAccount',
+        ]);
+        expect(lastResponse.statusCode).to.equal(201);
+        expect(lastResponse.requestId).to.equal('req_test_last_response');
+        expect(lastResponse.stripeAccount).to.equal('acct_test_last_response');
+        expect(lastResponse.apiVersion).to.equal('2020-01-01');
+        expect(lastResponse.idempotencyKey).to.equal('idem_test_last_response');
+        expect(lastResponse.headers).to.include({
+          'content-type': 'application/json',
+          'request-id': 'req_test_last_response',
+          'stripe-account': 'acct_test_last_response',
+          'stripe-version': '2020-01-01',
+          'idempotency-key': 'idem_test_last_response',
+        });
+        expect(Object.keys(result)).to.deep.equal(['object']);
+      });
+
+      it(`exposes response fields missing from the types with ${name}`, async () => {
+        const {result} = await requestAgainstTestServer(
+          {
+            id: 'cus_123',
+            object: 'customer',
+            secret_feature_enabled: true,
+          },
+          (client) => client.customers.retrieve('cus_123')
+        );
+
+        expect(result.secret_feature_enabled).to.equal(true);
+      });
     });
   });
 
