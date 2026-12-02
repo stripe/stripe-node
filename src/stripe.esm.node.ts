@@ -1740,7 +1740,7 @@ export class Stripe {
     }
 
     if (key) {
-      this._authMethod = {mode: 'api_key', apiKey: key};
+      this._authMethod = {mode: 'api_key'};
       this._authenticator = createApiKeyAuthenticator(key);
       return;
     }
