@@ -12,7 +12,7 @@ import {RequestOptions, Response} from '../../lib.js';
 
 export class ConfirmationTokenResource extends StripeResource {
   /**
-   * Creates a test mode Confirmation Token server side for your integration tests.
+   * Creates a test Confirmation Token server side for your integration tests.
    */
   create(
     params?: TestHelpers.ConfirmationTokenCreateParams,

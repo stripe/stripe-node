@@ -845,11 +845,13 @@ export namespace PaymentLink {
   }
 
   export type PaymentMethodType =
+    | 'aeon_pay'
     | 'affirm'
     | 'afterpay_clearpay'
     | 'alipay'
     | 'alma'
     | 'au_becs_debit'
+    | 'au_pay'
     | 'bacs_debit'
     | 'bancontact'
     | 'billie'
@@ -858,6 +860,7 @@ export namespace PaymentLink {
     | 'boleto'
     | 'card'
     | 'cashapp'
+    | 'dbarai'
     | 'eps'
     | 'fpx'
     | 'giropay'
@@ -868,6 +871,7 @@ export namespace PaymentLink {
     | 'konbini'
     | 'link'
     | 'mb_way'
+    | 'merpay'
     | 'mobilepay'
     | 'multibanco'
     | 'oxxo'
@@ -880,6 +884,7 @@ export namespace PaymentLink {
     | 'pix'
     | 'promptpay'
     | 'qris'
+    | 'rakuten_pay'
     | 'rechnung'
     | 'satispay'
     | 'scalapay'
@@ -1007,6 +1012,7 @@ export namespace PaymentLink {
     export type Provider =
       | 'daikin'
       | 'dealerfx'
+      | 'heycentric'
       | 'interpayments'
       | 'proserv'
       | 'yeeld'
@@ -1235,6 +1241,11 @@ export namespace PaymentLink {
          * ID of the invoice rendering template to be used for the generated invoice.
          */
         template: string | null;
+
+        /**
+         * The version of the invoice rendering template to be used for the generated invoice. If null, the latest version of the template will be used. Only available in unified mode.
+         */
+        template_version?: number | null;
       }
 
       export namespace Issuer {
@@ -2110,11 +2121,13 @@ export namespace PaymentLinkCreateParams {
   }
 
   export type PaymentMethodType =
+    | 'aeon_pay'
     | 'affirm'
     | 'afterpay_clearpay'
     | 'alipay'
     | 'alma'
     | 'au_becs_debit'
+    | 'au_pay'
     | 'bacs_debit'
     | 'bancontact'
     | 'billie'
@@ -2123,6 +2136,7 @@ export namespace PaymentLinkCreateParams {
     | 'boleto'
     | 'card'
     | 'cashapp'
+    | 'dbarai'
     | 'eps'
     | 'fpx'
     | 'giropay'
@@ -2133,6 +2147,7 @@ export namespace PaymentLinkCreateParams {
     | 'konbini'
     | 'link'
     | 'mb_way'
+    | 'merpay'
     | 'mobilepay'
     | 'multibanco'
     | 'oxxo'
@@ -2145,6 +2160,7 @@ export namespace PaymentLinkCreateParams {
     | 'pix'
     | 'promptpay'
     | 'qris'
+    | 'rakuten_pay'
     | 'rechnung'
     | 'satispay'
     | 'scalapay'
@@ -3483,11 +3499,13 @@ export namespace PaymentLinkUpdateParams {
   }
 
   export type PaymentMethodType =
+    | 'aeon_pay'
     | 'affirm'
     | 'afterpay_clearpay'
     | 'alipay'
     | 'alma'
     | 'au_becs_debit'
+    | 'au_pay'
     | 'bacs_debit'
     | 'bancontact'
     | 'billie'
@@ -3496,6 +3514,7 @@ export namespace PaymentLinkUpdateParams {
     | 'boleto'
     | 'card'
     | 'cashapp'
+    | 'dbarai'
     | 'eps'
     | 'fpx'
     | 'giropay'
@@ -3506,6 +3525,7 @@ export namespace PaymentLinkUpdateParams {
     | 'konbini'
     | 'link'
     | 'mb_way'
+    | 'merpay'
     | 'mobilepay'
     | 'multibanco'
     | 'oxxo'
@@ -3518,6 +3538,7 @@ export namespace PaymentLinkUpdateParams {
     | 'pix'
     | 'promptpay'
     | 'qris'
+    | 'rakuten_pay'
     | 'rechnung'
     | 'satispay'
     | 'scalapay'

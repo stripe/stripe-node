@@ -109,6 +109,11 @@ export namespace Session {
     customer_update: Flow.CustomerUpdate | null;
 
     /**
+     * Configuration when `flow.type=payment_method_update`.
+     */
+    payment_method_update?: Flow.PaymentMethodUpdate | null;
+
+    /**
      * Configuration when `flow.type=subscription_cancel`.
      */
     subscription_cancel: Flow.SubscriptionCancel | null;
@@ -214,6 +219,13 @@ export namespace Session {
     }
 
     export interface CustomerUpdate {}
+
+    export interface PaymentMethodUpdate {
+      /**
+       * The ID of the subscription whose payment method the customer will update.
+       */
+      subscription: string | null;
+    }
 
     export interface SubscriptionCancel {
       /**
@@ -412,6 +424,11 @@ export namespace BillingPortal {
       after_completion?: FlowData.AfterCompletion;
 
       /**
+       * Configuration when `flow_data.type=payment_method_update`.
+       */
+      payment_method_update?: FlowData.PaymentMethodUpdate;
+
+      /**
        * Configuration when `flow_data.type=subscription_cancel`.
        */
       subscription_cancel?: FlowData.SubscriptionCancel;
@@ -514,6 +531,13 @@ export namespace BillingPortal {
          * The specified behavior after the flow is completed.
          */
         type: AfterCompletion.Type;
+      }
+
+      export interface PaymentMethodUpdate {
+        /**
+         * The ID of the subscription whose payment method the customer will update. The new payment method is set as the subscription's `default_payment_method` instead of the customer's `invoice_settings.default_payment_method`. Only supported in the redesigned customer portal.
+         */
+        subscription?: string;
       }
 
       export interface SubscriptionCancel {

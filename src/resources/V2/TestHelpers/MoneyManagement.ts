@@ -3,8 +3,15 @@
 import {StripeResource} from '../../../StripeResource.js';
 import * as MoneyManagement from './../../V2/MoneyManagement/index.js';
 import {RequestOptions, Response} from '../../../lib.js';
-
+import {InboundTransferResource} from './MoneyManagement/InboundTransfers.js';
+import {Stripe} from '../../../stripe.core.js';
 export class MoneyManagementResource extends StripeResource {
+  inboundTransfers: InboundTransferResource;
+
+  constructor(private readonly stripe: Stripe) {
+    super(stripe);
+    this.inboundTransfers = new InboundTransferResource(stripe);
+  }
   /**
    * Creates a RecipientVerification with a specified match result for testing purposes in a Sandbox environment.
    */

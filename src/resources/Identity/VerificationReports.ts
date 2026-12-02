@@ -371,6 +371,8 @@ export namespace VerificationReport {
     fraudulent_phone?: Signals.FraudulentPhone;
 
     fraudulent_selfie?: Signals.FraudulentSelfie;
+
+    suspicious_behavior?: Signals.SuspiciousBehavior;
   }
 
   export type Type =
@@ -728,6 +730,18 @@ export namespace VerificationReport {
       risk_level: FraudulentSelfie.RiskLevel;
     }
 
+    export interface SuspiciousBehavior {
+      /**
+       * Array of objects representing individual factors that contributed to the calculated risk level.
+       */
+      indicators: Array<SuspiciousBehavior.Indicator>;
+
+      /**
+       * Categorical assessment of the behavior risk.
+       */
+      risk_level: SuspiciousBehavior.RiskLevel;
+    }
+
     export namespace FraudulentDocument {
       export interface Indicator {
         /**
@@ -768,7 +782,7 @@ export namespace VerificationReport {
           | 'forged_document'
           | 'name_mismatch'
           | 'other'
-          | 'static_document'
+          | 'presentation_attack'
           | OtherString;
       }
     }
@@ -954,8 +968,47 @@ export namespace VerificationReport {
           | 'duplicate_selfie_mismatched_data'
           | 'face_mismatch'
           | 'other'
-          | 'static_selfie'
+          | 'presentation_attack'
           | OtherString;
+      }
+    }
+
+    export namespace SuspiciousBehavior {
+      export interface Indicator {
+        /**
+         * A brief explanation of how this indicator contributed to the risk level.
+         */
+        explanation: string;
+
+        /**
+         * The effect this indicator had on the overall risk level.
+         */
+        impact: Indicator.Impact;
+
+        /**
+         * The name of the specific indicator used in the risk assessment.
+         */
+        indicator: Indicator.Indicator;
+      }
+
+      export type RiskLevel =
+        | 'elevated'
+        | 'highest'
+        | 'low'
+        | 'normal'
+        | 'not_assessed'
+        | 'unknown'
+        | OtherString;
+
+      export namespace Indicator {
+        export type Impact =
+          | 'decrease'
+          | 'neutral'
+          | 'slight_increase'
+          | 'strong_increase'
+          | OtherString;
+
+        export type Indicator = 'geolocation' | 'other' | OtherString;
       }
     }
   }

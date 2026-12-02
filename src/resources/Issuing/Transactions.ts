@@ -396,6 +396,11 @@ export interface Transaction {
   amount_details: Transaction.AmountDetails | null;
 
   /**
+   * Details about ATM activity, such as the ATM name and location. Present only for ATM transactions (MCC 6011) on supported networks; null otherwise.
+   */
+  atm_data?: Transaction.AtmData | null;
+
+  /**
    * The `Authorization` object that led to this transaction.
    */
   authorization: string | Authorization | null;
@@ -518,6 +523,18 @@ export namespace Transaction {
      * The amount of cash requested by the cardholder.
      */
     cashback_amount: number | null;
+  }
+
+  export interface AtmData {
+    /**
+     * The ATM location as provided by the card network, such as a street address or branch descriptor. Not a validated postal address.
+     */
+    location_descriptor?: string | null;
+
+    /**
+     * The ATM institution or operator name, label, or identifier as provided by the card network. Not guaranteed to be human-readable.
+     */
+    name_descriptor?: string | null;
   }
 
   export interface CryptoTransaction {

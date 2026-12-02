@@ -51,7 +51,10 @@ stripe = new Stripe('sk_test_123', {unknownProperty: true});
   const opts: Stripe.RequestOptions = {
     apiVersion: Stripe.API_VERSION,
   };
-  const customer: Stripe.Customer = await stripe.customers.create(params, opts);
+  const customer: Stripe.Customer = await stripe.v1.customers.create(
+    params,
+    opts
+  );
 
   const address: Stripe.Address | null | undefined = customer.address;
 
@@ -62,10 +65,21 @@ stripe = new Stripe('sk_test_123', {unknownProperty: true});
   await stripe.customers.create(params);
 
   // Check multiple dispatch:
-  let product = await stripe.products.retrieve('prod_123', undefined, opts);
-  product = await stripe.products.retrieve('prod_123', {expand: []}, opts);
+  let product = await stripe.v1.products.retrieve('prod_123', undefined, opts);
+  product = await stripe.v1.products.retrieve('prod_123', {expand: []}, opts);
 
-  const charge: Stripe.Charge = await stripe.charges.retrieve('ch_123', {
+  const charge: Stripe.Charge = await stripe.v1.charges.retrieve('ch_123', {
+    expand: ['customer'],
+  });
+
+  // TODO(DEVSDK-3434): remove once the root-namespace resources are removed
+  const rootCustomer: Stripe.Customer = await stripe.customers.create(
+    params,
+    opts
+  );
+  let rootProduct = await stripe.products.retrieve('prod_123', undefined, opts);
+  rootProduct = await stripe.products.retrieve('prod_123', {expand: []}, opts);
+  const rootCharge: Stripe.Charge = await stripe.charges.retrieve('ch_123', {
     expand: ['customer'],
   });
 
@@ -284,7 +298,6 @@ const instanceofCheck6 = {} instanceof stripe.errors.StripeAPIError;
 let errorsCheck1: Stripe.errors.StripeError;
 let errorsCheck2: Stripe.errors.StripeCardError;
 let errorsCheck3: Stripe.errors.StripeInvalidRequestError;
-
 
 // instanceof narrows to the correct type
 const instanceofNarrowing = (
