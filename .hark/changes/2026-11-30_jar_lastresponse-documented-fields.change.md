@@ -1,6 +1,7 @@
 ---
 title: "`lastResponse` now contains only its documented fields: `headers`, `requestId`, `statusCode`, `apiVersion`, `idempotencyKey`, and `stripeAccount`"
 semver_level: patch
+pr_url: https://github.com/stripe/stripe-node/pull/2940
 jira_tickets_closed:
 - RUN_DEVSDK-3776
 ---
