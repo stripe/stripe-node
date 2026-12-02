@@ -122,6 +122,8 @@ export interface PaymentMethodConfiguration {
 
   card?: PaymentMethodConfiguration.Card;
 
+  carecredit?: PaymentMethodConfiguration.Carecredit;
+
   cartes_bancaires?: PaymentMethodConfiguration.CartesBancaires;
 
   cashapp?: PaymentMethodConfiguration.Cashapp;
@@ -135,6 +137,8 @@ export interface PaymentMethodConfiguration {
   eps?: PaymentMethodConfiguration.Eps;
 
   fpx?: PaymentMethodConfiguration.Fpx;
+
+  getflex?: PaymentMethodConfiguration.Getflex;
 
   giropay?: PaymentMethodConfiguration.Giropay;
 
@@ -227,6 +231,8 @@ export interface PaymentMethodConfiguration {
   sepa_debit?: PaymentMethodConfiguration.SepaDebit;
 
   sequra?: PaymentMethodConfiguration.Sequra;
+
+  sezzle?: PaymentMethodConfiguration.Sezzle;
 
   shopeepay?: PaymentMethodConfiguration.Shopeepay;
 
@@ -404,6 +410,15 @@ export namespace PaymentMethodConfiguration {
     display_preference: Card.DisplayPreference;
   }
 
+  export interface Carecredit {
+    /**
+     * Whether this payment method may be offered at checkout. True if `display_preference` is `on` and the payment method's capability is active.
+     */
+    available: boolean;
+
+    display_preference: Carecredit.DisplayPreference;
+  }
+
   export interface CartesBancaires {
     /**
      * Whether this payment method may be offered at checkout. True if `display_preference` is `on` and the payment method's capability is active.
@@ -465,6 +480,15 @@ export namespace PaymentMethodConfiguration {
     available: boolean;
 
     display_preference: Fpx.DisplayPreference;
+  }
+
+  export interface Getflex {
+    /**
+     * Whether this payment method may be offered at checkout. True if `display_preference` is `on` and the payment method's capability is active.
+     */
+    available: boolean;
+
+    display_preference: Getflex.DisplayPreference;
   }
 
   export interface Giropay {
@@ -789,6 +813,15 @@ export namespace PaymentMethodConfiguration {
     available: boolean;
 
     display_preference: Sequra.DisplayPreference;
+  }
+
+  export interface Sezzle {
+    /**
+     * Whether this payment method may be offered at checkout. True if `display_preference` is `on` and the payment method's capability is active.
+     */
+    available: boolean;
+
+    display_preference: Sezzle.DisplayPreference;
   }
 
   export interface Shopeepay {
@@ -1315,6 +1348,31 @@ export namespace PaymentMethodConfiguration {
     }
   }
 
+  export namespace Carecredit {
+    export interface DisplayPreference {
+      /**
+       * For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
+       */
+      overridable: boolean | null;
+
+      /**
+       * The account's display preference.
+       */
+      preference: DisplayPreference.Preference;
+
+      /**
+       * The effective display preference value.
+       */
+      value: DisplayPreference.Value;
+    }
+
+    export namespace DisplayPreference {
+      export type Preference = 'none' | 'off' | 'on' | OtherString;
+
+      export type Value = 'off' | 'on' | OtherString;
+    }
+  }
+
   export namespace CartesBancaires {
     export interface DisplayPreference {
       /**
@@ -1466,6 +1524,31 @@ export namespace PaymentMethodConfiguration {
   }
 
   export namespace Fpx {
+    export interface DisplayPreference {
+      /**
+       * For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
+       */
+      overridable: boolean | null;
+
+      /**
+       * The account's display preference.
+       */
+      preference: DisplayPreference.Preference;
+
+      /**
+       * The effective display preference value.
+       */
+      value: DisplayPreference.Value;
+    }
+
+    export namespace DisplayPreference {
+      export type Preference = 'none' | 'off' | 'on' | OtherString;
+
+      export type Value = 'off' | 'on' | OtherString;
+    }
+  }
+
+  export namespace Getflex {
     export interface DisplayPreference {
       /**
        * For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
@@ -2366,6 +2449,31 @@ export namespace PaymentMethodConfiguration {
   }
 
   export namespace Sequra {
+    export interface DisplayPreference {
+      /**
+       * For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
+       */
+      overridable: boolean | null;
+
+      /**
+       * The account's display preference.
+       */
+      preference: DisplayPreference.Preference;
+
+      /**
+       * The effective display preference value.
+       */
+      value: DisplayPreference.Value;
+    }
+
+    export namespace DisplayPreference {
+      export type Preference = 'none' | 'off' | 'on' | OtherString;
+
+      export type Value = 'off' | 'on' | OtherString;
+    }
+  }
+
+  export namespace Sezzle {
     export interface DisplayPreference {
       /**
        * For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
@@ -2757,6 +2865,11 @@ export interface PaymentMethodConfigurationCreateParams {
   card?: PaymentMethodConfigurationCreateParams.Card;
 
   /**
+   * CareCredit is a health and wellness credit card that customers can use to pay for eligible purchases, including with promotional financing. Customers are redirected from your website or app, authorize the payment with CareCredit, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+   */
+  carecredit?: PaymentMethodConfigurationCreateParams.Carecredit;
+
+  /**
    * Cartes Bancaires is France's local card network. More than 95% of these cards are co-branded with either Visa or Mastercard, meaning you can process these cards over either Cartes Bancaires or the Visa or Mastercard networks. Check this [page](https://docs.stripe.com/payments/cartes-bancaires) for more details.
    */
   cartes_bancaires?: PaymentMethodConfigurationCreateParams.CartesBancaires;
@@ -2800,6 +2913,11 @@ export interface PaymentMethodConfigurationCreateParams {
    * Meal vouchers in France, or “titres-restaurant”, is a local benefits program commonly offered by employers for their employees to purchase prepared food and beverages on working days. Check this [page](https://docs.stripe.com/payments/meal-vouchers/fr-meal-vouchers) for more details.
    */
   fr_meal_voucher_conecs?: PaymentMethodConfigurationCreateParams.FrMealVoucherConecs;
+
+  /**
+   * Flex is a buy now, pay later payment method for recurring bills, such as rent, where customers split a bill into smaller payments. Customers are redirected from your website or app, authorize the payment with Flex, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+   */
+  getflex?: PaymentMethodConfigurationCreateParams.Getflex;
 
   /**
    * giropay is a German payment method based on online banking, introduced in 2006. It allows customers to complete transactions online using their online banking environment, with funds debited from their bank account. Depending on their bank, customers confirm payments on giropay using a second factor of authentication or a PIN. giropay accounts for 10% of online checkouts in Germany. Check this [page](https://docs.stripe.com/payments/giropay) for more details.
@@ -2992,6 +3110,11 @@ export interface PaymentMethodConfigurationCreateParams {
   sequra?: PaymentMethodConfigurationCreateParams.Sequra;
 
   /**
+   * Sezzle is a buy now, pay later payment method where customers split their purchase into installments. Customers are redirected from your website or app, authorize the payment with Sezzle, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+   */
+  sezzle?: PaymentMethodConfigurationCreateParams.Sezzle;
+
+  /**
    * ShopeePay is a [single use](https://docs.stripe.com/payments/payment-methods#usage) digital wallet payment method popular in Indonesia. When paying with GoPay, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
    */
   shopeepay?: PaymentMethodConfigurationCreateParams.Shopeepay;
@@ -3173,6 +3296,13 @@ export namespace PaymentMethodConfigurationCreateParams {
     display_preference?: Card.DisplayPreference;
   }
 
+  export interface Carecredit {
+    /**
+     * Whether or not the payment method should be displayed.
+     */
+    display_preference?: Carecredit.DisplayPreference;
+  }
+
   export interface CartesBancaires {
     /**
      * Whether or not the payment method should be displayed.
@@ -3227,6 +3357,13 @@ export namespace PaymentMethodConfigurationCreateParams {
      * Whether or not the payment method should be displayed.
      */
     display_preference?: FrMealVoucherConecs.DisplayPreference;
+  }
+
+  export interface Getflex {
+    /**
+     * Whether or not the payment method should be displayed.
+     */
+    display_preference?: Getflex.DisplayPreference;
   }
 
   export interface Giropay {
@@ -3479,6 +3616,13 @@ export namespace PaymentMethodConfigurationCreateParams {
      * Whether or not the payment method should be displayed.
      */
     display_preference?: Sequra.DisplayPreference;
+  }
+
+  export interface Sezzle {
+    /**
+     * Whether or not the payment method should be displayed.
+     */
+    display_preference?: Sezzle.DisplayPreference;
   }
 
   export interface Shopeepay {
@@ -3792,6 +3936,19 @@ export namespace PaymentMethodConfigurationCreateParams {
     }
   }
 
+  export namespace Carecredit {
+    export interface DisplayPreference {
+      /**
+       * The account's preference for whether or not to display this payment method.
+       */
+      preference?: DisplayPreference.Preference;
+    }
+
+    export namespace DisplayPreference {
+      export type Preference = 'none' | 'off' | 'on' | OtherString;
+    }
+  }
+
   export namespace CartesBancaires {
     export interface DisplayPreference {
       /**
@@ -3884,6 +4041,19 @@ export namespace PaymentMethodConfigurationCreateParams {
   }
 
   export namespace FrMealVoucherConecs {
+    export interface DisplayPreference {
+      /**
+       * The account's preference for whether or not to display this payment method.
+       */
+      preference?: DisplayPreference.Preference;
+    }
+
+    export namespace DisplayPreference {
+      export type Preference = 'none' | 'off' | 'on' | OtherString;
+    }
+  }
+
+  export namespace Getflex {
     export interface DisplayPreference {
       /**
        * The account's preference for whether or not to display this payment method.
@@ -4352,6 +4522,19 @@ export namespace PaymentMethodConfigurationCreateParams {
   }
 
   export namespace Sequra {
+    export interface DisplayPreference {
+      /**
+       * The account's preference for whether or not to display this payment method.
+       */
+      preference?: DisplayPreference.Preference;
+    }
+
+    export namespace DisplayPreference {
+      export type Preference = 'none' | 'off' | 'on' | OtherString;
+    }
+  }
+
+  export namespace Sezzle {
     export interface DisplayPreference {
       /**
        * The account's preference for whether or not to display this payment method.
@@ -4610,6 +4793,11 @@ export interface PaymentMethodConfigurationUpdateParams {
   card?: PaymentMethodConfigurationUpdateParams.Card;
 
   /**
+   * CareCredit is a health and wellness credit card that customers can use to pay for eligible purchases, including with promotional financing. Customers are redirected from your website or app, authorize the payment with CareCredit, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+   */
+  carecredit?: PaymentMethodConfigurationUpdateParams.Carecredit;
+
+  /**
    * Cartes Bancaires is France's local card network. More than 95% of these cards are co-branded with either Visa or Mastercard, meaning you can process these cards over either Cartes Bancaires or the Visa or Mastercard networks. Check this [page](https://docs.stripe.com/payments/cartes-bancaires) for more details.
    */
   cartes_bancaires?: PaymentMethodConfigurationUpdateParams.CartesBancaires;
@@ -4653,6 +4841,11 @@ export interface PaymentMethodConfigurationUpdateParams {
    * Meal vouchers in France, or “titres-restaurant”, is a local benefits program commonly offered by employers for their employees to purchase prepared food and beverages on working days. Check this [page](https://docs.stripe.com/payments/meal-vouchers/fr-meal-vouchers) for more details.
    */
   fr_meal_voucher_conecs?: PaymentMethodConfigurationUpdateParams.FrMealVoucherConecs;
+
+  /**
+   * Flex is a buy now, pay later payment method for recurring bills, such as rent, where customers split a bill into smaller payments. Customers are redirected from your website or app, authorize the payment with Flex, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+   */
+  getflex?: PaymentMethodConfigurationUpdateParams.Getflex;
 
   /**
    * giropay is a German payment method based on online banking, introduced in 2006. It allows customers to complete transactions online using their online banking environment, with funds debited from their bank account. Depending on their bank, customers confirm payments on giropay using a second factor of authentication or a PIN. giropay accounts for 10% of online checkouts in Germany. Check this [page](https://docs.stripe.com/payments/giropay) for more details.
@@ -4840,6 +5033,11 @@ export interface PaymentMethodConfigurationUpdateParams {
   sequra?: PaymentMethodConfigurationUpdateParams.Sequra;
 
   /**
+   * Sezzle is a buy now, pay later payment method where customers split their purchase into installments. Customers are redirected from your website or app, authorize the payment with Sezzle, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+   */
+  sezzle?: PaymentMethodConfigurationUpdateParams.Sezzle;
+
+  /**
    * ShopeePay is a [single use](https://docs.stripe.com/payments/payment-methods#usage) digital wallet payment method popular in Indonesia. When paying with GoPay, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
    */
   shopeepay?: PaymentMethodConfigurationUpdateParams.Shopeepay;
@@ -5021,6 +5219,13 @@ export namespace PaymentMethodConfigurationUpdateParams {
     display_preference?: Card.DisplayPreference;
   }
 
+  export interface Carecredit {
+    /**
+     * Whether or not the payment method should be displayed.
+     */
+    display_preference?: Carecredit.DisplayPreference;
+  }
+
   export interface CartesBancaires {
     /**
      * Whether or not the payment method should be displayed.
@@ -5075,6 +5280,13 @@ export namespace PaymentMethodConfigurationUpdateParams {
      * Whether or not the payment method should be displayed.
      */
     display_preference?: FrMealVoucherConecs.DisplayPreference;
+  }
+
+  export interface Getflex {
+    /**
+     * Whether or not the payment method should be displayed.
+     */
+    display_preference?: Getflex.DisplayPreference;
   }
 
   export interface Giropay {
@@ -5327,6 +5539,13 @@ export namespace PaymentMethodConfigurationUpdateParams {
      * Whether or not the payment method should be displayed.
      */
     display_preference?: Sequra.DisplayPreference;
+  }
+
+  export interface Sezzle {
+    /**
+     * Whether or not the payment method should be displayed.
+     */
+    display_preference?: Sezzle.DisplayPreference;
   }
 
   export interface Shopeepay {
@@ -5640,6 +5859,19 @@ export namespace PaymentMethodConfigurationUpdateParams {
     }
   }
 
+  export namespace Carecredit {
+    export interface DisplayPreference {
+      /**
+       * The account's preference for whether or not to display this payment method.
+       */
+      preference?: DisplayPreference.Preference;
+    }
+
+    export namespace DisplayPreference {
+      export type Preference = 'none' | 'off' | 'on' | OtherString;
+    }
+  }
+
   export namespace CartesBancaires {
     export interface DisplayPreference {
       /**
@@ -5732,6 +5964,19 @@ export namespace PaymentMethodConfigurationUpdateParams {
   }
 
   export namespace FrMealVoucherConecs {
+    export interface DisplayPreference {
+      /**
+       * The account's preference for whether or not to display this payment method.
+       */
+      preference?: DisplayPreference.Preference;
+    }
+
+    export namespace DisplayPreference {
+      export type Preference = 'none' | 'off' | 'on' | OtherString;
+    }
+  }
+
+  export namespace Getflex {
     export interface DisplayPreference {
       /**
        * The account's preference for whether or not to display this payment method.
@@ -6200,6 +6445,19 @@ export namespace PaymentMethodConfigurationUpdateParams {
   }
 
   export namespace Sequra {
+    export interface DisplayPreference {
+      /**
+       * The account's preference for whether or not to display this payment method.
+       */
+      preference?: DisplayPreference.Preference;
+    }
+
+    export namespace DisplayPreference {
+      export type Preference = 'none' | 'off' | 'on' | OtherString;
+    }
+  }
+
+  export namespace Sezzle {
     export interface DisplayPreference {
       /**
        * The account's preference for whether or not to display this payment method.

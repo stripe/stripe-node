@@ -824,119 +824,6 @@ export class SubscriptionResource extends StripeResource {
     ) as any;
   }
   /**
-   * Attach a Billing Cadence to an existing subscription. When attached, the subscription is billed by the Billing Cadence, potentially sharing invoices with the other subscriptions linked to the Billing Cadence.
-   */
-  attachCadence(
-    id: string,
-    params: SubscriptionAttachCadenceParams,
-    options?: RequestOptions
-  ): Promise<Response<Subscription>> {
-    return this._makeRequest(
-      'POST',
-      `/v1/subscriptions/${encodeURIComponent(id)}/attach_cadence`,
-      params,
-      options,
-      {
-        responseSchema: {
-          kind: 'object',
-          fields: {
-            items: {
-              kind: 'object',
-              fields: {
-                data: {
-                  kind: 'array',
-                  element: {
-                    kind: 'object',
-                    fields: {
-                      plan: {
-                        kind: 'object',
-                        fields: {
-                          amount_decimal: {
-                            kind: 'nullable',
-                            inner: {kind: 'decimal_string'},
-                          },
-                          tiers: {
-                            kind: 'array',
-                            element: {
-                              kind: 'object',
-                              fields: {
-                                flat_amount_decimal: {
-                                  kind: 'nullable',
-                                  inner: {kind: 'decimal_string'},
-                                },
-                                unit_amount_decimal: {
-                                  kind: 'nullable',
-                                  inner: {kind: 'decimal_string'},
-                                },
-                              },
-                            },
-                          },
-                        },
-                      },
-                      price: {
-                        kind: 'object',
-                        fields: {
-                          currency_options: {
-                            kind: 'array',
-                            element: {
-                              kind: 'object',
-                              fields: {
-                                tiers: {
-                                  kind: 'array',
-                                  element: {
-                                    kind: 'object',
-                                    fields: {
-                                      flat_amount_decimal: {
-                                        kind: 'nullable',
-                                        inner: {kind: 'decimal_string'},
-                                      },
-                                      unit_amount_decimal: {
-                                        kind: 'nullable',
-                                        inner: {kind: 'decimal_string'},
-                                      },
-                                    },
-                                  },
-                                },
-                                unit_amount_decimal: {
-                                  kind: 'nullable',
-                                  inner: {kind: 'decimal_string'},
-                                },
-                              },
-                            },
-                          },
-                          tiers: {
-                            kind: 'array',
-                            element: {
-                              kind: 'object',
-                              fields: {
-                                flat_amount_decimal: {
-                                  kind: 'nullable',
-                                  inner: {kind: 'decimal_string'},
-                                },
-                                unit_amount_decimal: {
-                                  kind: 'nullable',
-                                  inner: {kind: 'decimal_string'},
-                                },
-                              },
-                            },
-                          },
-                          unit_amount_decimal: {
-                            kind: 'nullable',
-                            inner: {kind: 'decimal_string'},
-                          },
-                        },
-                      },
-                    },
-                  },
-                },
-              },
-            },
-          },
-        },
-      }
-    ) as any;
-  }
-  /**
    * Upgrade the billing_mode of an existing subscription.
    */
   migrate(
@@ -6575,17 +6462,6 @@ export namespace SubscriptionListParams {
     | 'trialing'
     | 'unpaid'
     | OtherString;
-}
-export interface SubscriptionAttachCadenceParams {
-  /**
-   * The Billing Cadence which controls the timing of recurring invoice generation for this subscription. If unset, the subscription will bill according to its own configured schedule and create its own invoices. If set, this subscription will be billed by the cadence instead, potentially sharing invoices with the other subscriptions linked to that Cadence.
-   */
-  billing_cadence: string;
-
-  /**
-   * Specifies which fields in the response should be expanded.
-   */
-  expand?: Array<string>;
 }
 export interface SubscriptionCancelParams {
   /**

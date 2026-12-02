@@ -1139,6 +1139,11 @@ export interface Authorization {
   approved: boolean;
 
   /**
+   * Details about ATM activity, such as the ATM name and location. Present only for ATM transactions (MCC 6011) on supported networks; null otherwise.
+   */
+  atm_data?: Authorization.AtmData | null;
+
+  /**
    * How the card details were provided.
    */
   authorization_method: Authorization.AuthorizationMethod;
@@ -1327,6 +1332,18 @@ export namespace Authorization {
      * The amount of cash requested by the cardholder.
      */
     cashback_amount: number | null;
+  }
+
+  export interface AtmData {
+    /**
+     * The ATM location as provided by the card network, such as a street address or branch descriptor. Not a validated postal address.
+     */
+    location_descriptor?: string | null;
+
+    /**
+     * The ATM institution or operator name, label, or identifier as provided by the card network. Not guaranteed to be human-readable.
+     */
+    name_descriptor?: string | null;
   }
 
   export type AuthorizationMethod =

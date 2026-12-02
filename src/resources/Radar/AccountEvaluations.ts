@@ -162,6 +162,8 @@ export namespace AccountEvaluation {
 
   export namespace Signals {
     export interface AccountSharing {
+      additional_details?: AccountSharing.AdditionalDetails;
+
       /**
        * Score for this signal (float between 0.0-100.0).
        */
@@ -169,10 +171,45 @@ export namespace AccountEvaluation {
     }
 
     export interface MultiAccounting {
+      additional_details?: MultiAccounting.AdditionalDetails;
+
       /**
        * Score for this signal (float between 0.0-100.0).
        */
       score: number;
+    }
+
+    export namespace AccountSharing {
+      export interface AdditionalDetails {
+        /**
+         * Whether the email address is disposable.
+         */
+        is_disposable_email: boolean | null;
+      }
+    }
+
+    export namespace MultiAccounting {
+      export interface AdditionalDetails {
+        /**
+         * Whether the device fingerprint is reused.
+         */
+        is_device_fingerprint_reuse: boolean | null;
+
+        /**
+         * Whether the email address is disposable.
+         */
+        is_disposable_email: boolean | null;
+
+        /**
+         * Whether the email address is reused.
+         */
+        is_email_reuse: boolean | null;
+
+        /**
+         * Whether the IP address is reused.
+         */
+        is_ip_reuse: boolean | null;
+      }
     }
   }
 }

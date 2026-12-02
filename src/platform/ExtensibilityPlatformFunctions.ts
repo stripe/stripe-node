@@ -40,6 +40,11 @@ export class ExtensibilityPlatformFunctions extends PlatformFunctions {
   }
 
   /** @override */
+  getRuntime(): {name: string; version: string | null} | null {
+    return {name: 'extensibility', version: null};
+  }
+
+  /** @override */
   getDefaultMaxNetworkRetries(): number {
     return 0;
   }

@@ -424,6 +424,11 @@ export namespace Crypto {
     metadata?: MetadataParam;
 
     /**
+     * ID of a card PaymentMethod (pm_...) owned by the authenticated merchant. Only supported for headless sessions. Mutually exclusive with `payment_token`.
+     */
+    payment_method?: string;
+
+    /**
      * Speed at which the cryptocurrency is delivered to the wallet
      * One of:
      *  `instant` (default): crypto is delivered when payment is confirmed
@@ -599,6 +604,11 @@ export namespace Crypto {
      * This hash contains details about the mandate to create
      */
     mandate_data?: OnrampSessionCheckoutParams.MandateData;
+
+    /**
+     * Payment method-specific configuration for this checkout.
+     */
+    payment_method_options?: OnrampSessionCheckoutParams.PaymentMethodOptions;
   }
 
   export namespace OnrampSessionCheckoutParams {
@@ -607,6 +617,13 @@ export namespace Crypto {
        * This hash contains details about the customer acceptance of the Mandate.
        */
       customer_acceptance: MandateData.CustomerAcceptance;
+    }
+
+    export interface PaymentMethodOptions {
+      /**
+       * Configuration for any card payments attempted during checkout.
+       */
+      card?: PaymentMethodOptions.Card;
     }
 
     export namespace MandateData {
@@ -648,6 +665,42 @@ export namespace Crypto {
         }
 
         export type Type = 'offline' | 'online' | OtherString;
+      }
+    }
+
+    export namespace PaymentMethodOptions {
+      export interface Card {
+        /**
+         * Network token specific transaction options.
+         */
+        network_token?: Card.NetworkToken;
+      }
+
+      export namespace Card {
+        export interface NetworkToken {
+          /**
+           * The cryptogram, also known as the "token authentication verification value" (TAVV).
+           * This value is base64-encoded and is retrieved from your Token Service
+           * Provider. Provide a fresh cryptogram for each new authorization attempt.
+           */
+          cryptogram: string;
+
+          /**
+           * The Electronic Commerce Indicator (ECI) returned by your Token Service
+           * Provider along with the cryptogram for Visa network tokens. When used
+           * alongside 3-D Secure, provide the ECI returned by your Token Service
+           * Provider. Required for Visa network tokens. Omit for Mastercard network tokens.
+           */
+          electronic_commerce_indicator?: NetworkToken.ElectronicCommerceIndicator;
+        }
+
+        export namespace NetworkToken {
+          export type ElectronicCommerceIndicator =
+            | '05'
+            | '06'
+            | '07'
+            | OtherString;
+        }
       }
     }
   }

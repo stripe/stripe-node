@@ -53,14 +53,8 @@ export namespace TestHelpers {
   }
 
   export namespace PaymentIntentSimulateCryptoDepositParams {
-    export type Network =
-      | 'base'
-      | 'ethereum'
-      | 'polygon'
-      | 'solana'
-      | 'tempo'
-      | OtherString;
+    export type Network = 'base' | 'solana' | 'tempo' | OtherString;
 
-    export type TokenCurrency = 'usdc' | 'usdg' | 'usdp';
+    export type TokenCurrency = 'ousd' | 'phantom_cash' | 'usdc' | OtherString;
   }
 }

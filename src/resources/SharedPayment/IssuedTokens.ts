@@ -406,11 +406,6 @@ export namespace SharedPayment {
     payment_method: string;
 
     /**
-     * Seller details of the SharedPaymentIssuedToken, including network_id and external_id.
-     */
-    seller_details: IssuedTokenCreateParams.SellerDetails;
-
-    /**
      * Limits on how this SharedPaymentToken can be used.
      */
     usage_limits: IssuedTokenCreateParams.UsageLimits;
@@ -431,6 +426,11 @@ export namespace SharedPayment {
     return_url?: string;
 
     /**
+     * Seller details of the SharedPaymentIssuedToken, including network_id and external_id.
+     */
+    seller_details?: IssuedTokenCreateParams.SellerDetails;
+
+    /**
      * Indicates that you intend to save the PaymentMethod of this SharedPaymentToken to a customer later.
      */
     setup_future_usage?: 'on_session';
@@ -449,18 +449,6 @@ export namespace SharedPayment {
   }
 
   export namespace IssuedTokenCreateParams {
-    export interface SellerDetails {
-      /**
-       * A unique id within a network that identifies a logical seller, usually this would be the unique merchant id.
-       */
-      external_id?: string;
-
-      /**
-       * A string that identifies the network that this SharedToken is being created for.
-       */
-      network_business_profile?: string;
-    }
-
     export interface UsageLimits {
       /**
        * Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
@@ -503,6 +491,18 @@ export namespace SharedPayment {
        * The percentage of the payment to charge as a referral fee, from 0 through 50 with at most two decimal places.
        */
       referral_fee_percent: number;
+    }
+
+    export interface SellerDetails {
+      /**
+       * A unique id within a network that identifies a logical seller, usually this would be the unique merchant id.
+       */
+      external_id?: string;
+
+      /**
+       * A string that identifies the network that this SharedToken is being created for.
+       */
+      network_business_profile?: string;
     }
 
     export namespace UsageLimits {

@@ -25,6 +25,11 @@ export interface CustomerTaxExemption {
   created: number;
 
   /**
+   * How was the exemption created
+   */
+  creation_source?: CustomerTaxExemption.CreationSource;
+
+  /**
    * ID of the customer this tax exemption belongs to.
    */
   customer: string;
@@ -91,6 +96,11 @@ export namespace CustomerTaxExemption {
      */
     tax_type: string;
   }
+
+  export type CreationSource =
+    | 'automatic_customer_liability_shift'
+    | 'manual'
+    | OtherString;
 
   export interface Es {
     /**
