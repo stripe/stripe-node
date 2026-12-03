@@ -1,6 +1,7 @@
 /* eslint-disable require-await */
 
 import {expect} from 'chai';
+import {inspect} from 'util';
 import {
   getSpyableStripe,
   getTestServerStripe,
@@ -69,6 +70,22 @@ describe('StripeEventNotificationHandler', () => {
       DUMMY_WEBHOOK_SECRET,
       fallbackCallback
     );
+  });
+
+  it('keeps the webhook secret out of inspection', () => {
+    expect(inspect(eventHandler)).to.not.contain(DUMMY_WEBHOOK_SECRET);
+    expect(
+      inspect(eventHandler, {showHidden: true, depth: null})
+    ).to.not.contain(DUMMY_WEBHOOK_SECRET);
+  });
+
+  it('keeps the webhook secret out of JSON output', () => {
+    // The client contains circular references.
+    const json = JSON.stringify(eventHandler, (key, value) =>
+      key === 'client' ? undefined : value
+    );
+
+    expect(json).to.not.contain(DUMMY_WEBHOOK_SECRET);
   });
 
   describe('handler registration and routing', () => {
