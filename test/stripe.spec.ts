@@ -12,11 +12,13 @@ import {NodePlatformFunctions} from '../src/platform/NodePlatformFunctions.js';
 import {Stripe as StripeCore} from '../src/stripe.core.js';
 import {
   FAKE_API_KEY,
+  OverwritingCryptoProvider,
   getRandomString,
   getStripeMockClient,
   getTestServerStripe,
 } from './testUtils.js';
 import crypto = require('crypto');
+import util = require('util');
 import {StripeContext} from '../src/StripeContext.js';
 import {FetchHttpClient} from '../src/net/FetchHttpClient.js';
 
@@ -121,8 +123,24 @@ describe('Stripe Module', function() {
   });
 
   describe('setApiKey', () => {
-    it('uses Bearer auth', () => {
-      expect(stripe._authenticator._apiKey).to.equal(`${FAKE_API_KEY}`);
+    it('uses Bearer auth', async () => {
+      const request = {headers: {}};
+      await stripe._authenticator(request);
+      expect(request.headers).to.deep.equal({
+        Authorization: `Bearer ${FAKE_API_KEY}`,
+      });
+    });
+
+    it('does not expose the API key when inspected', () => {
+      const apiKey = 'sk_test_inspected_client_key';
+      const newStripe = Stripe(apiKey);
+
+      expect(
+        util.inspect(newStripe, {showHidden: true, depth: null})
+      ).to.not.contain(apiKey);
+      expect(
+        util.inspect(newStripe._authenticator, {showHidden: true, depth: null})
+      ).to.not.contain(apiKey);
     });
 
     it('should throw if no api key or authenticator provided', () => {
@@ -172,6 +190,11 @@ describe('Stripe Module', function() {
       });
 
       expect(userAgent).to.have.property('lang_version', process.version);
+      expect(userAgent).to.have.property('runtime', 'node');
+      expect(userAgent).to.have.property(
+        'runtime_version',
+        process.versions.node
+      );
       // platform is populated from getPlatformInfo() and URI-encoded
       expect(userAgent).to.have.property('platform');
       expect(decodeURIComponent(userAgent.platform)).to.contain(
@@ -413,6 +436,41 @@ describe('Stripe Module', function() {
       expect(StripeCore.USER_AGENT).to.not.have.property('lang_version');
     });
 
+    it('sets runtime and runtime_version from platform runtime', () => {
+      const mockPlatform = new NodePlatformFunctions();
+      mockPlatform.getRuntimeVersion = () => 'v26.3.0';
+      mockPlatform.getRuntime = () => ({name: 'bun', version: '1.4.2'});
+
+      StripeCore.initialize(mockPlatform);
+
+      expect(StripeCore.USER_AGENT).to.have.property('lang_version', 'v26.3.0');
+      expect(StripeCore.USER_AGENT).to.have.property('runtime', 'bun');
+      expect(StripeCore.USER_AGENT).to.have.property(
+        'runtime_version',
+        '1.4.2'
+      );
+    });
+
+    it('omits runtime_version when the runtime has no version', () => {
+      const mockPlatform = new NodePlatformFunctions();
+      mockPlatform.getRuntime = () => ({name: 'workerd', version: null});
+
+      StripeCore.initialize(mockPlatform);
+
+      expect(StripeCore.USER_AGENT).to.have.property('runtime', 'workerd');
+      expect(StripeCore.USER_AGENT).to.not.have.property('runtime_version');
+    });
+
+    it('omits runtime fields when the platform reports no runtime', () => {
+      const mockPlatform = new NodePlatformFunctions();
+      mockPlatform.getRuntime = () => null;
+
+      StripeCore.initialize(mockPlatform);
+
+      expect(StripeCore.USER_AGENT).to.not.have.property('runtime');
+      expect(StripeCore.USER_AGENT).to.not.have.property('runtime_version');
+    });
+
     it('emits claude-code-hint to stderr when CLAUDECODE is set', () => {
       const mockPlatform = new NodePlatformFunctions();
       mockPlatform.getEnv = () => ({CLAUDECODE: '1'});
@@ -615,7 +673,7 @@ describe('Stripe Module', function() {
   });
 
   describe('lastResponse', () => {
-    it('Will expose HTTP response object', async () => {
+    it('Will expose the response headers', async () => {
       const customer = await stripe.customers.create(CUSTOMER_DETAILS);
       const headers = customer.lastResponse.headers;
       expect(headers).to.contain.keys('request-id');
@@ -862,6 +920,36 @@ describe('Stripe Module', function() {
       }).to.throw(StripeSignatureVerificationError);
     });
 
+    it('returns the verified event if the payload buffer changes during verification', () => {
+      const signed = JSON.stringify({
+        id: 'evt_signed',
+        object: 'v2.core.event',
+      });
+      const unsigned = JSON.stringify({
+        id: 'evt_unsign',
+        object: 'v2.core.event',
+      });
+      const header = stripe.webhooks.generateTestHeaderString({
+        payload: signed,
+        secret,
+      });
+      const payload = Buffer.from(signed);
+
+      const event = stripe.parseEventNotification(
+        payload,
+        header,
+        secret,
+        undefined,
+        new OverwritingCryptoProvider(payload, unsigned)
+      );
+
+      expect(payload.toString()).to.equal(unsigned);
+      expect(event.id).to.equal('evt_signed');
+      expect(() => {
+        stripe.parseEventNotification(Buffer.from(unsigned), header, secret);
+      }).to.throw(StripeSignatureVerificationError);
+    });
+
     it('throws an error when a v1 webhook payload is passed', () => {
       const jsonPayload = {
         id: 'evt_test_webhook',
@@ -1016,6 +1104,103 @@ describe('Stripe Module', function() {
       );
     });
 
+    it('should drop the client default stripeAccount when fetching the event, even if contexts differ', (done) => {
+      return getTestServerStripe(
+        {stripeAccount: 'acct_default'},
+        (req, res) => {
+          if (
+            req.url === '/v2/core/events/evt_123' &&
+            req.headers['stripe-context'] === 'acct_event' &&
+            req.headers['stripe-account'] == null
+          ) {
+            res.write(JSON.stringify({id: 'evt_123', data: 'hello'}));
+          } else {
+            res.writeHead(404);
+            res.write(JSON.stringify({error: 'not found'}));
+          }
+          res.end();
+        },
+        async (err, stripe, closeServer) => {
+          if (err) return done(err);
+          const jsonPayload = {
+            id: 'evt_123',
+            type: 'account.created',
+            context: 'acct_event',
+          };
+
+          try {
+            const payload = JSON.stringify(jsonPayload);
+            const header = stripe.webhooks.generateTestHeaderString({
+              payload,
+              secret,
+            });
+
+            const event = stripe.parseEventNotification(
+              payload,
+              header,
+              secret
+            );
+
+            const pulled = await event.fetchEvent();
+            expect(pulled.data).to.equal('hello');
+
+            closeServer();
+            done();
+          } catch (err) {
+            return done(err);
+          }
+        }
+      );
+    });
+
+    it('should not inherit the client default stripeContext for a platform-owned event', (done) => {
+      return getTestServerStripe(
+        {stripeContext: 'ctx_default'},
+        (req, res) => {
+          if (
+            req.url === '/v2/core/events/evt_123' &&
+            req.headers['stripe-context'] == null
+          ) {
+            res.write(JSON.stringify({id: 'evt_123', data: 'hello'}));
+          } else {
+            res.writeHead(404);
+            res.write(JSON.stringify({error: 'not found'}));
+          }
+          res.end();
+        },
+        async (err, stripe, closeServer) => {
+          if (err) return done(err);
+          const jsonPayload = {
+            id: 'evt_123',
+            type: 'account.created',
+          };
+
+          try {
+            const payload = JSON.stringify(jsonPayload);
+            const header = stripe.webhooks.generateTestHeaderString({
+              payload,
+              secret,
+            });
+
+            const event = stripe.parseEventNotification(
+              payload,
+              header,
+              secret
+            );
+            expect(event.context).to.be.undefined;
+
+            const pulled = await event.fetchEvent();
+            expect(pulled.data).to.equal('hello');
+
+            closeServer();
+            done();
+          } catch (err) {
+            return done(err);
+          }
+        }
+      );
+    });
+
     it('should parse webhook with a functioning fetchRelatedObject method', (done) => {
       let telemetryHeader;
       let shouldStayOpen = true;
@@ -1141,6 +1326,215 @@ describe('Stripe Module', function() {
         }
       );
     });
+
+    it('should drop the client default stripeAccount when fetching the related object, even if contexts differ', (done) => {
+      getTestServerStripe(
+        {stripeAccount: 'acct_default'},
+        (req, res) => {
+          if (
+            req.url === '/api/whatever/obj_123' &&
+            req.headers['stripe-context'] === 'acct_event' &&
+            req.headers['stripe-account'] == null
+          ) {
+            res.write(JSON.stringify({id: 'obj_123', data: 'some data'}));
+          } else {
+            res.writeHead(404);
+            res.write(JSON.stringify({error: 'not found'}));
+          }
+          res.end();
+        },
+        async (err, stripe, closeServer) => {
+          if (err) return done(err);
+          const jsonPayload = {
+            id: 'evt_123',
+            type: 'account.created',
+            context: 'acct_event',
+            related_object: {
+              id: '123',
+              url: `/api/whatever/obj_123`,
+            },
+          };
+
+          try {
+            const payload = JSON.stringify(jsonPayload);
+            const header = stripe.webhooks.generateTestHeaderString({
+              payload,
+              secret,
+            });
+
+            const event = stripe.parseEventNotification(
+              payload,
+              header,
+              secret
+            );
+
+            const relatedObj = await event.fetchRelatedObject();
+            expect(relatedObj.data).to.equal('some data');
+
+            closeServer();
+            done();
+          } catch (err) {
+            return done(err);
+          }
+        }
+      );
+    });
+
+    it('should not inherit the client default stripeContext when fetching the related object of a platform-owned event', (done) => {
+      getTestServerStripe(
+        {stripeContext: 'ctx_default'},
+        (req, res) => {
+          if (
+            req.url === '/api/whatever/obj_123' &&
+            req.headers['stripe-context'] == null
+          ) {
+            res.write(JSON.stringify({id: 'obj_123', data: 'some data'}));
+          } else {
+            res.writeHead(404);
+            res.write(JSON.stringify({error: 'not found'}));
+          }
+          res.end();
+        },
+        async (err, stripe, closeServer) => {
+          if (err) return done(err);
+          const jsonPayload = {
+            id: 'evt_123',
+            type: 'account.created',
+            related_object: {
+              id: '123',
+              url: `/api/whatever/obj_123`,
+            },
+          };
+
+          try {
+            const payload = JSON.stringify(jsonPayload);
+            const header = stripe.webhooks.generateTestHeaderString({
+              payload,
+              secret,
+            });
+
+            const event = stripe.parseEventNotification(
+              payload,
+              header,
+              secret
+            );
+            expect(event.context).to.be.undefined;
+
+            const relatedObj = await event.fetchRelatedObject();
+            expect(relatedObj.data).to.equal('some data');
+
+            closeServer();
+            done();
+          } catch (err) {
+            return done(err);
+          }
+        }
+      );
+    });
+  });
+
+  describe('v2.core.events.retrieve (polling path)', () => {
+    it('should drop the client default stripeAccount when fetching the related object, even if contexts differ', (done) => {
+      getTestServerStripe(
+        {stripeAccount: 'acct_default'},
+        (req, res) => {
+          if (
+            req.url === '/v2/core/events/evt_123' &&
+            req.headers['stripe-account'] === 'acct_default'
+          ) {
+            res.write(
+              JSON.stringify({
+                id: 'evt_123',
+                object: 'v2.core.event',
+                type: 'account.created',
+                context: 'acct_event',
+                related_object: {
+                  id: '123',
+                  url: '/api/whatever/obj_123',
+                },
+              })
+            );
+            res.end();
+            return {shouldStayOpen: true};
+          } else if (
+            req.url === '/api/whatever/obj_123' &&
+            req.headers['stripe-context'] === 'acct_event' &&
+            req.headers['stripe-account'] == null
+          ) {
+            res.write(JSON.stringify({id: 'obj_123', data: 'some data'}));
+          } else {
+            res.writeHead(404);
+            res.write(JSON.stringify({error: 'not found'}));
+          }
+          res.end();
+        },
+        async (err, stripe, closeServer) => {
+          if (err) return done(err);
+
+          try {
+            const event = await stripe.v2.core.events.retrieve('evt_123');
+            const relatedObj = await event.fetchRelatedObject();
+            expect(relatedObj.data).to.equal('some data');
+
+            closeServer();
+            done();
+          } catch (err) {
+            return done(err);
+          }
+        }
+      );
+    });
+
+    it('should not inherit the client default stripeContext when fetching the related object of a platform-owned event', (done) => {
+      getTestServerStripe(
+        {stripeContext: 'ctx_default'},
+        (req, res) => {
+          if (
+            req.url === '/v2/core/events/evt_123' &&
+            req.headers['stripe-context'] === 'ctx_default'
+          ) {
+            res.write(
+              JSON.stringify({
+                id: 'evt_123',
+                object: 'v2.core.event',
+                type: 'account.created',
+                related_object: {
+                  id: '123',
+                  url: '/api/whatever/obj_123',
+                },
+              })
+            );
+            res.end();
+            return {shouldStayOpen: true};
+          } else if (
+            req.url === '/api/whatever/obj_123' &&
+            req.headers['stripe-context'] == null
+          ) {
+            res.write(JSON.stringify({id: 'obj_123', data: 'some data'}));
+          } else {
+            res.writeHead(404);
+            res.write(JSON.stringify({error: 'not found'}));
+          }
+          res.end();
+        },
+        async (err, stripe, closeServer) => {
+          if (err) return done(err);
+
+          try {
+            const event = await stripe.v2.core.events.retrieve('evt_123');
+            expect(event.context).to.be.undefined;
+
+            const relatedObj = await event.fetchRelatedObject();
+            expect(relatedObj.data).to.equal('some data');
+
+            closeServer();
+            done();
+          } catch (err) {
+            return done(err);
+          }
+        }
+      );
+    });
   });
 
   describe('parseEventNotificationAsync', () => {
@@ -1182,6 +1576,67 @@ describe('Stripe Module', function() {
       } catch (e) {
         expect(e).to.be.instanceOf(StripeSignatureVerificationError);
       }
+    });
+
+    describe('when the payload buffer changes', () => {
+      const signed = JSON.stringify({
+        id: 'evt_signed',
+        object: 'v2.core.event',
+      });
+      const unsigned = JSON.stringify({
+        id: 'evt_unsign',
+        object: 'v2.core.event',
+      });
+      let header;
+
+      beforeEach(async () => {
+        header = await stripe.webhooks.generateTestHeaderStringAsync({
+          payload: signed,
+          secret,
+        });
+      });
+
+      it('returns the verified event if it changes during verification', async () => {
+        const payload = Buffer.from(signed);
+
+        const event = await stripe.parseEventNotificationAsync(
+          payload,
+          header,
+          secret,
+          undefined,
+          new OverwritingCryptoProvider(payload, unsigned)
+        );
+
+        expect(payload.toString()).to.equal(unsigned);
+        expect(event.id).to.equal('evt_signed');
+      });
+
+      it('returns the verified event if it changes after the call', async () => {
+        const payload = Buffer.from(signed);
+
+        const eventPromise = stripe.parseEventNotificationAsync(
+          payload,
+          header,
+          secret
+        );
+        payload.write(unsigned);
+        const event = await eventPromise;
+
+        expect(event.id).to.equal('evt_signed');
+      });
+
+      it('rejects the replacement payload when it is passed directly', async () => {
+        try {
+          await stripe.parseEventNotificationAsync(
+            Buffer.from(unsigned),
+            header,
+            secret
+          );
+          expect.fail('Expected an error to be thrown');
+        } catch (e) {
+          expect(e).to.be.instanceOf(StripeSignatureVerificationError);
+        }
+      });
     });
 
     it('throws an error when a v1 webhook payload is passed', async () => {
@@ -1335,6 +1790,103 @@ describe('Stripe Module', function() {
       );
     });
 
+    it('should drop the client default stripeAccount when fetching the event, even if contexts differ', (done) => {
+      return getTestServerStripe(
+        {stripeAccount: 'acct_default'},
+        (req, res) => {
+          if (
+            req.url === '/v2/core/events/evt_123' &&
+            req.headers['stripe-context'] === 'acct_event' &&
+            req.headers['stripe-account'] == null
+          ) {
+            res.write(JSON.stringify({id: 'evt_123', data: 'hello'}));
+          } else {
+            res.writeHead(404);
+            res.write(JSON.stringify({error: 'not found'}));
+          }
+          res.end();
+        },
+        async (err, stripe, closeServer) => {
+          if (err) return done(err);
+          const jsonPayload = {
+            id: 'evt_123',
+            type: 'account.created',
+            context: 'acct_event',
+          };
+
+          try {
+            const payload = JSON.stringify(jsonPayload);
+            const header = await stripe.webhooks.generateTestHeaderStringAsync({
+              payload,
+              secret,
+            });
+
+            const event = await stripe.parseEventNotificationAsync(
+              payload,
+              header,
+              secret
+            );
+
+            const pulled = await event.fetchEvent();
+            expect(pulled.data).to.equal('hello');
+
+            closeServer();
+            done();
+          } catch (err) {
+            return done(err);
+          }
+        }
+      );
+    });
+
+    it('should not inherit the client default stripeContext for a platform-owned event', (done) => {
+      return getTestServerStripe(
+        {stripeContext: 'ctx_default'},
+        (req, res) => {
+          if (
+            req.url === '/v2/core/events/evt_123' &&
+            req.headers['stripe-context'] == null
+          ) {
+            res.write(JSON.stringify({id: 'evt_123', data: 'hello'}));
+          } else {
+            res.writeHead(404);
+            res.write(JSON.stringify({error: 'not found'}));
+          }
+          res.end();
+        },
+        async (err, stripe, closeServer) => {
+          if (err) return done(err);
+          const jsonPayload = {
+            id: 'evt_123',
+            type: 'account.created',
+          };
+
+          try {
+            const payload = JSON.stringify(jsonPayload);
+            const header = await stripe.webhooks.generateTestHeaderStringAsync({
+              payload,
+              secret,
+            });
+
+            const event = await stripe.parseEventNotificationAsync(
+              payload,
+              header,
+              secret
+            );
+            expect(event.context).to.be.undefined;
+
+            const pulled = await event.fetchEvent();
+            expect(pulled.data).to.equal('hello');
+
+            closeServer();
+            done();
+          } catch (err) {
+            return done(err);
+          }
+        }
+      );
+    });
+
     it('should parse webhook with a functioning fetchRelatedObject method', (done) => {
       let telemetryHeader;
       let shouldStayOpen = true;
@@ -1450,6 +2002,111 @@ describe('Stripe Module', function() {
             const relatedObj = await event.fetchRelatedObject();
 
             expect(relatedObj.id).to.equal('obj_123');
+            expect(relatedObj.data).to.equal('some data');
+
+            closeServer();
+            done();
+          } catch (err) {
+            return done(err);
+          }
+        }
+      );
+    });
+
+    it('should drop the client default stripeAccount when fetching the related object, even if contexts differ', (done) => {
+      getTestServerStripe(
+        {stripeAccount: 'acct_default'},
+        (req, res) => {
+          if (
+            req.url === '/api/whatever/obj_123' &&
+            req.headers['stripe-context'] === 'acct_event' &&
+            req.headers['stripe-account'] == null
+          ) {
+            res.write(JSON.stringify({id: 'obj_123', data: 'some data'}));
+          } else {
+            res.writeHead(404);
+            res.write(JSON.stringify({error: 'not found'}));
+          }
+          res.end();
+        },
+        async (err, stripe, closeServer) => {
+          if (err) return done(err);
+          const jsonPayload = {
+            id: 'evt_123',
+            type: 'account.created',
+            context: 'acct_event',
+            related_object: {
+              id: '123',
+              url: `/api/whatever/obj_123`,
+            },
+          };
+
+          try {
+            const payload = JSON.stringify(jsonPayload);
+            const header = await stripe.webhooks.generateTestHeaderStringAsync({
+              payload,
+              secret,
+            });
+
+            const event = await stripe.parseEventNotificationAsync(
+              payload,
+              header,
+              secret
+            );
+
+            const relatedObj = await event.fetchRelatedObject();
+            expect(relatedObj.data).to.equal('some data');
+
+            closeServer();
+            done();
+          } catch (err) {
+            return done(err);
+          }
+        }
+      );
+    });
+
+    it('should not inherit the client default stripeContext when fetching the related object of a platform-owned event', (done) => {
+      getTestServerStripe(
+        {stripeContext: 'ctx_default'},
+        (req, res) => {
+          if (
+            req.url === '/api/whatever/obj_123' &&
+            req.headers['stripe-context'] == null
+          ) {
+            res.write(JSON.stringify({id: 'obj_123', data: 'some data'}));
+          } else {
+            res.writeHead(404);
+            res.write(JSON.stringify({error: 'not found'}));
+          }
+          res.end();
+        },
+        async (err, stripe, closeServer) => {
+          if (err) return done(err);
+          const jsonPayload = {
+            id: 'evt_123',
+            type: 'account.created',
+            related_object: {
+              id: '123',
+              url: `/api/whatever/obj_123`,
+            },
+          };
+
+          try {
+            const payload = JSON.stringify(jsonPayload);
+            const header = await stripe.webhooks.generateTestHeaderStringAsync({
+              payload,
+              secret,
+            });
+
+            const event = await stripe.parseEventNotificationAsync(
+              payload,
+              header,
+              secret
+            );
+            expect(event.context).to.be.undefined;
+
+            const relatedObj = await event.fetchRelatedObject();
             expect(relatedObj.data).to.equal('some data');
 
             closeServer();

@@ -80,7 +80,7 @@ export class RequestSender {
     return clientContext?.toString() || null; // return null for empty strings
   }
 
-  _addHeadersDirectlyToObject(obj: any, headers: RequestHeaders): void {
+  _addHeadersDirectlyToObject(obj: any, headers: ResponseHeaders): void {
     // For convenience, make some headers easily accessible on
     // lastResponse.
 
@@ -94,7 +94,7 @@ export class RequestSender {
   _makeResponseEvent(
     requestEvent: RequestEvent,
     statusCode: number,
-    headers: RequestHeaders
+    headers: ResponseHeaders
   ): ResponseEvent {
     const requestEndTime = Date.now();
     const requestDurationMs = requestEndTime - requestEvent.request_start_time;
@@ -113,7 +113,7 @@ export class RequestSender {
     });
   }
 
-  _getRequestId(headers: RequestHeaders): string {
+  _getRequestId(headers: ResponseHeaders): string {
     return headers['request-id'] as string;
   }
 
@@ -291,25 +291,16 @@ export class RequestSender {
 
             this._recordRequestMetrics(outcome, responseEvent.elapsed, usage);
 
-            // Expose raw response object.
-            const rawResponse = res.getRawResponse();
-            if (
-              rawResponse !== null &&
-              typeof rawResponse === 'object' &&
-              !('statusCode' in rawResponse)
-            ) {
-              Object.defineProperty(rawResponse, 'statusCode', {
-                value: statusCode,
-                enumerable: true,
-                writable: true,
-                configurable: true,
-              });
-            }
-            this._addHeadersDirectlyToObject(rawResponse, headers);
+            // The raw response stays internal: on Node it links back to the
+            // request, whose headers include the API key.
+            const lastResponse = {headers, statusCode};
+            // Adds requestId, stripeAccount, apiVersion and idempotencyKey,
+            // read from the headers.
+            this._addHeadersDirectlyToObject(lastResponse, headers);
             Object.defineProperty(jsonResponse, 'lastResponse', {
               enumerable: false,
               writable: false,
-              value: rawResponse,
+              value: lastResponse,
             });
 
             callback(null, jsonResponse);

@@ -1,7 +1,7 @@
 // File generated from our OpenAPI spec
 
 import {StripeResource} from '../../../StripeResource.js';
-import {RangeQueryParam, Decimal, OtherString} from '../../../shared.js';
+import {Decimal, OtherString} from '../../../shared.js';
 import {RequestOptions, V2ListPromise, Response} from '../../../lib.js';
 
 export class EventResource extends StripeResource {
@@ -60,13 +60,23 @@ export class EventResource extends StripeResource {
     }
     return {
       ...pulledEvent,
-      fetchRelatedObject: (): Promise<null | any> =>
-        this._makeRequest('GET', pulledEvent.related_object.url, undefined, {
-          stripeContext: pulledEvent.context,
-          headers: {
-            'Stripe-Request-Trigger': `event=${pulledEvent.id}`,
-          },
-        }),
+      fetchRelatedObject: (): Promise<null | any> => {
+        // Issue the request through a client scoped to this event's own
+        // context, built lazily here (not eagerly per list item) since most
+        // fetchRelatedObject() calls are never invoked.
+        const eventClient = this._stripe.withStripeContext(pulledEvent.context);
+        return eventClient._requestSender._rawRequest(
+          'GET',
+          pulledEvent.related_object.url,
+          undefined,
+          {
+            stripeContext: pulledEvent.context,
+            headers: {
+              'Stripe-Request-Trigger': `event=${pulledEvent.id}`,
+            },
+          }
+        );
+      },
     };
   }
 }
@@ -160,7 +170,7 @@ export namespace V2 {
       /**
        * Set of filters to query events within a range of `created` timestamps.
        */
-      created?: RangeQueryParam;
+      created?: EventListParams.Created;
 
       /**
        * The page size.
@@ -176,6 +186,38 @@ export namespace V2 {
        * An array of up to 20 strings containing specific event names.
        */
       types?: Array<string>;
+    }
+
+    export namespace EventListParams {
+      export interface Created {
+        /**
+         * Filter for events created after the specified timestamp.
+         *
+         * Numeric values are deprecated and are included only for backwards compatibility. The API does not accept them; use an RFC 3339 string instead.
+         */
+        gt?: string | number;
+
+        /**
+         * Filter for events created at or after the specified timestamp.
+         *
+         * Numeric values are deprecated and are included only for backwards compatibility. The API does not accept them; use an RFC 3339 string instead.
+         */
+        gte?: string | number;
+
+        /**
+         * Filter for events created before the specified timestamp.
+         *
+         * Numeric values are deprecated and are included only for backwards compatibility. The API does not accept them; use an RFC 3339 string instead.
+         */
+        lt?: string | number;
+
+        /**
+         * Filter for events created at or before the specified timestamp.
+         *
+         * Numeric values are deprecated and are included only for backwards compatibility. The API does not accept them; use an RFC 3339 string instead.
+         */
+        lte?: string | number;
+      }
     }
   }
 }
@@ -524,6 +566,11 @@ export type Event =
   | V2CoreAccountPersonCreatedEvent
   | V2CoreAccountPersonDeletedEvent
   | V2CoreAccountPersonUpdatedEvent
+  | V2CoreClaimableSandboxClaimedEvent
+  | V2CoreClaimableSandboxCreatedEvent
+  | V2CoreClaimableSandboxExpiredEvent
+  | V2CoreClaimableSandboxExpiringEvent
+  | V2CoreClaimableSandboxUpdatedEvent
   | V2CoreEventDestinationPingEvent
   | V2MoneyManagementAdjustmentCreatedEvent
   | V2MoneyManagementFinancialAccountCreatedEvent
@@ -852,6 +899,11 @@ export type EventNotification =
   | V2CoreAccountPersonCreatedEventNotification
   | V2CoreAccountPersonDeletedEventNotification
   | V2CoreAccountPersonUpdatedEventNotification
+  | V2CoreClaimableSandboxClaimedEventNotification
+  | V2CoreClaimableSandboxCreatedEventNotification
+  | V2CoreClaimableSandboxExpiredEventNotification
+  | V2CoreClaimableSandboxExpiringEventNotification
+  | V2CoreClaimableSandboxUpdatedEventNotification
   | V2CoreEventDestinationPingEventNotification
   | V2MoneyManagementAdjustmentCreatedEventNotification
   | V2MoneyManagementFinancialAccountCreatedEventNotification
@@ -6575,7 +6627,7 @@ export interface V2CommerceProductCatalogImportsSucceededWithErrorsEventNotifica
 }
 
 /**
- * This event occurs when an account is closed.
+ * Occurs when an Account is closed.
  */
 export interface V2CoreAccountClosedEvent extends EventBase {
   type: 'v2.core.account.closed';
@@ -6739,6 +6791,7 @@ export namespace V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpda
       | 'au_becs_debit_payments'
       | 'bacs_debit_payments'
       | 'bancontact_payments'
+      | 'billie_payments'
       | 'blik_payments'
       | 'blik_recurring_payments'
       | 'boleto_payments'
@@ -6757,16 +6810,20 @@ export namespace V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpda
       | 'konbini_payments'
       | 'kr_card_payments'
       | 'link_payments'
+      | 'mb_way_payments'
       | 'mobilepay_payments'
       | 'multibanco_payments'
       | 'mx_bank_transfer_payments'
       | 'naver_pay_payments'
+      | 'nz_bank_account_becs_debit_payments'
       | 'oxxo_payments'
       | 'p24_payments'
       | 'payco_payments'
       | 'paynow_payments'
       | 'stripe_balance.payouts'
+      | 'paypay_payments'
       | 'pay_by_bank_payments'
+      | 'pix_payments'
       | 'promptpay_payments'
       | 'revolut_pay_payments'
       | 'samsung_pay_payments'
@@ -6881,7 +6938,7 @@ export interface V2CoreAccountIncludingConfigurationRecipientUpdatedEventNotific
 }
 
 /**
- * This event occurs when account defaults are created or updated.
+ * Occurs when an Account's defaults are created or updated.
  */
 export interface V2CoreAccountIncludingDefaultsUpdatedEvent extends EventBase {
   type: 'v2.core.account[defaults].updated';
@@ -7096,6 +7153,106 @@ export namespace V2CoreAccountPersonUpdatedEvent {
      */
     account_id: string;
   }
+}
+
+/**
+ * Occurs when a claimable sandbox is claimed.
+ */
+export interface V2CoreClaimableSandboxClaimedEvent extends EventBase {
+  type: 'v2.core.claimable_sandbox.claimed';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.ClaimableSandbox>;
+}
+export interface V2CoreClaimableSandboxClaimedEventNotification
+  extends EventNotificationBase {
+  type: 'v2.core.claimable_sandbox.claimed';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.ClaimableSandbox>;
+  fetchEvent(): Promise<V2CoreClaimableSandboxClaimedEvent>;
+}
+
+/**
+ * Occurs when a claimable sandbox is created.
+ */
+export interface V2CoreClaimableSandboxCreatedEvent extends EventBase {
+  type: 'v2.core.claimable_sandbox.created';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.ClaimableSandbox>;
+}
+export interface V2CoreClaimableSandboxCreatedEventNotification
+  extends EventNotificationBase {
+  type: 'v2.core.claimable_sandbox.created';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.ClaimableSandbox>;
+  fetchEvent(): Promise<V2CoreClaimableSandboxCreatedEvent>;
+}
+
+/**
+ * Occurs when a claimable sandbox expires.
+ */
+export interface V2CoreClaimableSandboxExpiredEvent extends EventBase {
+  type: 'v2.core.claimable_sandbox.expired';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.ClaimableSandbox>;
+}
+export interface V2CoreClaimableSandboxExpiredEventNotification
+  extends EventNotificationBase {
+  type: 'v2.core.claimable_sandbox.expired';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.ClaimableSandbox>;
+  fetchEvent(): Promise<V2CoreClaimableSandboxExpiredEvent>;
+}
+
+/**
+ * Occurs when a claimable sandbox is expiring in 7 days.
+ */
+export interface V2CoreClaimableSandboxExpiringEvent extends EventBase {
+  type: 'v2.core.claimable_sandbox.expiring';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.ClaimableSandbox>;
+}
+export interface V2CoreClaimableSandboxExpiringEventNotification
+  extends EventNotificationBase {
+  type: 'v2.core.claimable_sandbox.expiring';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.ClaimableSandbox>;
+  fetchEvent(): Promise<V2CoreClaimableSandboxExpiringEvent>;
+}
+
+/**
+ * Occurs when a claimable sandbox object is updated.
+ */
+export interface V2CoreClaimableSandboxUpdatedEvent extends EventBase {
+  type: 'v2.core.claimable_sandbox.updated';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.ClaimableSandbox>;
+}
+export interface V2CoreClaimableSandboxUpdatedEventNotification
+  extends EventNotificationBase {
+  type: 'v2.core.claimable_sandbox.updated';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.ClaimableSandbox>;
+  fetchEvent(): Promise<V2CoreClaimableSandboxUpdatedEvent>;
 }
 
 /**
@@ -8186,6 +8343,11 @@ export declare namespace Events {
     V2CoreAccountPersonCreatedEvent,
     V2CoreAccountPersonDeletedEvent,
     V2CoreAccountPersonUpdatedEvent,
+    V2CoreClaimableSandboxClaimedEvent,
+    V2CoreClaimableSandboxCreatedEvent,
+    V2CoreClaimableSandboxExpiredEvent,
+    V2CoreClaimableSandboxExpiringEvent,
+    V2CoreClaimableSandboxUpdatedEvent,
     V2CoreEventDestinationPingEvent,
     V2MoneyManagementAdjustmentCreatedEvent,
     V2MoneyManagementFinancialAccountCreatedEvent,
@@ -8512,6 +8674,11 @@ export declare namespace Events {
     V2CoreAccountPersonCreatedEventNotification,
     V2CoreAccountPersonDeletedEventNotification,
     V2CoreAccountPersonUpdatedEventNotification,
+    V2CoreClaimableSandboxClaimedEventNotification,
+    V2CoreClaimableSandboxCreatedEventNotification,
+    V2CoreClaimableSandboxExpiredEventNotification,
+    V2CoreClaimableSandboxExpiringEventNotification,
+    V2CoreClaimableSandboxUpdatedEventNotification,
     V2CoreEventDestinationPingEventNotification,
     V2MoneyManagementAdjustmentCreatedEventNotification,
     V2MoneyManagementFinancialAccountCreatedEventNotification,
