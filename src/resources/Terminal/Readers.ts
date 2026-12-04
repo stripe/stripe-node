@@ -251,12 +251,17 @@ export interface Reader {
   label: string;
 
   /**
+   * The last time this reader reported to Stripe backend. Measured in seconds since the Unix epoch.
+   */
+  last_reported_at: number | null;
+
+  /**
    * The last time this reader reported to Stripe backend. Timestamp is measured in milliseconds since the Unix epoch. Unlike most other Stripe timestamp fields which use seconds, this field uses milliseconds.
    */
   last_seen_at: number | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
