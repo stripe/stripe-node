@@ -270,6 +270,7 @@ export {PaymentRecordResource as PaymentRecords} from './resources/PaymentRecord
 export {PayoutResource as Payouts} from './resources/Payouts.js';
 export {PlanResource as Plans} from './resources/Plans.js';
 export {PriceResource as Prices} from './resources/Prices.js';
+export {PricingExperimentResource as PricingExperiments} from './resources/PricingExperiments.js';
 export {ProductResource as Products} from './resources/Products.js';
 export {PromotionCodeResource as PromotionCodes} from './resources/PromotionCodes.js';
 export {QuoteResource as Quotes} from './resources/Quotes.js';

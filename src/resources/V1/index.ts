@@ -48,6 +48,7 @@ import {PaymentRecordResource} from '../PaymentRecords.js';
 import {PayoutResource} from '../Payouts.js';
 import {PlanResource} from '../Plans.js';
 import {PriceResource} from '../Prices.js';
+import {PricingExperimentResource} from '../PricingExperiments.js';
 import {ProductResource} from '../Products.js';
 import {PromotionCodeResource} from '../PromotionCodes.js';
 import {QuoteResource} from '../Quotes.js';
@@ -144,6 +145,7 @@ export class V1 {
   payouts: PayoutResource;
   plans: PlanResource;
   prices: PriceResource;
+  pricingExperiments: PricingExperimentResource;
   products: ProductResource;
   promotionCodes: PromotionCodeResource;
   quotes: QuoteResource;
@@ -246,6 +248,7 @@ export class V1 {
     this.payouts = new PayoutResource(stripe);
     this.plans = new PlanResource(stripe);
     this.prices = new PriceResource(stripe);
+    this.pricingExperiments = new PricingExperimentResource(stripe);
     this.products = new ProductResource(stripe);
     this.promotionCodes = new PromotionCodeResource(stripe);
     this.quotes = new QuoteResource(stripe);

@@ -41,7 +41,7 @@ export class CertificateResource extends StripeResource {
     ) as any;
   }
   /**
-   * Lists a tax exemption's certificates, ordered from newest to oldest. The list excludes deleted certificates.
+   * Lists a tax exemption's certificates, ordered from newest to oldest. The list excludes deleted certificates. The paginated list contains zero or one certificate.
    */
   list(
     params: Tax.CertificateListParams,
@@ -52,7 +52,7 @@ export class CertificateResource extends StripeResource {
     }) as any;
   }
   /**
-   * Creates a Tax Certificate associated with a tax exemption. Before creating the certificate, [upload a file](https://docs.stripe.com/api/files/create) with purpose tax_certificate.
+   * Creates a Tax Certificate associated with a tax exemption. Before creating the certificate, [upload a file](https://docs.stripe.com/api/files/create) with purpose tax_certificate. A tax exemption can have at most one certificate with deleted set to false. Creating another certificate returns a tax_exemption_already_has_certificate error. To replace a certificate, upload the new file, delete the existing certificate, then create a new certificate. If creation fails after deletion, the exemption has no certificate until a create succeeds. Removing or replacing a certificate doesn't change the exemption or its tax treatment.
    */
   create(
     params: Tax.CertificateCreateParams,
@@ -93,7 +93,7 @@ export interface Certificate {
   file: string | File;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 

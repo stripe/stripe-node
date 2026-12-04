@@ -58,7 +58,7 @@ export interface FxQuote {
   created: number;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -196,7 +196,7 @@ export interface FxQuoteCreateParams {
   from_currencies: Array<string>;
 
   /**
-   * The duration that you wish the quote to be locked for. The quote will be usable for the duration specified. The default is `none`. The maximum is 1 day.
+   * The duration that you wish the quote to be locked for. The quote will be usable for the duration specified. The maximum is 1 day.
    */
   lock_duration: FxQuoteCreateParams.LockDuration;
 

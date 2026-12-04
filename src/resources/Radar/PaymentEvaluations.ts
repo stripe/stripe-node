@@ -39,6 +39,8 @@ export interface PaymentEvaluation {
    */
   object: 'radar.payment_evaluation';
 
+  additional_details?: PaymentEvaluation.AdditionalDetails;
+
   /**
    * Client device metadata attached to this payment evaluation.
    */
@@ -60,7 +62,7 @@ export interface PaymentEvaluation {
   events?: Array<PaymentEvaluation.Event>;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -100,6 +102,10 @@ export interface PaymentEvaluation {
   signals: PaymentEvaluation.Signals;
 }
 export namespace PaymentEvaluation {
+  export interface AdditionalDetails {
+    name_verification?: AdditionalDetails.NameVerification;
+  }
+
   export interface ClientDeviceMetadataDetails {
     /**
      * Direct client device attributes such as IP address and user agent. Use this as an alternative to radar_session when a Radar Session isn't available.
@@ -293,6 +299,24 @@ export namespace PaymentEvaluation {
      * A payment evaluation signal with evaluated_at, risk_level, and score fields.
      */
     fraudulent_payment: Signals.FraudulentPayment;
+  }
+
+  export namespace AdditionalDetails {
+    export interface NameVerification {
+      /**
+       * The name verification result.
+       */
+      outcome: NameVerification.Outcome;
+    }
+
+    export namespace NameVerification {
+      export type Outcome =
+        | 'fail'
+        | 'not_provided'
+        | 'partial_match'
+        | 'pass'
+        | 'unavailable';
+    }
   }
 
   export namespace ClientDeviceMetadataDetails {

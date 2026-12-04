@@ -90,6 +90,11 @@ export interface FinancingOffer {
   charged_off_at?: number;
 
   /**
+   * Two-letter ISO 3166-1 alpha-2 country code of the connected account when the financing offer was created.
+   */
+  country?: string;
+
+  /**
    * Time at which the offer was created. Given in seconds since unix epoch.
    */
   created: number;
@@ -115,7 +120,7 @@ export interface FinancingOffer {
   financing_type?: FinancingOffer.FinancingType;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 

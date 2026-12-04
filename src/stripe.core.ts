@@ -572,6 +572,12 @@ import {
   PriceResource,
 } from './resources/Prices.js';
 import {
+  PricingExperiment,
+  PricingExperimentRetrieveParams,
+  PricingExperimentResolveParams,
+  PricingExperimentResource,
+} from './resources/PricingExperiments.js';
+import {
   Product,
   DeletedProduct,
   ProductCreateParams,
@@ -799,6 +805,7 @@ import {Discount, DeletedDiscount} from './resources/Discounts.js';
 import {FundingInstructions} from './resources/FundingInstructions.js';
 import {LineItem} from './resources/LineItems.js';
 import {PaymentMethodBalance} from './resources/PaymentMethodBalances.js';
+import {PricingExperimentAssignment} from './resources/PricingExperimentAssignments.js';
 import {Profile} from './resources/Profiles.js';
 import {QuoteLine} from './resources/QuoteLines.js';
 import {ReserveTransaction} from './resources/ReserveTransactions.js';
@@ -1354,6 +1361,7 @@ export class Stripe {
   payouts: PayoutResource;
   plans: PlanResource;
   prices: PriceResource;
+  pricingExperiments: PricingExperimentResource;
   products: ProductResource;
   promotionCodes: PromotionCodeResource;
   quotes: QuoteResource;
@@ -1627,6 +1635,7 @@ export class Stripe {
     this.payouts = this.v1.payouts;
     this.plans = this.v1.plans;
     this.prices = this.v1.prices;
+    this.pricingExperiments = this.v1.pricingExperiments;
     this.products = this.v1.products;
     this.promotionCodes = this.v1.promotionCodes;
     this.quotes = this.v1.quotes;
@@ -2754,6 +2763,12 @@ export declare namespace Stripe {
     PriceResource,
   };
   export {
+    PricingExperiment,
+    PricingExperimentRetrieveParams,
+    PricingExperimentResolveParams,
+    PricingExperimentResource,
+  };
+  export {
     Product,
     DeletedProduct,
     ProductCreateParams,
@@ -2962,6 +2977,7 @@ export declare namespace Stripe {
   export {FundingInstructions};
   export {LineItem};
   export {PaymentMethodBalance};
+  export {PricingExperimentAssignment};
   export {Profile};
   export {QuoteLine};
   export {ReserveTransaction};

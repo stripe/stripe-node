@@ -81,7 +81,7 @@ export interface VerificationReport {
   id_number?: VerificationReport.IdNumber;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -239,6 +239,11 @@ export namespace VerificationReport {
     observed_email_tenure_days?: number;
 
     /**
+     * Whether ownership of the email address has been verified.
+     */
+    ownership_verified?: boolean;
+
+    /**
      * Confidence that the provided phone matches the email records.
      */
     phone_match_confidence?: Email.PhoneMatchConfidence;
@@ -322,6 +327,11 @@ export namespace VerificationReport {
      * The observed number of days the person has owned the phone number.
      */
     observed_phone_tenure_days?: number;
+
+    /**
+     * Whether ownership of the phone number has been verified.
+     */
+    ownership_verified?: boolean;
 
     /**
      * Phone to be verified.

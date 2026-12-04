@@ -7,7 +7,7 @@ import {RequestOptions, Response} from '../../../lib.js';
 
 export class AuthorizationResource extends StripeResource {
   /**
-   * Create a test-mode authorization.
+   * Create an Authorization in a sandbox.
    */
   create(
     params: TestHelpers.Issuing.AuthorizationCreateParams,
@@ -257,7 +257,7 @@ export class AuthorizationResource extends StripeResource {
     ) as any;
   }
   /**
-   * Capture a test-mode authorization.
+   * Capture an Authorization in a sandbox.
    */
   capture(
     id: string,
@@ -526,7 +526,7 @@ export class AuthorizationResource extends StripeResource {
     ) as any;
   }
   /**
-   * Expire a test-mode Authorization.
+   * Expire an Authorization in a sandbox.
    */
   expire(
     id: string,
@@ -995,7 +995,7 @@ export class AuthorizationResource extends StripeResource {
     ) as any;
   }
   /**
-   * Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+   * Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
    */
   respond(
     id: string,
@@ -1211,7 +1211,7 @@ export class AuthorizationResource extends StripeResource {
     ) as any;
   }
   /**
-   * Increment a test-mode Authorization.
+   * Increment an Authorization in a sandbox.
    */
   increment(
     id: string,
@@ -1427,7 +1427,7 @@ export class AuthorizationResource extends StripeResource {
     ) as any;
   }
   /**
-   * Reverse a test-mode Authorization.
+   * Reverse an Authorization in a sandbox.
    */
   reverse(
     id: string,
@@ -2600,7 +2600,7 @@ export namespace TestHelpers {
     export namespace AuthorizationCaptureParams {
       export interface NetworkData {
         /**
-         * Optional. A test value to populate network_data.acquirer_reference_number on the resulting Issuing Transaction. Must contain only digits and be at most 23 characters long. This value is intended only for integration validation in testmode and does not need to correspond to a real network-assigned acquirer reference number.
+         * Optional. A test value to populate network_data.acquirer_reference_number on the resulting Issuing Transaction. Must contain only digits and be at most 23 characters long. This value is intended only for integration validation in a sandbox and doesn't need to correspond to a real network-assigned acquirer reference number.
          */
         acquirer_reference_number?: string;
       }

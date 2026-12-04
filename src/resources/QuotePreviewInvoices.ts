@@ -261,7 +261,7 @@ export interface QuotePreviewInvoice {
   lines: ApiList<InvoiceLineItem>;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -1658,6 +1658,7 @@ export namespace QuotePreviewInvoice {
       | 'sofort'
       | 'stripe_balance'
       | 'swish'
+      | 'toss_pay'
       | 'touch_n_go'
       | 'truemoney'
       | 'twint'

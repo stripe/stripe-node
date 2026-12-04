@@ -77,7 +77,7 @@ export interface IssuedToken {
   deactivated_reason: IssuedToken.DeactivatedReason | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -401,11 +401,6 @@ export namespace IssuedToken {
 export namespace SharedPayment {
   export interface IssuedTokenCreateParams {
     /**
-     * The PaymentMethod that is going to be shared by the SharedPaymentIssuedToken.
-     */
-    payment_method: string;
-
-    /**
      * Limits on how this SharedPaymentToken can be used.
      */
     usage_limits: IssuedTokenCreateParams.UsageLimits;
@@ -414,6 +409,16 @@ export namespace SharedPayment {
      * Specifies which fields in the response should be expanded.
      */
     expand?: Array<string>;
+
+    /**
+     * The ID of an Issuing card (`ic_...`) associated with this SharedPaymentToken.
+     */
+    issuing_card?: string;
+
+    /**
+     * The PaymentMethod that is going to be shared by the SharedPaymentIssuedToken.
+     */
+    payment_method?: string;
 
     /**
      * Referral fee details for this SharedPaymentToken.

@@ -1419,7 +1419,7 @@ export interface Customer {
   invoice_settings: Customer.InvoiceSettings;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -1771,7 +1771,7 @@ export interface CustomerCreateParams {
   invoice_settings?: CustomerCreateParams.InvoiceSettings;
 
   /**
-   * Advertising attribution information for this customer. Only one attribution is supported.
+   * Advertising attribution information for this customer. Up to 10 attributions are supported.
    */
   marketing_attributions?: Array<CustomerCreateParams.MarketingAttribution>;
 
@@ -2232,7 +2232,7 @@ export interface CustomerUpdateParams {
   invoice_settings?: CustomerUpdateParams.InvoiceSettings;
 
   /**
-   * Advertising attribution information for this customer. Only one attribution is supported, and it can only be set once.
+   * Advertising attribution information for this customer. Up to 10 attributions are supported, and they can only be set once.
    */
   marketing_attributions?: Array<CustomerUpdateParams.MarketingAttribution>;
 

@@ -1534,7 +1534,7 @@ export interface Session {
   line_items?: ApiList<LineItem>;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -6284,7 +6284,7 @@ export namespace Checkout {
     managed_payments?: SessionCreateParams.ManagedPayments;
 
     /**
-     * Advertising attribution information for this Checkout Session. Only one attribution is supported.
+     * Advertising attribution information for this Checkout Session. Up to 10 attributions are supported.
      */
     marketing_attributions?: Array<SessionCreateParams.MarketingAttribution>;
 
@@ -6483,12 +6483,14 @@ export namespace Checkout {
       | 'blik'
       | 'boleto'
       | 'card'
+      | 'carecredit'
       | 'cashapp'
       | 'crypto'
       | 'customer_balance'
       | 'dbarai'
       | 'eps'
       | 'fpx'
+      | 'getflex'
       | 'giropay'
       | 'gopay'
       | 'grabpay'
@@ -6523,6 +6525,7 @@ export namespace Checkout {
       | 'scalapay'
       | 'sepa_debit'
       | 'sequra'
+      | 'sezzle'
       | 'shopeepay'
       | 'sofort'
       | 'stripe_balance'
@@ -6785,12 +6788,14 @@ export namespace Checkout {
       | 'blik'
       | 'boleto'
       | 'card'
+      | 'carecredit'
       | 'cashapp'
       | 'crypto'
       | 'customer_balance'
       | 'dbarai'
       | 'eps'
       | 'fpx'
+      | 'getflex'
       | 'giropay'
       | 'gopay'
       | 'grabpay'
@@ -6824,6 +6829,7 @@ export namespace Checkout {
       | 'scalapay'
       | 'sepa_debit'
       | 'sequra'
+      | 'sezzle'
       | 'shopeepay'
       | 'sofort'
       | 'stripe_balance'
@@ -8669,6 +8675,11 @@ export namespace Checkout {
            * Quantity for this item.
            */
           quantity?: number;
+
+          /**
+           * The [tax rates](https://docs.stripe.com/api/tax_rates) which apply to this line item.
+           */
+          tax_rates?: Array<string>;
         }
 
         export interface PendingInvoiceItemInterval {
