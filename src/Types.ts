@@ -260,7 +260,10 @@ export type MakeRequestSpec = {
   usage?: Array<string>;
   requestSchema?: V2RuntimeSchema;
   responseSchema?: V2RuntimeSchema;
-  transformResponseData?: (response: HttpClientResponseInterface) => any;
+  transformResponseData?: (
+    response: HttpClientResponseInterface,
+    authenticator: RequestAuthenticator | null
+  ) => any;
 };
 export type StripeResourceObject = {
   _stripe: Stripe;
