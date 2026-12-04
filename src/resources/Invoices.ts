@@ -702,7 +702,7 @@ export class InvoiceResource extends StripeResource {
   /**
    * Stripe will automatically send invoices to customers according to your [subscriptions settings](https://dashboard.stripe.com/account/billing/automatic). However, if you'd like to manually send an invoice to your customer out of the normal schedule, you can do so. When sending invoices that have already been paid, there will be no reference to the payment in the email.
    *
-   * Requests made in test-mode result in no emails being sent, despite sending an invoice.sent event.
+   * Requests made in a sandbox result in no emails being sent, despite sending an invoice.sent event.
    */
   sendInvoice(
     id: string,
@@ -1375,7 +1375,7 @@ export interface Invoice {
   lines: ApiList<InvoiceLineItem>;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -8196,7 +8196,7 @@ export namespace InvoiceCreatePreviewParams {
   export namespace SubscriptionDetails {
     export interface BillingCycleAnchor {
       /**
-       * A timestamp to use as the subscription's billing cycle anchor. Only valid when `type` is `timestamp`.
+       * A Unix timestamp to use as the subscription's billing cycle anchor in the preview. For a new subscription, the timestamp must be in the future. For an existing subscription, the timestamp must be within one price interval of the current time. If the existing subscription has multiple items, Stripe considers the smallest interval among the recurring prices in the preview. Only valid when `type` is `timestamp`.
        */
       timestamp?: number;
 

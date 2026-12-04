@@ -163,7 +163,7 @@ export namespace OutboundPaymentQuote {
 
   export interface To {
     /**
-     * The monetary amount being credited to the destination.
+     * The monetary amount being credited to the payout method.
      */
     credited: V2Amount;
 
@@ -230,6 +230,7 @@ export namespace OutboundPaymentQuote {
         | 'local'
         | 'rtp'
         | 'sepa'
+        | 'sepa_instant'
         | 'swift'
         | OtherString;
 
@@ -303,6 +304,7 @@ export namespace OutboundPaymentQuote {
           | 'fps'
           | 'rtp'
           | 'sepa'
+          | 'sepa_instant'
           | 'swift'
           | OtherString;
 
@@ -369,11 +371,11 @@ export namespace V2 {
       export interface To {
         /**
          * Describes the currency to send to the recipient.
-         * If included, this currency must match a currency supported by the destination.
+         * If included, this currency must match a currency supported by the payout method.
          * Can be omitted in the following cases:
-         * - destination only supports one currency
-         * - destination supports multiple currencies and one of the currencies matches the FA currency
-         * - destination supports multiple currencies and one of the currencies matches the presentment currency
+         * - payout method only supports one currency
+         * - payout method supports multiple currencies and one of the currencies matches the FA currency
+         * - payout method supports multiple currencies and one of the currencies matches the presentment currency
          * Note - when both FA currency and presentment currency are supported, we pick the FA currency to minimize FX.
          */
         currency?: string;
@@ -440,6 +442,7 @@ export namespace V2 {
               | 'fps'
               | 'rtp'
               | 'sepa'
+              | 'sepa_instant'
               | 'swift'
               | OtherString;
 

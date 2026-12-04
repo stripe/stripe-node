@@ -7,7 +7,7 @@ import {RequestOptions, Response} from '../../../lib.js';
 
 export class TransactionResource extends StripeResource {
   /**
-   * Refund a test-mode Transaction.
+   * Refund a Transaction in a sandbox.
    */
   refund(
     id: string,

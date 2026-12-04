@@ -7,7 +7,7 @@ import {RequestOptions, Response} from '../../../lib.js';
 
 export class AuthorizationResource extends StripeResource {
   /**
-   * Create a test-mode authorization.
+   * Create an Authorization in a sandbox.
    */
   create(
     params: TestHelpers.Issuing.AuthorizationCreateParams,
@@ -222,7 +222,7 @@ export class AuthorizationResource extends StripeResource {
     ) as any;
   }
   /**
-   * Capture a test-mode authorization.
+   * Capture an Authorization in a sandbox.
    */
   capture(
     id: string,
@@ -456,7 +456,7 @@ export class AuthorizationResource extends StripeResource {
     ) as any;
   }
   /**
-   * Expire a test-mode Authorization.
+   * Expire an Authorization in a sandbox.
    */
   expire(
     id: string,
@@ -855,7 +855,7 @@ export class AuthorizationResource extends StripeResource {
     ) as any;
   }
   /**
-   * Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+   * Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
    */
   respond(
     id: string,
@@ -1036,7 +1036,7 @@ export class AuthorizationResource extends StripeResource {
     ) as any;
   }
   /**
-   * Increment a test-mode Authorization.
+   * Increment an Authorization in a sandbox.
    */
   increment(
     id: string,
@@ -1217,7 +1217,7 @@ export class AuthorizationResource extends StripeResource {
     ) as any;
   }
   /**
-   * Reverse a test-mode Authorization.
+   * Reverse an Authorization in a sandbox.
    */
   reverse(
     id: string,
@@ -1462,7 +1462,7 @@ export namespace TestHelpers {
       merchant_currency?: string;
 
       /**
-       * Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened.
+       * Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened. Provide `merchant_data.state` and `merchant_data.postal_code` only if `merchant_data.country` is `US` or `CA`, or they will be ignored.
        */
       merchant_data?: AuthorizationCreateParams.MerchantData;
 

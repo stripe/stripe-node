@@ -482,6 +482,7 @@ export namespace PayoutIntent {
         | 'local'
         | 'rtp'
         | 'sepa'
+        | 'sepa_instant'
         | 'swift'
         | OtherString;
 
@@ -672,6 +673,7 @@ export namespace PayoutIntent {
           | 'fps'
           | 'rtp'
           | 'sepa'
+          | 'sepa_instant'
           | 'swift'
           | OtherString;
 
@@ -838,6 +840,7 @@ export namespace V2 {
               | 'fps'
               | 'rtp'
               | 'sepa'
+              | 'sepa_instant'
               | 'swift'
               | OtherString;
 
@@ -982,6 +985,7 @@ export namespace V2 {
               | 'fps'
               | 'rtp'
               | 'sepa'
+              | 'sepa_instant'
               | 'swift'
               | OtherString;
 

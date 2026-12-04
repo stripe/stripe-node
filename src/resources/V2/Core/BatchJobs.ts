@@ -665,7 +665,8 @@ export namespace V2 {
       endpoint: BatchJobCreateParams.Endpoint;
 
       /**
-       * Allows the user to skip validation.
+       * Set to `false` to have Stripe validate your input file before executing any requests.
+       * Set to `true` to skip that file validation. Individual requests can still fail.
        */
       skip_validation: boolean;
 

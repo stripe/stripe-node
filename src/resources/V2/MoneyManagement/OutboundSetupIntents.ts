@@ -43,6 +43,22 @@ export class OutboundSetupIntentResource extends StripeResource {
     ) as any;
   }
   /**
+   * Create an OutboundSetupIntent object.
+   * @throws Stripe.BlockedByStripeError
+   * @throws Stripe.QuotaExceededError
+   */
+  createFromFinancialConnections(
+    params?: V2.MoneyManagement.OutboundSetupIntentCreateFromFinancialConnectionsParams,
+    options?: RequestOptions
+  ): Promise<Response<OutboundSetupIntent>> {
+    return this._makeRequest(
+      'POST',
+      '/v2/money_management/outbound_setup_intents/create_from_financial_connections',
+      params,
+      options
+    ) as any;
+  }
+  /**
    * Retrieve an OutboundSetupIntent object.
    */
   retrieve(
@@ -479,5 +495,25 @@ export namespace V2 {
 export namespace V2 {
   export namespace MoneyManagement {
     export interface OutboundSetupIntentCancelParams {}
+  }
+}
+export namespace V2 {
+  export namespace MoneyManagement {
+    export interface OutboundSetupIntentCreateFromFinancialConnectionsParams {
+      /**
+       * Used to create a US Bank Account directly from a Financial Connections Account.
+       */
+      financial_connections_account?: string;
+
+      /**
+       * Specify which type of outbound money movement this credential should be set up for (payment | transfer).
+       * If not provided, defaults to payment.
+       */
+      usage_intent?: OutboundSetupIntentCreateFromFinancialConnectionsParams.UsageIntent;
+    }
+
+    export namespace OutboundSetupIntentCreateFromFinancialConnectionsParams {
+      export type UsageIntent = 'payment' | 'transfer';
+    }
   }
 }
