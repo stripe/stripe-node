@@ -395,18 +395,41 @@ export function detectAIAgent(env: Record<string, string | undefined>): string {
   return '';
 }
 
+/**
+ * Identifies the JS runtime from its globals, using WinterTC runtime keys
+ * (https://runtime-keys.proposal.wintertc.org/).
+ *
+ * Because Node-compatible runtimes try to present as Node (e.g. by populating `process.versions`), we can't determine if it's true Node or not.
+ * As a result, we only return `null` if it's a totally non-Node runtime (like a browser). A result of `name: 'node'` may be a false positive.
+ */
+export function detectRuntime(
+  globalObj: any = globalThis
+): {name: string; version: string | null} | null {
+  if (globalObj.Bun) {
+    return {name: 'bun', version: globalObj.Bun.version ?? null};
+  }
+  if (globalObj.Deno) {
+    return {name: 'deno', version: globalObj.Deno.version?.deno ?? null};
+  }
+  if (typeof globalObj.EdgeRuntime === 'string') {
+    return {name: 'edge-light', version: null};
+  }
+  if (globalObj.navigator?.userAgent === 'Cloudflare-Workers') {
+    return {name: 'workerd', version: null};
+  }
+  if (globalObj.process?.versions?.node) {
+    return {name: 'node', version: globalObj.process.versions.node};
+  }
+  return null;
+}
+
 export function createApiKeyAuthenticator(
   apiKey: string
 ): RequestAuthenticator {
-  const authenticator = (request: StripeRequest): Promise<void> => {
+  return (request: StripeRequest): Promise<void> => {
     request.headers.Authorization = 'Bearer ' + apiKey;
     return Promise.resolve();
   };
-
-  // For testing
-  authenticator._apiKey = apiKey;
-
-  return authenticator;
 }
 
 /**
@@ -522,16 +545,24 @@ export function parseHeadersForFetch(
 }
 
 /**
+ * Decodes a webhook payload (string or Uint8Array) into a string.
+ *
+ * Webhook helpers decode once and use the result for both signature
+ * verification and parsing, so a caller-owned Uint8Array is only read once.
+ */
+export function decodePayload(payload: string | Uint8Array): string {
+  return payload instanceof Uint8Array
+    ? new TextDecoder('utf8').decode(payload)
+    : payload;
+}
+
+/**
  * Parses a webhook payload (string or Uint8Array) into a plain object.
  */
 export function parsePayload(
   payload: string | Uint8Array
 ): Record<string, unknown> {
-  const raw =
-    payload instanceof Uint8Array
-      ? new TextDecoder('utf8').decode(payload)
-      : payload;
-  return JSON.parse(raw) as Record<string, unknown>;
+  return JSON.parse(decodePayload(payload)) as Record<string, unknown>;
 }
 
 export function isBlankWebhookSecret(secret: string): boolean {

@@ -56,6 +56,10 @@ describe('ExtensibilityPlatformFunctions', () => {
   it('uses extensibility runtime defaults', () => {
     expect(platformFunctions.getEnv()).to.be.null;
     expect(platformFunctions.getRuntimeVersion()).to.be.null;
+    expect(platformFunctions.getRuntime()).to.deep.equal({
+      name: 'extensibility',
+      version: null,
+    });
     expect(platformFunctions.getDefaultMaxNetworkRetries()).to.equal(0);
     expect(platformFunctions.createDefaultAuthenticator()).to.be.a('function');
     expect(() => platformFunctions.emitWarning('test')).to.not.throw();
