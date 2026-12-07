@@ -1699,7 +1699,7 @@ export class Stripe {
       decodedPayload,
       header,
       secret,
-      tolerance || this.webhooks.DEFAULT_TOLERANCE,
+      tolerance,
       cryptoProvider || this._platformFunctions.createDefaultCryptoProvider(),
       receivedAt
     );
@@ -1740,7 +1740,7 @@ export class Stripe {
       decodedPayload,
       header,
       secret,
-      tolerance || this.webhooks.DEFAULT_TOLERANCE,
+      tolerance,
       cryptoProvider || this._platformFunctions.createDefaultCryptoProvider(),
       receivedAt
     );
