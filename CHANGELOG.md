@@ -5,6 +5,33 @@ Instead, edit a corresponding `.change.md` file and run `hark build`.
 
 # Changelog
 
+## <a id="23-3-0"></a>23.3.0 - 2026-12-08
+* Add a v1 namespace for API services
+
+  All top-level, non-[v2 API services](https://docs.stripe.com/api-v2-overview) on `Stripe` are made available under the new `v1` namespace. For example, you can now write:
+
+  ```typescript
+  const stripe = new Stripe('sk_test_...');
+  stripe.v1.customers.list(); // recommended way to access v1 endpoints
+  ```
+
+  The existing accessor:
+  ```typescript
+  stripe.customers.list() // existing way to access v1 endpoints
+  ```
+  remains supported but will be marked as deprecated in the next major release.
+* Reject request paths with a "." or ".." segment, such as an ID of ".", instead of letting HTTP clients like FetchHttpClient send the request to a different endpoint
+* Fix `parseEventNotification` and `parseEventNotificationAsync` ignoring a `tolerance` of `0`
+
+  A `tolerance` of `0` now works the same as it does with `constructEvent` and `verifyHeader` instead of substituting in the default tolerance of 300 seconds.
+* `webhooks.constructEvent`, `webhooks.constructEventAsync`, `parseEventNotification`, and `parseEventNotificationAsync` now decode the payload once and use that value for both signature verification and parsing
+* [#2940](https://github.com/stripe/stripe-node/pull/2940) Printing a `Stripe` client, for example with `console.log` or `util.inspect`, no longer shows its API key
+* [#2940](https://github.com/stripe/stripe-node/pull/2940) `lastResponse` now contains only its documented fields: `headers`, `requestId`, `statusCode`, `apiVersion`, `idempotencyKey`, and `stripeAccount`
+  - With the default Node HTTP client, `lastResponse` used to be the underlying `http.IncomingMessage`. It is now a plain object with the six fields above, holding the same values as before. Code that read other properties of the raw response through `lastResponse`, such as `statusMessage`, `rawHeaders`, or `req`, no longer works.
+  - With the fetch HTTP client, `lastResponse.headers` is now a plain object mapping lowercase header names to values, as declared in the TypeScript types, instead of a `Headers` instance.
+* Keep webhook signing secrets out of event notification handler logs and JSON output
+* Preserve per-request authentication when fetching an event’s related object
+
 ## <a id="23-2-0"></a>23.2.0 - 2026-11-18
 This release changes the pinned API version to `2026-11-18.endive`.
 

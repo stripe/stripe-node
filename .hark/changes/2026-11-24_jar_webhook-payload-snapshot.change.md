@@ -3,4 +3,5 @@ title: "`webhooks.constructEvent`, `webhooks.constructEventAsync`, `parseEventNo
 semver_level: patch
 jira_tickets_closed:
 - RUN_DEVSDK-3748
+released_in_version: 23.3.0
 ---
