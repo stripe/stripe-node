@@ -47,7 +47,7 @@ export interface IssuingAuthorizationEvaluation {
   cardholder_details?: IssuingAuthorizationEvaluation.CardholderDetails | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -327,7 +327,7 @@ export namespace IssuingAuthorizationEvaluation {
         level: Data.Level;
 
         /**
-         * Fraud risk score for this evaluation. Score in the range [0,100], formatted as a 2 decimal float, with higher scores indicating a higher likelihood of fraud.
+         * Fraud risk score for this evaluation, from 0 to 100 inclusive. The score is formatted to two decimal places; higher scores indicate a higher likelihood of fraud.
          */
         score: number;
       }
@@ -456,7 +456,7 @@ export namespace Radar {
       point_of_sale_condition_raw_code?: string;
 
       /**
-       * User's specified unique ID for this authorization attempt (e.g., RRN or internal reference).
+       * Unique ID you provide for this authorization attempt (for example, an RRN or an internal reference).
        */
       reference: string;
     }

@@ -170,7 +170,7 @@ export interface FinancialAccount {
   is_default?: boolean;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -323,7 +323,7 @@ export namespace FinancialAccount {
       account_holder_name: string;
 
       /**
-       * The account number.
+       * The account number. If your request doesn't have permission to read full FinancialAccount credentials, we will redact the account number on read requests.
        */
       account_number?: string | null;
 
@@ -338,7 +338,7 @@ export namespace FinancialAccount {
       bank_name: string;
 
       /**
-       * Routing number for the account.
+       * The routing number for the account. If your request doesn't have permission to read full FinancialAccount credentials, we will redact the routing number on read requests.
        */
       routing_number: string;
     }

@@ -502,13 +502,14 @@ export namespace FinancialAccount {
     export namespace ReceivedDebits {
       export interface Ach {
         /**
-         * Whether ACH received debits are enabled. Defaults to true. Other restrictions still apply.
+         * Whether ACH received debits are enabled. Defaults to true.
          */
         enabled: boolean;
 
         /**
-         * Controls whether ACH debits without a matching active SpendingMandate are allowed or rejected
-         * Defaults to `optional`. Other restrictions still apply.
+         * Whether ACH debits need a matching active SpendingMandate.
+         * If `required`, every non-micro deposit ACH debit without an active SpendingMandate is rejected.
+         * If `optional`, ACH debits are allowed with or without one. Defaults to `optional`.
          */
         mandate_behavior: Ach.MandateBehavior;
 
@@ -907,12 +908,14 @@ export namespace V2 {
         export namespace ReceivedDebits {
           export interface Ach {
             /**
-             * Whether ACH received debits are enabled. Omit to preserve the current setting, which defaults to true. Other restrictions still apply.
+             * Whether ACH received debits are enabled. Omit to preserve the current setting, which defaults to true.
              */
             enabled?: boolean;
 
             /**
-             * Controls whether ACH debits without a matching active mandate are allowed or rejected.
+             * Whether ACH debits need a matching active SpendingMandate.
+             * If `required`, every non-micro deposit ACH debit without an active SpendingMandate is rejected.
+             * If `optional`, ACH debits are allowed with or without one.
              */
             mandate_behavior?: Ach.MandateBehavior;
 

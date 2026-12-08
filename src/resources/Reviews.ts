@@ -3,6 +3,7 @@
 import {StripeResource} from '../StripeResource.js';
 import {Charge} from './Charges.js';
 import {PaymentIntent} from './PaymentIntents.js';
+import {PaymentRecord} from './PaymentRecords.js';
 import {PaginationParams, RangeQueryParam, OtherString} from '../shared.js';
 import {RequestOptions, ApiListPromise, Response} from '../lib.js';
 
@@ -91,7 +92,7 @@ export interface Review {
   ip_address_location: Review.IpAddressLocation | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -109,6 +110,11 @@ export interface Review {
    * The PaymentIntent ID associated with this review, if one exists.
    */
   payment_intent?: string | PaymentIntent;
+
+  /**
+   * The PaymentRecord associated with the review, if any.
+   */
+  payment_record?: string | PaymentRecord | null;
 
   /**
    * The reason the review is currently open or closed. One of `rule`, `manual`, `approved`, `refunded`, `refunded_as_fraud`, `disputed`, `redacted`, `canceled`, `payment_never_settled`, or `acknowledged`.

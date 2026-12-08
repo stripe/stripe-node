@@ -323,7 +323,7 @@ export interface InvoiceItem {
   invoicing_rules?: Array<InvoiceItem.InvoicingRule>;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -418,6 +418,11 @@ export namespace InvoiceItem {
 
   export interface Parent {
     /**
+     * Details about the contract that generated this invoice item
+     */
+    contract_details?: Parent.ContractDetails | null;
+
+    /**
      * Details about the pricing plan subscription that generated this invoice item
      */
     pricing_plan_subscription_details?: Parent.PricingPlanSubscriptionDetails | null;
@@ -492,6 +497,18 @@ export namespace InvoiceItem {
   }
 
   export namespace Parent {
+    export interface ContractDetails {
+      /**
+       * The contract that generated this invoice item
+       */
+      contract: string;
+
+      /**
+       * The saved source term followed by applied override terms, or null when references were not recorded.
+       */
+      terms: Array<ContractDetails.Term> | null;
+    }
+
     export interface PricingPlanSubscriptionDetails {
       /**
        * The pricing plan subscription that manages this charge
@@ -541,11 +558,30 @@ export namespace InvoiceItem {
     }
 
     export type Type =
+      | 'contract_details'
       | 'pricing_plan_subscription_details'
       | 'rate_card_subscription_details'
       | 'schedule_details'
       | 'subscription_details'
       | OtherString;
+
+    export namespace ContractDetails {
+      export interface Term {
+        /**
+         * Whether the term supplies the source price or an applied override.
+         */
+        role: Term.Role;
+
+        /**
+         * The contract term applied to this item.
+         */
+        term: string;
+      }
+
+      export namespace Term {
+        export type Role = 'override' | 'source' | OtherString;
+      }
+    }
   }
 
   export namespace Pricing {

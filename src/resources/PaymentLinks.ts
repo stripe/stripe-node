@@ -566,7 +566,7 @@ export interface PaymentLink {
   line_items?: ApiList<LineItem>;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -859,10 +859,12 @@ export namespace PaymentLink {
     | 'blik'
     | 'boleto'
     | 'card'
+    | 'carecredit'
     | 'cashapp'
     | 'dbarai'
     | 'eps'
     | 'fpx'
+    | 'getflex'
     | 'giropay'
     | 'gopay'
     | 'grabpay'
@@ -890,6 +892,7 @@ export namespace PaymentLink {
     | 'scalapay'
     | 'sepa_debit'
     | 'sequra'
+    | 'sezzle'
     | 'shopeepay'
     | 'sofort'
     | 'sunbit'
@@ -2135,10 +2138,12 @@ export namespace PaymentLinkCreateParams {
     | 'blik'
     | 'boleto'
     | 'card'
+    | 'carecredit'
     | 'cashapp'
     | 'dbarai'
     | 'eps'
     | 'fpx'
+    | 'getflex'
     | 'giropay'
     | 'gopay'
     | 'grabpay'
@@ -2166,6 +2171,7 @@ export namespace PaymentLinkCreateParams {
     | 'scalapay'
     | 'sepa_debit'
     | 'sequra'
+    | 'sezzle'
     | 'shopeepay'
     | 'sofort'
     | 'sunbit'
@@ -3513,10 +3519,12 @@ export namespace PaymentLinkUpdateParams {
     | 'blik'
     | 'boleto'
     | 'card'
+    | 'carecredit'
     | 'cashapp'
     | 'dbarai'
     | 'eps'
     | 'fpx'
+    | 'getflex'
     | 'giropay'
     | 'gopay'
     | 'grabpay'
@@ -3544,6 +3552,7 @@ export namespace PaymentLinkUpdateParams {
     | 'scalapay'
     | 'sepa_debit'
     | 'sequra'
+    | 'sezzle'
     | 'shopeepay'
     | 'sofort'
     | 'sunbit'

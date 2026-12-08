@@ -521,7 +521,7 @@ export interface PaymentIntent {
   latest_payment_attempt_record?: string | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -2069,27 +2069,27 @@ export namespace PaymentIntent {
       /**
        * The raw data string used to generate QR code, it should be used together with QR code library.
        */
-      data?: string;
+      data: string;
 
       /**
        * The date (unix timestamp) when the PIX expires.
        */
-      expires_at?: number;
+      expires_at: number;
 
       /**
        * The URL to the hosted pix instructions page, which allows customers to view the pix QR code.
        */
-      hosted_instructions_url?: string;
+      hosted_instructions_url: string;
 
       /**
        * The image_url_png string used to render png QR code
        */
-      image_url_png?: string;
+      image_url_png: string;
 
       /**
        * The image_url_svg string used to render svg QR code
        */
-      image_url_svg?: string;
+      image_url_svg: string;
     }
 
     export interface PromptpayDisplayQrCode {
@@ -8324,7 +8324,7 @@ export namespace PaymentIntentCreateParams {
     sezzle?: Emptyable<PaymentMethodOptions.Sezzle>;
 
     /**
-     * If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay payment method options.
+     * If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay / SPayLater payment method options.
      */
     shopeepay?: Emptyable<PaymentMethodOptions.Shopeepay>;
 
@@ -17795,7 +17795,7 @@ export namespace PaymentIntentUpdateParams {
     sezzle?: Emptyable<PaymentMethodOptions.Sezzle>;
 
     /**
-     * If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay payment method options.
+     * If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay / SPayLater payment method options.
      */
     shopeepay?: Emptyable<PaymentMethodOptions.Shopeepay>;
 
@@ -30215,7 +30215,7 @@ export namespace PaymentIntentConfirmParams {
     sezzle?: Emptyable<PaymentMethodOptions.Sezzle>;
 
     /**
-     * If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay payment method options.
+     * If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay / SPayLater payment method options.
      */
     shopeepay?: Emptyable<PaymentMethodOptions.Shopeepay>;
 

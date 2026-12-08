@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec
 
 import {StripeResource} from '../../../StripeResource.js';
+import {AccountTaxInformationRequirementsUpdateResult} from './AccountTaxInformationRequirementsUpdateResults.js';
 import {V2Amount} from './../V2Amounts.js';
 import {
   MetadataParam,
@@ -10,15 +11,18 @@ import {
   Metadata,
 } from '../../../shared.js';
 import {RequestOptions, V2ListPromise, Response} from '../../../lib.js';
+import {MergeResource} from './Accounts/Merges.js';
 import {PersonResource} from './Accounts/Persons.js';
 import {PersonTokenResource} from './Accounts/PersonTokens.js';
 import {Stripe} from '../../../stripe.core.js';
 export class AccountResource extends StripeResource {
+  merges: MergeResource;
   persons: PersonResource;
   personTokens: PersonTokenResource;
 
   constructor(private readonly stripe: Stripe) {
     super(stripe);
+    this.merges = new MergeResource(stripe);
     this.persons = new PersonResource(stripe);
     this.personTokens = new PersonTokenResource(stripe);
   }
@@ -1104,6 +1108,23 @@ export class AccountResource extends StripeResource {
                               },
                             },
                             payco_payments: {
+                              kind: 'object',
+                              fields: {
+                                protections: {
+                                  kind: 'object',
+                                  fields: {
+                                    psp_migration: {
+                                      kind: 'object',
+                                      fields: {
+                                        expires_at: {kind: 'int64_string'},
+                                        requested_at: {kind: 'int64_string'},
+                                      },
+                                    },
+                                  },
+                                },
+                              },
+                            },
+                            payment_instruction: {
                               kind: 'object',
                               fields: {
                                 protections: {
@@ -2436,6 +2457,48 @@ export class AccountResource extends StripeResource {
                                 inbound: {
                                   kind: 'object',
                                   fields: {
+                                    eur: {
+                                      kind: 'object',
+                                      fields: {
+                                        protections: {
+                                          kind: 'object',
+                                          fields: {
+                                            psp_migration: {
+                                              kind: 'object',
+                                              fields: {
+                                                expires_at: {
+                                                  kind: 'int64_string',
+                                                },
+                                                requested_at: {
+                                                  kind: 'int64_string',
+                                                },
+                                              },
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
+                                    gbp: {
+                                      kind: 'object',
+                                      fields: {
+                                        protections: {
+                                          kind: 'object',
+                                          fields: {
+                                            psp_migration: {
+                                              kind: 'object',
+                                              fields: {
+                                                expires_at: {
+                                                  kind: 'int64_string',
+                                                },
+                                                requested_at: {
+                                                  kind: 'int64_string',
+                                                },
+                                              },
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
                                     usd: {
                                       kind: 'object',
                                       fields: {
@@ -2483,6 +2546,48 @@ export class AccountResource extends StripeResource {
                                 outbound: {
                                   kind: 'object',
                                   fields: {
+                                    eur: {
+                                      kind: 'object',
+                                      fields: {
+                                        protections: {
+                                          kind: 'object',
+                                          fields: {
+                                            psp_migration: {
+                                              kind: 'object',
+                                              fields: {
+                                                expires_at: {
+                                                  kind: 'int64_string',
+                                                },
+                                                requested_at: {
+                                                  kind: 'int64_string',
+                                                },
+                                              },
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
+                                    gbp: {
+                                      kind: 'object',
+                                      fields: {
+                                        protections: {
+                                          kind: 'object',
+                                          fields: {
+                                            psp_migration: {
+                                              kind: 'object',
+                                              fields: {
+                                                expires_at: {
+                                                  kind: 'int64_string',
+                                                },
+                                                requested_at: {
+                                                  kind: 'int64_string',
+                                                },
+                                              },
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
                                     usd: {
                                       kind: 'object',
                                       fields: {
@@ -5077,6 +5182,23 @@ export class AccountResource extends StripeResource {
                           },
                         },
                       },
+                      payment_instruction: {
+                        kind: 'object',
+                        fields: {
+                          protections: {
+                            kind: 'object',
+                            fields: {
+                              psp_migration: {
+                                kind: 'object',
+                                fields: {
+                                  expires_at: {kind: 'int64_string'},
+                                  requested_at: {kind: 'int64_string'},
+                                },
+                              },
+                            },
+                          },
+                        },
+                      },
                       paynow_payments: {
                         kind: 'object',
                         fields: {
@@ -6231,6 +6353,40 @@ export class AccountResource extends StripeResource {
                           inbound: {
                             kind: 'object',
                             fields: {
+                              eur: {
+                                kind: 'object',
+                                fields: {
+                                  protections: {
+                                    kind: 'object',
+                                    fields: {
+                                      psp_migration: {
+                                        kind: 'object',
+                                        fields: {
+                                          expires_at: {kind: 'int64_string'},
+                                          requested_at: {kind: 'int64_string'},
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
+                              },
+                              gbp: {
+                                kind: 'object',
+                                fields: {
+                                  protections: {
+                                    kind: 'object',
+                                    fields: {
+                                      psp_migration: {
+                                        kind: 'object',
+                                        fields: {
+                                          expires_at: {kind: 'int64_string'},
+                                          requested_at: {kind: 'int64_string'},
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
+                              },
                               usd: {
                                 kind: 'object',
                                 fields: {
@@ -6270,6 +6426,40 @@ export class AccountResource extends StripeResource {
                           outbound: {
                             kind: 'object',
                             fields: {
+                              eur: {
+                                kind: 'object',
+                                fields: {
+                                  protections: {
+                                    kind: 'object',
+                                    fields: {
+                                      psp_migration: {
+                                        kind: 'object',
+                                        fields: {
+                                          expires_at: {kind: 'int64_string'},
+                                          requested_at: {kind: 'int64_string'},
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
+                              },
+                              gbp: {
+                                kind: 'object',
+                                fields: {
+                                  protections: {
+                                    kind: 'object',
+                                    fields: {
+                                      psp_migration: {
+                                        kind: 'object',
+                                        fields: {
+                                          expires_at: {kind: 'int64_string'},
+                                          requested_at: {kind: 'int64_string'},
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
+                              },
                               usd: {
                                 kind: 'object',
                                 fields: {
@@ -8812,6 +9002,23 @@ export class AccountResource extends StripeResource {
                             },
                           },
                         },
+                        payment_instruction: {
+                          kind: 'object',
+                          fields: {
+                            protections: {
+                              kind: 'object',
+                              fields: {
+                                psp_migration: {
+                                  kind: 'object',
+                                  fields: {
+                                    expires_at: {kind: 'int64_string'},
+                                    requested_at: {kind: 'int64_string'},
+                                  },
+                                },
+                              },
+                            },
+                          },
+                        },
                         paynow_payments: {
                           kind: 'object',
                           fields: {
@@ -10046,6 +10253,44 @@ export class AccountResource extends StripeResource {
                             inbound: {
                               kind: 'object',
                               fields: {
+                                eur: {
+                                  kind: 'object',
+                                  fields: {
+                                    protections: {
+                                      kind: 'object',
+                                      fields: {
+                                        psp_migration: {
+                                          kind: 'object',
+                                          fields: {
+                                            expires_at: {kind: 'int64_string'},
+                                            requested_at: {
+                                              kind: 'int64_string',
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
+                                gbp: {
+                                  kind: 'object',
+                                  fields: {
+                                    protections: {
+                                      kind: 'object',
+                                      fields: {
+                                        psp_migration: {
+                                          kind: 'object',
+                                          fields: {
+                                            expires_at: {kind: 'int64_string'},
+                                            requested_at: {
+                                              kind: 'int64_string',
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
                                 usd: {
                                   kind: 'object',
                                   fields: {
@@ -10089,6 +10334,44 @@ export class AccountResource extends StripeResource {
                             outbound: {
                               kind: 'object',
                               fields: {
+                                eur: {
+                                  kind: 'object',
+                                  fields: {
+                                    protections: {
+                                      kind: 'object',
+                                      fields: {
+                                        psp_migration: {
+                                          kind: 'object',
+                                          fields: {
+                                            expires_at: {kind: 'int64_string'},
+                                            requested_at: {
+                                              kind: 'int64_string',
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
+                                gbp: {
+                                  kind: 'object',
+                                  fields: {
+                                    protections: {
+                                      kind: 'object',
+                                      fields: {
+                                        psp_migration: {
+                                          kind: 'object',
+                                          fields: {
+                                            expires_at: {kind: 'int64_string'},
+                                            requested_at: {
+                                              kind: 'int64_string',
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
                                 usd: {
                                   kind: 'object',
                                   fields: {
@@ -12655,6 +12938,23 @@ export class AccountResource extends StripeResource {
                             },
                           },
                         },
+                        payment_instruction: {
+                          kind: 'object',
+                          fields: {
+                            protections: {
+                              kind: 'object',
+                              fields: {
+                                psp_migration: {
+                                  kind: 'object',
+                                  fields: {
+                                    expires_at: {kind: 'int64_string'},
+                                    requested_at: {kind: 'int64_string'},
+                                  },
+                                },
+                              },
+                            },
+                          },
+                        },
                         paynow_payments: {
                           kind: 'object',
                           fields: {
@@ -13889,6 +14189,44 @@ export class AccountResource extends StripeResource {
                             inbound: {
                               kind: 'object',
                               fields: {
+                                eur: {
+                                  kind: 'object',
+                                  fields: {
+                                    protections: {
+                                      kind: 'object',
+                                      fields: {
+                                        psp_migration: {
+                                          kind: 'object',
+                                          fields: {
+                                            expires_at: {kind: 'int64_string'},
+                                            requested_at: {
+                                              kind: 'int64_string',
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
+                                gbp: {
+                                  kind: 'object',
+                                  fields: {
+                                    protections: {
+                                      kind: 'object',
+                                      fields: {
+                                        psp_migration: {
+                                          kind: 'object',
+                                          fields: {
+                                            expires_at: {kind: 'int64_string'},
+                                            requested_at: {
+                                              kind: 'int64_string',
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
                                 usd: {
                                   kind: 'object',
                                   fields: {
@@ -13932,6 +14270,44 @@ export class AccountResource extends StripeResource {
                             outbound: {
                               kind: 'object',
                               fields: {
+                                eur: {
+                                  kind: 'object',
+                                  fields: {
+                                    protections: {
+                                      kind: 'object',
+                                      fields: {
+                                        psp_migration: {
+                                          kind: 'object',
+                                          fields: {
+                                            expires_at: {kind: 'int64_string'},
+                                            requested_at: {
+                                              kind: 'int64_string',
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
+                                gbp: {
+                                  kind: 'object',
+                                  fields: {
+                                    protections: {
+                                      kind: 'object',
+                                      fields: {
+                                        psp_migration: {
+                                          kind: 'object',
+                                          fields: {
+                                            expires_at: {kind: 'int64_string'},
+                                            requested_at: {
+                                              kind: 'int64_string',
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
                                 usd: {
                                   kind: 'object',
                                   fields: {
@@ -16479,6 +16855,23 @@ export class AccountResource extends StripeResource {
                             },
                           },
                         },
+                        payment_instruction: {
+                          kind: 'object',
+                          fields: {
+                            protections: {
+                              kind: 'object',
+                              fields: {
+                                psp_migration: {
+                                  kind: 'object',
+                                  fields: {
+                                    expires_at: {kind: 'int64_string'},
+                                    requested_at: {kind: 'int64_string'},
+                                  },
+                                },
+                              },
+                            },
+                          },
+                        },
                         paynow_payments: {
                           kind: 'object',
                           fields: {
@@ -17713,6 +18106,44 @@ export class AccountResource extends StripeResource {
                             inbound: {
                               kind: 'object',
                               fields: {
+                                eur: {
+                                  kind: 'object',
+                                  fields: {
+                                    protections: {
+                                      kind: 'object',
+                                      fields: {
+                                        psp_migration: {
+                                          kind: 'object',
+                                          fields: {
+                                            expires_at: {kind: 'int64_string'},
+                                            requested_at: {
+                                              kind: 'int64_string',
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
+                                gbp: {
+                                  kind: 'object',
+                                  fields: {
+                                    protections: {
+                                      kind: 'object',
+                                      fields: {
+                                        psp_migration: {
+                                          kind: 'object',
+                                          fields: {
+                                            expires_at: {kind: 'int64_string'},
+                                            requested_at: {
+                                              kind: 'int64_string',
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
                                 usd: {
                                   kind: 'object',
                                   fields: {
@@ -17756,6 +18187,44 @@ export class AccountResource extends StripeResource {
                             outbound: {
                               kind: 'object',
                               fields: {
+                                eur: {
+                                  kind: 'object',
+                                  fields: {
+                                    protections: {
+                                      kind: 'object',
+                                      fields: {
+                                        psp_migration: {
+                                          kind: 'object',
+                                          fields: {
+                                            expires_at: {kind: 'int64_string'},
+                                            requested_at: {
+                                              kind: 'int64_string',
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
+                                gbp: {
+                                  kind: 'object',
+                                  fields: {
+                                    protections: {
+                                      kind: 'object',
+                                      fields: {
+                                        psp_migration: {
+                                          kind: 'object',
+                                          fields: {
+                                            expires_at: {kind: 'int64_string'},
+                                            requested_at: {
+                                              kind: 'int64_string',
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
                                 usd: {
                                   kind: 'object',
                                   fields: {
@@ -20303,6 +20772,23 @@ export class AccountResource extends StripeResource {
                             },
                           },
                         },
+                        payment_instruction: {
+                          kind: 'object',
+                          fields: {
+                            protections: {
+                              kind: 'object',
+                              fields: {
+                                psp_migration: {
+                                  kind: 'object',
+                                  fields: {
+                                    expires_at: {kind: 'int64_string'},
+                                    requested_at: {kind: 'int64_string'},
+                                  },
+                                },
+                              },
+                            },
+                          },
+                        },
                         paynow_payments: {
                           kind: 'object',
                           fields: {
@@ -21537,6 +22023,44 @@ export class AccountResource extends StripeResource {
                             inbound: {
                               kind: 'object',
                               fields: {
+                                eur: {
+                                  kind: 'object',
+                                  fields: {
+                                    protections: {
+                                      kind: 'object',
+                                      fields: {
+                                        psp_migration: {
+                                          kind: 'object',
+                                          fields: {
+                                            expires_at: {kind: 'int64_string'},
+                                            requested_at: {
+                                              kind: 'int64_string',
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
+                                gbp: {
+                                  kind: 'object',
+                                  fields: {
+                                    protections: {
+                                      kind: 'object',
+                                      fields: {
+                                        psp_migration: {
+                                          kind: 'object',
+                                          fields: {
+                                            expires_at: {kind: 'int64_string'},
+                                            requested_at: {
+                                              kind: 'int64_string',
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
                                 usd: {
                                   kind: 'object',
                                   fields: {
@@ -21580,6 +22104,44 @@ export class AccountResource extends StripeResource {
                             outbound: {
                               kind: 'object',
                               fields: {
+                                eur: {
+                                  kind: 'object',
+                                  fields: {
+                                    protections: {
+                                      kind: 'object',
+                                      fields: {
+                                        psp_migration: {
+                                          kind: 'object',
+                                          fields: {
+                                            expires_at: {kind: 'int64_string'},
+                                            requested_at: {
+                                              kind: 'int64_string',
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
+                                gbp: {
+                                  kind: 'object',
+                                  fields: {
+                                    protections: {
+                                      kind: 'object',
+                                      fields: {
+                                        psp_migration: {
+                                          kind: 'object',
+                                          fields: {
+                                            expires_at: {kind: 'int64_string'},
+                                            requested_at: {
+                                              kind: 'int64_string',
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
                                 usd: {
                                   kind: 'object',
                                   fields: {
@@ -24127,6 +24689,23 @@ export class AccountResource extends StripeResource {
                             },
                           },
                         },
+                        payment_instruction: {
+                          kind: 'object',
+                          fields: {
+                            protections: {
+                              kind: 'object',
+                              fields: {
+                                psp_migration: {
+                                  kind: 'object',
+                                  fields: {
+                                    expires_at: {kind: 'int64_string'},
+                                    requested_at: {kind: 'int64_string'},
+                                  },
+                                },
+                              },
+                            },
+                          },
+                        },
                         paynow_payments: {
                           kind: 'object',
                           fields: {
@@ -25361,6 +25940,44 @@ export class AccountResource extends StripeResource {
                             inbound: {
                               kind: 'object',
                               fields: {
+                                eur: {
+                                  kind: 'object',
+                                  fields: {
+                                    protections: {
+                                      kind: 'object',
+                                      fields: {
+                                        psp_migration: {
+                                          kind: 'object',
+                                          fields: {
+                                            expires_at: {kind: 'int64_string'},
+                                            requested_at: {
+                                              kind: 'int64_string',
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
+                                gbp: {
+                                  kind: 'object',
+                                  fields: {
+                                    protections: {
+                                      kind: 'object',
+                                      fields: {
+                                        psp_migration: {
+                                          kind: 'object',
+                                          fields: {
+                                            expires_at: {kind: 'int64_string'},
+                                            requested_at: {
+                                              kind: 'int64_string',
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
                                 usd: {
                                   kind: 'object',
                                   fields: {
@@ -25404,6 +26021,44 @@ export class AccountResource extends StripeResource {
                             outbound: {
                               kind: 'object',
                               fields: {
+                                eur: {
+                                  kind: 'object',
+                                  fields: {
+                                    protections: {
+                                      kind: 'object',
+                                      fields: {
+                                        psp_migration: {
+                                          kind: 'object',
+                                          fields: {
+                                            expires_at: {kind: 'int64_string'},
+                                            requested_at: {
+                                              kind: 'int64_string',
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
+                                gbp: {
+                                  kind: 'object',
+                                  fields: {
+                                    protections: {
+                                      kind: 'object',
+                                      fields: {
+                                        psp_migration: {
+                                          kind: 'object',
+                                          fields: {
+                                            expires_at: {kind: 'int64_string'},
+                                            requested_at: {
+                                              kind: 'int64_string',
+                                            },
+                                          },
+                                        },
+                                      },
+                                    },
+                                  },
+                                },
                                 usd: {
                                   kind: 'object',
                                   fields: {
@@ -26879,6 +27534,25 @@ export class AccountResource extends StripeResource {
           },
         },
       }
+    ) as any;
+  }
+  /**
+   * Updates W-8/W-9 collection enrollment for an Account with a recipient configuration.
+   * Requesting collection is not supported for Accounts with a merchant configuration.
+   * @throws Stripe.RateLimitError
+   */
+  updateTaxInformationRequirements(
+    id: string,
+    params?: V2.Core.AccountUpdateTaxInformationRequirementsParams,
+    options?: RequestOptions
+  ): Promise<Response<AccountTaxInformationRequirementsUpdateResult>> {
+    return this._makeRequest(
+      'POST',
+      `/v2/core/accounts/${encodeURIComponent(
+        id
+      )}/update_tax_information_requirements`,
+      params,
+      options
     ) as any;
   }
 }
@@ -29462,6 +30136,11 @@ export namespace Account {
         payco_payments?: Capabilities.PaycoPayments;
 
         /**
+         * Allows an eligible account to perform Billing operations that facilitate money movement.
+         */
+        payment_instruction?: Capabilities.PaymentInstruction;
+
+        /**
          * Allow the merchant to process PayNow payments.
          */
         paynow_payments?: Capabilities.PaynowPayments;
@@ -30352,6 +31031,23 @@ export namespace Account {
            * Additional details about the capability's status. This value is empty when `status` is `active`.
            */
           status_details: Array<PaycoPayments.StatusDetail>;
+        }
+
+        export interface PaymentInstruction {
+          /**
+           * Protections applied to this capability, keyed by protection type (e.g. "psp_migration").
+           */
+          protections: PaymentInstruction.Protections;
+
+          /**
+           * The status of the Capability.
+           */
+          status: PaymentInstruction.Status;
+
+          /**
+           * Additional details about the capability's status. This value is empty when `status` is `active`.
+           */
+          status_details: Array<PaymentInstruction.StatusDetail>;
         }
 
         export interface PaynowPayments {
@@ -33755,6 +34451,85 @@ export namespace Account {
         }
 
         export namespace PaycoPayments {
+          export interface Protections {
+            /**
+             * Protection details for PSP migration.
+             */
+            psp_migration: Protections.PspMigration;
+          }
+
+          export type Status =
+            | 'active'
+            | 'pending'
+            | 'rejected'
+            | 'restricted'
+            | 'unsupported';
+
+          export interface StatusDetail {
+            /**
+             * Machine-readable code explaining the reason for the Capability to be in its current status.
+             */
+            code: StatusDetail.Code;
+
+            /**
+             * Machine-readable code explaining how to make the Capability active.
+             */
+            resolution: StatusDetail.Resolution;
+          }
+
+          export namespace Protections {
+            export interface PspMigration {
+              /**
+               * The time until which the protection will expire, as a Unix timestamp.
+               */
+              expires_at?: bigint;
+
+              /**
+               * The time at which the protection was requested, as a Unix timestamp.
+               */
+              requested_at: bigint;
+
+              /**
+               * The current status of the protection.
+               */
+              status: PspMigration.Status;
+            }
+
+            export namespace PspMigration {
+              export type Status =
+                | 'active'
+                | 'disrupted'
+                | 'expired'
+                | 'inactive';
+            }
+          }
+
+          export namespace StatusDetail {
+            export type Code =
+              | 'determining_status'
+              | 'rejected_fraud'
+              | 'rejected_incomplete_verification'
+              | 'rejected_listed'
+              | 'rejected_other'
+              | 'rejected_platform_fraud'
+              | 'rejected_platform_other'
+              | 'rejected_platform_terms_of_service'
+              | 'rejected_terms_of_service'
+              | 'requirements_past_due'
+              | 'requirements_pending_verification'
+              | 'restricted_other'
+              | 'unsupported_business'
+              | 'unsupported_country'
+              | 'unsupported_entity_type';
+
+            export type Resolution =
+              | 'contact_stripe'
+              | 'no_resolution'
+              | 'provide_info';
+          }
+        }
+
+        export namespace PaymentInstruction {
           export interface Protections {
             /**
              * Protection details for PSP migration.
@@ -40286,6 +41061,16 @@ export namespace Account {
         export namespace ConsumerStorage {
           export interface Inbound {
             /**
+             * Can receive consumer storage-type funds on Stripe in EUR.
+             */
+            eur?: Inbound.Eur;
+
+            /**
+             * Can receive consumer storage-type funds on Stripe in GBP.
+             */
+            gbp?: Inbound.Gbp;
+
+            /**
              * Can receive consumer storage-type funds on Stripe in USD.
              */
             usd?: Inbound.Usd;
@@ -40298,6 +41083,16 @@ export namespace Account {
 
           export interface Outbound {
             /**
+             * Can send consumer storage-type funds on Stripe in EUR.
+             */
+            eur?: Outbound.Eur;
+
+            /**
+             * Can send consumer storage-type funds on Stripe in GBP.
+             */
+            gbp?: Outbound.Gbp;
+
+            /**
              * Can send consumer storage-type funds on Stripe in USD.
              */
             usd?: Outbound.Usd;
@@ -40309,6 +41104,40 @@ export namespace Account {
           }
 
           export namespace Inbound {
+            export interface Eur {
+              /**
+               * Protections applied to this capability, keyed by protection type (e.g. "psp_migration").
+               */
+              protections: Eur.Protections;
+
+              /**
+               * The status of the Capability.
+               */
+              status: Eur.Status;
+
+              /**
+               * Additional details about the capability's status. This value is empty when `status` is `active`.
+               */
+              status_details: Array<Eur.StatusDetail>;
+            }
+
+            export interface Gbp {
+              /**
+               * Protections applied to this capability, keyed by protection type (e.g. "psp_migration").
+               */
+              protections: Gbp.Protections;
+
+              /**
+               * The status of the Capability.
+               */
+              status: Gbp.Status;
+
+              /**
+               * Additional details about the capability's status. This value is empty when `status` is `active`.
+               */
+              status_details: Array<Gbp.StatusDetail>;
+            }
+
             export interface Usd {
               /**
                * Protections applied to this capability, keyed by protection type (e.g. "psp_migration").
@@ -40341,6 +41170,164 @@ export namespace Account {
                * Additional details about the capability's status. This value is empty when `status` is `active`.
                */
               status_details: Array<Usdc.StatusDetail>;
+            }
+
+            export namespace Eur {
+              export interface Protections {
+                /**
+                 * Protection details for PSP migration.
+                 */
+                psp_migration: Protections.PspMigration;
+              }
+
+              export type Status =
+                | 'active'
+                | 'pending'
+                | 'rejected'
+                | 'restricted'
+                | 'unsupported';
+
+              export interface StatusDetail {
+                /**
+                 * Machine-readable code explaining the reason for the Capability to be in its current status.
+                 */
+                code: StatusDetail.Code;
+
+                /**
+                 * Machine-readable code explaining how to make the Capability active.
+                 */
+                resolution: StatusDetail.Resolution;
+              }
+
+              export namespace Protections {
+                export interface PspMigration {
+                  /**
+                   * The time until which the protection will expire, as a Unix timestamp.
+                   */
+                  expires_at?: bigint;
+
+                  /**
+                   * The time at which the protection was requested, as a Unix timestamp.
+                   */
+                  requested_at: bigint;
+
+                  /**
+                   * The current status of the protection.
+                   */
+                  status: PspMigration.Status;
+                }
+
+                export namespace PspMigration {
+                  export type Status =
+                    | 'active'
+                    | 'disrupted'
+                    | 'expired'
+                    | 'inactive';
+                }
+              }
+
+              export namespace StatusDetail {
+                export type Code =
+                  | 'determining_status'
+                  | 'rejected_fraud'
+                  | 'rejected_incomplete_verification'
+                  | 'rejected_listed'
+                  | 'rejected_other'
+                  | 'rejected_platform_fraud'
+                  | 'rejected_platform_other'
+                  | 'rejected_platform_terms_of_service'
+                  | 'rejected_terms_of_service'
+                  | 'requirements_past_due'
+                  | 'requirements_pending_verification'
+                  | 'restricted_other'
+                  | 'unsupported_business'
+                  | 'unsupported_country'
+                  | 'unsupported_entity_type';
+
+                export type Resolution =
+                  | 'contact_stripe'
+                  | 'no_resolution'
+                  | 'provide_info';
+              }
+            }
+
+            export namespace Gbp {
+              export interface Protections {
+                /**
+                 * Protection details for PSP migration.
+                 */
+                psp_migration: Protections.PspMigration;
+              }
+
+              export type Status =
+                | 'active'
+                | 'pending'
+                | 'rejected'
+                | 'restricted'
+                | 'unsupported';
+
+              export interface StatusDetail {
+                /**
+                 * Machine-readable code explaining the reason for the Capability to be in its current status.
+                 */
+                code: StatusDetail.Code;
+
+                /**
+                 * Machine-readable code explaining how to make the Capability active.
+                 */
+                resolution: StatusDetail.Resolution;
+              }
+
+              export namespace Protections {
+                export interface PspMigration {
+                  /**
+                   * The time until which the protection will expire, as a Unix timestamp.
+                   */
+                  expires_at?: bigint;
+
+                  /**
+                   * The time at which the protection was requested, as a Unix timestamp.
+                   */
+                  requested_at: bigint;
+
+                  /**
+                   * The current status of the protection.
+                   */
+                  status: PspMigration.Status;
+                }
+
+                export namespace PspMigration {
+                  export type Status =
+                    | 'active'
+                    | 'disrupted'
+                    | 'expired'
+                    | 'inactive';
+                }
+              }
+
+              export namespace StatusDetail {
+                export type Code =
+                  | 'determining_status'
+                  | 'rejected_fraud'
+                  | 'rejected_incomplete_verification'
+                  | 'rejected_listed'
+                  | 'rejected_other'
+                  | 'rejected_platform_fraud'
+                  | 'rejected_platform_other'
+                  | 'rejected_platform_terms_of_service'
+                  | 'rejected_terms_of_service'
+                  | 'requirements_past_due'
+                  | 'requirements_pending_verification'
+                  | 'restricted_other'
+                  | 'unsupported_business'
+                  | 'unsupported_country'
+                  | 'unsupported_entity_type';
+
+                export type Resolution =
+                  | 'contact_stripe'
+                  | 'no_resolution'
+                  | 'provide_info';
+              }
             }
 
             export namespace Usd {
@@ -40503,6 +41490,40 @@ export namespace Account {
           }
 
           export namespace Outbound {
+            export interface Eur {
+              /**
+               * Protections applied to this capability, keyed by protection type (e.g. "psp_migration").
+               */
+              protections: Eur.Protections;
+
+              /**
+               * The status of the Capability.
+               */
+              status: Eur.Status;
+
+              /**
+               * Additional details about the capability's status. This value is empty when `status` is `active`.
+               */
+              status_details: Array<Eur.StatusDetail>;
+            }
+
+            export interface Gbp {
+              /**
+               * Protections applied to this capability, keyed by protection type (e.g. "psp_migration").
+               */
+              protections: Gbp.Protections;
+
+              /**
+               * The status of the Capability.
+               */
+              status: Gbp.Status;
+
+              /**
+               * Additional details about the capability's status. This value is empty when `status` is `active`.
+               */
+              status_details: Array<Gbp.StatusDetail>;
+            }
+
             export interface Usd {
               /**
                * Protections applied to this capability, keyed by protection type (e.g. "psp_migration").
@@ -40535,6 +41556,164 @@ export namespace Account {
                * Additional details about the capability's status. This value is empty when `status` is `active`.
                */
               status_details: Array<Usdc.StatusDetail>;
+            }
+
+            export namespace Eur {
+              export interface Protections {
+                /**
+                 * Protection details for PSP migration.
+                 */
+                psp_migration: Protections.PspMigration;
+              }
+
+              export type Status =
+                | 'active'
+                | 'pending'
+                | 'rejected'
+                | 'restricted'
+                | 'unsupported';
+
+              export interface StatusDetail {
+                /**
+                 * Machine-readable code explaining the reason for the Capability to be in its current status.
+                 */
+                code: StatusDetail.Code;
+
+                /**
+                 * Machine-readable code explaining how to make the Capability active.
+                 */
+                resolution: StatusDetail.Resolution;
+              }
+
+              export namespace Protections {
+                export interface PspMigration {
+                  /**
+                   * The time until which the protection will expire, as a Unix timestamp.
+                   */
+                  expires_at?: bigint;
+
+                  /**
+                   * The time at which the protection was requested, as a Unix timestamp.
+                   */
+                  requested_at: bigint;
+
+                  /**
+                   * The current status of the protection.
+                   */
+                  status: PspMigration.Status;
+                }
+
+                export namespace PspMigration {
+                  export type Status =
+                    | 'active'
+                    | 'disrupted'
+                    | 'expired'
+                    | 'inactive';
+                }
+              }
+
+              export namespace StatusDetail {
+                export type Code =
+                  | 'determining_status'
+                  | 'rejected_fraud'
+                  | 'rejected_incomplete_verification'
+                  | 'rejected_listed'
+                  | 'rejected_other'
+                  | 'rejected_platform_fraud'
+                  | 'rejected_platform_other'
+                  | 'rejected_platform_terms_of_service'
+                  | 'rejected_terms_of_service'
+                  | 'requirements_past_due'
+                  | 'requirements_pending_verification'
+                  | 'restricted_other'
+                  | 'unsupported_business'
+                  | 'unsupported_country'
+                  | 'unsupported_entity_type';
+
+                export type Resolution =
+                  | 'contact_stripe'
+                  | 'no_resolution'
+                  | 'provide_info';
+              }
+            }
+
+            export namespace Gbp {
+              export interface Protections {
+                /**
+                 * Protection details for PSP migration.
+                 */
+                psp_migration: Protections.PspMigration;
+              }
+
+              export type Status =
+                | 'active'
+                | 'pending'
+                | 'rejected'
+                | 'restricted'
+                | 'unsupported';
+
+              export interface StatusDetail {
+                /**
+                 * Machine-readable code explaining the reason for the Capability to be in its current status.
+                 */
+                code: StatusDetail.Code;
+
+                /**
+                 * Machine-readable code explaining how to make the Capability active.
+                 */
+                resolution: StatusDetail.Resolution;
+              }
+
+              export namespace Protections {
+                export interface PspMigration {
+                  /**
+                   * The time until which the protection will expire, as a Unix timestamp.
+                   */
+                  expires_at?: bigint;
+
+                  /**
+                   * The time at which the protection was requested, as a Unix timestamp.
+                   */
+                  requested_at: bigint;
+
+                  /**
+                   * The current status of the protection.
+                   */
+                  status: PspMigration.Status;
+                }
+
+                export namespace PspMigration {
+                  export type Status =
+                    | 'active'
+                    | 'disrupted'
+                    | 'expired'
+                    | 'inactive';
+                }
+              }
+
+              export namespace StatusDetail {
+                export type Code =
+                  | 'determining_status'
+                  | 'rejected_fraud'
+                  | 'rejected_incomplete_verification'
+                  | 'rejected_listed'
+                  | 'rejected_other'
+                  | 'rejected_platform_fraud'
+                  | 'rejected_platform_other'
+                  | 'rejected_platform_terms_of_service'
+                  | 'rejected_terms_of_service'
+                  | 'requirements_past_due'
+                  | 'requirements_pending_verification'
+                  | 'restricted_other'
+                  | 'unsupported_business'
+                  | 'unsupported_country'
+                  | 'unsupported_entity_type';
+
+                export type Resolution =
+                  | 'contact_stripe'
+                  | 'no_resolution'
+                  | 'provide_info';
+              }
             }
 
             export namespace Usd {
@@ -48304,7 +49483,11 @@ export namespace Account {
             | 'consumer.holds_currencies.usd'
             | 'consumer.lead.debit_card'
             | 'consumer.lead.prepaid_card'
+            | 'consumer_storage.inbound.eur'
+            | 'consumer_storage.inbound.gbp'
             | 'consumer_storage.inbound.usd'
+            | 'consumer_storage.outbound.eur'
+            | 'consumer_storage.outbound.gbp'
             | 'consumer_storage.outbound.usd'
             | 'crypto_wallets'
             | 'eps_payments'
@@ -48341,6 +49524,7 @@ export namespace Account {
             | 'p24_payments'
             | 'paper_checks'
             | 'payco_payments'
+            | 'payment_instruction'
             | 'paynow_payments'
             | 'paypay_payments'
             | 'pay_by_bank_payments'
@@ -48695,17 +49879,17 @@ export namespace Account {
 
       export interface PersonsProvided {
         /**
-         * Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+         * Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
          */
         directors?: boolean;
 
         /**
-         * Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+         * Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
          */
         executives?: boolean;
 
         /**
-         * Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+         * Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
          */
         owners?: boolean;
 
@@ -51952,7 +53136,11 @@ export namespace Account {
             | 'consumer.holds_currencies.usd'
             | 'consumer.lead.debit_card'
             | 'consumer.lead.prepaid_card'
+            | 'consumer_storage.inbound.eur'
+            | 'consumer_storage.inbound.gbp'
             | 'consumer_storage.inbound.usd'
+            | 'consumer_storage.outbound.eur'
+            | 'consumer_storage.outbound.gbp'
             | 'consumer_storage.outbound.usd'
             | 'crypto_wallets'
             | 'eps_payments'
@@ -51989,6 +53177,7 @@ export namespace Account {
             | 'p24_payments'
             | 'paper_checks'
             | 'payco_payments'
+            | 'payment_instruction'
             | 'paynow_payments'
             | 'paypay_payments'
             | 'pay_by_bank_payments'
@@ -53451,6 +54640,11 @@ export namespace V2 {
             payco_payments?: Capabilities.PaycoPayments;
 
             /**
+             * Allows an eligible account to perform Billing operations that facilitate money movement.
+             */
+            payment_instruction?: Capabilities.PaymentInstruction;
+
+            /**
              * Allow the merchant to process PayNow payments.
              */
             paynow_payments?: Capabilities.PaynowPayments;
@@ -54136,6 +55330,18 @@ export namespace V2 {
                * Protection types to request for this capability (e.g. "psp_migration").
                */
               protections?: PaycoPayments.Protections;
+
+              /**
+               * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+               */
+              requested: boolean;
+            }
+
+            export interface PaymentInstruction {
+              /**
+               * Protection types to request for this capability (e.g. "psp_migration").
+               */
+              protections?: PaymentInstruction.Protections;
 
               /**
                * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
@@ -55104,6 +56310,24 @@ export namespace V2 {
             }
 
             export namespace PaycoPayments {
+              export interface Protections {
+                /**
+                 * Parameter to request psp_migration protection.
+                 */
+                psp_migration: Protections.PspMigration;
+              }
+
+              export namespace Protections {
+                export interface PspMigration {
+                  /**
+                   * To request a protection, pass true.
+                   */
+                  requested: boolean;
+                }
+              }
+            }
+
+            export namespace PaymentInstruction {
               export interface Protections {
                 /**
                  * Parameter to request psp_migration protection.
@@ -57426,6 +58650,16 @@ export namespace V2 {
             export namespace ConsumerStorage {
               export interface Inbound {
                 /**
+                 * Can receive consumer storage-type funds on Stripe in EUR.
+                 */
+                eur?: Inbound.Eur;
+
+                /**
+                 * Can receive consumer storage-type funds on Stripe in GBP.
+                 */
+                gbp?: Inbound.Gbp;
+
+                /**
                  * Can receive consumer storage-type funds on Stripe in USD.
                  */
                 usd?: Inbound.Usd;
@@ -57438,6 +58672,16 @@ export namespace V2 {
 
               export interface Outbound {
                 /**
+                 * Can send consumer storage-type funds on Stripe in EUR.
+                 */
+                eur?: Outbound.Eur;
+
+                /**
+                 * Can send consumer storage-type funds on Stripe in GBP.
+                 */
+                gbp?: Outbound.Gbp;
+
+                /**
                  * Can send consumer storage-type funds on Stripe in USD.
                  */
                 usd?: Outbound.Usd;
@@ -57449,6 +58693,30 @@ export namespace V2 {
               }
 
               export namespace Inbound {
+                export interface Eur {
+                  /**
+                   * Protection types to request for this capability (e.g. "psp_migration").
+                   */
+                  protections?: Eur.Protections;
+
+                  /**
+                   * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                   */
+                  requested: boolean;
+                }
+
+                export interface Gbp {
+                  /**
+                   * Protection types to request for this capability (e.g. "psp_migration").
+                   */
+                  protections?: Gbp.Protections;
+
+                  /**
+                   * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                   */
+                  requested: boolean;
+                }
+
                 export interface Usd {
                   /**
                    * Protection types to request for this capability (e.g. "psp_migration").
@@ -57471,6 +58739,42 @@ export namespace V2 {
                    * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                    */
                   requested: boolean;
+                }
+
+                export namespace Eur {
+                  export interface Protections {
+                    /**
+                     * Parameter to request psp_migration protection.
+                     */
+                    psp_migration: Protections.PspMigration;
+                  }
+
+                  export namespace Protections {
+                    export interface PspMigration {
+                      /**
+                       * To request a protection, pass true.
+                       */
+                      requested: boolean;
+                    }
+                  }
+                }
+
+                export namespace Gbp {
+                  export interface Protections {
+                    /**
+                     * Parameter to request psp_migration protection.
+                     */
+                    psp_migration: Protections.PspMigration;
+                  }
+
+                  export namespace Protections {
+                    export interface PspMigration {
+                      /**
+                       * To request a protection, pass true.
+                       */
+                      requested: boolean;
+                    }
+                  }
                 }
 
                 export namespace Usd {
@@ -57511,6 +58815,30 @@ export namespace V2 {
               }
 
               export namespace Outbound {
+                export interface Eur {
+                  /**
+                   * Protection types to request for this capability (e.g. "psp_migration").
+                   */
+                  protections?: Eur.Protections;
+
+                  /**
+                   * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                   */
+                  requested: boolean;
+                }
+
+                export interface Gbp {
+                  /**
+                   * Protection types to request for this capability (e.g. "psp_migration").
+                   */
+                  protections?: Gbp.Protections;
+
+                  /**
+                   * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                   */
+                  requested: boolean;
+                }
+
                 export interface Usd {
                   /**
                    * Protection types to request for this capability (e.g. "psp_migration").
@@ -57533,6 +58861,42 @@ export namespace V2 {
                    * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                    */
                   requested: boolean;
+                }
+
+                export namespace Eur {
+                  export interface Protections {
+                    /**
+                     * Parameter to request psp_migration protection.
+                     */
+                    psp_migration: Protections.PspMigration;
+                  }
+
+                  export namespace Protections {
+                    export interface PspMigration {
+                      /**
+                       * To request a protection, pass true.
+                       */
+                      requested: boolean;
+                    }
+                  }
+                }
+
+                export namespace Gbp {
+                  export interface Protections {
+                    /**
+                     * Parameter to request psp_migration protection.
+                     */
+                    psp_migration: Protections.PspMigration;
+                  }
+
+                  export namespace Protections {
+                    export interface PspMigration {
+                      /**
+                       * To request a protection, pass true.
+                       */
+                      requested: boolean;
+                    }
+                  }
                 }
 
                 export namespace Usd {
@@ -60336,17 +61700,17 @@ export namespace V2 {
 
           export interface PersonsProvided {
             /**
-             * Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+             * Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
              */
             directors?: boolean;
 
             /**
-             * Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+             * Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
              */
             executives?: boolean;
 
             /**
-             * Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+             * Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
              */
             owners?: boolean;
 
@@ -64274,6 +65638,11 @@ export namespace V2 {
             payco_payments?: Capabilities.PaycoPayments;
 
             /**
+             * Allows an eligible account to perform Billing operations that facilitate money movement.
+             */
+            payment_instruction?: Capabilities.PaymentInstruction;
+
+            /**
              * Allow the merchant to process PayNow payments.
              */
             paynow_payments?: Capabilities.PaynowPayments;
@@ -64959,6 +66328,18 @@ export namespace V2 {
                * Protection types to request for this capability (e.g. "psp_migration").
                */
               protections?: PaycoPayments.Protections;
+
+              /**
+               * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+               */
+              requested?: boolean;
+            }
+
+            export interface PaymentInstruction {
+              /**
+               * Protection types to request for this capability (e.g. "psp_migration").
+               */
+              protections?: PaymentInstruction.Protections;
 
               /**
                * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
@@ -65927,6 +67308,24 @@ export namespace V2 {
             }
 
             export namespace PaycoPayments {
+              export interface Protections {
+                /**
+                 * Parameter to request psp_migration protection.
+                 */
+                psp_migration: Protections.PspMigration;
+              }
+
+              export namespace Protections {
+                export interface PspMigration {
+                  /**
+                   * To request a protection, pass true.
+                   */
+                  requested: boolean;
+                }
+              }
+            }
+
+            export namespace PaymentInstruction {
               export interface Protections {
                 /**
                  * Parameter to request psp_migration protection.
@@ -68249,6 +69648,16 @@ export namespace V2 {
             export namespace ConsumerStorage {
               export interface Inbound {
                 /**
+                 * Can receive consumer storage-type funds on Stripe in EUR.
+                 */
+                eur?: Inbound.Eur;
+
+                /**
+                 * Can receive consumer storage-type funds on Stripe in GBP.
+                 */
+                gbp?: Inbound.Gbp;
+
+                /**
                  * Can receive consumer storage-type funds on Stripe in USD.
                  */
                 usd?: Inbound.Usd;
@@ -68261,6 +69670,16 @@ export namespace V2 {
 
               export interface Outbound {
                 /**
+                 * Can send consumer storage-type funds on Stripe in EUR.
+                 */
+                eur?: Outbound.Eur;
+
+                /**
+                 * Can send consumer storage-type funds on Stripe in GBP.
+                 */
+                gbp?: Outbound.Gbp;
+
+                /**
                  * Can send consumer storage-type funds on Stripe in USD.
                  */
                 usd?: Outbound.Usd;
@@ -68272,6 +69691,30 @@ export namespace V2 {
               }
 
               export namespace Inbound {
+                export interface Eur {
+                  /**
+                   * Protection types to request for this capability (e.g. "psp_migration").
+                   */
+                  protections?: Eur.Protections;
+
+                  /**
+                   * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                   */
+                  requested?: boolean;
+                }
+
+                export interface Gbp {
+                  /**
+                   * Protection types to request for this capability (e.g. "psp_migration").
+                   */
+                  protections?: Gbp.Protections;
+
+                  /**
+                   * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                   */
+                  requested?: boolean;
+                }
+
                 export interface Usd {
                   /**
                    * Protection types to request for this capability (e.g. "psp_migration").
@@ -68294,6 +69737,42 @@ export namespace V2 {
                    * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                    */
                   requested?: boolean;
+                }
+
+                export namespace Eur {
+                  export interface Protections {
+                    /**
+                     * Parameter to request psp_migration protection.
+                     */
+                    psp_migration: Protections.PspMigration;
+                  }
+
+                  export namespace Protections {
+                    export interface PspMigration {
+                      /**
+                       * To request a protection, pass true.
+                       */
+                      requested: boolean;
+                    }
+                  }
+                }
+
+                export namespace Gbp {
+                  export interface Protections {
+                    /**
+                     * Parameter to request psp_migration protection.
+                     */
+                    psp_migration: Protections.PspMigration;
+                  }
+
+                  export namespace Protections {
+                    export interface PspMigration {
+                      /**
+                       * To request a protection, pass true.
+                       */
+                      requested: boolean;
+                    }
+                  }
                 }
 
                 export namespace Usd {
@@ -68334,6 +69813,30 @@ export namespace V2 {
               }
 
               export namespace Outbound {
+                export interface Eur {
+                  /**
+                   * Protection types to request for this capability (e.g. "psp_migration").
+                   */
+                  protections?: Eur.Protections;
+
+                  /**
+                   * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                   */
+                  requested?: boolean;
+                }
+
+                export interface Gbp {
+                  /**
+                   * Protection types to request for this capability (e.g. "psp_migration").
+                   */
+                  protections?: Gbp.Protections;
+
+                  /**
+                   * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                   */
+                  requested?: boolean;
+                }
+
                 export interface Usd {
                   /**
                    * Protection types to request for this capability (e.g. "psp_migration").
@@ -68356,6 +69859,42 @@ export namespace V2 {
                    * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                    */
                   requested?: boolean;
+                }
+
+                export namespace Eur {
+                  export interface Protections {
+                    /**
+                     * Parameter to request psp_migration protection.
+                     */
+                    psp_migration: Protections.PspMigration;
+                  }
+
+                  export namespace Protections {
+                    export interface PspMigration {
+                      /**
+                       * To request a protection, pass true.
+                       */
+                      requested: boolean;
+                    }
+                  }
+                }
+
+                export namespace Gbp {
+                  export interface Protections {
+                    /**
+                     * Parameter to request psp_migration protection.
+                     */
+                    psp_migration: Protections.PspMigration;
+                  }
+
+                  export namespace Protections {
+                    export interface PspMigration {
+                      /**
+                       * To request a protection, pass true.
+                       */
+                      requested: boolean;
+                    }
+                  }
                 }
 
                 export namespace Usd {
@@ -71162,17 +72701,17 @@ export namespace V2 {
 
           export interface PersonsProvided {
             /**
-             * Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+             * Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
              */
             directors?: boolean;
 
             /**
-             * Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+             * Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
              */
             executives?: boolean;
 
             /**
-             * Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+             * Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
              */
             owners?: boolean;
 
@@ -73782,6 +75321,32 @@ export namespace V2 {
         | 'future_requirements'
         | 'identity'
         | 'requirements';
+    }
+  }
+}
+export namespace V2 {
+  export namespace Core {
+    export interface AccountUpdateTaxInformationRequirementsParams {
+      /**
+       * W-8/W-9 collection options. Requires a recipient configuration when provided.
+       * Omitting these options leaves enrollment and tax information requests unchanged.
+       */
+      us_w8_or_w9?: AccountUpdateTaxInformationRequirementsParams.UsW8OrW9;
+    }
+
+    export namespace AccountUpdateTaxInformationRequirementsParams {
+      export interface UsW8OrW9 {
+        /**
+         * Whether to block payouts until collection is complete. Defaults to false; currently has no effect.
+         */
+        block_payouts?: boolean;
+
+        /**
+         * Whether to enroll in W-8/W-9 collection. Setting this to true creates or reuses a tax information request.
+         * Setting this to false disables enrollment and discards a pending request, preserving completed requests.
+         */
+        requested: boolean;
+      }
     }
   }
 }

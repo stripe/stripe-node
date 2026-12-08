@@ -97,7 +97,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params: Terminal.ReaderActivateGiftCardParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/activate_gift_card`,
@@ -127,7 +127,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params: Terminal.ReaderCashoutGiftCardParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/cashout_gift_card`,
@@ -142,7 +142,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params: Terminal.ReaderCheckGiftCardBalanceParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/check_gift_card_balance`,
@@ -157,7 +157,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params: Terminal.ReaderCollectInputsParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/collect_inputs`,
@@ -172,7 +172,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params: Terminal.ReaderCollectPaymentMethodParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/collect_payment_method`,
@@ -187,7 +187,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params: Terminal.ReaderConfirmPaymentIntentParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/confirm_payment_intent`,
@@ -202,7 +202,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params: Terminal.ReaderProcessPaymentIntentParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/process_payment_intent`,
@@ -217,7 +217,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params: Terminal.ReaderProcessSetupIntentParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/process_setup_intent`,
@@ -232,7 +232,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params?: Terminal.ReaderRefundPaymentParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/refund_payment`,
@@ -247,7 +247,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params: Terminal.ReaderReloadGiftCardParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/reload_gift_card`,
@@ -262,7 +262,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params: Terminal.ReaderSetReaderDisplayParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/set_reader_display`,
@@ -318,7 +318,7 @@ export interface Reader {
   last_seen_at: number | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 

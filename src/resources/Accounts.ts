@@ -26,7 +26,7 @@ export class AccountResource extends StripeResource {
   /**
    * With [Connect](https://docs.stripe.com/connect), you can delete accounts you manage.
    *
-   * Test-mode accounts can be deleted at any time.
+   * Sandbox accounts can be deleted at any time.
    *
    * Live-mode accounts that have access to the standard dashboard and Stripe is responsible for negative account balances cannot be deleted, which includes Standard accounts. All other Live-mode accounts, can be deleted when all [balances](https://docs.stripe.com/api/balance/balance_object) are zero.
    *
@@ -1012,7 +1012,7 @@ export namespace Account {
     sequra_payments?: Capabilities.SequraPayments;
 
     /**
-     * The status of the ShopeePay capability of the account, or whether the account can directly process ShopeePay payments.
+     * The status of the ShopeePay / SPayLater capability of the account, or whether the account can directly process payments with this payment method.
      */
     shopeepay_payments?: Capabilities.ShopeepayPayments;
 

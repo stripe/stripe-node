@@ -4,6 +4,7 @@ import {StripeResource} from '../StripeResource.js';
 import {BalanceTransaction} from './BalanceTransactions.js';
 import {Charge} from './Charges.js';
 import {PaymentIntent} from './PaymentIntents.js';
+import {PaymentRecord} from './PaymentRecords.js';
 import {File} from './Files.js';
 import {
   Emptyable,
@@ -160,7 +161,7 @@ export interface Dispute {
   is_charge_refundable: boolean;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -180,6 +181,11 @@ export interface Dispute {
   payment_intent: string | PaymentIntent | null;
 
   payment_method_details?: Dispute.PaymentMethodDetails;
+
+  /**
+   * The PaymentRecord corresponding to the charge that is disputed. This field is populated only for payments with a corresponding PaymentRecord. Otherwise, it is null.
+   */
+  payment_record?: string | PaymentRecord | null;
 
   /**
    * Reason given by cardholder for dispute. Possible values are `bank_cannot_process`, `check_returned`, `credit_not_processed`, `customer_initiated`, `debit_not_authorized`, `duplicate`, `fraudulent`, `general`, `incorrect_account_details`, `insufficient_funds`, `noncompliant`, `product_not_received`, `product_unacceptable`, `subscription_canceled`, or `unrecognized`. Learn more about [dispute reasons](https://docs.stripe.com/disputes/categories).
