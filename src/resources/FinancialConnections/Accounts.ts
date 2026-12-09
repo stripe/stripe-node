@@ -227,7 +227,7 @@ export interface Account {
   last4: string | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -289,19 +289,19 @@ export interface Account {
 export namespace Account {
   export interface AccountHolder {
     /**
-     * The ID of the Stripe account that this account belongs to. Only available when `account_holder.type` is `account`.
+     * The ID of the Stripe account that is the account holder. Only available when `account_holder.type` is `account`.
      */
     account?: string | Account;
 
     /**
-     * The ID for an Account representing a customer that this account belongs to. Only available when `account_holder.type` is `customer`.
+     * The ID for an Account representing a customer that is the account holder. Only available when `account_holder.type` is `customer`.
      */
     customer?: string | Customer;
 
     customer_account?: string;
 
     /**
-     * Type of account holder that this account belongs to.
+     * Type of account holder.
      */
     type: AccountHolder.Type;
   }

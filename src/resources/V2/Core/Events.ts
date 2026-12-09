@@ -717,6 +717,12 @@ export type Event =
   | V2CoreAccountIncludingIdentityUpdatedEvent
   | V2CoreAccountIncludingRequirementsUpdatedEvent
   | V2CoreAccountLinkReturnedEvent
+  | V2CoreAccountMergeCreatedEvent
+  | V2CoreAccountMergeFailedEvent
+  | V2CoreAccountMergePendingEvent
+  | V2CoreAccountMergeRevertedEvent
+  | V2CoreAccountMergeSucceededEvent
+  | V2CoreAccountMergeUpdatedEvent
   | V2CoreAccountPersonCreatedEvent
   | V2CoreAccountPersonDeletedEvent
   | V2CoreAccountPersonUpdatedEvent
@@ -779,6 +785,9 @@ export type Event =
   | V2CoreVaultNetworkTokenDeactivatedEvent
   | V2CoreVaultNetworkTokenDetailsUpdatedEvent
   | V2CoreVaultNetworkTokenSuspendedEvent
+  | V2CoreVaultOutboundRouteCreatedEvent
+  | V2CoreVaultOutboundRouteDeletedEvent
+  | V2CoreVaultOutboundRouteUpdatedEvent
   | V2DataQueryRunCreatedEvent
   | V2DataQueryRunFailedEvent
   | V2DataQueryRunSucceededEvent
@@ -1289,6 +1298,12 @@ export type EventNotification =
   | V2CoreAccountIncludingIdentityUpdatedEventNotification
   | V2CoreAccountIncludingRequirementsUpdatedEventNotification
   | V2CoreAccountLinkReturnedEventNotification
+  | V2CoreAccountMergeCreatedEventNotification
+  | V2CoreAccountMergeFailedEventNotification
+  | V2CoreAccountMergePendingEventNotification
+  | V2CoreAccountMergeRevertedEventNotification
+  | V2CoreAccountMergeSucceededEventNotification
+  | V2CoreAccountMergeUpdatedEventNotification
   | V2CoreAccountPersonCreatedEventNotification
   | V2CoreAccountPersonDeletedEventNotification
   | V2CoreAccountPersonUpdatedEventNotification
@@ -1351,6 +1366,9 @@ export type EventNotification =
   | V2CoreVaultNetworkTokenDeactivatedEventNotification
   | V2CoreVaultNetworkTokenDetailsUpdatedEventNotification
   | V2CoreVaultNetworkTokenSuspendedEventNotification
+  | V2CoreVaultOutboundRouteCreatedEventNotification
+  | V2CoreVaultOutboundRouteDeletedEventNotification
+  | V2CoreVaultOutboundRouteUpdatedEventNotification
   | V2DataQueryRunCreatedEventNotification
   | V2DataQueryRunFailedEventNotification
   | V2DataQueryRunSucceededEventNotification
@@ -8829,6 +8847,7 @@ export namespace V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpda
       | 'oxxo_payments'
       | 'p24_payments'
       | 'payco_payments'
+      | 'payment_instruction'
       | 'paynow_payments'
       | 'stripe_balance.payouts'
       | 'paypay_payments'
@@ -8954,8 +8973,12 @@ export namespace V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatus
       | 'business_storage.outbound.usd'
       | 'business_storage.outbound.usdc'
       | 'business_storage.outbound.zar'
+      | 'consumer_storage.inbound.eur'
+      | 'consumer_storage.inbound.gbp'
       | 'consumer_storage.inbound.usd'
       | 'consumer_storage.inbound.usdc'
+      | 'consumer_storage.outbound.eur'
+      | 'consumer_storage.outbound.gbp'
       | 'consumer_storage.outbound.usd'
       | 'consumer_storage.outbound.usdc'
       | 'inbound_fundings.paper_checks'
@@ -9244,6 +9267,193 @@ export namespace V2CoreAccountLinkReturnedEvent {
       | OtherString;
 
     export type UseCase = 'account_onboarding' | 'account_update' | OtherString;
+  }
+}
+
+/**
+ * Occurs when an Account Merge record is first created.
+ */
+export interface V2CoreAccountMergeCreatedEvent extends EventBase {
+  type: 'v2.core.account_merge.created';
+  // Retrieves data specific to this event.
+  data: V2CoreAccountMergeCreatedEvent.Data;
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.AccountMerge>;
+}
+export interface V2CoreAccountMergeCreatedEventNotification
+  extends EventNotificationBase {
+  type: 'v2.core.account_merge.created';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.AccountMerge>;
+  fetchEvent(): Promise<V2CoreAccountMergeCreatedEvent>;
+}
+
+export namespace V2CoreAccountMergeCreatedEvent {
+  export interface Data {
+    /**
+     * The ID of the target Account.
+     */
+    account_id: string;
+  }
+}
+
+/**
+ * Occurs when an Account Merge transitions to failed.
+ */
+export interface V2CoreAccountMergeFailedEvent extends EventBase {
+  type: 'v2.core.account_merge.failed';
+  // Retrieves data specific to this event.
+  data: V2CoreAccountMergeFailedEvent.Data;
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.AccountMerge>;
+}
+export interface V2CoreAccountMergeFailedEventNotification
+  extends EventNotificationBase {
+  type: 'v2.core.account_merge.failed';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.AccountMerge>;
+  fetchEvent(): Promise<V2CoreAccountMergeFailedEvent>;
+}
+
+export namespace V2CoreAccountMergeFailedEvent {
+  export interface Data {
+    /**
+     * The ID of the target Account.
+     */
+    account_id: string;
+  }
+}
+
+/**
+ * Occurs when an Account Merge transitions to pending.
+ */
+export interface V2CoreAccountMergePendingEvent extends EventBase {
+  type: 'v2.core.account_merge.pending';
+  // Retrieves data specific to this event.
+  data: V2CoreAccountMergePendingEvent.Data;
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.AccountMerge>;
+}
+export interface V2CoreAccountMergePendingEventNotification
+  extends EventNotificationBase {
+  type: 'v2.core.account_merge.pending';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.AccountMerge>;
+  fetchEvent(): Promise<V2CoreAccountMergePendingEvent>;
+}
+
+export namespace V2CoreAccountMergePendingEvent {
+  export interface Data {
+    /**
+     * The ID of the target Account.
+     */
+    account_id: string;
+  }
+}
+
+/**
+ * Occurs when an Account Merge transitions to reverted.
+ */
+export interface V2CoreAccountMergeRevertedEvent extends EventBase {
+  type: 'v2.core.account_merge.reverted';
+  // Retrieves data specific to this event.
+  data: V2CoreAccountMergeRevertedEvent.Data;
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.AccountMerge>;
+}
+export interface V2CoreAccountMergeRevertedEventNotification
+  extends EventNotificationBase {
+  type: 'v2.core.account_merge.reverted';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.AccountMerge>;
+  fetchEvent(): Promise<V2CoreAccountMergeRevertedEvent>;
+}
+
+export namespace V2CoreAccountMergeRevertedEvent {
+  export interface Data {
+    /**
+     * The ID of the target Account.
+     */
+    account_id: string;
+  }
+}
+
+/**
+ * Occurs when an Account Merge transitions to succeeded.
+ */
+export interface V2CoreAccountMergeSucceededEvent extends EventBase {
+  type: 'v2.core.account_merge.succeeded';
+  // Retrieves data specific to this event.
+  data: V2CoreAccountMergeSucceededEvent.Data;
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.AccountMerge>;
+}
+export interface V2CoreAccountMergeSucceededEventNotification
+  extends EventNotificationBase {
+  type: 'v2.core.account_merge.succeeded';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.AccountMerge>;
+  fetchEvent(): Promise<V2CoreAccountMergeSucceededEvent>;
+}
+
+export namespace V2CoreAccountMergeSucceededEvent {
+  export interface Data {
+    /**
+     * The ID of the target Account.
+     */
+    account_id: string;
+  }
+}
+
+/**
+ * Occurs when an Account Merge changes without a status transition, for example when its errors or parameters change.
+ * Status transitions use the dedicated succeeded, failed, pending, and reverted events instead.
+ */
+export interface V2CoreAccountMergeUpdatedEvent extends EventBase {
+  type: 'v2.core.account_merge.updated';
+  // Retrieves data specific to this event.
+  data: V2CoreAccountMergeUpdatedEvent.Data;
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.AccountMerge>;
+}
+export interface V2CoreAccountMergeUpdatedEventNotification
+  extends EventNotificationBase {
+  type: 'v2.core.account_merge.updated';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.AccountMerge>;
+  fetchEvent(): Promise<V2CoreAccountMergeUpdatedEvent>;
+}
+
+export namespace V2CoreAccountMergeUpdatedEvent {
+  export interface Data {
+    /**
+     * The ID of the target Account.
+     */
+    account_id: string;
   }
 }
 
@@ -12760,6 +12970,66 @@ export interface V2CoreVaultNetworkTokenSuspendedEventNotification
   // Retrieves the object associated with the event.
   fetchRelatedObject(): Promise<Core.Vault.NetworkToken>;
   fetchEvent(): Promise<V2CoreVaultNetworkTokenSuspendedEvent>;
+}
+
+/**
+ * Occurs when an outbound route is created.
+ */
+export interface V2CoreVaultOutboundRouteCreatedEvent extends EventBase {
+  type: 'v2.core.vault.outbound_route.created';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.Vault.OutboundRoute>;
+}
+export interface V2CoreVaultOutboundRouteCreatedEventNotification
+  extends EventNotificationBase {
+  type: 'v2.core.vault.outbound_route.created';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.Vault.OutboundRoute>;
+  fetchEvent(): Promise<V2CoreVaultOutboundRouteCreatedEvent>;
+}
+
+/**
+ * Occurs when an outbound route is deleted.
+ */
+export interface V2CoreVaultOutboundRouteDeletedEvent extends EventBase {
+  type: 'v2.core.vault.outbound_route.deleted';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.Vault.OutboundRoute>;
+}
+export interface V2CoreVaultOutboundRouteDeletedEventNotification
+  extends EventNotificationBase {
+  type: 'v2.core.vault.outbound_route.deleted';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.Vault.OutboundRoute>;
+  fetchEvent(): Promise<V2CoreVaultOutboundRouteDeletedEvent>;
+}
+
+/**
+ * Occurs when an outbound route is updated.
+ */
+export interface V2CoreVaultOutboundRouteUpdatedEvent extends EventBase {
+  type: 'v2.core.vault.outbound_route.updated';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.Vault.OutboundRoute>;
+}
+export interface V2CoreVaultOutboundRouteUpdatedEventNotification
+  extends EventNotificationBase {
+  type: 'v2.core.vault.outbound_route.updated';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Core.Vault.OutboundRoute>;
+  fetchEvent(): Promise<V2CoreVaultOutboundRouteUpdatedEvent>;
 }
 
 /**
@@ -17252,6 +17522,12 @@ export declare namespace Events {
     V2CoreAccountIncludingIdentityUpdatedEvent,
     V2CoreAccountIncludingRequirementsUpdatedEvent,
     V2CoreAccountLinkReturnedEvent,
+    V2CoreAccountMergeCreatedEvent,
+    V2CoreAccountMergeFailedEvent,
+    V2CoreAccountMergePendingEvent,
+    V2CoreAccountMergeRevertedEvent,
+    V2CoreAccountMergeSucceededEvent,
+    V2CoreAccountMergeUpdatedEvent,
     V2CoreAccountPersonCreatedEvent,
     V2CoreAccountPersonDeletedEvent,
     V2CoreAccountPersonUpdatedEvent,
@@ -17314,6 +17590,9 @@ export declare namespace Events {
     V2CoreVaultNetworkTokenDeactivatedEvent,
     V2CoreVaultNetworkTokenDetailsUpdatedEvent,
     V2CoreVaultNetworkTokenSuspendedEvent,
+    V2CoreVaultOutboundRouteCreatedEvent,
+    V2CoreVaultOutboundRouteDeletedEvent,
+    V2CoreVaultOutboundRouteUpdatedEvent,
     V2DataQueryRunCreatedEvent,
     V2DataQueryRunFailedEvent,
     V2DataQueryRunSucceededEvent,
@@ -17822,6 +18101,12 @@ export declare namespace Events {
     V2CoreAccountIncludingIdentityUpdatedEventNotification,
     V2CoreAccountIncludingRequirementsUpdatedEventNotification,
     V2CoreAccountLinkReturnedEventNotification,
+    V2CoreAccountMergeCreatedEventNotification,
+    V2CoreAccountMergeFailedEventNotification,
+    V2CoreAccountMergePendingEventNotification,
+    V2CoreAccountMergeRevertedEventNotification,
+    V2CoreAccountMergeSucceededEventNotification,
+    V2CoreAccountMergeUpdatedEventNotification,
     V2CoreAccountPersonCreatedEventNotification,
     V2CoreAccountPersonDeletedEventNotification,
     V2CoreAccountPersonUpdatedEventNotification,
@@ -17884,6 +18169,9 @@ export declare namespace Events {
     V2CoreVaultNetworkTokenDeactivatedEventNotification,
     V2CoreVaultNetworkTokenDetailsUpdatedEventNotification,
     V2CoreVaultNetworkTokenSuspendedEventNotification,
+    V2CoreVaultOutboundRouteCreatedEventNotification,
+    V2CoreVaultOutboundRouteDeletedEventNotification,
+    V2CoreVaultOutboundRouteUpdatedEventNotification,
     V2DataQueryRunCreatedEventNotification,
     V2DataQueryRunFailedEventNotification,
     V2DataQueryRunSucceededEventNotification,

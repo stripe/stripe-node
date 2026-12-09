@@ -132,6 +132,7 @@ import {OutboundPaymentQuoteResource as V2MoneyManagementOutboundPaymentQuotes} 
 import {OutboundPaymentResource as TestHelpersTreasuryOutboundPayments} from './resources/TestHelpers/Treasury/OutboundPayments.js';
 import {OutboundPaymentResource as TreasuryOutboundPayments} from './resources/Treasury/OutboundPayments.js';
 import {OutboundPaymentResource as V2MoneyManagementOutboundPayments} from './resources/V2/MoneyManagement/OutboundPayments.js';
+import {OutboundRouteResource as V2CoreVaultOutboundRoutes} from './resources/V2/Core/Vault/OutboundRoutes.js';
 import {OutboundSetupIntentResource as V2MoneyManagementOutboundSetupIntents} from './resources/V2/MoneyManagement/OutboundSetupIntents.js';
 import {OutboundTransferResource as TestHelpersTreasuryOutboundTransfers} from './resources/TestHelpers/Treasury/OutboundTransfers.js';
 import {OutboundTransferResource as TreasuryOutboundTransfers} from './resources/Treasury/OutboundTransfers.js';
@@ -270,6 +271,7 @@ export {PaymentRecordResource as PaymentRecords} from './resources/PaymentRecord
 export {PayoutResource as Payouts} from './resources/Payouts.js';
 export {PlanResource as Plans} from './resources/Plans.js';
 export {PriceResource as Prices} from './resources/Prices.js';
+export {PricingExperimentResource as PricingExperiments} from './resources/PricingExperiments.js';
 export {ProductResource as Products} from './resources/Products.js';
 export {PromotionCodeResource as PromotionCodes} from './resources/PromotionCodes.js';
 export {QuoteResource as Quotes} from './resources/Quotes.js';
@@ -513,6 +515,7 @@ export const V2 = resourceNamespace('v2', {
     Vault: resourceNamespace('vault', {
       GbBankAccounts: V2CoreVaultGbBankAccounts,
       NetworkTokens: V2CoreVaultNetworkTokens,
+      OutboundRoutes: V2CoreVaultOutboundRoutes,
       UsBankAccounts: V2CoreVaultUsBankAccounts,
     }),
   }),

@@ -54,7 +54,7 @@ export interface InvoiceLineItem {
   invoice: string | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -143,6 +143,11 @@ export namespace InvoiceLineItem {
   }
 
   export interface Parent {
+    /**
+     * Details about the contract that generated this line item
+     */
+    contract_details?: Parent.ContractDetails | null;
+
     /**
      * Details about the invoice item that generated this line item
      */
@@ -281,6 +286,23 @@ export namespace InvoiceLineItem {
   }
 
   export namespace Parent {
+    export interface ContractDetails {
+      /**
+       * The contract that generated this line item
+       */
+      contract: string;
+
+      /**
+       * The invoice item that generated this line item
+       */
+      invoice_item: string;
+
+      /**
+       * The saved source term followed by applied override terms, or null when references were not recorded.
+       */
+      terms: Array<ContractDetails.Term> | null;
+    }
+
     export interface InvoiceItemDetails {
       /**
        * The invoice item that generated this line item
@@ -392,12 +414,31 @@ export namespace InvoiceLineItem {
     }
 
     export type Type =
+      | 'contract_details'
       | 'invoice_item_details'
       | 'pricing_plan_subscription_details'
       | 'rate_card_subscription_details'
       | 'schedule_details'
       | 'subscription_item_details'
       | OtherString;
+
+    export namespace ContractDetails {
+      export interface Term {
+        /**
+         * Whether the term supplies the source price or an applied override.
+         */
+        role: Term.Role;
+
+        /**
+         * The contract term applied to this item.
+         */
+        term: string;
+      }
+
+      export namespace Term {
+        export type Role = 'override' | 'source' | OtherString;
+      }
+    }
 
     export namespace InvoiceItemDetails {
       export interface ProrationDetails {

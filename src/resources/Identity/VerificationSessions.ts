@@ -36,7 +36,7 @@ export class VerificationSessionResource extends StripeResource {
    *
    * After the VerificationSession is created, display a verification modal using the session client_secret or send your users to the session's url.
    *
-   * If your API key is in test mode, verification checks won't actually process, though everything else will occur as if in live mode.
+   * If you use a sandbox API key, verification checks don't process, though everything else occurs as if in live mode.
    *
    * Related guide: [Verify your users' identity documents](https://docs.stripe.com/docs/identity/verify-identity-documents)
    */
@@ -175,7 +175,7 @@ export interface VerificationSession {
   last_verification_report: string | VerificationReport | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 

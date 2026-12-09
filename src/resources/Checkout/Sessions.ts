@@ -1534,7 +1534,7 @@ export interface Session {
   line_items?: ApiList<LineItem>;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -1641,6 +1641,11 @@ export interface Session {
   phone_number_collection?: Session.PhoneNumberCollection;
 
   presentment_details?: Session.PresentmentDetails;
+
+  /**
+   * The ID of the pricing experiment assignment used to create this Checkout Session.
+   */
+  pricing_experiment_assignment?: string | null;
 
   /**
    * The ID of the original expired Checkout Session that triggered the recovery flow.
@@ -4001,6 +4006,11 @@ export namespace Session {
          * The quantity for this subscription item.
          */
         quantity: number | null;
+
+        /**
+         * The [tax rates](https://docs.stripe.com/api/tax_rates) which apply to this line item.
+         */
+        tax_rates?: Array<string> | null;
       }
 
       export interface PendingInvoiceItemInterval {
@@ -6284,7 +6294,7 @@ export namespace Checkout {
     managed_payments?: SessionCreateParams.ManagedPayments;
 
     /**
-     * Advertising attribution information for this Checkout Session. Only one attribution is supported.
+     * Advertising attribution information for this Checkout Session. Up to 10 attributions are supported.
      */
     marketing_attributions?: Array<SessionCreateParams.MarketingAttribution>;
 
@@ -6379,6 +6389,11 @@ export namespace Checkout {
      * before using this feature. Learn more about [collecting phone numbers with Checkout](https://docs.stripe.com/payments/checkout/phone-numbers).
      */
     phone_number_collection?: SessionCreateParams.PhoneNumberCollection;
+
+    /**
+     * The ID of a pricing experiment assignment from resolve. The line item for the experiment's Product must use its `resolved_price`.
+     */
+    pricing_experiment_assignment?: string;
 
     /**
      * This parameter applies to `ui_mode: embedded_page`. Learn more about the [redirect behavior](https://docs.stripe.com/payments/checkout/custom-success-page?payment-ui=embedded-form) of embedded sessions. Defaults to `always`.
@@ -6483,12 +6498,14 @@ export namespace Checkout {
       | 'blik'
       | 'boleto'
       | 'card'
+      | 'carecredit'
       | 'cashapp'
       | 'crypto'
       | 'customer_balance'
       | 'dbarai'
       | 'eps'
       | 'fpx'
+      | 'getflex'
       | 'giropay'
       | 'gopay'
       | 'grabpay'
@@ -6523,6 +6540,7 @@ export namespace Checkout {
       | 'scalapay'
       | 'sepa_debit'
       | 'sequra'
+      | 'sezzle'
       | 'shopeepay'
       | 'sofort'
       | 'stripe_balance'
@@ -6785,12 +6803,14 @@ export namespace Checkout {
       | 'blik'
       | 'boleto'
       | 'card'
+      | 'carecredit'
       | 'cashapp'
       | 'crypto'
       | 'customer_balance'
       | 'dbarai'
       | 'eps'
       | 'fpx'
+      | 'getflex'
       | 'giropay'
       | 'gopay'
       | 'grabpay'
@@ -6824,6 +6844,7 @@ export namespace Checkout {
       | 'scalapay'
       | 'sepa_debit'
       | 'sequra'
+      | 'sezzle'
       | 'shopeepay'
       | 'sofort'
       | 'stripe_balance'
@@ -8669,6 +8690,11 @@ export namespace Checkout {
            * Quantity for this item.
            */
           quantity?: number;
+
+          /**
+           * The [tax rates](https://docs.stripe.com/api/tax_rates) which apply to this line item.
+           */
+          tax_rates?: Array<string>;
         }
 
         export interface PendingInvoiceItemInterval {

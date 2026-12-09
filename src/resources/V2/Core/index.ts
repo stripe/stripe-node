@@ -53,6 +53,8 @@ import {
 } from './EventDestinations.js';
 import {V2 as V2Namespace11, FeeBatch, FeeBatchResource} from './FeeBatches.js';
 import {V2 as V2Namespace12, FeeEntry, FeeEntryResource} from './FeeEntries.js';
+import {AccountTaxInformationRequirementsUpdateResult} from './AccountTaxInformationRequirementsUpdateResults.js';
+import {AccountMerge} from './AccountMerges.js';
 import {AccountPersonToken} from './AccountPersonTokens.js';
 import {AccountPerson} from './AccountPersons.js';
 import {Health} from './Health/index.js';
@@ -71,6 +73,8 @@ export {Event} from './Events.js';
 export {EventDestination} from './EventDestinations.js';
 export {FeeBatch} from './FeeBatches.js';
 export {FeeEntry} from './FeeEntries.js';
+export {AccountTaxInformationRequirementsUpdateResult} from './AccountTaxInformationRequirementsUpdateResults.js';
+export {AccountMerge} from './AccountMerges.js';
 export {AccountPersonToken} from './AccountPersonTokens.js';
 export {AccountPerson} from './AccountPersons.js';
 
@@ -118,6 +122,7 @@ export declare namespace Core {
   export import AccountCloseParams = V2Namespace0.Core.AccountCloseParams;
   export import AccountRejectParams = V2Namespace0.Core.AccountRejectParams;
   export import AccountUnrejectParams = V2Namespace0.Core.AccountUnrejectParams;
+  export import AccountUpdateTaxInformationRequirementsParams = V2Namespace0.Core.AccountUpdateTaxInformationRequirementsParams;
   export {Account, AccountResource};
   export import AccountEvaluationCreateParams = V2Namespace1.Core.AccountEvaluationCreateParams;
   export {AccountEvaluation, AccountEvaluationResource};
@@ -162,6 +167,8 @@ export declare namespace Core {
   export import FeeEntryListParams = V2Namespace12.Core.FeeEntryListParams;
   export import FeeEntryRetrieveParams = V2Namespace12.Core.FeeEntryRetrieveParams;
   export {FeeEntry, FeeEntryResource};
+  export {AccountTaxInformationRequirementsUpdateResult};
+  export {AccountMerge};
   export {AccountPersonToken};
   export {AccountPerson};
   export {Health};

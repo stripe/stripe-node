@@ -152,7 +152,7 @@ export interface Card {
   lifecycle_controls: Card.LifecycleControls | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -345,6 +345,11 @@ export namespace Card {
     eta: number | null;
 
     /**
+     * The most recent tracking event the carrier reported for the current shipment. Tracking events are observations reported by the carrier and do not change `status`.
+     */
+    latest_tracking_event?: Shipping.LatestTrackingEvent | null;
+
+    /**
      * Recipient name.
      */
     name: string;
@@ -509,6 +514,7 @@ export namespace Card {
     }
 
     export type Carrier =
+      | 'australia_post'
       | 'correos'
       | 'dhl'
       | 'fedex'
@@ -521,6 +527,23 @@ export namespace Card {
        * A registration number used for customs in Europe. See [https://www.gov.uk/eori](https://www.gov.uk/eori) for the UK and [https://ec.europa.eu/taxation_customs/business/customs-procedures-import-and-export/customs-procedures/economic-operators-registration-and-identification-number-eori_en](https://ec.europa.eu/taxation_customs/business/customs-procedures-import-and-export/customs-procedures/economic-operators-registration-and-identification-number-eori_en) for the EU.
        */
       eori_number: string | null;
+    }
+
+    export interface LatestTrackingEvent {
+      /**
+       * What the carrier reported.
+       */
+      event_type: LatestTrackingEvent.EventType;
+
+      /**
+       * Where the carrier reports the event occurred, when known.
+       */
+      location: LatestTrackingEvent.Location | null;
+
+      /**
+       * Time at which the carrier reports the event occurred.
+       */
+      occurred_at: number;
     }
 
     export type Service = 'express' | 'priority' | 'standard' | OtherString;
@@ -549,6 +572,39 @@ export namespace Card {
         | 'likely_deliverable'
         | 'likely_undeliverable'
         | OtherString;
+    }
+
+    export namespace LatestTrackingEvent {
+      export type EventType =
+        | 'arrived_at_facility'
+        | 'delivery_inferred'
+        | 'departed_facility'
+        | 'out_for_delivery'
+        | 'processing'
+        | 'received'
+        | OtherString;
+
+      export interface Location {
+        /**
+         * City of the carrier facility, when the carrier reports one.
+         */
+        city: string | null;
+
+        /**
+         * Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+         */
+        country: string;
+
+        /**
+         * ZIP or postal code of the carrier facility. For `delivery_inferred`, the destination postal code.
+         */
+        postal_code: string | null;
+
+        /**
+         * State, county, province, or region of the carrier facility, when the carrier reports one.
+         */
+        state: string | null;
+      }
     }
   }
 

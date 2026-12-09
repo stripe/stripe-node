@@ -1432,7 +1432,7 @@ export interface Subscription {
   latest_invoice: string | Invoice | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -2209,6 +2209,7 @@ export namespace Subscription {
       | 'sofort'
       | 'stripe_balance'
       | 'swish'
+      | 'toss_pay'
       | 'touch_n_go'
       | 'truemoney'
       | 'twint'
@@ -4033,6 +4034,7 @@ export namespace SubscriptionCreateParams {
       | 'sofort'
       | 'stripe_balance'
       | 'swish'
+      | 'toss_pay'
       | 'touch_n_go'
       | 'truemoney'
       | 'twint'
@@ -4818,7 +4820,7 @@ export namespace SubscriptionUpdateParams {
 
   export interface BillingCycleAnchor {
     /**
-     * A Unix timestamp within the inclusive bounds of the subscription's current billing period. For subscriptions with multiple items, it must fall within the intersection of their current billing periods. Only valid when `type` is `timestamp`.
+     * A Unix timestamp within one price interval of the current time. For subscriptions with multiple items, Stripe considers the smallest interval among recurring prices. Only valid when `type` is `timestamp`.
      */
     timestamp?: number;
 
@@ -5829,6 +5831,7 @@ export namespace SubscriptionUpdateParams {
       | 'sofort'
       | 'stripe_balance'
       | 'swish'
+      | 'toss_pay'
       | 'touch_n_go'
       | 'truemoney'
       | 'twint'
@@ -6651,7 +6654,7 @@ export interface SubscriptionResumeParams {
 export namespace SubscriptionResumeParams {
   export interface BillingCycleAnchor {
     /**
-     * A Unix timestamp within the inclusive bounds of the subscription's current billing period. For subscriptions with multiple items, it must fall within the intersection of their current billing periods. Only valid when `type` is `timestamp`.
+     * A Unix timestamp within one price interval of the current time. For subscriptions with multiple items, Stripe considers the smallest interval among recurring prices. Only valid when `type` is `timestamp`.
      */
     timestamp?: number;
 

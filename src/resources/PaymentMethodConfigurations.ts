@@ -170,7 +170,7 @@ export interface PaymentMethodConfiguration {
   link?: PaymentMethodConfiguration.Link;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -3115,7 +3115,7 @@ export interface PaymentMethodConfigurationCreateParams {
   sezzle?: PaymentMethodConfigurationCreateParams.Sezzle;
 
   /**
-   * ShopeePay is a [single use](https://docs.stripe.com/payments/payment-methods#usage) digital wallet payment method popular in Indonesia. When paying with GoPay, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
+   * The payment method displayed as ShopeePay / SPayLater supports [single use](https://docs.stripe.com/payments/payment-methods#usage) payments through the ShopeePay digital wallet popular in Indonesia. When paying with this payment method, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
    */
   shopeepay?: PaymentMethodConfigurationCreateParams.Shopeepay;
 
@@ -5038,7 +5038,7 @@ export interface PaymentMethodConfigurationUpdateParams {
   sezzle?: PaymentMethodConfigurationUpdateParams.Sezzle;
 
   /**
-   * ShopeePay is a [single use](https://docs.stripe.com/payments/payment-methods#usage) digital wallet payment method popular in Indonesia. When paying with GoPay, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
+   * The payment method displayed as ShopeePay / SPayLater supports [single use](https://docs.stripe.com/payments/payment-methods#usage) payments through the ShopeePay digital wallet popular in Indonesia. When paying with this payment method, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
    */
   shopeepay?: PaymentMethodConfigurationUpdateParams.Shopeepay;
 

@@ -7,7 +7,7 @@ import {RequestOptions, Response} from '../../lib.js';
 
 export class PaymentIntentResource extends StripeResource {
   /**
-   * Simulate an incoming crypto deposit for a testmode PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
+   * Simulate an incoming crypto deposit in a sandbox for a PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
    */
   simulateCryptoDeposit(
     id: string,
@@ -42,7 +42,7 @@ export namespace TestHelpers {
     token_currency: PaymentIntentSimulateCryptoDepositParams.TokenCurrency;
 
     /**
-     * A testmode transaction hash that determines the outcome of the simulated deposit.
+     * A sandbox transaction hash that determines the outcome of the simulated deposit.
      */
     transaction_hash: string;
 

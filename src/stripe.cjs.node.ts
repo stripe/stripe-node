@@ -462,6 +462,10 @@ declare namespace StripeConstructor {
   export type PriceSerializeBatchCreateParams = Stripe_.PriceSerializeBatchCreateParams;
   export type PriceSerializeBatchUpdateParams = Stripe_.PriceSerializeBatchUpdateParams;
   export type PriceResource = Stripe_.PriceResource;
+  export type PricingExperiment = Stripe_.PricingExperiment;
+  export type PricingExperimentRetrieveParams = Stripe_.PricingExperimentRetrieveParams;
+  export type PricingExperimentResolveParams = Stripe_.PricingExperimentResolveParams;
+  export type PricingExperimentResource = Stripe_.PricingExperimentResource;
   export type Product = Stripe_.Product;
   export type DeletedProduct = Stripe_.DeletedProduct;
   export type ProductCreateParams = Stripe_.ProductCreateParams;
@@ -654,6 +658,7 @@ declare namespace StripeConstructor {
   export type FundingInstructions = Stripe_.FundingInstructions;
   export type LineItem = Stripe_.LineItem;
   export type PaymentMethodBalance = Stripe_.PaymentMethodBalance;
+  export type PricingExperimentAssignment = Stripe_.PricingExperimentAssignment;
   export type Profile = Stripe_.Profile;
   export type QuoteLine = Stripe_.QuoteLine;
   export type ReserveTransaction = Stripe_.ReserveTransaction;
@@ -4399,10 +4404,14 @@ declare namespace StripeConstructor {
     }
     export namespace Parent {
       export type BillingGroupDetails = Stripe_.Invoice.Parent.BillingGroupDetails;
+      export type ContractDetails = Stripe_.Invoice.Parent.ContractDetails;
       export type QuoteDetails = Stripe_.Invoice.Parent.QuoteDetails;
       export type ScheduleDetails = Stripe_.Invoice.Parent.ScheduleDetails;
       export type SubscriptionDetails = Stripe_.Invoice.Parent.SubscriptionDetails;
       export type Type = Stripe_.Invoice.Parent.Type;
+      export namespace ContractDetails {
+        export type BillingReason = Stripe_.Invoice.Parent.ContractDetails.BillingReason;
+      }
       export namespace SubscriptionDetails {
         export type PauseCollection = Stripe_.Invoice.Parent.SubscriptionDetails.PauseCollection;
         export namespace PauseCollection {
@@ -4579,11 +4588,18 @@ declare namespace StripeConstructor {
       export type Type = Stripe_.InvoiceItem.InvoicingRule.Type;
     }
     export namespace Parent {
+      export type ContractDetails = Stripe_.InvoiceItem.Parent.ContractDetails;
       export type PricingPlanSubscriptionDetails = Stripe_.InvoiceItem.Parent.PricingPlanSubscriptionDetails;
       export type RateCardSubscriptionDetails = Stripe_.InvoiceItem.Parent.RateCardSubscriptionDetails;
       export type ScheduleDetails = Stripe_.InvoiceItem.Parent.ScheduleDetails;
       export type SubscriptionDetails = Stripe_.InvoiceItem.Parent.SubscriptionDetails;
       export type Type = Stripe_.InvoiceItem.Parent.Type;
+      export namespace ContractDetails {
+        export type Term = Stripe_.InvoiceItem.Parent.ContractDetails.Term;
+        export namespace Term {
+          export type Role = Stripe_.InvoiceItem.Parent.ContractDetails.Term.Role;
+        }
+      }
     }
     export namespace Pricing {
       export type LicenseFeeDetails = Stripe_.InvoiceItem.Pricing.LicenseFeeDetails;
@@ -5727,6 +5743,34 @@ declare namespace StripeConstructor {
       }
       export namespace KrCard {
         export type Brand = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.KrCard.Brand;
+      }
+      export namespace Link {
+        export type FundingSource = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource;
+        export namespace FundingSource {
+          export type Card = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card;
+          export type Type = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Type;
+          export namespace Card {
+            export type Brand = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.Brand;
+            export type Checks = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.Checks;
+            export type Funding = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.Funding;
+            export type Network = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.Network;
+            export type NetworkToken = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.NetworkToken;
+            export type ThreeDSecure = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure;
+            export namespace Checks {
+              export type AddressLine1Check = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.Checks.AddressLine1Check;
+              export type AddressPostalCodeCheck = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.Checks.AddressPostalCodeCheck;
+              export type CvcCheck = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.Checks.CvcCheck;
+            }
+            export namespace ThreeDSecure {
+              export type AuthenticationFlow = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.AuthenticationFlow;
+              export type ElectronicCommerceIndicator = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.ElectronicCommerceIndicator;
+              export type ExemptionIndicator = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.ExemptionIndicator;
+              export type Result = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.Result;
+              export type ResultReason = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.ResultReason;
+              export type Version = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.Version;
+            }
+          }
+        }
       }
       export namespace Mobilepay {
         export type Card = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Mobilepay.Card;
@@ -12482,6 +12526,34 @@ declare namespace StripeConstructor {
       export namespace KrCard {
         export type Brand = Stripe_.PaymentRecord.PaymentMethodDetails.KrCard.Brand;
       }
+      export namespace Link {
+        export type FundingSource = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource;
+        export namespace FundingSource {
+          export type Card = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card;
+          export type Type = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Type;
+          export namespace Card {
+            export type Brand = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.Brand;
+            export type Checks = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.Checks;
+            export type Funding = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.Funding;
+            export type Network = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.Network;
+            export type NetworkToken = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.NetworkToken;
+            export type ThreeDSecure = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure;
+            export namespace Checks {
+              export type AddressLine1Check = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.Checks.AddressLine1Check;
+              export type AddressPostalCodeCheck = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.Checks.AddressPostalCodeCheck;
+              export type CvcCheck = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.Checks.CvcCheck;
+            }
+            export namespace ThreeDSecure {
+              export type AuthenticationFlow = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.AuthenticationFlow;
+              export type ElectronicCommerceIndicator = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.ElectronicCommerceIndicator;
+              export type ExemptionIndicator = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.ExemptionIndicator;
+              export type Result = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.Result;
+              export type ResultReason = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.ResultReason;
+              export type Version = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.Version;
+            }
+          }
+        }
+      }
       export namespace Mobilepay {
         export type Card = Stripe_.PaymentRecord.PaymentMethodDetails.Mobilepay.Card;
       }
@@ -12628,6 +12700,13 @@ declare namespace StripeConstructor {
     }
     export namespace TransformQuantity {
       export type Round = Stripe_.Price.TransformQuantity.Round;
+    }
+  }
+  export namespace PricingExperiment {
+    export type Status = Stripe_.PricingExperiment.Status;
+    export type Variant = Stripe_.PricingExperiment.Variant;
+    export namespace Variant {
+      export type Name = Stripe_.PricingExperiment.Variant.Name;
     }
   }
   export namespace ProductCreateParams {
@@ -16857,12 +16936,19 @@ declare namespace StripeConstructor {
     export type TaxCalculationReference = Stripe_.InvoiceLineItem.TaxCalculationReference;
     export type Tax = Stripe_.InvoiceLineItem.Tax;
     export namespace Parent {
+      export type ContractDetails = Stripe_.InvoiceLineItem.Parent.ContractDetails;
       export type InvoiceItemDetails = Stripe_.InvoiceLineItem.Parent.InvoiceItemDetails;
       export type PricingPlanSubscriptionDetails = Stripe_.InvoiceLineItem.Parent.PricingPlanSubscriptionDetails;
       export type RateCardSubscriptionDetails = Stripe_.InvoiceLineItem.Parent.RateCardSubscriptionDetails;
       export type ScheduleDetails = Stripe_.InvoiceLineItem.Parent.ScheduleDetails;
       export type SubscriptionItemDetails = Stripe_.InvoiceLineItem.Parent.SubscriptionItemDetails;
       export type Type = Stripe_.InvoiceLineItem.Parent.Type;
+      export namespace ContractDetails {
+        export type Term = Stripe_.InvoiceLineItem.Parent.ContractDetails.Term;
+        export namespace Term {
+          export type Role = Stripe_.InvoiceLineItem.Parent.ContractDetails.Term.Role;
+        }
+      }
       export namespace InvoiceItemDetails {
         export type ProrationDetails = Stripe_.InvoiceLineItem.Parent.InvoiceItemDetails.ProrationDetails;
         export namespace ProrationDetails {
@@ -16979,10 +17065,14 @@ declare namespace StripeConstructor {
     }
     export namespace Parent {
       export type BillingGroupDetails = Stripe_.QuotePreviewInvoice.Parent.BillingGroupDetails;
+      export type ContractDetails = Stripe_.QuotePreviewInvoice.Parent.ContractDetails;
       export type QuoteDetails = Stripe_.QuotePreviewInvoice.Parent.QuoteDetails;
       export type ScheduleDetails = Stripe_.QuotePreviewInvoice.Parent.ScheduleDetails;
       export type SubscriptionDetails = Stripe_.QuotePreviewInvoice.Parent.SubscriptionDetails;
       export type Type = Stripe_.QuotePreviewInvoice.Parent.Type;
+      export namespace ContractDetails {
+        export type BillingReason = Stripe_.QuotePreviewInvoice.Parent.ContractDetails.BillingReason;
+      }
       export namespace SubscriptionDetails {
         export type PauseCollection = Stripe_.QuotePreviewInvoice.Parent.SubscriptionDetails.PauseCollection;
         export namespace PauseCollection {
@@ -20035,12 +20125,17 @@ declare namespace StripeConstructor {
         export type AddressValidation = Stripe_.Issuing.Card.Shipping.AddressValidation;
         export type Carrier = Stripe_.Issuing.Card.Shipping.Carrier;
         export type Customs = Stripe_.Issuing.Card.Shipping.Customs;
+        export type LatestTrackingEvent = Stripe_.Issuing.Card.Shipping.LatestTrackingEvent;
         export type Service = Stripe_.Issuing.Card.Shipping.Service;
         export type Status = Stripe_.Issuing.Card.Shipping.Status;
         export type Type = Stripe_.Issuing.Card.Shipping.Type;
         export namespace AddressValidation {
           export type Mode = Stripe_.Issuing.Card.Shipping.AddressValidation.Mode;
           export type Result = Stripe_.Issuing.Card.Shipping.AddressValidation.Result;
+        }
+        export namespace LatestTrackingEvent {
+          export type EventType = Stripe_.Issuing.Card.Shipping.LatestTrackingEvent.EventType;
+          export type Location = Stripe_.Issuing.Card.Shipping.LatestTrackingEvent.Location;
         }
       }
       export namespace SpendingControls {
@@ -20587,9 +20682,11 @@ declare namespace StripeConstructor {
         export type AccountSharing = Stripe_.Radar.CustomerEvaluation.Signals.AccountSharing;
         export type MultiAccounting = Stripe_.Radar.CustomerEvaluation.Signals.MultiAccounting;
         export namespace AccountSharing {
+          export type AdditionalDetails = Stripe_.Radar.CustomerEvaluation.Signals.AccountSharing.AdditionalDetails;
           export type RiskLevel = Stripe_.Radar.CustomerEvaluation.Signals.AccountSharing.RiskLevel;
         }
         export namespace MultiAccounting {
+          export type AdditionalDetails = Stripe_.Radar.CustomerEvaluation.Signals.MultiAccounting.AdditionalDetails;
           export type RiskLevel = Stripe_.Radar.CustomerEvaluation.Signals.MultiAccounting.RiskLevel;
         }
       }
@@ -20697,6 +20794,7 @@ declare namespace StripeConstructor {
       }
     }
     export namespace PaymentEvaluation {
+      export type AdditionalDetails = Stripe_.Radar.PaymentEvaluation.AdditionalDetails;
       export type ClientDeviceMetadataDetails = Stripe_.Radar.PaymentEvaluation.ClientDeviceMetadataDetails;
       export type CustomerDetails = Stripe_.Radar.PaymentEvaluation.CustomerDetails;
       export type Event = Stripe_.Radar.PaymentEvaluation.Event;
@@ -20706,6 +20804,12 @@ declare namespace StripeConstructor {
       export type RequestedSignal = Stripe_.Radar.PaymentEvaluation.RequestedSignal;
       export type Rules = Stripe_.Radar.PaymentEvaluation.Rules;
       export type Signals = Stripe_.Radar.PaymentEvaluation.Signals;
+      export namespace AdditionalDetails {
+        export type NameVerification = Stripe_.Radar.PaymentEvaluation.AdditionalDetails.NameVerification;
+        export namespace NameVerification {
+          export type Outcome = Stripe_.Radar.PaymentEvaluation.AdditionalDetails.NameVerification.Outcome;
+        }
+      }
       export namespace ClientDeviceMetadataDetails {
         export type Data = Stripe_.Radar.PaymentEvaluation.ClientDeviceMetadataDetails.Data;
         export namespace Data {
@@ -20791,12 +20895,16 @@ declare namespace StripeConstructor {
       }
       export namespace Signals {
         export type BankInitiatedReturn = Stripe_.Radar.PaymentEvaluation.Signals.BankInitiatedReturn;
+        export type Bot = Stripe_.Radar.PaymentEvaluation.Signals.Bot;
         export type CardTesting = Stripe_.Radar.PaymentEvaluation.Signals.CardTesting;
         export type EarlyFraudWarning = Stripe_.Radar.PaymentEvaluation.Signals.EarlyFraudWarning;
         export type FraudulentDispute = Stripe_.Radar.PaymentEvaluation.Signals.FraudulentDispute;
         export type FraudulentPayment = Stripe_.Radar.PaymentEvaluation.Signals.FraudulentPayment;
         export namespace BankInitiatedReturn {
           export type RiskLevel = Stripe_.Radar.PaymentEvaluation.Signals.BankInitiatedReturn.RiskLevel;
+        }
+        export namespace Bot {
+          export type RiskLevel = Stripe_.Radar.PaymentEvaluation.Signals.Bot.RiskLevel;
         }
         export namespace CardTesting {
           export type RiskLevel = Stripe_.Radar.PaymentEvaluation.Signals.CardTesting.RiskLevel;
@@ -24635,6 +24743,7 @@ declare namespace StripeConstructor {
       export type AccountCloseParams = Stripe_.V2.Core.AccountCloseParams;
       export type AccountRejectParams = Stripe_.V2.Core.AccountRejectParams;
       export type AccountUnrejectParams = Stripe_.V2.Core.AccountUnrejectParams;
+      export type AccountUpdateTaxInformationRequirementsParams = Stripe_.V2.Core.AccountUpdateTaxInformationRequirementsParams;
       export type AccountResource = Stripe_.V2.Core.AccountResource;
       export type AccountEvaluation = Stripe_.V2.Core.AccountEvaluation;
       export type AccountEvaluationCreateParams = Stripe_.V2.Core.AccountEvaluationCreateParams;
@@ -24693,6 +24802,8 @@ declare namespace StripeConstructor {
       export type FeeEntryRetrieveParams = Stripe_.V2.Core.FeeEntryRetrieveParams;
       export type FeeEntryListParams = Stripe_.V2.Core.FeeEntryListParams;
       export type FeeEntryResource = Stripe_.V2.Core.FeeEntryResource;
+      export type AccountTaxInformationRequirementsUpdateResult = Stripe_.V2.Core.AccountTaxInformationRequirementsUpdateResult;
+      export type AccountMerge = Stripe_.V2.Core.AccountMerge;
       export type AccountPersonToken = Stripe_.V2.Core.AccountPersonToken;
       export type AccountPerson = Stripe_.V2.Core.AccountPerson;
       export namespace AccountCreateParams {
@@ -24938,6 +25049,7 @@ declare namespace StripeConstructor {
               export type P24Payments = Stripe_.V2.Core.AccountCreateParams.Configuration.Merchant.Capabilities.P24Payments;
               export type PayByBankPayments = Stripe_.V2.Core.AccountCreateParams.Configuration.Merchant.Capabilities.PayByBankPayments;
               export type PaycoPayments = Stripe_.V2.Core.AccountCreateParams.Configuration.Merchant.Capabilities.PaycoPayments;
+              export type PaymentInstruction = Stripe_.V2.Core.AccountCreateParams.Configuration.Merchant.Capabilities.PaymentInstruction;
               export type PaynowPayments = Stripe_.V2.Core.AccountCreateParams.Configuration.Merchant.Capabilities.PaynowPayments;
               export type PaypayPayments = Stripe_.V2.Core.AccountCreateParams.Configuration.Merchant.Capabilities.PaypayPayments;
               export type PixPayments = Stripe_.V2.Core.AccountCreateParams.Configuration.Merchant.Capabilities.PixPayments;
@@ -25193,6 +25305,12 @@ declare namespace StripeConstructor {
                 export type Protections = Stripe_.V2.Core.AccountCreateParams.Configuration.Merchant.Capabilities.PaycoPayments.Protections;
                 export namespace Protections {
                   export type PspMigration = Stripe_.V2.Core.AccountCreateParams.Configuration.Merchant.Capabilities.PaycoPayments.Protections.PspMigration;
+                }
+              }
+              export namespace PaymentInstruction {
+                export type Protections = Stripe_.V2.Core.AccountCreateParams.Configuration.Merchant.Capabilities.PaymentInstruction.Protections;
+                export namespace Protections {
+                  export type PspMigration = Stripe_.V2.Core.AccountCreateParams.Configuration.Merchant.Capabilities.PaymentInstruction.Protections.PspMigration;
                 }
               }
               export namespace PaynowPayments {
@@ -25692,8 +25810,22 @@ declare namespace StripeConstructor {
                 export type Inbound = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound;
                 export type Outbound = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound;
                 export namespace Inbound {
+                  export type Eur = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Eur;
+                  export type Gbp = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Gbp;
                   export type Usd = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Usd;
                   export type Usdc = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Usdc;
+                  export namespace Eur {
+                    export type Protections = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Eur.Protections;
+                    export namespace Protections {
+                      export type PspMigration = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Eur.Protections.PspMigration;
+                    }
+                  }
+                  export namespace Gbp {
+                    export type Protections = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Gbp.Protections;
+                    export namespace Protections {
+                      export type PspMigration = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Gbp.Protections.PspMigration;
+                    }
+                  }
                   export namespace Usd {
                     export type Protections = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Usd.Protections;
                     export namespace Protections {
@@ -25708,8 +25840,22 @@ declare namespace StripeConstructor {
                   }
                 }
                 export namespace Outbound {
+                  export type Eur = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Eur;
+                  export type Gbp = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Gbp;
                   export type Usd = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Usd;
                   export type Usdc = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Usdc;
+                  export namespace Eur {
+                    export type Protections = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Eur.Protections;
+                    export namespace Protections {
+                      export type PspMigration = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Eur.Protections.PspMigration;
+                    }
+                  }
+                  export namespace Gbp {
+                    export type Protections = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Gbp.Protections;
+                    export namespace Protections {
+                      export type PspMigration = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Gbp.Protections.PspMigration;
+                    }
+                  }
                   export namespace Usd {
                     export type Protections = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Usd.Protections;
                     export namespace Protections {
@@ -26917,6 +27063,7 @@ declare namespace StripeConstructor {
               export type P24Payments = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.P24Payments;
               export type PayByBankPayments = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.PayByBankPayments;
               export type PaycoPayments = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.PaycoPayments;
+              export type PaymentInstruction = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.PaymentInstruction;
               export type PaynowPayments = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.PaynowPayments;
               export type PaypayPayments = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.PaypayPayments;
               export type PixPayments = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.PixPayments;
@@ -27524,6 +27671,21 @@ declare namespace StripeConstructor {
                 export namespace StatusDetail {
                   export type Code = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.PaycoPayments.StatusDetail.Code;
                   export type Resolution = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.PaycoPayments.StatusDetail.Resolution;
+                }
+              }
+              export namespace PaymentInstruction {
+                export type Protections = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.PaymentInstruction.Protections;
+                export type Status = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.PaymentInstruction.Status;
+                export type StatusDetail = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.PaymentInstruction.StatusDetail;
+                export namespace Protections {
+                  export type PspMigration = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.PaymentInstruction.Protections.PspMigration;
+                  export namespace PspMigration {
+                    export type Status = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.PaymentInstruction.Protections.PspMigration.Status;
+                  }
+                }
+                export namespace StatusDetail {
+                  export type Code = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.PaymentInstruction.StatusDetail.Code;
+                  export type Resolution = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.PaymentInstruction.StatusDetail.Resolution;
                 }
               }
               export namespace PaynowPayments {
@@ -28609,8 +28771,40 @@ declare namespace StripeConstructor {
                 export type Inbound = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound;
                 export type Outbound = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound;
                 export namespace Inbound {
+                  export type Eur = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Eur;
+                  export type Gbp = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Gbp;
                   export type Usd = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Usd;
                   export type Usdc = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Usdc;
+                  export namespace Eur {
+                    export type Protections = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Eur.Protections;
+                    export type Status = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Eur.Status;
+                    export type StatusDetail = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Eur.StatusDetail;
+                    export namespace Protections {
+                      export type PspMigration = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Eur.Protections.PspMigration;
+                      export namespace PspMigration {
+                        export type Status = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Eur.Protections.PspMigration.Status;
+                      }
+                    }
+                    export namespace StatusDetail {
+                      export type Code = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Eur.StatusDetail.Code;
+                      export type Resolution = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Eur.StatusDetail.Resolution;
+                    }
+                  }
+                  export namespace Gbp {
+                    export type Protections = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Gbp.Protections;
+                    export type Status = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Gbp.Status;
+                    export type StatusDetail = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Gbp.StatusDetail;
+                    export namespace Protections {
+                      export type PspMigration = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Gbp.Protections.PspMigration;
+                      export namespace PspMigration {
+                        export type Status = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Gbp.Protections.PspMigration.Status;
+                      }
+                    }
+                    export namespace StatusDetail {
+                      export type Code = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Gbp.StatusDetail.Code;
+                      export type Resolution = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Gbp.StatusDetail.Resolution;
+                    }
+                  }
                   export namespace Usd {
                     export type Protections = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Usd.Protections;
                     export type Status = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Inbound.Usd.Status;
@@ -28643,8 +28837,40 @@ declare namespace StripeConstructor {
                   }
                 }
                 export namespace Outbound {
+                  export type Eur = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Eur;
+                  export type Gbp = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Gbp;
                   export type Usd = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Usd;
                   export type Usdc = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Usdc;
+                  export namespace Eur {
+                    export type Protections = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Eur.Protections;
+                    export type Status = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Eur.Status;
+                    export type StatusDetail = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Eur.StatusDetail;
+                    export namespace Protections {
+                      export type PspMigration = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Eur.Protections.PspMigration;
+                      export namespace PspMigration {
+                        export type Status = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Eur.Protections.PspMigration.Status;
+                      }
+                    }
+                    export namespace StatusDetail {
+                      export type Code = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Eur.StatusDetail.Code;
+                      export type Resolution = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Eur.StatusDetail.Resolution;
+                    }
+                  }
+                  export namespace Gbp {
+                    export type Protections = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Gbp.Protections;
+                    export type Status = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Gbp.Status;
+                    export type StatusDetail = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Gbp.StatusDetail;
+                    export namespace Protections {
+                      export type PspMigration = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Gbp.Protections.PspMigration;
+                      export namespace PspMigration {
+                        export type Status = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Gbp.Protections.PspMigration.Status;
+                      }
+                    }
+                    export namespace StatusDetail {
+                      export type Code = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Gbp.StatusDetail.Code;
+                      export type Resolution = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Gbp.StatusDetail.Resolution;
+                    }
+                  }
                   export namespace Usd {
                     export type Protections = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Usd.Protections;
                     export type Status = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.ConsumerStorage.Outbound.Usd.Status;
@@ -31113,6 +31339,24 @@ declare namespace StripeConstructor {
           export type Amount = Stripe_.V2.Core.FeeEntry.Tax.Amount;
         }
       }
+      export namespace AccountMerge {
+        export type Error = Stripe_.V2.Core.AccountMerge.Error;
+        export type Source = Stripe_.V2.Core.AccountMerge.Source;
+        export type Status = Stripe_.V2.Core.AccountMerge.Status;
+        export type StatusDetails = Stripe_.V2.Core.AccountMerge.StatusDetails;
+        export namespace Error {
+          export type Code = Stripe_.V2.Core.AccountMerge.Error.Code;
+          export type ImpactedConfiguration = Stripe_.V2.Core.AccountMerge.Error.ImpactedConfiguration;
+          export type ImpactedFields = Stripe_.V2.Core.AccountMerge.Error.ImpactedFields;
+        }
+        export namespace Source {
+          export type Type = Stripe_.V2.Core.AccountMerge.Source.Type;
+        }
+        export namespace StatusDetails {
+          export type Code = Stripe_.V2.Core.AccountMerge.StatusDetails.Code;
+          export type Resolution = Stripe_.V2.Core.AccountMerge.StatusDetails.Resolution;
+        }
+      }
       export namespace AccountPerson {
         export type AdditionalAddress = Stripe_.V2.Core.AccountPerson.AdditionalAddress;
         export type AdditionalName = Stripe_.V2.Core.AccountPerson.AdditionalName;
@@ -31311,6 +31555,13 @@ declare namespace StripeConstructor {
         export type NetworkTokenCreateFromCredentialParams = Stripe_.V2.Core.Vault.NetworkTokenCreateFromCredentialParams;
         export type NetworkTokenGenerateCryptogramParams = Stripe_.V2.Core.Vault.NetworkTokenGenerateCryptogramParams;
         export type NetworkTokenResource = Stripe_.V2.Core.Vault.NetworkTokenResource;
+        export type OutboundRoute = Stripe_.V2.Core.Vault.OutboundRoute;
+        export type OutboundRouteCreateParams = Stripe_.V2.Core.Vault.OutboundRouteCreateParams;
+        export type OutboundRouteRetrieveParams = Stripe_.V2.Core.Vault.OutboundRouteRetrieveParams;
+        export type OutboundRouteUpdateParams = Stripe_.V2.Core.Vault.OutboundRouteUpdateParams;
+        export type OutboundRouteListParams = Stripe_.V2.Core.Vault.OutboundRouteListParams;
+        export type OutboundRouteDeleteParams = Stripe_.V2.Core.Vault.OutboundRouteDeleteParams;
+        export type OutboundRouteResource = Stripe_.V2.Core.Vault.OutboundRouteResource;
         export type UsBankAccount = Stripe_.V2.Core.Vault.UsBankAccount;
         export type UsBankAccountCreateParams = Stripe_.V2.Core.Vault.UsBankAccountCreateParams;
         export type UsBankAccountRetrieveParams = Stripe_.V2.Core.Vault.UsBankAccountRetrieveParams;
@@ -31363,6 +31614,144 @@ declare namespace StripeConstructor {
           export type Cryptogram = Stripe_.V2.Core.Vault.NetworkToken.Cryptogram;
           export type Origin = Stripe_.V2.Core.Vault.NetworkToken.Origin;
           export type Status = Stripe_.V2.Core.Vault.NetworkToken.Status;
+        }
+        export namespace OutboundRouteCreateParams {
+          export type ContentType = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.ContentType;
+          export type Operation = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.Operation;
+          export type RequestHandling = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling;
+          export type ResponseHandling = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.ResponseHandling;
+          export namespace Operation {
+            export type Type = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.Operation.Type;
+          }
+          export namespace RequestHandling {
+            export type Injections = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections;
+            export namespace Injections {
+              export type Card = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.Card;
+              export type Cvc = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.Cvc;
+              export type NetworkToken = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.NetworkToken;
+              export type ThreeDSecure = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.ThreeDSecure;
+              export type UsBankAccount = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.UsBankAccount;
+              export namespace Card {
+                export type Cvc = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.Card.Cvc;
+                export type ExpiryMonth = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.Card.ExpiryMonth;
+                export type ExpiryYear = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.Card.ExpiryYear;
+                export type Number = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.Card.Number;
+                export type StripeManagedNetworkToken = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.Card.StripeManagedNetworkToken;
+                export namespace StripeManagedNetworkToken {
+                  export type Cryptogram = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.Card.StripeManagedNetworkToken.Cryptogram;
+                  export type ElectronicCommerceIndicator = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.Card.StripeManagedNetworkToken.ElectronicCommerceIndicator;
+                  export type ExpiryMonth = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.Card.StripeManagedNetworkToken.ExpiryMonth;
+                  export type ExpiryYear = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.Card.StripeManagedNetworkToken.ExpiryYear;
+                  export type Number = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.Card.StripeManagedNetworkToken.Number;
+                  export type RequireCryptogram = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.Card.StripeManagedNetworkToken.RequireCryptogram;
+                  export namespace Cryptogram {
+                    export type DynamicCvc = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.Card.StripeManagedNetworkToken.Cryptogram.DynamicCvc;
+                    export type TokenCryptogram = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.Card.StripeManagedNetworkToken.Cryptogram.TokenCryptogram;
+                  }
+                }
+              }
+              export namespace Cvc {
+                export type Value = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.Cvc.Value;
+              }
+              export namespace NetworkToken {
+                export type Cryptogram = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.NetworkToken.Cryptogram;
+                export type ElectronicCommerceIndicator = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.NetworkToken.ElectronicCommerceIndicator;
+                export type ExpiryMonth = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.NetworkToken.ExpiryMonth;
+                export type ExpiryYear = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.NetworkToken.ExpiryYear;
+                export type Number = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.NetworkToken.Number;
+                export type RequireCryptogram = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.NetworkToken.RequireCryptogram;
+                export namespace Cryptogram {
+                  export type DynamicCvc = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.NetworkToken.Cryptogram.DynamicCvc;
+                  export type TokenCryptogram = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.NetworkToken.Cryptogram.TokenCryptogram;
+                }
+              }
+              export namespace ThreeDSecure {
+                export type AuthenticationResponse = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.ThreeDSecure.AuthenticationResponse;
+                export type Cryptogram = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.ThreeDSecure.Cryptogram;
+                export type CryptogramAlgorithm = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.ThreeDSecure.CryptogramAlgorithm;
+                export type DirectoryResponse = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.ThreeDSecure.DirectoryResponse;
+                export type DsTransactionId = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.ThreeDSecure.DsTransactionId;
+                export type ElectronicCommerceIndicator = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.ThreeDSecure.ElectronicCommerceIndicator;
+                export type ProtocolVersion = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.ThreeDSecure.ProtocolVersion;
+              }
+              export namespace UsBankAccount {
+                export type AccountNumber = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.UsBankAccount.AccountNumber;
+                export type RoutingNumber = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.RequestHandling.Injections.UsBankAccount.RoutingNumber;
+              }
+            }
+          }
+          export namespace ResponseHandling {
+            export type Redaction = Stripe_.V2.Core.Vault.OutboundRouteCreateParams.ResponseHandling.Redaction;
+          }
+        }
+        export namespace OutboundRoute {
+          export type ContentType = Stripe_.V2.Core.Vault.OutboundRoute.ContentType;
+          export type Operation = Stripe_.V2.Core.Vault.OutboundRoute.Operation;
+          export type RequestHandling = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling;
+          export type ResponseHandling = Stripe_.V2.Core.Vault.OutboundRoute.ResponseHandling;
+          export namespace Operation {
+            export type Type = Stripe_.V2.Core.Vault.OutboundRoute.Operation.Type;
+          }
+          export namespace RequestHandling {
+            export type Injections = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections;
+            export namespace Injections {
+              export type Card = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.Card;
+              export type Cvc = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.Cvc;
+              export type NetworkToken = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.NetworkToken;
+              export type ThreeDSecure = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.ThreeDSecure;
+              export type UsBankAccount = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.UsBankAccount;
+              export namespace Card {
+                export type Cvc = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.Card.Cvc;
+                export type ExpiryMonth = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.Card.ExpiryMonth;
+                export type ExpiryYear = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.Card.ExpiryYear;
+                export type Number = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.Card.Number;
+                export type StripeManagedNetworkToken = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.Card.StripeManagedNetworkToken;
+                export namespace StripeManagedNetworkToken {
+                  export type Cryptogram = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.Card.StripeManagedNetworkToken.Cryptogram;
+                  export type ElectronicCommerceIndicator = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.Card.StripeManagedNetworkToken.ElectronicCommerceIndicator;
+                  export type ExpiryMonth = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.Card.StripeManagedNetworkToken.ExpiryMonth;
+                  export type ExpiryYear = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.Card.StripeManagedNetworkToken.ExpiryYear;
+                  export type Number = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.Card.StripeManagedNetworkToken.Number;
+                  export type RequireCryptogram = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.Card.StripeManagedNetworkToken.RequireCryptogram;
+                  export namespace Cryptogram {
+                    export type DynamicCvc = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.Card.StripeManagedNetworkToken.Cryptogram.DynamicCvc;
+                    export type TokenCryptogram = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.Card.StripeManagedNetworkToken.Cryptogram.TokenCryptogram;
+                  }
+                }
+              }
+              export namespace Cvc {
+                export type Value = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.Cvc.Value;
+              }
+              export namespace NetworkToken {
+                export type Cryptogram = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.NetworkToken.Cryptogram;
+                export type ElectronicCommerceIndicator = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.NetworkToken.ElectronicCommerceIndicator;
+                export type ExpiryMonth = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.NetworkToken.ExpiryMonth;
+                export type ExpiryYear = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.NetworkToken.ExpiryYear;
+                export type Number = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.NetworkToken.Number;
+                export type RequireCryptogram = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.NetworkToken.RequireCryptogram;
+                export namespace Cryptogram {
+                  export type DynamicCvc = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.NetworkToken.Cryptogram.DynamicCvc;
+                  export type TokenCryptogram = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.NetworkToken.Cryptogram.TokenCryptogram;
+                }
+              }
+              export namespace ThreeDSecure {
+                export type AuthenticationResponse = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.ThreeDSecure.AuthenticationResponse;
+                export type Cryptogram = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.ThreeDSecure.Cryptogram;
+                export type CryptogramAlgorithm = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.ThreeDSecure.CryptogramAlgorithm;
+                export type DirectoryResponse = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.ThreeDSecure.DirectoryResponse;
+                export type DsTransactionId = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.ThreeDSecure.DsTransactionId;
+                export type ElectronicCommerceIndicator = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.ThreeDSecure.ElectronicCommerceIndicator;
+                export type ProtocolVersion = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.ThreeDSecure.ProtocolVersion;
+              }
+              export namespace UsBankAccount {
+                export type AccountNumber = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.UsBankAccount.AccountNumber;
+                export type RoutingNumber = Stripe_.V2.Core.Vault.OutboundRoute.RequestHandling.Injections.UsBankAccount.RoutingNumber;
+              }
+            }
+          }
+          export namespace ResponseHandling {
+            export type Redaction = Stripe_.V2.Core.Vault.OutboundRoute.ResponseHandling.Redaction;
+          }
         }
         export namespace UsBankAccountCreateParams {
           export type BankAccountType = Stripe_.V2.Core.Vault.UsBankAccountCreateParams.BankAccountType;
@@ -34581,6 +34970,18 @@ declare namespace StripeConstructor {
     export type V2CoreAccountIncludingRequirementsUpdatedEventNotification = Stripe_.V2.Core.Events.V2CoreAccountIncludingRequirementsUpdatedEventNotification;
     export type V2CoreAccountLinkReturnedEvent = Stripe_.V2.Core.Events.V2CoreAccountLinkReturnedEvent;
     export type V2CoreAccountLinkReturnedEventNotification = Stripe_.V2.Core.Events.V2CoreAccountLinkReturnedEventNotification;
+    export type V2CoreAccountMergeCreatedEvent = Stripe_.V2.Core.Events.V2CoreAccountMergeCreatedEvent;
+    export type V2CoreAccountMergeCreatedEventNotification = Stripe_.V2.Core.Events.V2CoreAccountMergeCreatedEventNotification;
+    export type V2CoreAccountMergeFailedEvent = Stripe_.V2.Core.Events.V2CoreAccountMergeFailedEvent;
+    export type V2CoreAccountMergeFailedEventNotification = Stripe_.V2.Core.Events.V2CoreAccountMergeFailedEventNotification;
+    export type V2CoreAccountMergePendingEvent = Stripe_.V2.Core.Events.V2CoreAccountMergePendingEvent;
+    export type V2CoreAccountMergePendingEventNotification = Stripe_.V2.Core.Events.V2CoreAccountMergePendingEventNotification;
+    export type V2CoreAccountMergeRevertedEvent = Stripe_.V2.Core.Events.V2CoreAccountMergeRevertedEvent;
+    export type V2CoreAccountMergeRevertedEventNotification = Stripe_.V2.Core.Events.V2CoreAccountMergeRevertedEventNotification;
+    export type V2CoreAccountMergeSucceededEvent = Stripe_.V2.Core.Events.V2CoreAccountMergeSucceededEvent;
+    export type V2CoreAccountMergeSucceededEventNotification = Stripe_.V2.Core.Events.V2CoreAccountMergeSucceededEventNotification;
+    export type V2CoreAccountMergeUpdatedEvent = Stripe_.V2.Core.Events.V2CoreAccountMergeUpdatedEvent;
+    export type V2CoreAccountMergeUpdatedEventNotification = Stripe_.V2.Core.Events.V2CoreAccountMergeUpdatedEventNotification;
     export type V2CoreAccountPersonCreatedEvent = Stripe_.V2.Core.Events.V2CoreAccountPersonCreatedEvent;
     export type V2CoreAccountPersonCreatedEventNotification = Stripe_.V2.Core.Events.V2CoreAccountPersonCreatedEventNotification;
     export type V2CoreAccountPersonDeletedEvent = Stripe_.V2.Core.Events.V2CoreAccountPersonDeletedEvent;
@@ -34705,6 +35106,12 @@ declare namespace StripeConstructor {
     export type V2CoreVaultNetworkTokenDetailsUpdatedEventNotification = Stripe_.V2.Core.Events.V2CoreVaultNetworkTokenDetailsUpdatedEventNotification;
     export type V2CoreVaultNetworkTokenSuspendedEvent = Stripe_.V2.Core.Events.V2CoreVaultNetworkTokenSuspendedEvent;
     export type V2CoreVaultNetworkTokenSuspendedEventNotification = Stripe_.V2.Core.Events.V2CoreVaultNetworkTokenSuspendedEventNotification;
+    export type V2CoreVaultOutboundRouteCreatedEvent = Stripe_.V2.Core.Events.V2CoreVaultOutboundRouteCreatedEvent;
+    export type V2CoreVaultOutboundRouteCreatedEventNotification = Stripe_.V2.Core.Events.V2CoreVaultOutboundRouteCreatedEventNotification;
+    export type V2CoreVaultOutboundRouteDeletedEvent = Stripe_.V2.Core.Events.V2CoreVaultOutboundRouteDeletedEvent;
+    export type V2CoreVaultOutboundRouteDeletedEventNotification = Stripe_.V2.Core.Events.V2CoreVaultOutboundRouteDeletedEventNotification;
+    export type V2CoreVaultOutboundRouteUpdatedEvent = Stripe_.V2.Core.Events.V2CoreVaultOutboundRouteUpdatedEvent;
+    export type V2CoreVaultOutboundRouteUpdatedEventNotification = Stripe_.V2.Core.Events.V2CoreVaultOutboundRouteUpdatedEventNotification;
     export type V2DataQueryRunCreatedEvent = Stripe_.V2.Core.Events.V2DataQueryRunCreatedEvent;
     export type V2DataQueryRunCreatedEventNotification = Stripe_.V2.Core.Events.V2DataQueryRunCreatedEventNotification;
     export type V2DataQueryRunFailedEvent = Stripe_.V2.Core.Events.V2DataQueryRunFailedEvent;
@@ -35117,6 +35524,24 @@ declare namespace StripeConstructor {
     }
     export namespace V2CoreAccountLinkReturnedEvent {
       export type Data = Stripe_.V2.Core.Events.V2CoreAccountLinkReturnedEvent.Data;
+    }
+    export namespace V2CoreAccountMergeCreatedEvent {
+      export type Data = Stripe_.V2.Core.Events.V2CoreAccountMergeCreatedEvent.Data;
+    }
+    export namespace V2CoreAccountMergeFailedEvent {
+      export type Data = Stripe_.V2.Core.Events.V2CoreAccountMergeFailedEvent.Data;
+    }
+    export namespace V2CoreAccountMergePendingEvent {
+      export type Data = Stripe_.V2.Core.Events.V2CoreAccountMergePendingEvent.Data;
+    }
+    export namespace V2CoreAccountMergeRevertedEvent {
+      export type Data = Stripe_.V2.Core.Events.V2CoreAccountMergeRevertedEvent.Data;
+    }
+    export namespace V2CoreAccountMergeSucceededEvent {
+      export type Data = Stripe_.V2.Core.Events.V2CoreAccountMergeSucceededEvent.Data;
+    }
+    export namespace V2CoreAccountMergeUpdatedEvent {
+      export type Data = Stripe_.V2.Core.Events.V2CoreAccountMergeUpdatedEvent.Data;
     }
     export namespace V2CoreAccountPersonCreatedEvent {
       export type Data = Stripe_.V2.Core.Events.V2CoreAccountPersonCreatedEvent.Data;

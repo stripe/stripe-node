@@ -261,7 +261,7 @@ export interface QuotePreviewInvoice {
   lines: ApiList<InvoiceLineItem>;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -757,6 +757,11 @@ export namespace QuotePreviewInvoice {
      * Details about the billing group that generated this invoice
      */
     billing_group_details?: Parent.BillingGroupDetails | null;
+
+    /**
+     * Details about the contract that generated this invoice
+     */
+    contract_details?: Parent.ContractDetails | null;
 
     /**
      * Details about the quote that generated this invoice
@@ -1444,6 +1449,18 @@ export namespace QuotePreviewInvoice {
       billing_group: string;
     }
 
+    export interface ContractDetails {
+      /**
+       * The reason the contract generated this invoice.
+       */
+      billing_reason: ContractDetails.BillingReason;
+
+      /**
+       * The contract that generated this invoice
+       */
+      contract: string;
+    }
+
     export interface QuoteDetails {
       /**
        * The quote that generated this invoice
@@ -1488,10 +1505,20 @@ export namespace QuotePreviewInvoice {
 
     export type Type =
       | 'billing_group_details'
+      | 'contract_details'
       | 'quote_details'
       | 'schedule_details'
       | 'subscription_details'
       | OtherString;
+
+    export namespace ContractDetails {
+      export type BillingReason =
+        | 'activate'
+        | 'cancel'
+        | 'cycle'
+        | 'update'
+        | OtherString;
+    }
 
     export namespace SubscriptionDetails {
       export interface PauseCollection {
@@ -1658,6 +1685,7 @@ export namespace QuotePreviewInvoice {
       | 'sofort'
       | 'stripe_balance'
       | 'swish'
+      | 'toss_pay'
       | 'touch_n_go'
       | 'truemoney'
       | 'twint'

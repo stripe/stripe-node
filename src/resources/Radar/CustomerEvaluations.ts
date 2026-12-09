@@ -82,7 +82,7 @@ export interface CustomerEvaluation {
   events: Array<CustomerEvaluation.Event> | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -145,6 +145,8 @@ export namespace CustomerEvaluation {
 
   export namespace Signals {
     export interface AccountSharing {
+      additional_details?: AccountSharing.AdditionalDetails;
+
       /**
        * Time at which the signal was evaluated. Measured in seconds since the Unix epoch.
        */
@@ -162,6 +164,8 @@ export namespace CustomerEvaluation {
     }
 
     export interface MultiAccounting {
+      additional_details?: MultiAccounting.AdditionalDetails;
+
       /**
        * Time at which the signal was evaluated. Measured in seconds since the Unix epoch.
        */
@@ -179,6 +183,13 @@ export namespace CustomerEvaluation {
     }
 
     export namespace AccountSharing {
+      export interface AdditionalDetails {
+        /**
+         * Whether the email address is disposable.
+         */
+        is_disposable_email: boolean | null;
+      }
+
       export type RiskLevel =
         | 'elevated'
         | 'highest'
@@ -190,6 +201,28 @@ export namespace CustomerEvaluation {
     }
 
     export namespace MultiAccounting {
+      export interface AdditionalDetails {
+        /**
+         * Whether the device fingerprint is reused.
+         */
+        is_device_fingerprint_reuse: boolean | null;
+
+        /**
+         * Whether the email address is disposable.
+         */
+        is_disposable_email: boolean | null;
+
+        /**
+         * Whether the email address is reused.
+         */
+        is_email_reuse: boolean | null;
+
+        /**
+         * Whether the IP address is reused.
+         */
+        is_ip_reuse: boolean | null;
+      }
+
       export type RiskLevel =
         | 'elevated'
         | 'highest'

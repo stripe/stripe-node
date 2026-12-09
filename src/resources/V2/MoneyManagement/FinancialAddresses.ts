@@ -438,6 +438,7 @@ export namespace V2 {
         export type Currency =
           | 'brl'
           | 'cad'
+          | 'chf'
           | 'cop'
           | 'eur'
           | 'gbp'
