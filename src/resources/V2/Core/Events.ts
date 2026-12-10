@@ -12,15 +12,10 @@ export class EventResource extends StripeResource {
     params?: V2.Core.EventListParams,
     options?: RequestOptions
   ): V2ListPromise<Event> {
-    const transformResponseData = (
-      response: any,
-      authenticator: RequestOptions['authenticator'] | null
-    ): any => {
+    const transformResponseData = (response: any): any => {
       return {
         ...response,
-        data: response.data.map((event: any) =>
-          this.addFetchRelatedObjectIfNeeded(event, authenticator)
-        ),
+        data: response.data.map(this.addFetchRelatedObjectIfNeeded.bind(this)),
       };
     };
     return this._makeRequest('GET', '/v2/core/events', params, options, {
@@ -37,11 +32,8 @@ export class EventResource extends StripeResource {
     params?: V2.Core.EventRetrieveParams,
     options?: RequestOptions
   ): Promise<Response<Event>> {
-    const transformResponseData = (
-      response: any,
-      authenticator: RequestOptions['authenticator'] | null
-    ): any => {
-      return this.addFetchRelatedObjectIfNeeded(response, authenticator);
+    const transformResponseData = (response: any): any => {
+      return this.addFetchRelatedObjectIfNeeded(response);
     };
     return this._makeRequest(
       'GET',
@@ -59,14 +51,10 @@ export class EventResource extends StripeResource {
    * For internal use in stripe-node.
    *
    * @param pulledEvent The retrieved event object
-   * @param authenticator The per-request authenticator used to retrieve the event
    * @returns The retrieved event object with a fetchRelatedObject method,
    * if pulledEvent.related_object is valid (non-null and has a url)
    */
-  addFetchRelatedObjectIfNeeded(
-    pulledEvent: any,
-    authenticator: RequestOptions['authenticator'] | null
-  ): any {
+  addFetchRelatedObjectIfNeeded(pulledEvent: any): any {
     if (!pulledEvent.related_object || !pulledEvent.related_object.url) {
       return pulledEvent;
     }
@@ -83,7 +71,6 @@ export class EventResource extends StripeResource {
           undefined,
           {
             stripeContext: pulledEvent.context,
-            authenticator: authenticator ?? undefined,
             headers: {
               'Stripe-Request-Trigger': `event=${pulledEvent.id}`,
             },
