@@ -519,16 +519,20 @@ class BaseEventNotificationHandler {
   }
 }
 
+// Keep signing secrets off instances so inspecting a handler cannot read them.
+const webhookSecrets = new WeakMap<StripeEventNotificationHandler, string>();
+
 export class StripeEventNotificationHandler extends BaseEventNotificationHandler {
   constructor(
     client: Stripe,
-    private webhookSecret: string,
+    webhookSecret: string,
     fallbackCallback: FallbackCallback
   ) {
     super(client, fallbackCallback);
     if (isBlankWebhookSecret(webhookSecret)) {
       throw new Error('webhookSecret must be a non-empty string');
     }
+    webhookSecrets.set(this, webhookSecret);
   }
 
   static withoutVerification(
@@ -549,11 +553,16 @@ export class StripeEventNotificationHandler extends BaseEventNotificationHandler
     // we're not worried about thread safety here because we expect callbacks will be registered synchronously on app startup
     this.hasHandledEvent = true;
 
+    const webhookSecret = webhookSecrets.get(this);
+    if (webhookSecret === undefined) {
+      throw new TypeError('Webhook secret is missing for this handler');
+    }
+
     return await this.dispatchEvent(
       await this.client.parseEventNotificationAsync(
         rawBody,
         signature,
-        this.webhookSecret
+        webhookSecret
       )
     );
   }

@@ -122,7 +122,7 @@ class StripeResource implements StripeResourceObject {
             }
             resolve(
               spec?.transformResponseData
-                ? spec.transformResponseData(response)
+                ? spec.transformResponseData(response, processed.authenticator)
                 : response
             );
           } catch (e) {

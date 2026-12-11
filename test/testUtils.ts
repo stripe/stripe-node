@@ -4,6 +4,7 @@ require('mocha');
 import http = require('http');
 
 import {CryptoProvider} from '../src/crypto/CryptoProvider.js';
+import {NodeCryptoProvider} from '../src/crypto/NodeCryptoProvider.js';
 import {NodePlatformFunctions} from '../src/platform/NodePlatformFunctions.js';
 import {RequestSender} from '../src/RequestSender.js';
 import {Stripe} from '../src/stripe.core.js';
@@ -15,6 +16,7 @@ import {
   RequestHeaders,
   InternalRequestOptions,
   RequestSettings,
+  StripeRequest,
 } from '../src/Types.js';
 import {StripeConfig} from '../src/lib.js';
 import {NodeHttpClient} from '../src/net/NodeHttpClient.js';
@@ -185,9 +187,23 @@ export const getSpyableStripe = (config: Record<string, unknown>): Stripe => {
         req.usage = usage;
       }
       if (authenticator) {
-        // Extract API key from the api-key authenticator
-        if ((authenticator as any)._apiKey) {
-          req.auth = (authenticator as any)._apiKey;
+        // API-key authenticators set the header synchronously, so probing one
+        // recovers its key for assertions. The probe ignores failures because
+        // the real request below runs the authenticator again and reports them.
+        // This machinery exists so that we don't need to store _apiKey on the
+        // Authenticator object itself.
+        const probe = {headers: {}} as StripeRequest;
+        try {
+          authenticator(probe).catch(() => {});
+        } catch (e) {
+          // See above.
+        }
+        const authorization = probe.headers.Authorization;
+        if (
+          typeof authorization === 'string' &&
+          authorization.startsWith('Bearer ')
+        ) {
+          req.auth = authorization.slice('Bearer '.length);
         } else {
           req.authenticator = authenticator;
         }
@@ -257,5 +273,32 @@ export class FakeCryptoProvider extends CryptoProvider {
 
   computeHMACSignatureAsync(payload: string, secret: string): Promise<string> {
     return Promise.resolve('fake signature');
+  }
+}
+
+/**
+ * Computes real signatures, but first overwrites `target` with `replacement`,
+ * simulating a caller-owned buffer changing while verification is in progress.
+ */
+export class OverwritingCryptoProvider extends NodeCryptoProvider {
+  constructor(
+    private readonly target: Uint8Array,
+    private readonly replacement: string
+  ) {
+    super();
+  }
+
+  private overwrite(): void {
+    this.target.set(new TextEncoder().encode(this.replacement));
+  }
+
+  computeHMACSignature(payload: string, secret: string): string {
+    this.overwrite();
+    return super.computeHMACSignature(payload, secret);
+  }
+
+  computeHMACSignatureAsync(payload: string, secret: string): Promise<string> {
+    this.overwrite();
+    return super.computeHMACSignatureAsync(payload, secret);
   }
 }
