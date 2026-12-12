@@ -1702,7 +1702,7 @@ export namespace TestHelpers {
       healthcare?: AuthorizationCreateParams.Healthcare;
 
       /**
-       * If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to control how much to hold for the authorization.
+       * If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to approve a lower amount than requested. You can't approve more than the requested amount, except for [fuel dispenser status checks](https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations).
        */
       is_amount_controllable?: boolean;
 
@@ -2579,6 +2579,11 @@ export namespace TestHelpers {
   export namespace Issuing {
     export interface AuthorizationCaptureParams {
       /**
+       * Details about ATM activity to simulate on the capture Transaction. Omitted or null fields fall back to the Authorization's `atm_data`. Only allowed when the Authorization's `merchant_data.category` is `automated_cash_disburse`.
+       */
+      atm_data?: AuthorizationCaptureParams.AtmData;
+
+      /**
        * The amount to capture from the authorization. If not provided, the full amount of the authorization will be captured. This amount is in the authorization currency and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
        */
       capture_amount?: number;
@@ -2615,6 +2620,18 @@ export namespace TestHelpers {
     }
 
     export namespace AuthorizationCaptureParams {
+      export interface AtmData {
+        /**
+         * The ATM location to simulate, such as a street address or branch descriptor.
+         */
+        location_descriptor?: string;
+
+        /**
+         * The ATM institution or operator name, label, or identifier to simulate.
+         */
+        name_descriptor?: string;
+      }
+
       export interface NetworkData {
         /**
          * Optional. A test value to populate network_data.acquirer_reference_number on the resulting Issuing Transaction. Must contain only digits and be at most 23 characters long. This value is intended only for integration validation in a sandbox and doesn't need to correspond to a real network-assigned acquirer reference number.
@@ -3121,7 +3138,7 @@ export namespace TestHelpers {
       expand?: Array<string>;
 
       /**
-       * If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to control how much to hold for the authorization.
+       * If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to approve a lower amount than requested. You can't approve more than the requested amount, except for [fuel dispenser status checks](https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations).
        */
       is_amount_controllable?: boolean;
     }

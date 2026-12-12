@@ -101,11 +101,6 @@ export interface InboundTransfer {
   network_details?: InboundTransfer.NetworkDetails;
 
   /**
-   * A hosted transaction receipt URL that is provided when money movement is considered regulated under Stripe's money transmission licenses.
-   */
-  receipt_url?: string;
-
-  /**
    * The statement descriptor surfaced on the payer's bank statement. Echoes the submitted value.
    */
   statement_descriptor?: string;

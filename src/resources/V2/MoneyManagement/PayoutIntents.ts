@@ -545,6 +545,11 @@ export namespace PayoutIntent {
 
     export interface HandleFailure {
       /**
+       * A human-readable message with more detail about the failure, such as the limit that was exceeded and how to resolve it.
+       */
+      failure_message?: string;
+
+      /**
        * Open Enum. The reason for the failure.
        */
       failure_reason: HandleFailure.FailureReason;
@@ -595,6 +600,7 @@ export namespace PayoutIntent {
         | 'recipient_capability_not_active'
         | 'review_rejected'
         | 'to_destination_invalid'
+        | 'transaction_limit_exceeded'
         | 'unknown_failure'
         | OtherString;
     }

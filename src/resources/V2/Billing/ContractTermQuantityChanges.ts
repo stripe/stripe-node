@@ -3,7 +3,7 @@
 import {Decimal} from '../../../shared.js';
 export interface ContractTermQuantityChange {
   /**
-   * The ID of the quantity change.
+   * Unique identifier for the quantity change.
    */
   id: string;
 
@@ -13,17 +13,17 @@ export interface ContractTermQuantityChange {
   object: 'v2.billing.contract_term_quantity_change';
 
   /**
-   * The ID of the parent contract.
+   * The ID of the contract that the term belongs to.
    */
   contract: string;
 
   /**
-   * When this quantity change was created.
+   * Time at which the quantity change was created.
    */
   created: string;
 
   /**
-   * When the quantity change takes effect.
+   * The time from which `quantity` applies.
    */
   effective_at: string;
 
@@ -33,12 +33,12 @@ export interface ContractTermQuantityChange {
   livemode: boolean;
 
   /**
-   * The quantity at the effective time.
+   * The number of units from `effective_at`, as a decimal string. For example, `"60"` for 60 seats.
    */
   quantity: Decimal;
 
   /**
-   * The ID of the recurring-price term.
+   * The ID of the `recurring_price` term that the quantity change belongs to.
    */
   term: string;
 }

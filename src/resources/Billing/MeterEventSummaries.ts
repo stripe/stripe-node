@@ -12,7 +12,7 @@ export interface MeterEventSummary {
   object: 'billing.meter_event_summary';
 
   /**
-   * Aggregated value of all the events within `start_time` (inclusive) and `end_time` (inclusive). The aggregation strategy is defined on meter via `default_aggregation`.
+   * Aggregated value of all the events within `start_time` (inclusive) and `end_time` (exclusive). The aggregation strategy is defined on meter via `default_aggregation`.
    */
   aggregated_value: number;
 

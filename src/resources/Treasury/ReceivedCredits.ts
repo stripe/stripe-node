@@ -242,7 +242,7 @@ export namespace ReceivedCredit {
       id: string;
 
       /**
-       * The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over `stripe`.
+       * The rails used to move the funds. A FinancialAccount can only move funds over `stripe`.
        */
       network: 'stripe';
     }

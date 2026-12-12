@@ -33,6 +33,7 @@ export declare namespace Payments {
   export import OffSessionPaymentListParams = V2Namespace0.Payments.OffSessionPaymentListParams;
   export import OffSessionPaymentCreateParams = V2Namespace0.Payments.OffSessionPaymentCreateParams;
   export import OffSessionPaymentRetrieveParams = V2Namespace0.Payments.OffSessionPaymentRetrieveParams;
+  export import OffSessionPaymentUpdateParams = V2Namespace0.Payments.OffSessionPaymentUpdateParams;
   export import OffSessionPaymentCancelParams = V2Namespace0.Payments.OffSessionPaymentCancelParams;
   export import OffSessionPaymentPauseParams = V2Namespace0.Payments.OffSessionPaymentPauseParams;
   export import OffSessionPaymentResumeParams = V2Namespace0.Payments.OffSessionPaymentResumeParams;

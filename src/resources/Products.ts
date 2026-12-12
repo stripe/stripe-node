@@ -759,7 +759,7 @@ export namespace ProductCreateParams {
 
   export interface TaxDetails {
     /**
-     * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+     * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
      */
     performance_location?: string;
 
@@ -1065,7 +1065,7 @@ export namespace ProductUpdateParams {
 
   export interface TaxDetails {
     /**
-     * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+     * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
      */
     performance_location?: string;
 

@@ -156,6 +156,8 @@ export namespace Configuration {
   }
 
   export interface Features {
+    browser_binding?: Features.BrowserBinding;
+
     customer_update: Features.CustomerUpdate;
 
     invoice_history: Features.InvoiceHistory;
@@ -184,6 +186,13 @@ export namespace Configuration {
   }
 
   export namespace Features {
+    export interface BrowserBinding {
+      /**
+       * Whether the feature is enabled.
+       */
+      enabled: boolean;
+    }
+
     export interface CustomerUpdate {
       /**
        * The types of customer updates that are supported. When empty, customers are not updateable.
@@ -411,7 +420,7 @@ export namespace Configuration {
       export namespace Product {
         export interface AdjustableQuantity {
           /**
-           * If true, the quantity can be adjusted to any non-negative integer.
+           * If true, the quantity can be adjusted to any integer between `minimum` and `maximum`.
            */
           enabled: boolean;
 
@@ -468,7 +477,7 @@ export namespace BillingPortal {
     expand?: Array<string>;
 
     /**
-     * The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share).
+     * The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share).
      */
     login_page?: ConfigurationCreateParams.LoginPage;
 
@@ -782,7 +791,7 @@ export namespace BillingPortal {
         export namespace Product {
           export interface AdjustableQuantity {
             /**
-             * Set to true if the quantity can be adjusted to any non-negative integer.
+             * Set to true if the quantity can be adjusted within the `minimum` and `maximum` bounds.
              */
             enabled: boolean;
 
@@ -853,7 +862,7 @@ export namespace BillingPortal {
     features?: ConfigurationUpdateParams.Features;
 
     /**
-     * The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share).
+     * The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share).
      */
     login_page?: ConfigurationUpdateParams.LoginPage;
 
@@ -1169,7 +1178,7 @@ export namespace BillingPortal {
         export namespace Product {
           export interface AdjustableQuantity {
             /**
-             * Set to true if the quantity can be adjusted to any non-negative integer.
+             * Set to true if the quantity can be adjusted within the `minimum` and `maximum` bounds.
              */
             enabled: boolean;
 

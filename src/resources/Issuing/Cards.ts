@@ -360,7 +360,7 @@ export namespace Card {
     phone_number: string | null;
 
     /**
-     * Whether a signature is required for card delivery. This feature is only supported for US users. Standard shipping service does not support signature on delivery. The default value for standard shipping service is false and for express and priority services is true.
+     * Whether a signature is required for card delivery. This feature is only supported for US users. Standard shipping service does not support signature on delivery. Defaults to `false` for `standard`, `express`, and `priority` shipping; set it to `true` to require a signature for `express` or `priority` shipments.
      */
     require_signature: boolean | null;
 
@@ -378,6 +378,11 @@ export namespace Card {
      * The delivery status of the card.
      */
     status: Shipping.Status | null;
+
+    /**
+     * Up to 50 of the most recent tracking events the carrier reported for the current shipment, newest first. Null when there are none. Only returned when expanded.
+     */
+    tracking_events?: Array<Shipping.TrackingEvent> | null;
 
     /**
      * A tracking number for a card shipment.
@@ -558,6 +563,23 @@ export namespace Card {
       | 'submitted'
       | OtherString;
 
+    export interface TrackingEvent {
+      /**
+       * What the carrier reported.
+       */
+      event_type: TrackingEvent.EventType;
+
+      /**
+       * Where the carrier reports the event occurred, when known.
+       */
+      location: TrackingEvent.Location | null;
+
+      /**
+       * Time at which the carrier reports the event occurred.
+       */
+      occurred_at: number;
+    }
+
     export type Type = 'bulk' | 'individual' | OtherString;
 
     export namespace AddressValidation {
@@ -575,6 +597,39 @@ export namespace Card {
     }
 
     export namespace LatestTrackingEvent {
+      export type EventType =
+        | 'arrived_at_facility'
+        | 'delivery_inferred'
+        | 'departed_facility'
+        | 'out_for_delivery'
+        | 'processing'
+        | 'received'
+        | OtherString;
+
+      export interface Location {
+        /**
+         * City of the carrier facility, when the carrier reports one.
+         */
+        city: string | null;
+
+        /**
+         * Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+         */
+        country: string;
+
+        /**
+         * ZIP or postal code of the carrier facility. For `delivery_inferred`, the destination postal code.
+         */
+        postal_code: string | null;
+
+        /**
+         * State, county, province, or region of the carrier facility, when the carrier reports one.
+         */
+        state: string | null;
+      }
+    }
+
+    export namespace TrackingEvent {
       export type EventType =
         | 'arrived_at_facility'
         | 'delivery_inferred'
@@ -2831,7 +2886,7 @@ export namespace Issuing {
     cancellation_reason?: CardUpdateParams.CancellationReason;
 
     /**
-     * Updates the cryptocurrency used to fund this card's existing crypto wallet.
+     * Updates this card's existing crypto wallet.
      */
     crypto_wallet?: CardUpdateParams.CryptoWallet;
 
@@ -2873,7 +2928,7 @@ export namespace Issuing {
     spending_controls?: CardUpdateParams.SpendingControls;
 
     /**
-     * Dictates whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. Defaults to `inactive`. If this card is being canceled because it was lost or stolen, this information should be provided as `cancellation_reason`.
+     * Dictates whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. If this card is being canceled because it was lost or stolen, this information should be provided as `cancellation_reason`.
      */
     status?: CardUpdateParams.Status;
   }
@@ -2883,9 +2938,19 @@ export namespace Issuing {
 
     export interface CryptoWallet {
       /**
-       * Updates the crypto wallet's funding currency for subsequent card movements. This doesn't convert existing balances or change the wallet's address, chain, or type.
+       * Updates the public address of the card's crypto wallet. Omit to keep the current address.
        */
-      currency: string;
+      address?: string;
+
+      /**
+       * Updates the blockchain network of the card's crypto wallet. Omit to keep the current chain.
+       */
+      chain?: string;
+
+      /**
+       * Updates the crypto wallet's funding currency for subsequent card movements. This doesn't convert existing balances or change the wallet's type.
+       */
+      currency?: string;
     }
 
     export interface Pin {

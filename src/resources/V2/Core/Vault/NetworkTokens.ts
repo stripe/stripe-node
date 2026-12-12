@@ -9,6 +9,7 @@ export class NetworkTokenResource extends StripeResource {
    * Creates a Network Token from raw card data.
    * @throws Stripe.CannotProceedError
    * @throws Stripe.BlockedByStripeError
+   * @throws Stripe.ServiceUnavailableError
    * @throws Stripe.MerchantNotGatedError
    */
   create(
@@ -26,6 +27,7 @@ export class NetworkTokenResource extends StripeResource {
    * Creates a Network Token from an existing card reference.
    * @throws Stripe.CannotProceedError
    * @throws Stripe.BlockedByStripeError
+   * @throws Stripe.ServiceUnavailableError
    * @throws Stripe.MerchantNotGatedError
    */
   createFromCredential(
@@ -59,6 +61,7 @@ export class NetworkTokenResource extends StripeResource {
    * The cryptogram is returned only in this response and is never persisted.
    * @throws Stripe.RateLimitError
    * @throws Stripe.CannotProceedError
+   * @throws Stripe.ServiceUnavailableError
    * @throws Stripe.MerchantNotGatedError
    */
   generateCryptogram(
@@ -126,6 +129,11 @@ export interface NetworkToken {
    * Closed Enum. The status of the network token.
    */
   status: NetworkToken.Status;
+
+  /**
+   * The card underlying this network token. Present when the card network has reported at least one of its fields.
+   */
+  underlying_card?: NetworkToken.UnderlyingCard;
 }
 export namespace NetworkToken {
   export interface Cryptogram {
@@ -148,6 +156,28 @@ export namespace NetworkToken {
   export type Origin = 'card_on_file' | 'wallet' | OtherString;
 
   export type Status = 'active' | 'deactivated' | 'suspended' | OtherString;
+
+  export interface UnderlyingCard {
+    /**
+     * The month the underlying card expires.
+     */
+    exp_month?: string;
+
+    /**
+     * The year the underlying card expires.
+     */
+    exp_year?: string;
+
+    /**
+     * The last four digits of the underlying card number.
+     */
+    last4?: string;
+
+    /**
+     * The Payment Account Reference (PAR) for the underlying card.
+     */
+    payment_account_reference?: string;
+  }
 }
 export namespace V2 {
   export namespace Core {

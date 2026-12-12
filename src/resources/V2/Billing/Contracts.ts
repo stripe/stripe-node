@@ -1,7 +1,6 @@
 // File generated from our OpenAPI spec
 
 import {StripeResource} from '../../../StripeResource.js';
-import {V2Amount} from './../V2Amounts.js';
 import {ContractTerm} from './ContractTerms.js';
 import {
   MetadataParam,
@@ -21,7 +20,10 @@ export class ContractResource extends StripeResource {
     this.terms = new TermResource(stripe);
   }
   /**
-   * List contracts.
+   * Returns a list of your contracts, with the most recently created contracts first. To get the contracts of one
+   * customer, pass the customer's ID in `customer`.
+   * By default, the response doesn't contain the terms or billing settings of the contracts. To get them, pass `terms`
+   * or `billing_settings` in the `include` parameter.
    */
   list(
     params?: V2.Billing.ContractListParams,
@@ -37,68 +39,6 @@ export class ContractResource extends StripeResource {
             element: {
               kind: 'object',
               fields: {
-                pricing_lines: {
-                  kind: 'object',
-                  fields: {
-                    data: {
-                      kind: 'array',
-                      element: {
-                        kind: 'object',
-                        fields: {
-                          pricing: {
-                            kind: 'object',
-                            fields: {
-                              price_details: {
-                                kind: 'object',
-                                fields: {
-                                  current_quantity: {kind: 'decimal_string'},
-                                  pricing_overrides: {
-                                    kind: 'object',
-                                    fields: {
-                                      data: {
-                                        kind: 'array',
-                                        element: {
-                                          kind: 'object',
-                                          fields: {
-                                            overwrite_price: {
-                                              kind: 'object',
-                                              fields: {
-                                                tiers: {
-                                                  kind: 'array',
-                                                  element: {
-                                                    kind: 'object',
-                                                    fields: {
-                                                      flat_amount_decimal: {
-                                                        kind: 'decimal_string',
-                                                      },
-                                                      unit_amount_decimal: {
-                                                        kind: 'decimal_string',
-                                                      },
-                                                      up_to: {
-                                                        kind: 'int64_string',
-                                                      },
-                                                      up_to_decimal: {
-                                                        kind: 'decimal_string',
-                                                      },
-                                                    },
-                                                  },
-                                                },
-                                              },
-                                            },
-                                          },
-                                        },
-                                      },
-                                    },
-                                  },
-                                },
-                              },
-                            },
-                          },
-                        },
-                      },
-                    },
-                  },
-                },
                 terms: {
                   kind: 'object',
                   fields: {
@@ -176,7 +116,14 @@ export class ContractResource extends StripeResource {
     }) as any;
   }
   /**
-   * Create a draft contract.
+   * Creates a contract in `draft` status.
+   * A contract records what you agreed to sell a customer: which prices they pay, how much, and for how long. You
+   * describe the agreement with `terms`, and each term is one part of the deal. For example, a contract can have three
+   * terms: a `recurring_price` term that bills 50 seats of a monthly price for one year, a `scheduled_fee` term that
+   * bills a one-time setup fee, and a `pricing_override` term of type `multiply` that gives the customer 20% off for
+   * the first three months.
+   * A draft contract doesn't bill the customer. You can review it, change it, or delete it. When it's ready, activate
+   * it to start billing.
    * @throws Stripe.AlreadyExistsError
    */
   create(
@@ -250,66 +197,6 @@ export class ContractResource extends StripeResource {
       responseSchema: {
         kind: 'object',
         fields: {
-          pricing_lines: {
-            kind: 'object',
-            fields: {
-              data: {
-                kind: 'array',
-                element: {
-                  kind: 'object',
-                  fields: {
-                    pricing: {
-                      kind: 'object',
-                      fields: {
-                        price_details: {
-                          kind: 'object',
-                          fields: {
-                            current_quantity: {kind: 'decimal_string'},
-                            pricing_overrides: {
-                              kind: 'object',
-                              fields: {
-                                data: {
-                                  kind: 'array',
-                                  element: {
-                                    kind: 'object',
-                                    fields: {
-                                      overwrite_price: {
-                                        kind: 'object',
-                                        fields: {
-                                          tiers: {
-                                            kind: 'array',
-                                            element: {
-                                              kind: 'object',
-                                              fields: {
-                                                flat_amount_decimal: {
-                                                  kind: 'decimal_string',
-                                                },
-                                                unit_amount_decimal: {
-                                                  kind: 'decimal_string',
-                                                },
-                                                up_to: {kind: 'int64_string'},
-                                                up_to_decimal: {
-                                                  kind: 'decimal_string',
-                                                },
-                                              },
-                                            },
-                                          },
-                                        },
-                                      },
-                                    },
-                                  },
-                                },
-                              },
-                            },
-                          },
-                        },
-                      },
-                    },
-                  },
-                },
-              },
-            },
-          },
           terms: {
             kind: 'object',
             fields: {
@@ -378,8 +265,10 @@ export class ContractResource extends StripeResource {
     }) as any;
   }
   /**
-   * Delete a draft contract.
+   * Permanently deletes a contract. You can delete a contract only when its status is `draft`. You can't undo this.
+   * To stop billing an `active` contract, cancel it instead.
    * @throws Stripe.RateLimitError
+   * @throws Stripe.CannotProceedError
    */
   del(
     id: string,
@@ -394,7 +283,9 @@ export class ContractResource extends StripeResource {
     ) as any;
   }
   /**
-   * Retrieve a contract.
+   * Retrieves a contract by its ID.
+   * By default, the response doesn't contain the contract's terms. To get them, pass `terms` in the `include`
+   * parameter.
    */
   retrieve(
     id: string,
@@ -410,66 +301,6 @@ export class ContractResource extends StripeResource {
         responseSchema: {
           kind: 'object',
           fields: {
-            pricing_lines: {
-              kind: 'object',
-              fields: {
-                data: {
-                  kind: 'array',
-                  element: {
-                    kind: 'object',
-                    fields: {
-                      pricing: {
-                        kind: 'object',
-                        fields: {
-                          price_details: {
-                            kind: 'object',
-                            fields: {
-                              current_quantity: {kind: 'decimal_string'},
-                              pricing_overrides: {
-                                kind: 'object',
-                                fields: {
-                                  data: {
-                                    kind: 'array',
-                                    element: {
-                                      kind: 'object',
-                                      fields: {
-                                        overwrite_price: {
-                                          kind: 'object',
-                                          fields: {
-                                            tiers: {
-                                              kind: 'array',
-                                              element: {
-                                                kind: 'object',
-                                                fields: {
-                                                  flat_amount_decimal: {
-                                                    kind: 'decimal_string',
-                                                  },
-                                                  unit_amount_decimal: {
-                                                    kind: 'decimal_string',
-                                                  },
-                                                  up_to: {kind: 'int64_string'},
-                                                  up_to_decimal: {
-                                                    kind: 'decimal_string',
-                                                  },
-                                                },
-                                              },
-                                            },
-                                          },
-                                        },
-                                      },
-                                    },
-                                  },
-                                },
-                              },
-                            },
-                          },
-                        },
-                      },
-                    },
-                  },
-                },
-              },
-            },
             terms: {
               kind: 'object',
               fields: {
@@ -545,7 +376,14 @@ export class ContractResource extends StripeResource {
     ) as any;
   }
   /**
-   * Update a draft or active contract.
+   * Updates a `draft` or `active` contract.
+   * You can change the contract's details (such as `metadata` or `billing_settings`) and change its terms with
+   * `actions`. For example, you can add a recurring price term, change a seat quantity, or end a pricing override term
+   * early. Stripe applies all actions in one request together: if one action fails, Stripe applies none of them.
+   * Updating a term is more limited than adding one. You can change some attributes of a term but not others. For
+   * example, you can change the `quantity` of a `recurring_price` term, but not its `price`. For details, see
+   * `update_term`.
+   * Stripe prorates changes to an `active` contract. You can't update a contract that is `ended` or `canceled`.
    * @throws Stripe.RateLimitError
    * @throws Stripe.AlreadyExistsError
    * @throws Stripe.CannotProceedError
@@ -669,66 +507,6 @@ export class ContractResource extends StripeResource {
         responseSchema: {
           kind: 'object',
           fields: {
-            pricing_lines: {
-              kind: 'object',
-              fields: {
-                data: {
-                  kind: 'array',
-                  element: {
-                    kind: 'object',
-                    fields: {
-                      pricing: {
-                        kind: 'object',
-                        fields: {
-                          price_details: {
-                            kind: 'object',
-                            fields: {
-                              current_quantity: {kind: 'decimal_string'},
-                              pricing_overrides: {
-                                kind: 'object',
-                                fields: {
-                                  data: {
-                                    kind: 'array',
-                                    element: {
-                                      kind: 'object',
-                                      fields: {
-                                        overwrite_price: {
-                                          kind: 'object',
-                                          fields: {
-                                            tiers: {
-                                              kind: 'array',
-                                              element: {
-                                                kind: 'object',
-                                                fields: {
-                                                  flat_amount_decimal: {
-                                                    kind: 'decimal_string',
-                                                  },
-                                                  unit_amount_decimal: {
-                                                    kind: 'decimal_string',
-                                                  },
-                                                  up_to: {kind: 'int64_string'},
-                                                  up_to_decimal: {
-                                                    kind: 'decimal_string',
-                                                  },
-                                                },
-                                              },
-                                            },
-                                          },
-                                        },
-                                      },
-                                    },
-                                  },
-                                },
-                              },
-                            },
-                          },
-                        },
-                      },
-                    },
-                  },
-                },
-              },
-            },
             terms: {
               kind: 'object',
               fields: {
@@ -804,8 +582,12 @@ export class ContractResource extends StripeResource {
     ) as any;
   }
   /**
-   * Activate a draft contract.
+   * Activates a `draft` contract so that it starts billing the customer.
+   * After activation, the contract status changes to `active` and Stripe creates invoices on the schedule that the
+   * contract's terms define. You can only activate a contract in `draft` status, and the contract must have at least
+   * one `recurring_price` or `scheduled_fee` term.
    * @throws Stripe.RateLimitError
+   * @throws Stripe.CannotProceedError
    */
   activate(
     id: string,
@@ -821,66 +603,6 @@ export class ContractResource extends StripeResource {
         responseSchema: {
           kind: 'object',
           fields: {
-            pricing_lines: {
-              kind: 'object',
-              fields: {
-                data: {
-                  kind: 'array',
-                  element: {
-                    kind: 'object',
-                    fields: {
-                      pricing: {
-                        kind: 'object',
-                        fields: {
-                          price_details: {
-                            kind: 'object',
-                            fields: {
-                              current_quantity: {kind: 'decimal_string'},
-                              pricing_overrides: {
-                                kind: 'object',
-                                fields: {
-                                  data: {
-                                    kind: 'array',
-                                    element: {
-                                      kind: 'object',
-                                      fields: {
-                                        overwrite_price: {
-                                          kind: 'object',
-                                          fields: {
-                                            tiers: {
-                                              kind: 'array',
-                                              element: {
-                                                kind: 'object',
-                                                fields: {
-                                                  flat_amount_decimal: {
-                                                    kind: 'decimal_string',
-                                                  },
-                                                  unit_amount_decimal: {
-                                                    kind: 'decimal_string',
-                                                  },
-                                                  up_to: {kind: 'int64_string'},
-                                                  up_to_decimal: {
-                                                    kind: 'decimal_string',
-                                                  },
-                                                },
-                                              },
-                                            },
-                                          },
-                                        },
-                                      },
-                                    },
-                                  },
-                                },
-                              },
-                            },
-                          },
-                        },
-                      },
-                    },
-                  },
-                },
-              },
-            },
             terms: {
               kind: 'object',
               fields: {
@@ -956,8 +678,12 @@ export class ContractResource extends StripeResource {
     ) as any;
   }
   /**
-   * Cancel an active contract.
+   * Cancels an `active` contract. The contract status changes to `canceled`, and the contract stops billing.
+   * By default, Stripe prorates partial service periods when the cancellation takes effect. For example, it credits the
+   * unused part of a period that the customer already paid for. Use `proration_behavior` to turn off proration for the
+   * whole contract or for specific terms.
    * @throws Stripe.RateLimitError
+   * @throws Stripe.CannotProceedError
    */
   cancel(
     id: string,
@@ -973,66 +699,6 @@ export class ContractResource extends StripeResource {
         responseSchema: {
           kind: 'object',
           fields: {
-            pricing_lines: {
-              kind: 'object',
-              fields: {
-                data: {
-                  kind: 'array',
-                  element: {
-                    kind: 'object',
-                    fields: {
-                      pricing: {
-                        kind: 'object',
-                        fields: {
-                          price_details: {
-                            kind: 'object',
-                            fields: {
-                              current_quantity: {kind: 'decimal_string'},
-                              pricing_overrides: {
-                                kind: 'object',
-                                fields: {
-                                  data: {
-                                    kind: 'array',
-                                    element: {
-                                      kind: 'object',
-                                      fields: {
-                                        overwrite_price: {
-                                          kind: 'object',
-                                          fields: {
-                                            tiers: {
-                                              kind: 'array',
-                                              element: {
-                                                kind: 'object',
-                                                fields: {
-                                                  flat_amount_decimal: {
-                                                    kind: 'decimal_string',
-                                                  },
-                                                  unit_amount_decimal: {
-                                                    kind: 'decimal_string',
-                                                  },
-                                                  up_to: {kind: 'int64_string'},
-                                                  up_to_decimal: {
-                                                    kind: 'decimal_string',
-                                                  },
-                                                },
-                                              },
-                                            },
-                                          },
-                                        },
-                                      },
-                                    },
-                                  },
-                                },
-                              },
-                            },
-                          },
-                        },
-                      },
-                    },
-                  },
-                },
-              },
-            },
             terms: {
               kind: 'object',
               fields: {
@@ -1110,7 +776,7 @@ export class ContractResource extends StripeResource {
 }
 export interface Contract {
   /**
-   * The contract id.
+   * Unique identifier for the contract, for example `cntrct_123`.
    */
   id: string;
 
@@ -1120,42 +786,46 @@ export interface Contract {
   object: 'v2.billing.contract';
 
   /**
-   * The billing cycle anchor.
+   * The reference time that sets the billing times of the contract's recurring prices. For example, a monthly price with
+   * an anchor on the 15th bills on the 15th of each month. If this is empty, each recurring price term anchors to its
+   * own start time.
    */
   billing_cycle_anchor?: Contract.BillingCycleAnchor;
 
   /**
-   * The billing settings.
+   * How Stripe creates and collects the contract's invoices, such as the payment method and the tax settings.
    */
   billing_settings?: Contract.BillingSettings;
 
   /**
-   * The collection status of the contract that indicates whether there are any outstanding invoices for the contract.
+   * Whether the customer is up to date with payments for the contract's invoices.
    */
   collection_status: Contract.CollectionStatus;
 
   /**
-   * Historical timestamps of when the contract's collection status transitioned into each status.
+   * The times at which `collection_status` last changed to each value.
    */
   collection_status_transitions: Contract.CollectionStatusTransitions;
 
   /**
-   * A unique user-provided contract number e.g. C-2026-0001.
+   * Your own reference number for the contract, for example `C-2026-0001`. It's unique among your `draft` and `active`
+   * contracts.
    */
   contract_number: string;
 
   /**
-   * Timestamp of when the contract was created.
+   * Time at which the contract was created.
    */
   created: string;
 
   /**
-   * The currency.
+   * Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase, for example
+   * `usd`. All prices and amounts on the contract use this currency.
    */
   currency: string;
 
   /**
-   * The customer id.
+   * The ID of the contract's customer, for example `cus_123`.
    */
   customer: string;
 
@@ -1165,63 +835,73 @@ export interface Contract {
   livemode: boolean;
 
   /**
-   * Set of key-value pairs.
+   * Set of [key-value pairs](https://docs.stripe.com/docs/api/metadata) that you can attach to an object.
    */
   metadata?: Metadata;
 
   /**
-   * The one-time fees. Only populated when `one_time_fees` is passed in the `include` parameter.
-   */
-  one_time_fees?: Contract.OneTimeFees;
-
-  /**
-   * The pricing lines. Only populated when `pricing_lines` is passed in the `include` parameter.
-   */
-  pricing_lines?: Contract.PricingLines;
-
-  /**
-   * The pricing overrides. Only populated when `pricing_overrides` is passed in the `include` parameter.
-   */
-  pricing_overrides?: Contract.PricingOverrides;
-
-  /**
-   * The current status of the contract.
+   * The lifecycle status of the contract: `draft`, `active`, `ended`, or `canceled`. Stripe bills the customer only
+   * while the contract is `active`.
    */
   status: Contract.Status;
 
   /**
-   * Historical timestamps of when the contract transitioned into each status.
+   * The times at which the contract changed status, for example when it was activated.
    */
   status_transitions?: Contract.StatusTransitions;
 
   /**
-   * All terms in display order. Only populated when `terms` is included.
+   * The terms of the contract. Each term is one part of the agreement, such as a recurring price or a pricing override.
+   * Present only when you include `terms` in the `include` parameter. If the contract has more terms than the response
+   * contains, use the List contract terms endpoint to get all terms.
    */
   terms?: Contract.Terms;
+
+  /**
+   * The test clock this contract's customer is attached to, if any.
+   */
+  test_clock?: string;
 }
 export namespace Contract {
   export interface BillingCycleAnchor {
     /**
-     * The billing cycle anchor as a UTC timestamp.
+     * The anchor time. Recurring prices bill at this time of day, on the same day of each interval. For example, a monthly
+     * price with an anchor on the 15th bills on the 15th of each month.
      */
     timestamp: string;
   }
 
   export interface BillingSettings {
     /**
-     * The bill settings details configures invoice and tax settings for the contract.
+     * How Stripe collects payment. With `charge_automatically`, Stripe charges the customer's payment method. With
+     * `send_invoice`, Stripe emails the invoice and the customer pays it by the due date.
      */
-    bill_settings_details?: BillingSettings.BillSettingsDetails;
+    collection_method: BillingSettings.CollectionMethod;
 
     /**
-     * The billing profile details configures who is charged for the contract.
+     * The ID of the payment method that Stripe charges for the contract's invoices, for example `pm_123`. This is the
+     * contract's own payment method, or the customer's default payment method if the contract doesn't set one. Empty if
+     * neither is set.
      */
-    billing_profile_details: BillingSettings.BillingProfileDetails;
+    default_payment_method?: string;
 
     /**
-     * The collection settings details configures how payments are collected on the contract.
+     * How long the customer has to pay an invoice before it's past due. For example, `{interval: "day", interval_count:
+     * 30}` gives the customer 30 days. Applies when `collection_method` is `send_invoice`.
      */
-    collection_settings_details: BillingSettings.CollectionSettingsDetails;
+    invoice_time_until_due?: BillingSettings.InvoiceTimeUntilDue;
+
+    /**
+     * The ID of the payment method configuration that controls which payment methods the customer can use to pay
+     * invoices, for example `pmc_123`. This is the contract's own configuration, or the one that the contract inherits
+     * from the customer or your account.
+     */
+    payment_method_configuration?: string;
+
+    /**
+     * How Stripe calculates tax on the contract's invoices.
+     */
+    tax?: BillingSettings.Tax;
   }
 
   export type CollectionStatus =
@@ -1233,525 +913,89 @@ export namespace Contract {
 
   export interface CollectionStatusTransitions {
     /**
-     * The timestamp when the contract's collection status transitioned to blocked.
+     * Time at which `collection_status` last changed to `blocked`, meaning that Stripe couldn't finalize an invoice, so
+     * payment collection required a manual action.
      */
     blocked_at?: string;
 
     /**
-     * The timestamp when the contract's collection status transitioned to current.
+     * Time at which `collection_status` last changed to `current`, meaning that the customer paid all invoices that were
+     * due.
      */
     current_at?: string;
 
     /**
-     * The timestamp when the contract's collection status transitioned to past due.
+     * Time at which `collection_status` last changed to `past_due`, meaning that an invoice remained unpaid after a
+     * failed payment attempt or after its due date.
      */
     past_due_at?: string;
 
     /**
-     * The timestamp when the contract's collection status transitioned to unpaid.
+     * Time at which `collection_status` last changed to `unpaid`, meaning that all attempts to collect an invoice failed.
      */
     unpaid_at?: string;
-  }
-
-  export interface OneTimeFees {
-    /**
-     * The one-time fees for this page.
-     */
-    data: Array<OneTimeFees.Data>;
-  }
-
-  export interface PricingLines {
-    /**
-     * The pricing lines for this page.
-     */
-    data: Array<PricingLines.Data>;
-  }
-
-  export interface PricingOverrides {
-    /**
-     * The pricing overrides for this page.
-     */
-    data: Array<PricingOverrides.Data>;
   }
 
   export type Status = 'active' | 'canceled' | 'draft' | 'ended' | OtherString;
 
   export interface StatusTransitions {
     /**
-     * The timestamp when the contract was activated.
+     * Time at which the contract was activated and started billing. Empty while the contract is a `draft`.
      */
     activated_at?: string;
 
     /**
-     * The timestamp when the contract was canceled.
+     * Time at which the contract was canceled. Empty if the contract isn't canceled.
      */
     canceled_at?: string;
 
     /**
-     * The timestamp when the contract ended.
+     * Time at which the contract ended because nothing was left to bill. Empty if the contract hasn't ended.
      */
     ended_at?: string;
   }
 
   export interface Terms {
     /**
-     * All terms in display order.
+     * The terms.
      */
     data: Array<ContractTerm>;
+
+    /**
+     * Whether the contract has more terms than this list includes. Use the List contract terms API to get more terms.
+     */
+    has_more: boolean;
   }
 
   export namespace BillingSettings {
-    export interface BillSettingsDetails {
+    export type CollectionMethod = 'charge_automatically' | 'send_invoice';
+
+    export interface InvoiceTimeUntilDue {
       /**
-       * Calculation settings.
+       * The unit of time: `day`, `week`, `month`, or `year`.
        */
-      calculation?: BillSettingsDetails.Calculation;
+      interval: InvoiceTimeUntilDue.Interval;
 
       /**
-       * Invoice settings.
+       * The number of units. For example, `30` with an `interval` of `day` is 30 days.
        */
-      invoice?: BillSettingsDetails.Invoice;
+      interval_count: number;
     }
 
-    export interface BillingProfileDetails {
+    export interface Tax {
       /**
-       * The customer who pays for the contract invoice.
+       * How Stripe calculates tax. With `automatic`, Stripe Tax calculates tax automatically based on the customer's
+       * information.
        */
-      customer: string;
-
-      /**
-       * The default payment method for the contract.
-       */
-      default_payment_method?: string;
+      type: Tax.Type;
     }
 
-    export interface CollectionSettingsDetails {
-      /**
-       * The collection method.
-       */
-      collection_method: CollectionSettingsDetails.CollectionMethod;
-
-      /**
-       * The payment method configuration.
-       */
-      payment_method_configuration?: string;
+    export namespace InvoiceTimeUntilDue {
+      export type Interval = 'day' | 'month' | 'week' | 'year';
     }
 
-    export namespace BillSettingsDetails {
-      export interface Calculation {
-        /**
-         * Tax calculation settings.
-         */
-        tax?: Calculation.Tax;
-      }
-
-      export interface Invoice {
-        /**
-         * The number of time units before the invoice is past due.
-         */
-        time_until_due?: Invoice.TimeUntilDue;
-      }
-
-      export namespace Calculation {
-        export interface Tax {
-          /**
-           * The type of tax calculation.
-           */
-          type: Tax.Type;
-        }
-
-        export namespace Tax {
-          export type Type = 'automatic' | 'manual';
-        }
-      }
-
-      export namespace Invoice {
-        export interface TimeUntilDue {
-          /**
-           * The interval unit.
-           */
-          interval: TimeUntilDue.Interval;
-
-          /**
-           * The number of intervals.
-           */
-          interval_count: number;
-        }
-
-        export namespace TimeUntilDue {
-          export type Interval = 'day' | 'month' | 'week' | 'year';
-        }
-      }
-    }
-
-    export namespace CollectionSettingsDetails {
-      export type CollectionMethod = 'charge_automatically' | 'send_invoice';
-    }
-  }
-
-  export namespace OneTimeFees {
-    export interface Data {
-      /**
-       * The amount billed for this fee.
-       */
-      amount: V2Amount;
-
-      /**
-       * When this fee will be billed. Always contains a concrete timestamp.
-       */
-      bill_at: Data.BillAt;
-
-      /**
-       * The id of the one-time fee.
-       */
-      id: string;
-
-      /**
-       * The user-provided lookup key.
-       */
-      lookup_key?: string;
-
-      /**
-       * Set of key-value pairs.
-       */
-      metadata?: Metadata;
-
-      /**
-       * The id of the product for this fee.
-       */
-      product: string;
-    }
-
-    export namespace Data {
-      export interface BillAt {
-        /**
-         * The timestamp at which the fee will be billed.
-         */
-        timestamp: string;
-      }
-    }
-  }
-
-  export namespace PricingLines {
-    export interface Data {
-      /**
-       * Timestamp when the pricing line ends.
-       */
-      ends_at?: Data.EndsAt;
-
-      /**
-       * The id of the pricing line.
-       */
-      id: string;
-
-      /**
-       * The user-provided lookup key for the pricing line.
-       */
-      lookup_key?: string;
-
-      /**
-       * Set of key-value pairs.
-       */
-      metadata?: Metadata;
-
-      /**
-       * The pricing configuration for the pricing line.
-       */
-      pricing: Data.Pricing;
-
-      /**
-       * Timestamp when the pricing line starts.
-       */
-      starts_at: Data.StartsAt;
-    }
-
-    export namespace Data {
-      export interface EndsAt {
-        /**
-         * The timestamp when the item ends.
-         */
-        timestamp: string;
-      }
-
-      export interface Pricing {
-        /**
-         * V1 price details. Present when `type` is `price`.
-         */
-        price_details?: Pricing.PriceDetails;
-
-        /**
-         * The type of pricing.
-         */
-        type: Pricing.Type;
-      }
-
-      export interface StartsAt {
-        /**
-         * The timestamp when the item starts.
-         */
-        timestamp: string;
-      }
-
-      export namespace Pricing {
-        export interface PriceDetails {
-          /**
-           * The current quantity on this pricing line.
-           */
-          current_quantity: Decimal;
-
-          /**
-           * The ID of the V1 price.
-           */
-          price: string;
-
-          /**
-           * The overwrite_price overrides embedded directly on this pricing line.
-           */
-          pricing_overrides?: PriceDetails.PricingOverrides;
-        }
-
-        export type Type = 'price' | OtherString;
-
-        export namespace PriceDetails {
-          export interface PricingOverrides {
-            /**
-             * The pricing line overrides.
-             */
-            data: Array<PricingOverrides.Data>;
-          }
-
-          export namespace PricingOverrides {
-            export interface Data {
-              /**
-               * Timestamp when this override ends.
-               */
-              ends_at?: Data.EndsAt;
-
-              /**
-               * The ID of the pricing override.
-               */
-              id: string;
-
-              /**
-               * The user-provided lookup key for this override.
-               */
-              lookup_key?: string;
-
-              /**
-               * Set of key-value pairs.
-               */
-              metadata?: Metadata;
-
-              /**
-               * Details for an overwrite_price override.
-               */
-              overwrite_price?: Data.OverwritePrice;
-
-              /**
-               * The priority of this override relative to others. Lower number = higher priority.
-               */
-              priority: number;
-
-              /**
-               * Timestamp when this override starts.
-               */
-              starts_at: Data.StartsAt;
-
-              /**
-               * The type of override.
-               */
-              type: Data.Type;
-            }
-
-            export namespace Data {
-              export interface EndsAt {
-                /**
-                 * The timestamp when the item ends.
-                 */
-                timestamp: string;
-              }
-
-              export interface OverwritePrice {
-                /**
-                 * Defines whether the price override is billed per unit or by tiers.
-                 */
-                billing_scheme?: OverwritePrice.BillingScheme;
-
-                /**
-                 * Defines whether the tiered price should be graduated or volume-based.
-                 */
-                tiering_mode?: OverwritePrice.TieringMode;
-
-                /**
-                 * Each element represents a pricing tier.
-                 */
-                tiers?: Array<OverwritePrice.Tier>;
-
-                /**
-                 * Defines whether the tiered price should be graduated or volume-based.
-                 */
-                tiers_mode?: OverwritePrice.TiersMode;
-
-                /**
-                 * The per-unit amount to be charged, represented as a decimal string in minor currency units.
-                 */
-                unit_amount?: string;
-              }
-
-              export interface StartsAt {
-                /**
-                 * The timestamp when the item starts.
-                 */
-                timestamp: string;
-              }
-
-              export type Type = 'overwrite_price' | OtherString;
-
-              export namespace OverwritePrice {
-                export type BillingScheme = 'per_unit' | 'tiered';
-
-                export type TieringMode = 'graduated' | 'volume';
-
-                export interface Tier {
-                  /**
-                   * Price for the entire tier, represented as a decimal string in minor currency units.
-                   */
-                  flat_amount?: string;
-
-                  /**
-                   * Price for the entire tier in minor currency units.
-                   */
-                  flat_amount_decimal?: Decimal;
-
-                  /**
-                   * Per-unit price for units included in this tier, represented as a decimal string in minor currency units.
-                   */
-                  unit_amount?: string;
-
-                  /**
-                   * Per-unit price for units included in this tier in minor currency units.
-                   */
-                  unit_amount_decimal?: Decimal;
-
-                  /**
-                   * Up to and including this whole-number quantity is contained in the tier. If omitted, the tier has no upper bound.
-                   */
-                  up_to?: bigint;
-
-                  /**
-                   * Up to and including this quantity will be contained in the tier.
-                   */
-                  up_to_decimal?: Decimal;
-
-                  /**
-                   * No upper bound to this tier.
-                   */
-                  up_to_inf?: 'inf';
-                }
-
-                export type TiersMode = 'graduated' | 'volume';
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-
-  export namespace PricingOverrides {
-    export interface Data {
-      /**
-       * Resolved timestamp when the pricing override ends.
-       */
-      ends_at?: Data.EndsAt;
-
-      /**
-       * The ID of the pricing override.
-       */
-      id: string;
-
-      /**
-       * The user-provided lookup key for the pricing override.
-       */
-      lookup_key?: string;
-
-      /**
-       * Set of key-value pairs.
-       */
-      metadata?: Metadata;
-
-      /**
-       * Details for a multiply_pricing override.
-       */
-      multiply_pricing?: Data.MultiplyPricing;
-
-      /**
-       * The priority of this override relative to others. Lower number = higher priority.
-       */
-      priority: number;
-
-      /**
-       * Resolved timestamp when the pricing override starts.
-       */
-      starts_at: Data.StartsAt;
-
-      /**
-       * The type of pricing override.
-       */
-      type: Data.Type;
-    }
-
-    export namespace Data {
-      export interface EndsAt {
-        /**
-         * The timestamp when the item ends.
-         */
-        timestamp: string;
-      }
-
-      export interface MultiplyPricing {
-        /**
-         * Criteria determining which rates the multiply_pricing override applies to.
-         */
-        criteria: Array<MultiplyPricing.Criterion>;
-
-        /**
-         * The multiply_pricing factor, represented as a decimal string. e.g. "0.8" for a 20% reduction.
-         */
-        factor: string;
-      }
-
-      export interface StartsAt {
-        /**
-         * The timestamp when the item starts.
-         */
-        timestamp: string;
-      }
-
-      export type Type = 'multiply_pricing' | OtherString;
-
-      export namespace MultiplyPricing {
-        export interface Criterion {
-          /**
-           * Filter by pricing line IDs.
-           */
-          pricing_line_ids?: Array<string>;
-
-          /**
-           * Filter by pricing line lookup keys.
-           */
-          pricing_line_lookup_keys?: Array<string>;
-
-          /**
-           * Whether to include or exclude items matching these criteria.
-           */
-          type: Criterion.Type;
-        }
-
-        export namespace Criterion {
-          export type Type = 'exclude' | 'include' | OtherString;
-        }
-      }
+    export namespace Tax {
+      export type Type = 'automatic' | 'manual' | 'off';
     }
   }
 }
@@ -1759,39 +1003,53 @@ export namespace V2 {
   export namespace Billing {
     export interface ContractCreateParams {
       /**
-       * A unique user-provided contract number e.g. C-2026-0001.
-       * Maximum length of 200 characters.
+       * Your own reference number for the contract, for example `C-2026-0001`. It must be unique among your `draft` and
+       * `active` contracts. When a contract ends or is canceled, you can use its number again. Maximum length of 200
+       * characters.
        */
       contract_number: string;
 
       /**
-       * Currency of the contract.
+       * Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase, for example
+       * `usd`. All prices on the contract must support this currency. You can't change it later.
        */
       currency: string;
 
       /**
-       * The billing cycle anchor for the contract. If not provided, defaults to the pricing line start time.
-       * It is only at the top-level of the contract with no option to override at the pricing line level.
+       * The contract's customer ID, for example `cus_123`.
+       */
+      customer: string;
+
+      /**
+       * The reference time that sets the billing times of the contract's recurring prices. For example, use `{type:
+       * "config", config: {day_of_month: 1}}` to bill on the first day of each month. If you omit it, each recurring price
+       * term bills from its own start time. The anchor applies to all `recurring_price` terms of the contract.
        */
       billing_cycle_anchor?: ContractCreateParams.BillingCycleAnchor;
 
       /**
-       * The billing settings for the contract.
+       * The billing settings for the contract. In the flat format, omitting these settings
+       * or collection_method defaults collection_method to charge_automatically.
        */
       billing_settings?: ContractCreateParams.BillingSettings;
 
       /**
-       * Additional fields to include in the response.
+       * Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
+       * include them. For example, pass `include: ["terms"]` to get the terms.
        */
       include?: Array<ContractCreateParams.Include>;
 
       /**
-       * Set of key-value pairs that you can attach to an object.
+       * Set of [key-value pairs](https://docs.stripe.com/docs/api/metadata) that you can attach to an object.
        */
       metadata?: MetadataParam;
 
       /**
-       * Terms to create with the contract.
+       * The terms of the agreement. Each term is one part of the deal. For example, to bill 50 seats at a monthly price for
+       * one year with 20% off the first three months, send two terms: a `recurring_price` term with a `quantity` of `"50"`
+       * that ends one year after it starts, and a `pricing_override` term of type `multiply` with a `factor` of `"0.8"`
+       * that ends three months after it starts. You can add, change, and remove terms later with the Update contract
+       * endpoint.
        */
       terms?: Array<ContractCreateParams.Term>;
     }
@@ -1799,74 +1057,89 @@ export namespace V2 {
     export namespace ContractCreateParams {
       export interface BillingCycleAnchor {
         /**
-         * Configuration for determining the billing cycle anchor by calendar fields.
+         * Calendar values for the anchor, for example `{day_of_month: 1}` to bill on the first day of each month. Required
+         * when `type` is `config`.
          */
         config?: BillingCycleAnchor.Config;
 
         /**
-         * A specific timestamp to use as the billing cycle anchor.
+         * The exact anchor time. It must be within one billing interval of the contract's start. Required when `type` is
+         * `timestamp`.
          */
         timestamp?: string;
 
         /**
-         * The type of billing cycle anchor.
+         * How you set the anchor: `timestamp` for an exact time, or `config` for calendar values.
          */
         type: BillingCycleAnchor.Type;
       }
 
       export interface BillingSettings {
         /**
-         * The bill settings details configures invoice and tax settings for the contract.
+         * How Stripe collects payment. With `charge_automatically`, Stripe charges the customer's payment method, so the
+         * contract or the customer must have a default payment method. With `send_invoice`, Stripe emails the invoice and the
+         * customer pays it by the due date. Defaults to `charge_automatically`.
          */
-        bill_settings_details?: BillingSettings.BillSettingsDetails;
+        collection_method?: BillingSettings.CollectionMethod;
 
         /**
-         * The billing profile details configures who is charged for the contract.
+         * The ID of the payment method to charge for the contract's invoices, for example `pm_123`. It must belong to the
+         * contract's customer. If you omit it, Stripe uses the customer's default payment method.
          */
-        billing_profile_details: BillingSettings.BillingProfileDetails;
+        default_payment_method?: string;
 
         /**
-         * The collection settings details configures how payments are collected on the contract.
+         * How long the customer has to pay an invoice before it's past due. For example, `{interval: "day", interval_count:
+         * 30}` gives the customer 30 days. You can set this only when `collection_method` is `send_invoice`.
          */
-        collection_settings_details: BillingSettings.CollectionSettingsDetails;
+        invoice_time_until_due?: BillingSettings.InvoiceTimeUntilDue;
+
+        /**
+         * The ID of a payment method configuration, for example `pmc_123`. It controls which payment methods the customer can
+         * use to pay invoices.
+         */
+        payment_method_configuration?: string;
+
+        /**
+         * How Stripe calculates tax on the contract's invoices. For example, use `{type: "automatic"}` to let Stripe Tax
+         * calculate tax. Defaults to `off` when omitted.
+         */
+        tax?: BillingSettings.Tax;
       }
 
-      export type Include =
-        | 'billing_settings'
-        | 'one_time_fees'
-        | 'pricing_lines'
-        | 'pricing_overrides'
-        | 'terms'
-        | OtherString;
+      export type Include = 'billing_settings' | 'terms' | OtherString;
 
       export interface Term {
         /**
-         * Lookup key unique across all term types on the contract.
+         * Your own unique name for the term, for example `platform_fee`. It must be unique among all terms on the contract.
+         * You can use it instead of the term ID to refer to the term in later requests, such as in an `update_term` action or
+         * in pricing override `criteria`. You can't change it after you create the term.
          */
         lookup_key?: string;
 
         /**
-         * Set of key-value pairs attached to the term.
+         * Set of [key-value pairs](https://docs.stripe.com/docs/api/metadata) that you can attach to an object.
          */
         metadata?: MetadataParam;
 
         /**
-         * Required when type is pricing_override.
+         * Details of the pricing override. Required when `type` is `pricing_override`.
          */
         pricing_override?: Term.PricingOverride;
 
         /**
-         * Required when type is recurring_price.
+         * Details of the recurring price. Required when `type` is `recurring_price`.
          */
         recurring_price?: Term.RecurringPrice;
 
         /**
-         * Required when type is scheduled_fee.
+         * Details of the scheduled fee. Required when `type` is `scheduled_fee`.
          */
         scheduled_fee?: Term.ScheduledFee;
 
         /**
-         * The term type. Production types require exactly one matching payload.
+         * The kind of term. You must also send the attribute with the same name. For example, if `type` is `scheduled_fee`,
+         * send `scheduled_fee`. You can't change it after you create the term.
          */
         type: Term.Type;
       }
@@ -1874,27 +1147,28 @@ export namespace V2 {
       export namespace BillingCycleAnchor {
         export interface Config {
           /**
-           * Day of month (1-31).
+           * The day of the month to bill on, from 1 to 31. In months with fewer days, Stripe bills on the last day of the
+           * month. For example, `31` bills on February 28 in a non-leap year.
            */
           day_of_month: number;
 
           /**
-           * Hour of day in UTC (0-23).
+           * The hour of the day to bill at, from 0 to 23, in UTC.
            */
           hour?: number;
 
           /**
-           * Minute of hour (0-59).
+           * The minute of the hour to bill at, from 0 to 59.
            */
           minute?: number;
 
           /**
-           * Month of year (1-12).
+           * The month of the year to bill on, from 1 (January) to 12 (December). Use this for yearly prices.
            */
           month_of_year?: number;
 
           /**
-           * Second of minute (0-59).
+           * The second of the minute to bill at, from 0 to 59.
            */
           second?: number;
         }
@@ -1903,169 +1177,122 @@ export namespace V2 {
       }
 
       export namespace BillingSettings {
-        export interface BillSettingsDetails {
+        export type CollectionMethod = 'charge_automatically' | 'send_invoice';
+
+        export interface InvoiceTimeUntilDue {
           /**
-           * Calculation settings.
+           * The unit of time: `day`, `week`, `month`, or `year`.
            */
-          calculation?: BillSettingsDetails.Calculation;
+          interval: InvoiceTimeUntilDue.Interval;
 
           /**
-           * Invoice settings.
+           * The number of units. For example, `30` with an `interval` of `day` is 30 days.
            */
-          invoice?: BillSettingsDetails.Invoice;
+          interval_count: number;
         }
 
-        export interface BillingProfileDetails {
+        export interface Tax {
           /**
-           * The customer who pays for the contract invoice.
+           * How Stripe calculates tax. Use `automatic` to let Stripe Tax calculate tax based on the customer's information.
            */
-          customer: string;
-
-          /**
-           * The default payment method for the contract.
-           */
-          default_payment_method?: string;
+          type: Tax.Type;
         }
 
-        export interface CollectionSettingsDetails {
-          /**
-           * How payment is collected for the contract.
-           */
-          collection_method: CollectionSettingsDetails.CollectionMethod;
-
-          /**
-           * The payment method configuration.
-           */
-          payment_method_configuration?: string;
+        export namespace InvoiceTimeUntilDue {
+          export type Interval = 'day' | 'month' | 'week' | 'year';
         }
 
-        export namespace BillSettingsDetails {
-          export interface Calculation {
-            /**
-             * Tax calculation settings.
-             */
-            tax?: Calculation.Tax;
-          }
-
-          export interface Invoice {
-            /**
-             * How long the customer has to pay the invoice before it's past due.
-             */
-            time_until_due?: Invoice.TimeUntilDue;
-          }
-
-          export namespace Calculation {
-            export interface Tax {
-              /**
-               * The type of tax calculation.
-               */
-              type: Tax.Type;
-            }
-
-            export namespace Tax {
-              export type Type = 'automatic' | 'manual';
-            }
-          }
-
-          export namespace Invoice {
-            export interface TimeUntilDue {
-              /**
-               * The interval unit.
-               */
-              interval: TimeUntilDue.Interval;
-
-              /**
-               * The number of intervals.
-               */
-              interval_count: number;
-            }
-
-            export namespace TimeUntilDue {
-              export type Interval = 'day' | 'month' | 'week' | 'year';
-            }
-          }
-        }
-
-        export namespace CollectionSettingsDetails {
-          export type CollectionMethod =
-            | 'charge_automatically'
-            | 'send_invoice';
+        export namespace Tax {
+          export type Type = 'automatic' | 'manual' | 'off';
         }
       }
 
       export namespace Term {
         export interface PricingOverride {
           /**
-           * Optional criteria selecting recurring or scheduled_fee terms. If omitted, the override applies to all recurring and scheduled_fee terms.
+           * Rules that choose which terms the override applies to. For example, `[{type: "include", terms: [{type:
+           * "lookup_key", lookup_key: "seats"}]}]` applies the override to the term with the lookup key `seats` only. If you
+           * omit it, the override applies to all `recurring_price` and `scheduled_fee` terms on the contract. You can't change
+           * it after you create the term.
            */
           criteria?: Array<PricingOverride.Criterion>;
 
           /**
-           * The exclusive end. Omitted means open-ended.
+           * When the override stops changing prices. For example, to give a discount for the first three months, set a
+           * timestamp three months after `starts_at`. If you omit it, the override is open-ended.
            */
           ends_at?: PricingOverride.EndsAt;
 
           /**
-           * Required when type is multiply.
+           * How much to multiply the price by. Required when `type` is `multiply`. You can't change it after you create the
+           * term.
            */
           multiply?: PricingOverride.Multiply;
 
           /**
-           * Required when type is overwrite.
+           * The new price. Required when `type` is `overwrite`. You can't change it after you create the term.
            */
           overwrite?: PricingOverride.Overwrite;
 
           /**
-           * Lower numbers win; defaults to 50.
+           * Decides which override wins when more than one override applies to the same term at the same time. Lower numbers
+           * win, so `1` wins over `50`. Must be from 0 to 100. If you omit it, Stripe treats the override as having the lowest
+           * priority: it loses to any override that has a priority. Overrides don't combine: only the winning override changes
+           * the price. You can't change it after you create the term.
            */
           priority?: number;
 
           /**
-           * The inclusive start of the validity window.
+           * When the override starts to change prices. Use `now` or `timestamp`.
            */
           starts_at: PricingOverride.StartsAt;
 
           /**
-           * The pricing operation. Exactly one matching pricing payload is required.
+           * How the override changes the price: `multiply` or `overwrite`. You must also send the attribute with the same name.
+           * You can't change it after you create the term.
            */
           type: PricingOverride.Type;
         }
 
         export interface RecurringPrice {
           /**
-           * The exclusive end. Omitted means open-ended.
+           * When the term ends. If you omit it, the term is open-ended and continues until you manually end it or cancel the
+           * contract.
            */
           ends_at?: RecurringPrice.EndsAt;
 
           /**
-           * The V1 recurring Price.
+           * The ID of a recurring price, for example `price_123`. The price sets the amount and the billing interval, such as
+           * $20 per seat each month. The price must support the contract's currency. You can't change the price after you
+           * create the term. To bill a different price, add a new term and end this one.
            */
           price: string;
 
           /**
-           * Initial licensed quantity. Defaults to 1; must be omitted for metered Prices.
+           * The number of units, for example `"50"` for 50 seats. Defaults to `"1"`.
            */
           quantity?: Decimal;
 
           /**
-           * The inclusive start of the term.
+           * When the term starts. Use `now` to start at the current time, or `timestamp` to start at a specific time.
            */
           starts_at: RecurringPrice.StartsAt;
         }
 
         export interface ScheduledFee {
           /**
-           * Explicit bill dates and amounts.
+           * The payments of the fee, with the amount and bill time of each.
            */
           bill_schedule: ScheduledFee.BillSchedule;
 
           /**
-           * The V1 Product being billed.
+           * The ID of the product to bill, for example `prod_123`. You can't change the product after you create the term.
            */
           product: string;
 
           /**
-           * Informational service period, independent of bill dates.
+           * The period that the fee pays for, for example the year of onboarding support that a setup fee covers. Stripe shows
+           * this period on the invoice and uses it for revenue recognition.
            */
           service_period?: ScheduledFee.ServicePeriod;
         }
@@ -2079,66 +1306,72 @@ export namespace V2 {
         export namespace PricingOverride {
           export interface Criterion {
             /**
-             * Term selectors. Each ID or lookup key resolves to one fixed term ID.
-             * Omitted or empty selects all charge-bearing terms. Override terms cannot be targets.
+             * The terms that the rule names, by ID or `lookup_key`. For example, `[{type: "lookup_key", lookup_key: "seats"}]`.
+             * Each entry must name a `recurring_price` or `scheduled_fee` term. A pricing override can't apply to another pricing
+             * override. If you omit it, the rule selects all `recurring_price` and `scheduled_fee` terms.
              */
             terms?: Array<Criterion.Term>;
 
             /**
-             * Whether to include or exclude the selected recurring or scheduled_fee terms.
+             * Whether the rule selects terms (`include`) or removes them from the selection (`exclude`).
              */
             type: Criterion.Type;
           }
 
           export interface EndsAt {
             /**
-             * The timestamp when the item ends. Required if `type` is `timestamp`.
+             * The end time. The term stops immediately before this time. Required when `type` is `timestamp`.
              */
             timestamp?: string;
 
             /**
-             * The type of the ends_at.
+             * How to set the end time. Use `timestamp` to end at a specific time, `now` to end at the current time, or `never`
+             * for no end date.
              */
             type: EndsAt.Type;
           }
 
           export interface Multiply {
             /**
-             * The multiplier, for example 0.85 for a 15% discount.
+             * The number to multiply the original price by, as a decimal string. For example, `"0.85"` gives 15% off, `"1.1"`
+             * adds 10%, and `"0"` makes the item free. Must not be negative.
              */
             factor: Decimal;
           }
 
           export interface Overwrite {
             /**
-             * Whether the replacement pricing is per unit or tiered.
+             * How the new price calculates the amount. With `per_unit`, each unit costs `unit_amount_decimal`. With `tiered`, the
+             * price depends on the quantity, as set in `tiers`.
              */
             billing_scheme?: Overwrite.BillingScheme;
 
             /**
-             * Replacement pricing tiers.
+             * The price tiers, from the lowest quantity to the highest. Leave out `up_to` on the last tier.
              */
             tiers?: Array<Overwrite.Tier>;
 
             /**
-             * How the pricing tiers are applied.
+             * How Stripe uses `tiers`: `graduated` or `volume`. Required when `billing_scheme` is `tiered`. For more information,
+             * see [tiered pricing](https://docs.stripe.com/docs/subscriptions/pricing-models/tiered-pricing).
              */
             tiers_mode?: Overwrite.TiersMode;
 
             /**
-             * The replacement per-unit amount in minor currency units.
+             * The new price of one unit in the smallest currency unit, as a decimal string. For example, `"1500"` in `usd` is
+             * $15.00 per unit. Must not be negative.
              */
             unit_amount_decimal?: Decimal;
           }
 
           export interface StartsAt {
             /**
-             * The timestamp when the item starts. Required if `type` is `timestamp`.
+             * The start time. Required when `type` is `timestamp`.
              */
             timestamp?: string;
 
             /**
-             * The type of the starts_at.
+             * How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
              */
             type: StartsAt.Type;
           }
@@ -2148,17 +1381,17 @@ export namespace V2 {
           export namespace Criterion {
             export interface Term {
               /**
-               * Select this term by its stable ID.
+               * The ID of the term, for example `ctrm_123`. Required when `type` is `id`.
                */
               id?: string;
 
               /**
-               * Select this term by its unique lookup key.
+               * The `lookup_key` of the term, for example `seats`. Required when `type` is `lookup_key`.
                */
               lookup_key?: string;
 
               /**
-               * Whether the selector uses a term ID or lookup key.
+               * How you identify the term: `id` or `lookup_key`.
                */
               type: Term.Type;
             }
@@ -2179,17 +1412,20 @@ export namespace V2 {
 
             export interface Tier {
               /**
-               * Flat amount in minor currency units.
+               * A fixed amount for the tier in the smallest currency unit, as a decimal string. With `graduated`, Stripe adds the
+               * flat amount of each tier that the quantity reaches. With `volume`, Stripe adds only the flat amount of the selected
+               * tier. Must not be negative.
                */
               flat_amount_decimal?: Decimal;
 
               /**
-               * Per-unit amount in minor currency units.
+               * The price of each unit in this tier in the smallest currency unit, as a decimal string. Must not be negative.
                */
               unit_amount_decimal?: Decimal;
 
               /**
-               * Inclusive whole-number upper bound. Omitted for an unbounded final tier.
+               * The largest quantity in this tier, as a positive whole number. The tier includes this quantity. Leave it out on the
+               * last tier, which has no upper limit.
                */
               up_to?: bigint;
             }
@@ -2205,24 +1441,25 @@ export namespace V2 {
         export namespace RecurringPrice {
           export interface EndsAt {
             /**
-             * The timestamp when the item ends. Required if `type` is `timestamp`.
+             * The end time. The term stops immediately before this time. Required when `type` is `timestamp`.
              */
             timestamp?: string;
 
             /**
-             * The type of the ends_at.
+             * How to set the end time. Use `timestamp` to end at a specific time, `now` to end at the current time, or `never`
+             * for no end date.
              */
             type: EndsAt.Type;
           }
 
           export interface StartsAt {
             /**
-             * The timestamp when the item starts. Required if `type` is `timestamp`.
+             * The start time. Required when `type` is `timestamp`.
              */
             timestamp?: string;
 
             /**
-             * The type of the starts_at.
+             * How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
              */
             type: StartsAt.Type;
           }
@@ -2239,24 +1476,24 @@ export namespace V2 {
         export namespace ScheduledFee {
           export interface BillSchedule {
             /**
-             * Between one and ten installments. Empty schedules are allowed only on update.
+             * The payments, from 1 to 10. Each payment has an amount and a bill time.
              */
             custom?: Array<BillSchedule.Custom>;
 
             /**
-             * The type of schedule.
+             * The kind of schedule. Use `custom` and list each payment in `custom`.
              */
             type: BillSchedule.Type;
           }
 
           export interface ServicePeriod {
             /**
-             * The finite exclusive end; must be after starts_at. Never is not supported.
+             * The exclusive end of the service period. Must be after `starts_at`.
              */
             ends_at: ServicePeriod.EndsAt;
 
             /**
-             * The finite inclusive start of the service period.
+             * The inclusive start of the service period.
              */
             starts_at: ServicePeriod.StartsAt;
           }
@@ -2264,17 +1501,19 @@ export namespace V2 {
           export namespace BillSchedule {
             export interface Custom {
               /**
-               * A finite bill date. Resolved once per request, including on idempotent retries.
+               * When Stripe bills this payment. Use type `now` to bill at the current time, or provide a specific timestamp.
+               * Stripe sets the time once per request, so a retry with the same idempotency key keeps the same time.
                */
               bill_at: Custom.BillAt;
 
               /**
-               * Positive installment quantity. Defaults to 1 when omitted.
+               * The number of units, as a decimal string. Must be greater than zero. Defaults to `"1"`.
                */
               quantity?: Decimal;
 
               /**
-               * Positive unit price in minor units of the contract's currency, before multiplying by quantity.
+               * The price of one unit in the smallest currency unit, as a decimal string. For example, `"250000"` in `usd` is
+               * $2,500.00. Must be greater than zero.
                */
               unit_amount_decimal: Decimal;
             }
@@ -2289,7 +1528,7 @@ export namespace V2 {
                 timestamp?: string;
 
                 /**
-                 * The type of the bill_at.
+                 * How to set the bill time. Use `now` to bill at the current time, or `timestamp` to bill at a specific time.
                  */
                 type: BillAt.Type;
               }
@@ -2303,24 +1542,24 @@ export namespace V2 {
           export namespace ServicePeriod {
             export interface EndsAt {
               /**
-               * The timestamp when the item starts. Required if `type` is `timestamp`.
+               * The start time. Required when `type` is `timestamp`.
                */
               timestamp?: string;
 
               /**
-               * The type of the starts_at.
+               * How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
                */
               type: EndsAt.Type;
             }
 
             export interface StartsAt {
               /**
-               * The timestamp when the item starts. Required if `type` is `timestamp`.
+               * The start time. Required when `type` is `timestamp`.
                */
               timestamp?: string;
 
               /**
-               * The type of the starts_at.
+               * How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
                */
               type: StartsAt.Type;
             }
@@ -2342,19 +1581,14 @@ export namespace V2 {
   export namespace Billing {
     export interface ContractRetrieveParams {
       /**
-       * Additional fields to include in the response.
+       * Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
+       * include them. For example, pass `include: ["terms"]` to get the terms.
        */
       include?: Array<ContractRetrieveParams.Include>;
     }
 
     export namespace ContractRetrieveParams {
-      export type Include =
-        | 'billing_settings'
-        | 'one_time_fees'
-        | 'pricing_lines'
-        | 'pricing_overrides'
-        | 'terms'
-        | OtherString;
+      export type Include = 'billing_settings' | 'terms' | OtherString;
     }
   }
 }
@@ -2362,27 +1596,32 @@ export namespace V2 {
   export namespace Billing {
     export interface ContractUpdateParams {
       /**
-       * Apply all term actions atomically.
+       * Changes to the contract's terms. Stripe applies all actions together: if one action fails, Stripe applies none of
+       * them. For example, to add 10 seats and end a pricing override term early in one request, send two `update_term`
+       * actions: one that sets the seat term's `recurring_price.quantity` to the new total, and one that sets the pricing
+       * override term's `pricing_override.ends_at` to `{type: "now"}`.
        */
       actions?: Array<ContractUpdateParams.Action>;
 
       /**
-       * The billing settings to update on the contract.
+       * Changes to how Stripe calculates and collects the contract's invoices. Omitted settings stay unchanged.
        */
       billing_settings?: ContractUpdateParams.BillingSettings;
 
       /**
-       * The unique user-provided contract number. This can only be changed while the contract is in draft.
+       * Your own reference number for the contract, for example `C-2026-0001`. You can change it only while the contract is
+       * a `draft`. It must be unique among your `draft` and `active` contracts. Maximum length of 200 characters.
        */
       contract_number?: string;
 
       /**
-       * Additional fields to include in the response.
+       * Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
+       * include them. For example, pass `include: ["terms"]` to get the terms.
        */
       include?: Array<ContractUpdateParams.Include>;
 
       /**
-       * Set of key-value pairs.
+       * Set of [key-value pairs](https://docs.stripe.com/docs/api/metadata) that you can attach to an object. To remove a key, set its value to `null`. Omitted keys stay unchanged.
        */
       metadata?: MetadataParam;
     }
@@ -2390,87 +1629,105 @@ export namespace V2 {
     export namespace ContractUpdateParams {
       export interface Action {
         /**
-         * Prepend a term, preserving relative order among additions in this request.
+         * A new term to add.
          */
         add_term?: Action.AddTerm;
 
         /**
-         * Remove a term that has not started.
+         * A term to remove. On a `draft` contract, you can remove any `recurring_price`, `pricing_override`, or
+         * `scheduled_fee` term. On an `active` contract, you can remove a `recurring_price` or `pricing_override` term only
+         * before it starts, and a `scheduled_fee` term only before its first bill time.
          */
         remove_term?: Action.RemoveTerm;
 
         /**
-         * The action type. Exactly one matching payload is required.
+         * The kind of change: `add_term`, `update_term`, or `remove_term`. You must also send the attribute with the same
+         * name.
          */
         type: Action.Type;
 
         /**
-         * Edit a term without changing its display position.
+         * Changes to an existing term.
          */
         update_term?: Action.UpdateTerm;
       }
 
       export interface BillingSettings {
         /**
-         * The bill settings to update (tax calculation type and/or invoice time until due).
+         * How Stripe collects payment. With `charge_automatically`, Stripe charges the customer's payment method. With
+         * `send_invoice`, Stripe emails the invoice and the customer pays it by the due date.
          */
-        bill_settings_details?: BillingSettings.BillSettingsDetails;
+        collection_method?: BillingSettings.CollectionMethod;
 
         /**
-         * The billing profile details to update.
+         * The ID of the payment method to charge for the contract's invoices, for example `pm_123`. To fall back to the
+         * customer's default payment method, set this to `null` or an empty string. Omitted values stay unchanged.
          */
-        billing_profile_details?: BillingSettings.BillingProfileDetails;
+        default_payment_method?: string;
 
         /**
-         * The collection settings details to update on the contract.
+         * How long the customer has to pay an invoice before it's past due. For example, `{interval: "day", interval_count:
+         * 30}` gives the customer 30 days. You can set this only when `collection_method` is `send_invoice`.
          */
-        collection_settings_details?: BillingSettings.CollectionSettingsDetails;
+        invoice_time_until_due?: BillingSettings.InvoiceTimeUntilDue;
+
+        /**
+         * The ID of a payment method configuration, for example `pmc_123`. It controls which payment methods the customer can
+         * use to pay invoices. To fall back to the customer's setting or your account's default, set this to `null` or an
+         * empty string.
+         */
+        payment_method_configuration?: string;
+
+        /**
+         * How Stripe calculates tax on the contract's invoices. For example, use `{type: "automatic"}` to let Stripe Tax
+         * calculate tax.
+         */
+        tax?: BillingSettings.Tax;
       }
 
-      export type Include =
-        | 'billing_settings'
-        | 'one_time_fees'
-        | 'pricing_lines'
-        | 'pricing_overrides'
-        | 'terms'
-        | OtherString;
+      export type Include = 'billing_settings' | 'terms' | OtherString;
 
       export namespace Action {
         export interface AddTerm {
           /**
-           * Lookup key unique across all term types on the contract.
+           * Your own unique name for the term, for example `platform_fee`. It must be unique among all terms on the contract.
+           * You can use it instead of the term ID to refer to the term in later requests, such as in an `update_term` action or
+           * in pricing override `criteria`. You can't change it after you create the term.
            */
           lookup_key?: string;
 
           /**
-           * Set of key-value pairs attached to the term.
+           * Set of [key-value pairs](https://docs.stripe.com/docs/api/metadata) that you can attach to an object.
            */
           metadata?: MetadataParam;
 
           /**
-           * Required when type is pricing_override.
+           * Details of the pricing override. Required when `type` is `pricing_override`.
            */
           pricing_override?: AddTerm.PricingOverride;
 
           /**
-           * Required when type is recurring_price.
+           * Details of the recurring price. Required when `type` is `recurring_price`.
            */
           recurring_price?: AddTerm.RecurringPrice;
 
           /**
-           * Required when type is scheduled_fee.
+           * Details of the scheduled fee. Required when `type` is `scheduled_fee`.
            */
           scheduled_fee?: AddTerm.ScheduledFee;
 
           /**
-           * The term type. Production types require exactly one matching payload.
+           * The kind of term. You must also send the attribute with the same name. For example, if `type` is `scheduled_fee`,
+           * send `scheduled_fee`. You can't change it after you create the term.
            */
           type: AddTerm.Type;
         }
 
         export interface RemoveTerm {
           /**
-           * Select a term by ID or its unique lookup key.
+           * The term to remove, by ID or `lookup_key`. On a `draft` contract, you can remove any `recurring_price`,
+           * `pricing_override`, or `scheduled_fee` term. On an `active` contract, you can remove a `recurring_price` or
+           * `pricing_override` term only before it starts, and a `scheduled_fee` term only before its first bill time.
            */
           term: RemoveTerm.Term;
         }
@@ -2483,27 +1740,29 @@ export namespace V2 {
 
         export interface UpdateTerm {
           /**
-           * Metadata changes to apply immediately.
+           * Set of [key-value pairs](https://docs.stripe.com/docs/api/metadata) that you can attach to an object. To remove a key, set its value to `null`. Omitted keys stay unchanged.
            */
           metadata?: MetadataParam;
 
           /**
-           * Only validity dates can change; pricing, criteria, and priority are immutable.
+           * Changes to a `pricing_override` term. You can change only its dates. To change the price, criteria, or priority
+           * of an override that hasn't started, remove it and add a new one. For an override that has started, set its
+           * `ends_at` to `{type: "now"}` and add a new override.
            */
           pricing_override?: UpdateTerm.PricingOverride;
 
           /**
-           * Must match the existing term's type.
+           * Changes to a `recurring_price` term.
            */
           recurring_price?: UpdateTerm.RecurringPrice;
 
           /**
-           * Must match the existing term's type.
+           * Changes to a `scheduled_fee` term.
            */
           scheduled_fee?: UpdateTerm.ScheduledFee;
 
           /**
-           * Select a term by ID or its unique lookup key.
+           * The term to update, by ID or `lookup_key`.
            */
           term: UpdateTerm.Term;
         }
@@ -2511,76 +1770,89 @@ export namespace V2 {
         export namespace AddTerm {
           export interface PricingOverride {
             /**
-             * Optional criteria selecting recurring or scheduled_fee terms. If omitted, the override applies to all recurring and scheduled_fee terms.
+             * Rules that choose which terms the override applies to. For example, `[{type: "include", terms: [{type:
+             * "lookup_key", lookup_key: "seats"}]}]` applies the override to the term with the lookup key `seats` only. If you
+             * omit it, the override applies to all `recurring_price` and `scheduled_fee` terms on the contract. You can't change
+             * it after you create the term.
              */
             criteria?: Array<PricingOverride.Criterion>;
 
             /**
-             * The exclusive end. Omitted means open-ended.
+             * When the override stops changing prices. For example, to give a discount for the first three months, set a
+             * timestamp three months after `starts_at`. If you omit it, the override has no end date.
              */
             ends_at?: PricingOverride.EndsAt;
 
             /**
-             * Required when type is multiply.
+             * How much to multiply the price by. Required when `type` is `multiply`. You can't change it after you create the
+             * term.
              */
             multiply?: PricingOverride.Multiply;
 
             /**
-             * Required when type is overwrite.
+             * The new price. Required when `type` is `overwrite`. You can't change it after you create the term.
              */
             overwrite?: PricingOverride.Overwrite;
 
             /**
-             * Lower numbers win; defaults to 50.
+             * Decides which override wins when more than one override applies to the same term at the same time. Lower numbers
+             * win, so `1` wins over `50`. Must be from 0 to 100. If you omit it, Stripe treats the override as having the lowest
+             * priority: it loses to any override that has a priority. Overrides don't combine: only the winning override changes
+             * the price. You can't change it after you create the term.
              */
             priority?: number;
 
             /**
-             * The inclusive start of the validity window.
+             * When the override starts to change prices. Use `now` or `timestamp`.
              */
             starts_at: PricingOverride.StartsAt;
 
             /**
-             * The pricing operation. Exactly one matching pricing payload is required.
+             * How the override changes the price: `multiply` or `overwrite`. You must also send the attribute with the same name.
+             * You can't change it after you create the term.
              */
             type: PricingOverride.Type;
           }
 
           export interface RecurringPrice {
             /**
-             * The exclusive end. Omitted means open-ended.
+             * When the term ends. If you omit it, the term is open-ended and continues until you manually end it or cancel the
+             * contract.
              */
             ends_at?: RecurringPrice.EndsAt;
 
             /**
-             * The V1 recurring Price.
+             * The ID of a recurring price, for example `price_123`. The price sets the amount and the billing interval, such as
+             * $20 per seat each month. The price must support the contract's currency. You can't change the price after you
+             * create the term. To bill a different price, add a new term and end this one.
              */
             price: string;
 
             /**
-             * Initial licensed quantity. Defaults to 1; must be omitted for metered Prices.
+             * The number of units, for example `"50"` for 50 seats. Defaults to `"1"`.
              */
             quantity?: Decimal;
 
             /**
-             * The inclusive start of the term.
+             * When the term starts. Use `now` to start at the current time, or `timestamp` to start at a specific time.
              */
             starts_at: RecurringPrice.StartsAt;
           }
 
           export interface ScheduledFee {
             /**
-             * Explicit bill dates and amounts.
+             * The payments of the fee, with the amount and bill time of each.
              */
             bill_schedule: ScheduledFee.BillSchedule;
 
             /**
-             * The V1 Product being billed.
+             * The ID of the product to bill, for example `prod_123`. You can't change the product after you create the term.
              */
             product: string;
 
             /**
-             * Informational service period, independent of bill dates.
+             * The period that the fee pays for, for example the year of onboarding support that a setup fee covers. Stripe shows
+             * this period on the invoice and uses it for revenue recognition.
              */
             service_period?: ScheduledFee.ServicePeriod;
           }
@@ -2594,66 +1866,72 @@ export namespace V2 {
           export namespace PricingOverride {
             export interface Criterion {
               /**
-               * Term selectors. Each ID or lookup key resolves to one fixed term ID.
-               * Omitted or empty selects all charge-bearing terms. Override terms cannot be targets.
+               * The terms that the rule names, by ID or `lookup_key`. For example, `[{type: "lookup_key", lookup_key: "seats"}]`.
+               * Each entry must name a `recurring_price` or `scheduled_fee` term. A pricing override can't apply to another pricing
+               * override. If you omit it, the rule selects all `recurring_price` and `scheduled_fee` terms.
                */
               terms?: Array<Criterion.Term>;
 
               /**
-               * Whether to include or exclude the selected recurring or scheduled_fee terms.
+               * Whether the rule selects terms (`include`) or removes them from the selection (`exclude`).
                */
               type: Criterion.Type;
             }
 
             export interface EndsAt {
               /**
-               * The timestamp when the item ends. Required if `type` is `timestamp`.
+               * The end time. The term stops immediately before this time. Required when `type` is `timestamp`.
                */
               timestamp?: string;
 
               /**
-               * The type of the ends_at.
+               * How to set the end time. Use `timestamp` to end at a specific time, `now` to end at the current time, or `never`
+               * for no end date.
                */
               type: EndsAt.Type;
             }
 
             export interface Multiply {
               /**
-               * The multiplier, for example 0.85 for a 15% discount.
+               * The number to multiply the original price by, as a decimal string. For example, `"0.85"` gives 15% off, `"1.1"`
+               * adds 10%, and `"0"` makes the item free. Must not be negative.
                */
               factor: Decimal;
             }
 
             export interface Overwrite {
               /**
-               * Whether the replacement pricing is per unit or tiered.
+               * How the new price calculates the amount. With `per_unit`, each unit costs `unit_amount_decimal`. With `tiered`, the
+               * price depends on the quantity, as set in `tiers`.
                */
               billing_scheme?: Overwrite.BillingScheme;
 
               /**
-               * Replacement pricing tiers.
+               * The price tiers, from the lowest quantity to the highest. Leave out `up_to` on the last tier.
                */
               tiers?: Array<Overwrite.Tier>;
 
               /**
-               * How the pricing tiers are applied.
+               * How Stripe uses `tiers`: `graduated` or `volume`. Required when `billing_scheme` is `tiered`. For more information,
+               * see [tiered pricing](https://docs.stripe.com/docs/subscriptions/pricing-models/tiered-pricing).
                */
               tiers_mode?: Overwrite.TiersMode;
 
               /**
-               * The replacement per-unit amount in minor currency units.
+               * The new price of one unit in the smallest currency unit, as a decimal string. For example, `"1500"` in `usd` is
+               * $15.00 per unit. Must not be negative.
                */
               unit_amount_decimal?: Decimal;
             }
 
             export interface StartsAt {
               /**
-               * The timestamp when the item starts. Required if `type` is `timestamp`.
+               * The start time. Required when `type` is `timestamp`.
                */
               timestamp?: string;
 
               /**
-               * The type of the starts_at.
+               * How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
                */
               type: StartsAt.Type;
             }
@@ -2663,17 +1941,17 @@ export namespace V2 {
             export namespace Criterion {
               export interface Term {
                 /**
-                 * Select this term by its stable ID.
+                 * The ID of the term, for example `ctrm_123`. Required when `type` is `id`.
                  */
                 id?: string;
 
                 /**
-                 * Select this term by its unique lookup key.
+                 * The `lookup_key` of the term, for example `seats`. Required when `type` is `lookup_key`.
                  */
                 lookup_key?: string;
 
                 /**
-                 * Whether the selector uses a term ID or lookup key.
+                 * How you identify the term: `id` or `lookup_key`.
                  */
                 type: Term.Type;
               }
@@ -2694,17 +1972,20 @@ export namespace V2 {
 
               export interface Tier {
                 /**
-                 * Flat amount in minor currency units.
+                 * A fixed amount for the tier in the smallest currency unit, as a decimal string. With `graduated`, Stripe adds the
+                 * flat amount of each tier that the quantity reaches. With `volume`, Stripe adds only the flat amount of the selected
+                 * tier. Must not be negative.
                  */
                 flat_amount_decimal?: Decimal;
 
                 /**
-                 * Per-unit amount in minor currency units.
+                 * The price of each unit in this tier in the smallest currency unit, as a decimal string. Must not be negative.
                  */
                 unit_amount_decimal?: Decimal;
 
                 /**
-                 * Inclusive whole-number upper bound. Omitted for an unbounded final tier.
+                 * The largest quantity in this tier, as a positive whole number. The tier includes this quantity. Leave it out on the
+                 * last tier, which has no upper limit.
                  */
                 up_to?: bigint;
               }
@@ -2720,24 +2001,25 @@ export namespace V2 {
           export namespace RecurringPrice {
             export interface EndsAt {
               /**
-               * The timestamp when the item ends. Required if `type` is `timestamp`.
+               * The end time. The term stops immediately before this time. Required when `type` is `timestamp`.
                */
               timestamp?: string;
 
               /**
-               * The type of the ends_at.
+               * How to set the end time. Use `timestamp` to end at a specific time, `now` to end at the current time, or `never`
+               * for no end date.
                */
               type: EndsAt.Type;
             }
 
             export interface StartsAt {
               /**
-               * The timestamp when the item starts. Required if `type` is `timestamp`.
+               * The start time. Required when `type` is `timestamp`.
                */
               timestamp?: string;
 
               /**
-               * The type of the starts_at.
+               * How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
                */
               type: StartsAt.Type;
             }
@@ -2754,24 +2036,24 @@ export namespace V2 {
           export namespace ScheduledFee {
             export interface BillSchedule {
               /**
-               * Between one and ten installments. Empty schedules are allowed only on update.
+               * The payments, from 1 to 10. Each payment has an amount and a bill time.
                */
               custom?: Array<BillSchedule.Custom>;
 
               /**
-               * The type of schedule.
+               * The kind of schedule. Use `custom` and list each payment in `custom`.
                */
               type: BillSchedule.Type;
             }
 
             export interface ServicePeriod {
               /**
-               * The finite exclusive end; must be after starts_at. Never is not supported.
+               * The exclusive end of the service period. Must be after `starts_at`.
                */
               ends_at: ServicePeriod.EndsAt;
 
               /**
-               * The finite inclusive start of the service period.
+               * The inclusive start of the service period.
                */
               starts_at: ServicePeriod.StartsAt;
             }
@@ -2779,17 +2061,19 @@ export namespace V2 {
             export namespace BillSchedule {
               export interface Custom {
                 /**
-                 * A finite bill date. Resolved once per request, including on idempotent retries.
+                 * When Stripe bills this payment. Use type `now` to bill at the current time, or provide a specific timestamp.
+                 * Stripe sets the time once per request, so a retry with the same idempotency key keeps the same time.
                  */
                 bill_at: Custom.BillAt;
 
                 /**
-                 * Positive installment quantity. Defaults to 1 when omitted.
+                 * The number of units, as a decimal string. Must be greater than zero. Defaults to `"1"`.
                  */
                 quantity?: Decimal;
 
                 /**
-                 * Positive unit price in minor units of the contract's currency, before multiplying by quantity.
+                 * The price of one unit in the smallest currency unit, as a decimal string. For example, `"250000"` in `usd` is
+                 * $2,500.00. Must be greater than zero.
                  */
                 unit_amount_decimal: Decimal;
               }
@@ -2804,7 +2088,7 @@ export namespace V2 {
                   timestamp?: string;
 
                   /**
-                   * The type of the bill_at.
+                   * How to set the bill time. Use `now` to bill at the current time, or `timestamp` to bill at a specific time.
                    */
                   type: BillAt.Type;
                 }
@@ -2818,24 +2102,24 @@ export namespace V2 {
             export namespace ServicePeriod {
               export interface EndsAt {
                 /**
-                 * The timestamp when the item starts. Required if `type` is `timestamp`.
+                 * The start time. Required when `type` is `timestamp`.
                  */
                 timestamp?: string;
 
                 /**
-                 * The type of the starts_at.
+                 * How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
                  */
                 type: EndsAt.Type;
               }
 
               export interface StartsAt {
                 /**
-                 * The timestamp when the item starts. Required if `type` is `timestamp`.
+                 * The start time. Required when `type` is `timestamp`.
                  */
                 timestamp?: string;
 
                 /**
-                 * The type of the starts_at.
+                 * How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
                  */
                 type: StartsAt.Type;
               }
@@ -2854,17 +2138,17 @@ export namespace V2 {
         export namespace RemoveTerm {
           export interface Term {
             /**
-             * Select this term by its stable ID.
+             * The ID of the term, for example `ctrm_123`. Required when `type` is `id`.
              */
             id?: string;
 
             /**
-             * Select this term by its unique lookup key.
+             * The `lookup_key` of the term, for example `seats`. Required when `type` is `lookup_key`.
              */
             lookup_key?: string;
 
             /**
-             * Whether the selector uses a term ID or lookup key.
+             * How you identify the term: `id` or `lookup_key`.
              */
             type: Term.Type;
           }
@@ -2877,59 +2161,63 @@ export namespace V2 {
         export namespace UpdateTerm {
           export interface PricingOverride {
             /**
-             * Omission leaves the end unchanged; never requests an open end.
+             * A new end time. For example, use `{type: "now"}` to end a pricing override term early, or `{type: "never"}` to
+             * remove its end date.
              */
             ends_at?: PricingOverride.EndsAt;
 
             /**
-             * Can change only before the override starts. Accepts timestamp or now.
+             * A new start time: `now` or `timestamp`. You can change it only before the override starts.
              */
             starts_at?: PricingOverride.StartsAt;
           }
 
           export interface RecurringPrice {
             /**
-             * Omission leaves the end unchanged; never requests an open end.
+             * A new end time. For example, use `{type: "now"}` to end the term at the current time, or `{type: "never"}` to
+             * remove its end date.
              */
             ends_at?: RecurringPrice.EndsAt;
 
             /**
-             * Update an active term's licensed quantity at the contract's current clock time,
-             * or an unstarted term's initial quantity, preserving its ID. Ended terms cannot change quantity.
+             * The new number of units, for example `"60"` for 60 seats. For a term that has started, the new quantity takes
+             * effect at the current time, and Stripe prorates the change. For a term that hasn't started, this changes its
+             * starting quantity. You can't change the quantity of a term that has ended.
              */
             quantity?: Decimal;
 
             /**
-             * Reschedule an unstarted term in place.
+             * A new start time. You can change it only before the term starts.
              */
             starts_at?: RecurringPrice.StartsAt;
           }
 
           export interface ScheduledFee {
             /**
-             * Replace remaining unbilled installments. Billed entries remain immutable.
+             * A new list of the payments that Stripe hasn't billed yet. It replaces all unbilled payments. Payments that Stripe
+             * already billed can't change.
              */
             bill_schedule?: ScheduledFee.BillSchedule;
 
             /**
-             * Informational service period; cannot change historical billing.
+             * A new service period.
              */
             service_period?: ScheduledFee.ServicePeriod;
           }
 
           export interface Term {
             /**
-             * Select this term by its stable ID.
+             * The ID of the term, for example `ctrm_123`. Required when `type` is `id`.
              */
             id?: string;
 
             /**
-             * Select this term by its unique lookup key.
+             * The `lookup_key` of the term, for example `seats`. Required when `type` is `lookup_key`.
              */
             lookup_key?: string;
 
             /**
-             * Whether the selector uses a term ID or lookup key.
+             * How you identify the term: `id` or `lookup_key`.
              */
             type: Term.Type;
           }
@@ -2937,24 +2225,25 @@ export namespace V2 {
           export namespace PricingOverride {
             export interface EndsAt {
               /**
-               * The timestamp when the item ends. Required if `type` is `timestamp`.
+               * The end time. The term stops immediately before this time. Required when `type` is `timestamp`.
                */
               timestamp?: string;
 
               /**
-               * The type of the ends_at.
+               * How to set the end time. Use `timestamp` to end at a specific time, `now` to end at the current time, or `never`
+               * for no end date.
                */
               type: EndsAt.Type;
             }
 
             export interface StartsAt {
               /**
-               * The timestamp when the item starts. Required if `type` is `timestamp`.
+               * The start time. Required when `type` is `timestamp`.
                */
               timestamp?: string;
 
               /**
-               * The type of the starts_at.
+               * How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
                */
               type: StartsAt.Type;
             }
@@ -2971,24 +2260,25 @@ export namespace V2 {
           export namespace RecurringPrice {
             export interface EndsAt {
               /**
-               * The timestamp when the item ends. Required if `type` is `timestamp`.
+               * The end time. The term stops immediately before this time. Required when `type` is `timestamp`.
                */
               timestamp?: string;
 
               /**
-               * The type of the ends_at.
+               * How to set the end time. Use `timestamp` to end at a specific time, `now` to end at the current time, or `never`
+               * for no end date.
                */
               type: EndsAt.Type;
             }
 
             export interface StartsAt {
               /**
-               * The timestamp when the item starts. Required if `type` is `timestamp`.
+               * The start time. Required when `type` is `timestamp`.
                */
               timestamp?: string;
 
               /**
-               * The type of the starts_at.
+               * How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
                */
               type: StartsAt.Type;
             }
@@ -3005,24 +2295,25 @@ export namespace V2 {
           export namespace ScheduledFee {
             export interface BillSchedule {
               /**
-               * Full replacement of up to ten unbilled installments. An explicit empty array cancels all of them.
+               * Up to 10 payments that replace all unbilled payments. Payments that Stripe already billed stay unchanged. To cancel
+               * all unbilled payments, send an empty list.
                */
               custom?: Array<BillSchedule.Custom>;
 
               /**
-               * The type of schedule.
+               * The kind of schedule. Use `custom` and list each payment in `custom`.
                */
               type: BillSchedule.Type;
             }
 
             export interface ServicePeriod {
               /**
-               * The finite exclusive end; must be after starts_at. Never is not supported.
+               * The exclusive end of the service period. Must be after `starts_at`.
                */
               ends_at: ServicePeriod.EndsAt;
 
               /**
-               * The finite inclusive start of the service period.
+               * The inclusive start of the service period.
                */
               starts_at: ServicePeriod.StartsAt;
             }
@@ -3030,17 +2321,19 @@ export namespace V2 {
             export namespace BillSchedule {
               export interface Custom {
                 /**
-                 * A finite bill date. Resolved once per request, including on idempotent retries.
+                 * When Stripe bills this payment. Use type `now` to bill at the current time, or provide a specific timestamp.
+                 * Stripe sets the time once per request, so a retry with the same idempotency key keeps the same time.
                  */
                 bill_at: Custom.BillAt;
 
                 /**
-                 * Positive installment quantity. Defaults to 1 when omitted.
+                 * The number of units, as a decimal string. Must be greater than zero. Defaults to `"1"`.
                  */
                 quantity?: Decimal;
 
                 /**
-                 * Positive unit price in minor units of the contract's currency, before multiplying by quantity.
+                 * The price of one unit in the smallest currency unit, as a decimal string. For example, `"250000"` in `usd` is
+                 * $2,500.00. Must be greater than zero.
                  */
                 unit_amount_decimal: Decimal;
               }
@@ -3055,7 +2348,7 @@ export namespace V2 {
                   timestamp?: string;
 
                   /**
-                   * The type of the bill_at.
+                   * How to set the bill time. Use `now` to bill at the current time, or `timestamp` to bill at a specific time.
                    */
                   type: BillAt.Type;
                 }
@@ -3069,24 +2362,24 @@ export namespace V2 {
             export namespace ServicePeriod {
               export interface EndsAt {
                 /**
-                 * The timestamp when the item starts. Required if `type` is `timestamp`.
+                 * The start time. Required when `type` is `timestamp`.
                  */
                 timestamp?: string;
 
                 /**
-                 * The type of the starts_at.
+                 * How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
                  */
                 type: EndsAt.Type;
               }
 
               export interface StartsAt {
                 /**
-                 * The timestamp when the item starts. Required if `type` is `timestamp`.
+                 * The start time. Required when `type` is `timestamp`.
                  */
                 timestamp?: string;
 
                 /**
-                 * The type of the starts_at.
+                 * How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
                  */
                 type: StartsAt.Type;
               }
@@ -3108,89 +2401,33 @@ export namespace V2 {
       }
 
       export namespace BillingSettings {
-        export interface BillSettingsDetails {
+        export type CollectionMethod = 'charge_automatically' | 'send_invoice';
+
+        export interface InvoiceTimeUntilDue {
           /**
-           * The tax calculation settings to update.
+           * The unit of time: `day`, `week`, `month`, or `year`.
            */
-          calculation?: BillSettingsDetails.Calculation;
+          interval: InvoiceTimeUntilDue.Interval;
 
           /**
-           * The invoice settings to update.
+           * The number of units. For example, `30` with an `interval` of `day` is 30 days.
            */
-          invoice?: BillSettingsDetails.Invoice;
+          interval_count: number;
         }
 
-        export interface BillingProfileDetails {
+        export interface Tax {
           /**
-           * The default payment method to charge for the contract.
+           * How Stripe calculates tax. Use `automatic` to let Stripe Tax calculate tax based on the customer's information.
            */
-          default_payment_method?: string;
+          type: Tax.Type;
         }
 
-        export interface CollectionSettingsDetails {
-          /**
-           * How payment is collected for the contract. An omitted value leaves the
-           * collection method unchanged.
-           */
-          collection_method?: CollectionSettingsDetails.CollectionMethod;
-
-          /**
-           * The payment method configuration.
-           */
-          payment_method_configuration?: string;
+        export namespace InvoiceTimeUntilDue {
+          export type Interval = 'day' | 'month' | 'week' | 'year';
         }
 
-        export namespace BillSettingsDetails {
-          export interface Calculation {
-            /**
-             * Tax calculation settings.
-             */
-            tax?: Calculation.Tax;
-          }
-
-          export interface Invoice {
-            /**
-             * How long the customer has to pay the invoice before it's past due.
-             */
-            time_until_due?: Invoice.TimeUntilDue;
-          }
-
-          export namespace Calculation {
-            export interface Tax {
-              /**
-               * The type of tax calculation.
-               */
-              type: Tax.Type;
-            }
-
-            export namespace Tax {
-              export type Type = 'automatic' | 'manual';
-            }
-          }
-
-          export namespace Invoice {
-            export interface TimeUntilDue {
-              /**
-               * The interval unit.
-               */
-              interval: TimeUntilDue.Interval;
-
-              /**
-               * The number of intervals.
-               */
-              interval_count: number;
-            }
-
-            export namespace TimeUntilDue {
-              export type Interval = 'day' | 'month' | 'week' | 'year';
-            }
-          }
-        }
-
-        export namespace CollectionSettingsDetails {
-          export type CollectionMethod =
-            | 'charge_automatically'
-            | 'send_invoice';
+        export namespace Tax {
+          export type Type = 'automatic' | 'manual' | 'off';
         }
       }
     }
@@ -3200,29 +2437,24 @@ export namespace V2 {
   export namespace Billing {
     export interface ContractListParams {
       /**
-       * Filter by customer id.
+       * Only return contracts for this customer, for example `cus_123`.
        */
       customer?: string;
 
       /**
-       * Additional fields to include in the response.
+       * Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
+       * include them. For example, pass `include: ["terms"]` to get the terms.
        */
       include?: Array<ContractListParams.Include>;
 
       /**
-       * The limit for the number of results per page.
+       * The maximum number of contracts to return on one page.
        */
       limit?: number;
     }
 
     export namespace ContractListParams {
-      export type Include =
-        | 'billing_settings'
-        | 'one_time_fees'
-        | 'pricing_lines'
-        | 'pricing_overrides'
-        | 'terms'
-        | OtherString;
+      export type Include = 'billing_settings' | 'terms' | OtherString;
     }
   }
 }
@@ -3235,19 +2467,14 @@ export namespace V2 {
   export namespace Billing {
     export interface ContractActivateParams {
       /**
-       * Additional fields to include in the response.
+       * Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
+       * include them. For example, pass `include: ["terms"]` to get the terms.
        */
       include?: Array<ContractActivateParams.Include>;
     }
 
     export namespace ContractActivateParams {
-      export type Include =
-        | 'billing_settings'
-        | 'one_time_fees'
-        | 'pricing_lines'
-        | 'pricing_overrides'
-        | 'terms'
-        | OtherString;
+      export type Include = 'billing_settings' | 'terms' | OtherString;
     }
   }
 }
@@ -3255,40 +2482,39 @@ export namespace V2 {
   export namespace Billing {
     export interface ContractCancelParams {
       /**
-       * Additional fields to include in the response.
+       * Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
+       * include them. For example, pass `include: ["terms"]` to get the terms.
        */
       include?: Array<ContractCancelParams.Include>;
 
       /**
-       * Top-level proration behavior for the cancellation. Defaults to `prorated` if not set.
+       * Whether Stripe prorates charges for partial service periods when the cancellation takes effect. With `prorated`,
+       * Stripe credits the unused part of a period that the customer already paid for. With `none`, Stripe doesn't create
+       * debits or credits. Defaults to `prorated`. To specify per-term proration behavior, use `terms`.
        */
       proration_behavior?: ContractCancelParams.ProrationBehavior;
 
       /**
-       * Per-term proration overrides.
+       * Proration settings for specific terms. Each entry overrides the top-level `proration_behavior` for one term. For
+       * example, set `proration_behavior: "none"` for a term to not give a credit for that term only.
        */
       terms?: Array<ContractCancelParams.Term>;
     }
 
     export namespace ContractCancelParams {
-      export type Include =
-        | 'billing_settings'
-        | 'one_time_fees'
-        | 'pricing_lines'
-        | 'pricing_overrides'
-        | 'terms'
-        | OtherString;
+      export type Include = 'billing_settings' | 'terms' | OtherString;
 
       export type ProrationBehavior = 'none' | 'prorated' | OtherString;
 
       export interface Term {
         /**
-         * Falls back to the contract cancellation's top-level proration behavior.
+         * Whether Stripe prorates charges for partial service periods of this term: `prorated` or `none`. If you omit it,
+         * Stripe uses the top-level `proration_behavior` of the request.
          */
         proration_behavior?: Term.ProrationBehavior;
 
         /**
-         * Select a term by ID or its unique lookup key.
+         * The term that this setting applies to, by ID or `lookup_key`.
          */
         term: Term.Term;
       }
@@ -3298,17 +2524,17 @@ export namespace V2 {
 
         export interface Term {
           /**
-           * Select this term by its stable ID.
+           * The ID of the term, for example `ctrm_123`. Required when `type` is `id`.
            */
           id?: string;
 
           /**
-           * Select this term by its unique lookup key.
+           * The `lookup_key` of the term, for example `seats`. Required when `type` is `lookup_key`.
            */
           lookup_key?: string;
 
           /**
-           * Whether the selector uses a term ID or lookup key.
+           * How you identify the term: `id` or `lookup_key`.
            */
           type: Term.Type;
         }

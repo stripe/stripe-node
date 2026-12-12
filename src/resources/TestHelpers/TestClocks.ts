@@ -67,7 +67,7 @@ export class TestClockResource extends StripeResource {
     ) as any;
   }
   /**
-   * Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to Ready.
+   * Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to ready.
    */
   advance(
     id: string,
@@ -207,7 +207,7 @@ export namespace TestHelpers {
 export namespace TestHelpers {
   export interface TestClockAdvanceParams {
     /**
-     * The time to advance the test clock. Must be after the test clock's current frozen time. Cannot be more than two intervals in the future from the shortest subscription in this test clock. If there are no subscriptions in this test clock, it cannot be more than two years in the future.
+     * The time to advance the test clock. Must be after the test clock's current frozen time. Cannot be more than two intervals in the future from the shortest subscription in this test clock. If the test clock has no subscriptions, subscription schedules or other objects that bill on a recurring interval, it cannot be more than six years (72 months) in the future.
      */
     frozen_time: number;
 

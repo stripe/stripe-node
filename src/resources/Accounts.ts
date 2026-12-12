@@ -5071,7 +5071,7 @@ export namespace AccountCreateParams {
       debit_negative_balances?: boolean;
 
       /**
-       * Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](https://docs.stripe.com/connect/bank-transfers#payout-information) documentation.
+       * Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](https://docs.stripe.com/connect/manage-payout-schedule).
        */
       schedule?: Payouts.Schedule;
 
@@ -5187,7 +5187,7 @@ export namespace AccountCreateParams {
         interval?: Schedule.Interval;
 
         /**
-         * The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly`.
+         * The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly` and `monthly_payout_days` is not set.
          */
         monthly_anchor?: number;
 
@@ -5197,12 +5197,12 @@ export namespace AccountCreateParams {
         monthly_payout_days?: Array<number>;
 
         /**
-         * The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly`.
+         * The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly` and `weekly_payout_days` is not set.
          */
         weekly_anchor?: Schedule.WeeklyAnchor;
 
         /**
-         * The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly`.
+         * The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly` and `weekly_anchor` is not set.
          */
         weekly_payout_days?: Array<Schedule.WeeklyPayoutDay>;
       }
@@ -7541,7 +7541,7 @@ export namespace AccountUpdateParams {
       debit_negative_balances?: boolean;
 
       /**
-       * Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](https://docs.stripe.com/connect/bank-transfers#payout-information) documentation.
+       * Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](https://docs.stripe.com/connect/manage-payout-schedule).
        */
       schedule?: Payouts.Schedule;
 
@@ -7657,7 +7657,7 @@ export namespace AccountUpdateParams {
         interval?: Schedule.Interval;
 
         /**
-         * The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly`.
+         * The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly` and `monthly_payout_days` is not set.
          */
         monthly_anchor?: number;
 
@@ -7667,12 +7667,12 @@ export namespace AccountUpdateParams {
         monthly_payout_days?: Array<number>;
 
         /**
-         * The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly`.
+         * The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly` and `weekly_payout_days` is not set.
          */
         weekly_anchor?: Schedule.WeeklyAnchor;
 
         /**
-         * The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly`.
+         * The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly` and `weekly_anchor` is not set.
          */
         weekly_payout_days?: Array<Schedule.WeeklyPayoutDay>;
       }

@@ -384,6 +384,11 @@ export namespace Terminal {
 export namespace Terminal {
   export interface LocationListParams extends PaginationParams {
     /**
+     * If present, filter locations by DeviceDeployGroup ID.
+     */
+    device_deploy_group?: string;
+
+    /**
      * Specifies which fields in the response should be expanded.
      */
     expand?: Array<string>;

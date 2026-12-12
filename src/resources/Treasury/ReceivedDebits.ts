@@ -168,7 +168,7 @@ export namespace ReceivedDebit {
     issuing_authorization: string | null;
 
     /**
-     * Set if the ReceivedDebit is also viewable as an [Issuing Dispute](https://docs.stripe.com/api#issuing_disputes) object.
+     * Set if the ReceivedDebit is also viewable as an [Issuing Transaction](https://docs.stripe.com/api#issuing_transactions) object.
      */
     issuing_transaction: string | null;
 
@@ -238,7 +238,7 @@ export namespace ReceivedDebit {
       id: string;
 
       /**
-       * The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over `stripe`.
+       * The rails used to move the funds. A FinancialAccount can only move funds over `stripe`.
        */
       network: 'stripe';
     }

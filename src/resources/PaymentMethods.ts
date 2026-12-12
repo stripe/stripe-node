@@ -582,6 +582,11 @@ export namespace PaymentMethod {
     last4: string;
 
     /**
+     * If this card has a network token credential, this contains the details of the network token credential.
+     */
+    network_token?: Card.NetworkToken | null;
+
+    /**
      * Contains information about card networks that can be used to process the payment.
      */
     networks: Card.Networks | null;
@@ -1336,6 +1341,38 @@ export namespace PaymentMethod {
       setup_attempt: string | SetupAttempt | null;
     }
 
+    export interface NetworkToken {
+      /**
+       * Two-digit number representing the network token's expiration month.
+       */
+      exp_month: number | null;
+
+      /**
+       * Four-digit number representing the network token's expiration year.
+       */
+      exp_year: number | null;
+
+      /**
+       * Uniquely identifies this particular network token number.
+       */
+      fingerprint: string | null;
+
+      /**
+       * The last four digits of the network token.
+       */
+      last4: string | null;
+
+      /**
+       * The source integration type of the network token.
+       */
+      source: NetworkToken.Source | null;
+
+      /**
+       * The status of the network token.
+       */
+      status: NetworkToken.Status | null;
+    }
+
     export interface Networks {
       /**
        * All networks available for selection via [payment_method_options.card.network](https://docs.stripe.com/api/payment_intents/confirm#confirm_payment_intent-payment_method_options-card-network).
@@ -1760,6 +1797,18 @@ export namespace PaymentMethod {
           }
         }
       }
+    }
+
+    export namespace NetworkToken {
+      export type Source = 'stripe_managed' | 'user_provided' | OtherString;
+
+      export type Status =
+        | 'active'
+        | 'failed'
+        | 'inactive'
+        | 'provisioning'
+        | 'revoked'
+        | OtherString;
     }
 
     export namespace Wallet {

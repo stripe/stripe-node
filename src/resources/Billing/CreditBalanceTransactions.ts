@@ -288,7 +288,7 @@ export namespace CreditBalanceTransaction {
         currency: string;
 
         /**
-         * A positive integer representing the amount.
+         * A non-negative integer representing the amount.
          */
         value: number;
       }
@@ -392,7 +392,7 @@ export namespace CreditBalanceTransaction {
         currency: string;
 
         /**
-         * A positive integer representing the amount.
+         * A non-negative integer representing the amount.
          */
         value: number;
       }

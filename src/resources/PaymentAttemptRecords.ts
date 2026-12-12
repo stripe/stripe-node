@@ -250,6 +250,11 @@ export interface PaymentAttemptRecord {
   dispute_details?: PaymentAttemptRecord.DisputeDetails | null;
 
   /**
+   * Information about why this payment attempt failed.
+   */
+  failure_details?: PaymentAttemptRecord.FailureDetails | null;
+
+  /**
    * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
@@ -407,6 +412,38 @@ export namespace PaymentAttemptRecord {
     withdrawn: {
       [key: string]: DisputeDetails.Withdrawn;
     };
+  }
+
+  export interface FailureDetails {
+    /**
+     * For some errors that could be handled programmatically, a short string indicating the [error code](https://docs.stripe.com/error-codes) reported.
+     */
+    code: string | null;
+
+    /**
+     * The normalized Stripe [decline code](https://docs.stripe.com/declines/codes) for the failure, if available. Adds detail to `code`, which is the main reason for the failure. Mostly present for card declines.
+     */
+    decline_code?: string;
+
+    /**
+     * A human-readable message providing more details about the error. For card errors, these messages can be shown to your users.
+     */
+    message: string | null;
+
+    /**
+     * The raw decline code reported by the processor.
+     */
+    processor_decline_code?: string;
+
+    /**
+     * The raw message reported by the processor.
+     */
+    processor_message?: string;
+
+    /**
+     * The type of failure that occurred
+     */
+    type?: FailureDetails.Type | null;
   }
 
   export interface PaymentMethodDetails {
@@ -593,6 +630,8 @@ export namespace PaymentAttemptRecord {
 
     us_bank_account?: PaymentMethodDetails.UsBankAccount;
 
+    vipps?: PaymentMethodDetails.Vipps;
+
     wechat?: PaymentMethodDetails.Wechat;
 
     wechat_pay?: PaymentMethodDetails.WechatPay;
@@ -677,6 +716,15 @@ export namespace PaymentAttemptRecord {
        */
       value: number;
     }
+  }
+
+  export namespace FailureDetails {
+    export type Type =
+      | 'authentication_failed'
+      | 'authorization_failed'
+      | 'authorization_partially_failed'
+      | 'capture_failed'
+      | OtherString;
   }
 
   export namespace PaymentMethodDetails {
@@ -1062,6 +1110,11 @@ export namespace PaymentAttemptRecord {
        * The last four digits of the card.
        */
       last4: string | null;
+
+      /**
+       * The merchant category code (MCC) for this payment attempt, as a four-digit string. For example, `5812`.
+       */
+      mcc?: string | null;
 
       /**
        * True if this payment was marked as MOTO and out of scope for SCA.
@@ -2231,6 +2284,18 @@ export namespace PaymentAttemptRecord {
        * The routing number for the bank account.
        */
       routing_number: string | null;
+    }
+
+    export interface Vipps {
+      /**
+       * Internal card details
+       */
+      card: Vipps.Card | null;
+
+      /**
+       * The order reference that will be displayed to customers in the Vipps application
+       */
+      reference: string | null;
     }
 
     export interface Wechat {}
@@ -3508,6 +3573,35 @@ export namespace PaymentAttemptRecord {
       export type AccountHolderType = 'company' | 'individual' | OtherString;
 
       export type AccountType = 'checking' | 'savings' | OtherString;
+    }
+
+    export namespace Vipps {
+      export interface Card {
+        /**
+         * Brand of the card used in the transaction
+         */
+        brand: string | null;
+
+        /**
+         * Two-letter ISO code representing the country of the card
+         */
+        country: string | null;
+
+        /**
+         * Two digit number representing the card's expiration month
+         */
+        exp_month: number | null;
+
+        /**
+         * Two digit number representing the card's expiration year
+         */
+        exp_year: number | null;
+
+        /**
+         * The last 4 digits of the card
+         */
+        last4: string | null;
+      }
     }
   }
 

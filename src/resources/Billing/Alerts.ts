@@ -291,7 +291,7 @@ export class AlertResource extends StripeResource {
     ) as any;
   }
   /**
-   * Archives this alert, removing it from the list view and APIs. This is non-reversible.
+   * Archives this alert, removing it from the list view and list results. You can still retrieve an archived alert, but you can't reactivate it. This is non-reversible.
    */
   archive(
     id: string,

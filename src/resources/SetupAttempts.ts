@@ -180,6 +180,8 @@ export namespace SetupAttempt {
 
     stripe_balance?: PaymentMethodDetails.StripeBalance;
 
+    swish?: PaymentMethodDetails.Swish;
+
     toss_pay?: PaymentMethodDetails.TossPay;
 
     twint?: PaymentMethodDetails.Twint;
@@ -192,6 +194,8 @@ export namespace SetupAttempt {
     upi?: PaymentMethodDetails.Upi;
 
     us_bank_account?: PaymentMethodDetails.UsBankAccount;
+
+    vipps?: PaymentMethodDetails.Vipps;
   }
 
   export interface SetupError {
@@ -448,6 +452,11 @@ export namespace SetupAttempt {
       network: string | null;
 
       /**
+       * If this card has network token credentials, this contains the details of the network token credentials.
+       */
+      network_token?: Card.NetworkToken | null;
+
+      /**
        * Populated if this authorization used 3D Secure authentication.
        */
       three_d_secure: Card.ThreeDSecure | null;
@@ -624,6 +633,8 @@ export namespace SetupAttempt {
 
     export interface StripeBalance {}
 
+    export interface Swish {}
+
     export interface TossPay {
       /**
        * The buyer identifier provided by NICE for this Toss Pay account, when available.
@@ -636,6 +647,8 @@ export namespace SetupAttempt {
     export interface Upi {}
 
     export interface UsBankAccount {}
+
+    export interface Vipps {}
 
     export namespace Bancontact {
       export type PreferredLanguage = 'de' | 'en' | 'fr' | 'nl' | OtherString;
@@ -657,6 +670,33 @@ export namespace SetupAttempt {
          * If a CVC was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.
          */
         cvc_check: string | null;
+      }
+
+      export interface NetworkToken {
+        /**
+         * Two-digit number representing the network token's expiration month.
+         */
+        exp_month?: number;
+
+        /**
+         * Four-digit number representing the network token's expiration year.
+         */
+        exp_year?: number;
+
+        /**
+         * Uniquely identifies this particular network token number.
+         */
+        fingerprint?: string;
+
+        /**
+         * The last four digits of the network token.
+         */
+        last4?: string;
+
+        /**
+         * Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
+         */
+        used: boolean;
       }
 
       export interface ThreeDSecure {

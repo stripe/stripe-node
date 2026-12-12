@@ -7,6 +7,7 @@ import {Charge} from './Charges.js';
 import {Customer, DeletedCustomer} from './Customers.js';
 import {PaymentIntent} from './PaymentIntents.js';
 import {PaymentMethod} from './PaymentMethods.js';
+import {PaymentRecord} from './PaymentRecords.js';
 import {TransferReversal} from './TransferReversals.js';
 import {
   Emptyable,
@@ -230,7 +231,7 @@ export interface Refund {
   /**
    * ID of the PaymentRecord associated with the payment that has been refunded.
    */
-  payment_record?: string;
+  payment_record?: string | PaymentRecord | null;
 
   /**
    * Provides the reason for why the refund is pending. Possible values are: `processing`, `insufficient_funds`, or `charge_pending`.

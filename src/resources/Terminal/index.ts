@@ -34,6 +34,7 @@ import {
   ReaderCollectedData,
   ReaderCollectedDatumResource,
 } from './ReaderCollectedData.js';
+import {DeviceAssetVersion} from './DeviceAssetVersions.js';
 
 export {Configuration} from './Configurations.js';
 export {ConnectionToken} from './ConnectionTokens.js';
@@ -41,6 +42,7 @@ export {Location} from './Locations.js';
 export {OnboardingLink} from './OnboardingLinks.js';
 export {Reader} from './Readers.js';
 export {ReaderCollectedData} from './ReaderCollectedData.js';
+export {DeviceAssetVersion} from './DeviceAssetVersions.js';
 
 export class Terminal {
   configurations: ConfigurationResource;
@@ -100,4 +102,5 @@ export declare namespace Terminal {
   export {Reader, ReaderResource};
   export import ReaderCollectedDataRetrieveParams = TerminalNamespace5.ReaderCollectedDataRetrieveParams;
   export {ReaderCollectedData, ReaderCollectedDatumResource};
+  export {DeviceAssetVersion};
 }

@@ -702,6 +702,11 @@ export namespace Reader {
       collect_config?: CollectPaymentMethod.CollectConfig;
 
       /**
+       * Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
+       */
+      currency?: string;
+
+      /**
        * Most recent PaymentIntent processed by the reader.
        */
       payment_intent: string | PaymentIntent;
@@ -714,6 +719,11 @@ export namespace Reader {
        * Related guides: [Payment Methods](https://docs.stripe.com/payments/payment-methods) and [More Payment Scenarios](https://docs.stripe.com/payments/more-payment-scenarios).
        */
       payment_method?: PaymentMethod;
+
+      /**
+       * Represents a surcharge to be displayed on the reader
+       */
+      surcharge?: CollectPaymentMethod.Surcharge;
     }
 
     export interface ConfirmPaymentIntent {
@@ -726,6 +736,11 @@ export namespace Reader {
        * Represents a per-transaction override of a reader configuration
        */
       confirm_config?: ConfirmPaymentIntent.ConfirmConfig;
+
+      /**
+       * Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
+       */
+      currency?: string;
 
       /**
        * Most recent PaymentIntent processed by the reader.
@@ -1320,9 +1335,26 @@ export namespace Reader {
         skip_tipping?: boolean;
 
         /**
+         * Surcharge notice to be displayed to the cardholder on the reader screen.
+         */
+        surcharge_notice?: string;
+
+        /**
          * Represents a per-transaction tipping configuration
          */
         tipping?: CollectConfig.Tipping;
+      }
+
+      export interface Surcharge {
+        /**
+         * The maximum surcharge amount allowed for this PaymentIntent. Not returned when surcharge validation is disabled.
+         */
+        maximum_amount?: number;
+
+        /**
+         * Whether a surcharge can be applied to this PaymentIntent.
+         */
+        status: Surcharge.Status;
       }
 
       export namespace CollectConfig {
@@ -1333,14 +1365,60 @@ export namespace Reader {
           amount_eligible?: number;
         }
       }
+
+      export namespace Surcharge {
+        export type Status = 'available' | 'unavailable' | OtherString;
+      }
     }
 
     export namespace ConfirmPaymentIntent {
       export interface ConfirmConfig {
         /**
+         * Surcharge amount to be used when confirming the PaymentIntent
+         */
+        amount_surcharge?: number;
+
+        /**
          * If the customer doesn't abandon authenticating the payment, they're redirected to this URL after completion.
          */
         return_url?: string;
+
+        /**
+         * Configure surcharge related parameters for the transaction.
+         */
+        surcharge?: ConfirmConfig.Surcharge | null;
+      }
+
+      export namespace ConfirmConfig {
+        export interface Surcharge {
+          /**
+           * Surcharge amount to be used when confirming the PaymentIntent
+           */
+          amount: number;
+
+          /**
+           * The consent information for the surcharge.
+           */
+          consent?: Surcharge.Consent | null;
+        }
+
+        export namespace Surcharge {
+          export interface Consent {
+            /**
+             * Surcharge amount to be used when confirming the PaymentIntent
+             */
+            collection: Consent.Collection;
+
+            /**
+             * The notice to display to the customer when collecting consent for surcharging.
+             */
+            notice: string | null;
+          }
+
+          export namespace Consent {
+            export type Collection = 'disabled' | 'enabled' | OtherString;
+          }
+        }
       }
     }
 
@@ -1551,6 +1629,26 @@ export namespace Terminal {
 export namespace Terminal {
   export interface ReaderListParams extends PaginationParams {
     /**
+     * Filters readers by deployment details
+     */
+    deployment_details?: ReaderListParams.DeploymentDetails;
+
+    /**
+     * Filters readers by device deploy group
+     */
+    device_deploy_group?: string;
+
+    /**
+     * Filters readers by device health
+     */
+    device_health?: ReaderListParams.DeviceHealth;
+
+    /**
+     * Filters readers by a device health condition type
+     */
+    device_health_details?: ReaderListParams.DeviceHealthDetails;
+
+    /**
      * Filters readers by device type
      */
     device_type?: ReaderListParams.DeviceType;
@@ -1577,6 +1675,26 @@ export namespace Terminal {
   }
 
   export namespace ReaderListParams {
+    export interface DeploymentDetails {
+      /**
+       * Filters readers by deployment completion status
+       */
+      completion_statuses: Array<DeploymentDetails.CompletionStatus>;
+    }
+
+    export type DeviceHealth =
+      | 'needs_attention'
+      | 'no_issues_detected'
+      | 'unavailable'
+      | OtherString;
+
+    export interface DeviceHealthDetails {
+      /**
+       * Filters readers by a device health condition type.
+       */
+      type?: DeviceHealthDetails.Type;
+    }
+
     export type DeviceType =
       | 'bbpos_chipper2x'
       | 'bbpos_wisepad3'
@@ -1607,6 +1725,23 @@ export namespace Terminal {
       | OtherString;
 
     export type Status = 'offline' | 'online' | OtherString;
+
+    export namespace DeploymentDetails {
+      export type CompletionStatus =
+        | 'deferred_battery_insufficient'
+        | 'deferred_user'
+        | 'failed_download'
+        | 'failed_install'
+        | 'failed_unknown'
+        | 'pending'
+        | 'served'
+        | 'success'
+        | OtherString;
+    }
+
+    export namespace DeviceHealthDetails {
+      export type Type = 'unrecoverable_tamper' | OtherString;
+    }
   }
 }
 export namespace Terminal {

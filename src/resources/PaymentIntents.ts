@@ -586,11 +586,6 @@ export interface PaymentIntent {
   processing: PaymentIntent.Processing | null;
 
   /**
-   * Options to configure Radar.
-   */
-  radar_options?: PaymentIntent.RadarOptions;
-
-  /**
    * Email address that the receipt for the resulting payment will be sent to. If `receipt_email` is specified for a payment in live mode, a receipt will be sent regardless of your [email settings](https://dashboard.stripe.com/account/emails).
    */
   receipt_email: string | null;
@@ -1104,6 +1099,8 @@ export namespace PaymentIntent {
 
     redirect_to_url?: NextAction.RedirectToUrl;
 
+    swish_await_authorization?: NextAction.SwishAwaitAuthorization;
+
     swish_handle_redirect_or_display_qr_code?: NextAction.SwishHandleRedirectOrDisplayQrCode;
 
     /**
@@ -1363,13 +1360,6 @@ export namespace PaymentIntent {
      * Type of the payment method for which payment is in `processing` state, one of `card`.
      */
     type: 'card';
-  }
-
-  export interface RadarOptions {
-    /**
-     * The value you provided for whether this transaction starts a free trial. This field is omitted if you haven't explicitly set it.
-     */
-    is_free_trial_transaction?: boolean;
   }
 
   export interface Redaction {
@@ -2125,6 +2115,8 @@ export namespace PaymentIntent {
        */
       url: string | null;
     }
+
+    export interface SwishAwaitAuthorization {}
 
     export interface SwishHandleRedirectOrDisplayQrCode {
       /**
@@ -5713,6 +5705,8 @@ export namespace PaymentIntent {
        */
       capture_method?: 'manual';
 
+      mandate_options?: Vipps.MandateOptions;
+
       payment_details?: Vipps.PaymentDetails;
 
       /**
@@ -5729,7 +5723,7 @@ export namespace PaymentIntent {
        *
        * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
        */
-      setup_future_usage?: 'none';
+      setup_future_usage?: Vipps.SetupFutureUsage;
     }
 
     export interface WechatPay {
@@ -6937,11 +6931,25 @@ export namespace PaymentIntent {
     }
 
     export namespace Vipps {
+      export interface MandateOptions {
+        /**
+         * HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+         */
+        management_url?: string;
+
+        /**
+         * Product name displayed when the customer approves the agreement.
+         */
+        product_name?: string;
+      }
+
       export interface PaymentDetails {
         money_services?: PaymentDetails.MoneyServices;
       }
 
       export type RequestMulticapture = 'if_available' | 'never' | OtherString;
+
+      export type SetupFutureUsage = 'none' | 'off_session' | OtherString;
 
       export namespace PaymentDetails {
         export interface MoneyServices {
@@ -8398,7 +8406,7 @@ export namespace PaymentIntentCreateParams {
 
   export interface RadarOptions {
     /**
-     * Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+     * Deprecated. Use `is_free_trial` instead, which takes precedence when both are provided.
      */
     is_free_trial_transaction?: boolean;
 
@@ -10156,7 +10164,7 @@ export namespace PaymentIntentCreateParams {
           month: number;
 
           /**
-           * Year of birth (must be greater than 1900).
+           * Year of birth (1900 or later).
            */
           year: number;
         }
@@ -12545,6 +12553,11 @@ export namespace PaymentIntentCreateParams {
       network?: Card.Network;
 
       /**
+       * Network Token specific transaction options.
+       */
+      network_token?: Card.NetworkToken;
+
+      /**
        * Payment details for payment method specific funding fields.
        */
       payment_details?: Card.PaymentDetails;
@@ -13835,6 +13848,11 @@ export namespace PaymentIntentCreateParams {
       capture_method?: Emptyable<'manual'>;
 
       /**
+       * Details of the Vipps agreement to create.
+       */
+      mandate_options?: Vipps.MandateOptions;
+
+      /**
        * Payment details for payment method specific funding transaction fields.
        */
       payment_details?: Vipps.PaymentDetails;
@@ -13855,7 +13873,7 @@ export namespace PaymentIntentCreateParams {
        *
        * If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
        */
-      setup_future_usage?: 'none';
+      setup_future_usage?: Vipps.SetupFutureUsage;
     }
 
     export interface WechatPay {
@@ -14169,6 +14187,31 @@ export namespace PaymentIntentCreateParams {
         | 'visa'
         | OtherString;
 
+      export interface NetworkToken {
+        /**
+         * The cryptogram, also known as the "token authentication verification value" (TAVV).
+         * This value is base64-encoded and is retrieved from your Token Service
+         * Provider.
+         */
+        cryptogram: string;
+
+        /**
+         * The dynamic CVC (dCVC) for an externally provisioned American Express or
+         * Discover network token. This is a 3 to 6 digit one-time value retrieved from
+         * your Token Service Provider, and is the credential those networks use in
+         * place of a cryptogram. It is not the card's CVC.
+         */
+        dynamic_cvc?: string;
+
+        /**
+         * The Electronic Commerce Indicator (ECI) is returned by your Token Service
+         * Provider along with a cryptogram for some networks. Please note that if
+         * used alongside 3-D Secure, this ECI should still be the ECI returned by
+         * your Token Service Provider.
+         */
+        electronic_commerce_indicator?: NetworkToken.ElectronicCommerceIndicator;
+      }
+
       export interface PaymentDetails {
         /**
          * Money services details for payment method specific funding fields.
@@ -14330,6 +14373,16 @@ export namespace PaymentIntentCreateParams {
           | 'sporadic'
           | 'week'
           | 'year'
+          | OtherString;
+      }
+
+      export namespace NetworkToken {
+        export type ElectronicCommerceIndicator =
+          | '02'
+          | '05'
+          | '06'
+          | '07'
+          | '20'
           | OtherString;
       }
 
@@ -16506,6 +16559,18 @@ export namespace PaymentIntentCreateParams {
     }
 
     export namespace Vipps {
+      export interface MandateOptions {
+        /**
+         * HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+         */
+        management_url?: string;
+
+        /**
+         * Product name displayed when the customer approves the agreement.
+         */
+        product_name?: string;
+      }
+
       export interface PaymentDetails {
         /**
          * Money services details for payment method specific funding fields.
@@ -16514,6 +16579,8 @@ export namespace PaymentIntentCreateParams {
       }
 
       export type RequestMulticapture = 'if_available' | 'never' | OtherString;
+
+      export type SetupFutureUsage = 'none' | 'off_session' | OtherString;
 
       export namespace PaymentDetails {
         export interface MoneyServices {
@@ -19564,7 +19631,7 @@ export namespace PaymentIntentUpdateParams {
           month: number;
 
           /**
-           * Year of birth (must be greater than 1900).
+           * Year of birth (1900 or later).
            */
           year: number;
         }
@@ -21953,6 +22020,11 @@ export namespace PaymentIntentUpdateParams {
       network?: Card.Network;
 
       /**
+       * Network Token specific transaction options.
+       */
+      network_token?: Card.NetworkToken;
+
+      /**
        * Payment details for payment method specific funding fields.
        */
       payment_details?: Card.PaymentDetails;
@@ -23243,6 +23315,11 @@ export namespace PaymentIntentUpdateParams {
       capture_method?: Emptyable<'manual'>;
 
       /**
+       * Details of the Vipps agreement to create.
+       */
+      mandate_options?: Vipps.MandateOptions;
+
+      /**
        * Payment details for payment method specific funding transaction fields.
        */
       payment_details?: Vipps.PaymentDetails;
@@ -23263,7 +23340,7 @@ export namespace PaymentIntentUpdateParams {
        *
        * If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
        */
-      setup_future_usage?: 'none';
+      setup_future_usage?: Vipps.SetupFutureUsage;
     }
 
     export interface WechatPay {
@@ -23577,6 +23654,31 @@ export namespace PaymentIntentUpdateParams {
         | 'visa'
         | OtherString;
 
+      export interface NetworkToken {
+        /**
+         * The cryptogram, also known as the "token authentication verification value" (TAVV).
+         * This value is base64-encoded and is retrieved from your Token Service
+         * Provider.
+         */
+        cryptogram: string;
+
+        /**
+         * The dynamic CVC (dCVC) for an externally provisioned American Express or
+         * Discover network token. This is a 3 to 6 digit one-time value retrieved from
+         * your Token Service Provider, and is the credential those networks use in
+         * place of a cryptogram. It is not the card's CVC.
+         */
+        dynamic_cvc?: string;
+
+        /**
+         * The Electronic Commerce Indicator (ECI) is returned by your Token Service
+         * Provider along with a cryptogram for some networks. Please note that if
+         * used alongside 3-D Secure, this ECI should still be the ECI returned by
+         * your Token Service Provider.
+         */
+        electronic_commerce_indicator?: NetworkToken.ElectronicCommerceIndicator;
+      }
+
       export interface PaymentDetails {
         /**
          * Money services details for payment method specific funding fields.
@@ -23738,6 +23840,16 @@ export namespace PaymentIntentUpdateParams {
           | 'sporadic'
           | 'week'
           | 'year'
+          | OtherString;
+      }
+
+      export namespace NetworkToken {
+        export type ElectronicCommerceIndicator =
+          | '02'
+          | '05'
+          | '06'
+          | '07'
+          | '20'
           | OtherString;
       }
 
@@ -25914,6 +26026,18 @@ export namespace PaymentIntentUpdateParams {
     }
 
     export namespace Vipps {
+      export interface MandateOptions {
+        /**
+         * HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+         */
+        management_url?: string;
+
+        /**
+         * Product name displayed when the customer approves the agreement.
+         */
+        product_name?: string;
+      }
+
       export interface PaymentDetails {
         /**
          * Money services details for payment method specific funding fields.
@@ -25922,6 +26046,8 @@ export namespace PaymentIntentUpdateParams {
       }
 
       export type RequestMulticapture = 'if_available' | 'never' | OtherString;
+
+      export type SetupFutureUsage = 'none' | 'off_session' | OtherString;
 
       export namespace PaymentDetails {
         export interface MoneyServices {
@@ -27800,7 +27926,7 @@ export namespace PaymentIntentCaptureParams {
           month: number;
 
           /**
-           * Year of birth (must be greater than 1900).
+           * Year of birth (1900 or later).
            */
           year: number;
         }
@@ -30277,7 +30403,7 @@ export namespace PaymentIntentConfirmParams {
 
   export interface RadarOptions {
     /**
-     * Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+     * Deprecated. Use `is_free_trial` instead, which takes precedence when both are provided.
      */
     is_free_trial_transaction?: boolean;
 
@@ -31993,7 +32119,7 @@ export namespace PaymentIntentConfirmParams {
           month: number;
 
           /**
-           * Year of birth (must be greater than 1900).
+           * Year of birth (1900 or later).
            */
           year: number;
         }
@@ -34382,6 +34508,11 @@ export namespace PaymentIntentConfirmParams {
       network?: Card.Network;
 
       /**
+       * Network Token specific transaction options.
+       */
+      network_token?: Card.NetworkToken;
+
+      /**
        * Payment details for payment method specific funding fields.
        */
       payment_details?: Card.PaymentDetails;
@@ -35672,6 +35803,11 @@ export namespace PaymentIntentConfirmParams {
       capture_method?: Emptyable<'manual'>;
 
       /**
+       * Details of the Vipps agreement to create.
+       */
+      mandate_options?: Vipps.MandateOptions;
+
+      /**
        * Payment details for payment method specific funding transaction fields.
        */
       payment_details?: Vipps.PaymentDetails;
@@ -35692,7 +35828,7 @@ export namespace PaymentIntentConfirmParams {
        *
        * If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
        */
-      setup_future_usage?: 'none';
+      setup_future_usage?: Vipps.SetupFutureUsage;
     }
 
     export interface WechatPay {
@@ -36006,6 +36142,31 @@ export namespace PaymentIntentConfirmParams {
         | 'visa'
         | OtherString;
 
+      export interface NetworkToken {
+        /**
+         * The cryptogram, also known as the "token authentication verification value" (TAVV).
+         * This value is base64-encoded and is retrieved from your Token Service
+         * Provider.
+         */
+        cryptogram: string;
+
+        /**
+         * The dynamic CVC (dCVC) for an externally provisioned American Express or
+         * Discover network token. This is a 3 to 6 digit one-time value retrieved from
+         * your Token Service Provider, and is the credential those networks use in
+         * place of a cryptogram. It is not the card's CVC.
+         */
+        dynamic_cvc?: string;
+
+        /**
+         * The Electronic Commerce Indicator (ECI) is returned by your Token Service
+         * Provider along with a cryptogram for some networks. Please note that if
+         * used alongside 3-D Secure, this ECI should still be the ECI returned by
+         * your Token Service Provider.
+         */
+        electronic_commerce_indicator?: NetworkToken.ElectronicCommerceIndicator;
+      }
+
       export interface PaymentDetails {
         /**
          * Money services details for payment method specific funding fields.
@@ -36167,6 +36328,16 @@ export namespace PaymentIntentConfirmParams {
           | 'sporadic'
           | 'week'
           | 'year'
+          | OtherString;
+      }
+
+      export namespace NetworkToken {
+        export type ElectronicCommerceIndicator =
+          | '02'
+          | '05'
+          | '06'
+          | '07'
+          | '20'
           | OtherString;
       }
 
@@ -38343,6 +38514,18 @@ export namespace PaymentIntentConfirmParams {
     }
 
     export namespace Vipps {
+      export interface MandateOptions {
+        /**
+         * HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+         */
+        management_url?: string;
+
+        /**
+         * Product name displayed when the customer approves the agreement.
+         */
+        product_name?: string;
+      }
+
       export interface PaymentDetails {
         /**
          * Money services details for payment method specific funding fields.
@@ -38351,6 +38534,8 @@ export namespace PaymentIntentConfirmParams {
       }
 
       export type RequestMulticapture = 'if_available' | 'never' | OtherString;
+
+      export type SetupFutureUsage = 'none' | 'off_session' | OtherString;
 
       export namespace PaymentDetails {
         export interface MoneyServices {

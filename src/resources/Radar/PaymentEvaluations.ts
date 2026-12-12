@@ -39,8 +39,6 @@ export interface PaymentEvaluation {
    */
   object: 'radar.payment_evaluation';
 
-  additional_details?: PaymentEvaluation.AdditionalDetails;
-
   /**
    * Client device metadata attached to this payment evaluation.
    */
@@ -102,10 +100,6 @@ export interface PaymentEvaluation {
   signals: PaymentEvaluation.Signals;
 }
 export namespace PaymentEvaluation {
-  export interface AdditionalDetails {
-    name_verification?: AdditionalDetails.NameVerification;
-  }
-
   export interface ClientDeviceMetadataDetails {
     /**
      * Direct client device attributes such as IP address and user agent. Use this as an alternative to radar_session when a Radar Session isn't available.
@@ -265,14 +259,29 @@ export namespace PaymentEvaluation {
 
   export interface Rules {
     /**
+     * Data to report on the Payment Record before the rules in `pending` can be evaluated. Not present when there is nothing to report.
+     */
+    dependencies?: Rules.Dependencies | null;
+
+    /**
      * List of Radar rule tokens that matched during evaluation. Expandable to full rule objects.
      */
     matched: Array<string | Rule> | null;
 
     /**
+     * List of Radar rule tokens that can't be evaluated until the data in `dependencies` is reported. Expandable to full rule objects.
+     */
+    pending?: Array<string | Rule> | null;
+
+    /**
      * The Radar rule token selected as the decisive rule for this evaluation. Expandable to the full rule object.
      */
     selected: string | Rule | null;
+
+    /**
+     * Whether rule evaluation is final. If `requires_dependencies`, report the data listed in `dependencies` on the Payment Record, then evaluate the Payment Record again.
+     */
+    status?: Rules.Status;
   }
 
   export interface Signals {
@@ -305,24 +314,6 @@ export namespace PaymentEvaluation {
      * A payment evaluation signal with evaluated_at, risk_level, and score fields.
      */
     fraudulent_payment: Signals.FraudulentPayment;
-  }
-
-  export namespace AdditionalDetails {
-    export interface NameVerification {
-      /**
-       * The name verification result.
-       */
-      outcome: NameVerification.Outcome;
-    }
-
-    export namespace NameVerification {
-      export type Outcome =
-        | 'fail'
-        | 'not_provided'
-        | 'partial_match'
-        | 'pass'
-        | 'unavailable';
-    }
   }
 
   export namespace ClientDeviceMetadataDetails {
@@ -673,9 +664,24 @@ export namespace PaymentEvaluation {
       card?: PaymentMethodDetails.Card | null;
 
       /**
+       * Cash App Pay details associated with the payment evaluation.
+       */
+      cashapp?: PaymentMethodDetails.Cashapp | null;
+
+      /**
        * The payment method used in this payment evaluation.
        */
       payment_method: string | PaymentMethod;
+
+      /**
+       * PayPal details associated with the payment evaluation.
+       */
+      paypal?: PaymentMethodDetails.Paypal | null;
+
+      /**
+       * Type of the inline payment method details.
+       */
+      type?: PaymentMethodDetails.Type | null;
     }
 
     export interface ShippingDetails {
@@ -820,6 +826,57 @@ export namespace PaymentEvaluation {
          */
         last4: string;
       }
+
+      export interface Cashapp {
+        /**
+         * A unique and immutable identifier assigned by Cash App to every buyer.
+         */
+        buyer_id: string;
+
+        /**
+         * A public identifier for buyers using Cash App.
+         */
+        cashtag: string | null;
+      }
+
+      export interface Paypal {
+        /**
+         * Two-letter ISO code representing the buyer's country.
+         */
+        country: string | null;
+
+        /**
+         * PayPal account owner's email.
+         */
+        payer_email: string;
+
+        /**
+         * PayPal account PayerID. This identifier uniquely identifies the PayPal customer.
+         */
+        payer_id: string;
+
+        /**
+         * PayPal account owner's full name.
+         */
+        payer_name: string | null;
+      }
+
+      export type Type = 'card' | 'cashapp' | 'paypal' | OtherString;
+    }
+  }
+
+  export namespace Rules {
+    export interface Dependencies {
+      /**
+       * Card data to report on the Payment Record.
+       */
+      card: Array<Dependencies.Card> | null;
+    }
+
+    export type Status = 'complete' | 'requires_dependencies' | OtherString;
+
+    export namespace Dependencies {
+      export type Card = 'checks' | 'three_d_secure' | OtherString;
     }
   }
 

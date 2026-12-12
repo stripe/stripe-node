@@ -153,6 +153,8 @@ export namespace Mandate {
 
     sepa_debit?: PaymentMethodDetails.SepaDebit;
 
+    swish?: PaymentMethodDetails.Swish;
+
     toss_pay?: PaymentMethodDetails.TossPay;
 
     twint?: PaymentMethodDetails.Twint;
@@ -165,6 +167,8 @@ export namespace Mandate {
     upi?: PaymentMethodDetails.Upi;
 
     us_bank_account?: PaymentMethodDetails.UsBankAccount;
+
+    vipps?: PaymentMethodDetails.Vipps;
   }
 
   export interface SingleUse {
@@ -411,6 +415,8 @@ export namespace Mandate {
       url: string;
     }
 
+    export interface Swish {}
+
     export interface TossPay {
       /**
        * The buyer identifier provided by NICE for this Toss Pay account, when available.
@@ -447,6 +453,18 @@ export namespace Mandate {
        * Mandate collection method
        */
       collection_method?: 'paper';
+    }
+
+    export interface Vipps {
+      /**
+       * HTTPS URL where the customer can manage the agreement.
+       */
+      management_url?: string;
+
+      /**
+       * Product name displayed when the customer approved the agreement.
+       */
+      product_name: string;
     }
 
     export namespace AcssDebit {

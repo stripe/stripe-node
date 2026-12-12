@@ -388,7 +388,7 @@ export interface Group {
   /**
    * The date when the billing group will next create a consolidated invoice.
    */
-  next_billing_date: string;
+  next_billing_date?: string;
 
   /**
    * The current status of the billing group.

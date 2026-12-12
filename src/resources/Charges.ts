@@ -632,6 +632,8 @@ export namespace Charge {
 
     us_bank_account?: PaymentMethodDetails.UsBankAccount;
 
+    vipps?: PaymentMethodDetails.Vipps;
+
     wechat?: PaymentMethodDetails.Wechat;
 
     wechat_pay?: PaymentMethodDetails.WechatPay;
@@ -2214,6 +2216,11 @@ export namespace Charge {
       location?: string;
 
       /**
+       * ID of the mandate used for this payment, if any.
+       */
+      mandate?: string | null;
+
+      /**
        * Payer bank reference number for the payment
        */
       payment_reference: string | null;
@@ -2307,6 +2314,28 @@ export namespace Charge {
        * Routing number of the bank account.
        */
       routing_number: string | null;
+    }
+
+    export interface Vipps {
+      /**
+       * Internal card details
+       */
+      card: Vipps.Card | null;
+
+      /**
+       * ID of the multi-use Mandate created by, or used to make, this Vipps payment.
+       */
+      mandate?: string;
+
+      /**
+       * Information about the multicapture capability of the payment method.
+       */
+      multicapture?: Vipps.Multicapture | null;
+
+      /**
+       * The order reference that will be displayed to customers in the Vipps application
+       */
+      reference: string | null;
     }
 
     export interface Wechat {}
@@ -2477,6 +2506,26 @@ export namespace Charge {
       }
 
       export interface NetworkToken {
+        /**
+         * Two-digit number representing the network token's expiration month.
+         */
+        exp_month?: number;
+
+        /**
+         * Four-digit number representing the network token's expiration year.
+         */
+        exp_year?: number;
+
+        /**
+         * Uniquely identifies this particular network token number.
+         */
+        fingerprint?: string;
+
+        /**
+         * The last four digits of the network token.
+         */
+        last4?: string;
+
         /**
          * Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
          */
@@ -2926,6 +2975,26 @@ export namespace Charge {
               }
 
               export interface NetworkToken {
+                /**
+                 * Two-digit number representing the network token's expiration month.
+                 */
+                exp_month?: number;
+
+                /**
+                 * Four-digit number representing the network token's expiration year.
+                 */
+                exp_year?: number;
+
+                /**
+                 * Uniquely identifies this particular network token number.
+                 */
+                fingerprint?: string;
+
+                /**
+                 * The last four digits of the network token.
+                 */
+                last4?: string;
+
                 /**
                  * Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
                  */
@@ -3674,6 +3743,26 @@ export namespace Charge {
 
           export interface NetworkToken {
             /**
+             * Two-digit number representing the network token's expiration month.
+             */
+            exp_month?: number;
+
+            /**
+             * Four-digit number representing the network token's expiration year.
+             */
+            exp_year?: number;
+
+            /**
+             * Uniquely identifies this particular network token number.
+             */
+            fingerprint?: string;
+
+            /**
+             * The last four digits of the network token.
+             */
+            last4?: string;
+
+            /**
              * Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
              */
             used: boolean;
@@ -3932,6 +4021,42 @@ export namespace Charge {
       export type AccountHolderType = 'company' | 'individual' | OtherString;
 
       export type AccountType = 'checking' | 'savings' | OtherString;
+    }
+
+    export namespace Vipps {
+      export interface Card {
+        /**
+         * Brand of the card used in the transaction
+         */
+        brand: string | null;
+
+        /**
+         * Two-letter ISO code representing the country of the card
+         */
+        country: string | null;
+
+        /**
+         * Two digit number representing the card's expiration month
+         */
+        exp_month: number | null;
+
+        /**
+         * Two digit number representing the card's expiration year
+         */
+        exp_year: number | null;
+
+        /**
+         * The last 4 digits of the card
+         */
+        last4: string | null;
+      }
+
+      export interface Multicapture {
+        /**
+         * Indicates whether multicapture is supported. Can be `available` or `unavailable`.
+         */
+        status: string | null;
+      }
     }
   }
 
@@ -5085,7 +5210,7 @@ export namespace ChargeUpdateParams {
           month: number;
 
           /**
-           * Year of birth (must be greater than 1900).
+           * Year of birth (1900 or later).
            */
           year: number;
         }
@@ -7289,7 +7414,7 @@ export namespace ChargeCaptureParams {
           month: number;
 
           /**
-           * Year of birth (must be greater than 1900).
+           * Year of birth (1900 or later).
            */
           year: number;
         }

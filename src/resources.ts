@@ -67,6 +67,7 @@ import {EligibilityResource as V2ProvisioningEligibility} from './resources/V2/P
 import {EvaluationOutcomeResource as V2RiskEvaluationOutcomes} from './resources/V2/Risk/EvaluationOutcomes.js';
 import {EventDestinationResource as V2CoreEventDestinations} from './resources/V2/Core/EventDestinations.js';
 import {EventResource as V2CoreEvents} from './resources/V2/Core/Events.js';
+import {ExtensionResource as V2ExtendExtensions} from './resources/V2/Extend/Extensions.js';
 import {FeatureResource as EntitlementsFeatures} from './resources/Entitlements/Features.js';
 import {FeeBatchResource as V2CoreFeeBatches} from './resources/V2/Core/FeeBatches.js';
 import {FeeEntryResource as V2CoreFeeEntries} from './resources/V2/Core/FeeEntries.js';
@@ -533,6 +534,7 @@ export const V2 = resourceNamespace('v2', {
     }),
   }),
   Extend: resourceNamespace('extend', {
+    Extensions: V2ExtendExtensions,
     ObjectDefinitions: V2ExtendObjectDefinitions,
     WorkflowRuns: V2ExtendWorkflowRuns,
     Workflows: V2ExtendWorkflows,

@@ -470,6 +470,11 @@ export namespace TestHelpers {
       card: string;
 
       /**
+       * Details about ATM activity to simulate. Only allowed when `merchant_data.category` is `automated_cash_disburse`.
+       */
+      atm_data?: TransactionCreateForceCaptureParams.AtmData;
+
+      /**
        * The currency of the capture. If not provided, defaults to the currency of the card. Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
        */
       currency?: string;
@@ -506,6 +511,18 @@ export namespace TestHelpers {
     }
 
     export namespace TransactionCreateForceCaptureParams {
+      export interface AtmData {
+        /**
+         * The ATM location to simulate, such as a street address or branch descriptor.
+         */
+        location_descriptor?: string;
+
+        /**
+         * The ATM institution or operator name, label, or identifier to simulate.
+         */
+        name_descriptor?: string;
+      }
+
       export interface MerchantData {
         /**
          * A categorization of the seller's type of business. See our [merchant categories guide](https://docs.stripe.com/issuing/merchant-categories) for a list of possible values.
@@ -1175,6 +1192,11 @@ export namespace TestHelpers {
       card: string;
 
       /**
+       * Details about ATM activity to simulate. Only allowed when `merchant_data.category` is `automated_cash_disburse`.
+       */
+      atm_data?: TransactionCreateUnlinkedRefundParams.AtmData;
+
+      /**
        * The currency of the unlinked refund. If not provided, defaults to the currency of the card. Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
        */
       currency?: string;
@@ -1196,6 +1218,18 @@ export namespace TestHelpers {
     }
 
     export namespace TransactionCreateUnlinkedRefundParams {
+      export interface AtmData {
+        /**
+         * The ATM location to simulate, such as a street address or branch descriptor.
+         */
+        location_descriptor?: string;
+
+        /**
+         * The ATM institution or operator name, label, or identifier to simulate.
+         */
+        name_descriptor?: string;
+      }
+
       export interface MerchantData {
         /**
          * A categorization of the seller's type of business. See our [merchant categories guide](https://docs.stripe.com/issuing/merchant-categories) for a list of possible values.
@@ -1831,6 +1865,11 @@ export namespace TestHelpers {
   export namespace Issuing {
     export interface TransactionRefundParams {
       /**
+       * Details about ATM activity to simulate on the refund Transaction. Omitted or null fields fall back to the original Transaction's `atm_data`. Only allowed when the original Transaction's `merchant_data.category` is `automated_cash_disburse`.
+       */
+      atm_data?: TransactionRefundParams.AtmData;
+
+      /**
        * Specifies which fields in the response should be expanded.
        */
       expand?: Array<string>;
@@ -1839,6 +1878,20 @@ export namespace TestHelpers {
        * The total amount to attempt to refund. This amount is in the provided currency, or defaults to the cards currency, and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
        */
       refund_amount?: number;
+    }
+
+    export namespace TransactionRefundParams {
+      export interface AtmData {
+        /**
+         * The ATM location to simulate, such as a street address or branch descriptor.
+         */
+        location_descriptor?: string;
+
+        /**
+         * The ATM institution or operator name, label, or identifier to simulate.
+         */
+        name_descriptor?: string;
+      }
     }
   }
 }

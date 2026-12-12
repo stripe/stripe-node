@@ -385,9 +385,37 @@ export namespace FundingIntent {
 
     export namespace HandleFailure {
       export type Reason =
+        | 'account_closed'
+        | 'account_frozen_or_blocked'
+        | 'altered_or_fictitious_item'
+        | 'branch_or_account_sold'
+        | 'cannot_be_represented'
+        | 'cannot_determine_amount'
+        | 'could_not_process'
+        | 'duplicate_presentment'
+        | 'endorsement_irregular'
+        | 'endorsement_missing'
+        | 'forged_and_counterfeit_warranty_breach'
+        | 'forgery'
+        | 'image_security_check_failed'
         | 'insufficient_funds'
+        | 'item_exceeds_dollar_limit'
+        | 'non_cash_item'
         | 'not_authorized'
+        | 'post_dated'
+        | 'rcc_warranty_breach'
+        | 'refer_to_image'
+        | 'refer_to_maker'
+        | 'retired_or_ineligible_routing_number'
+        | 'signature_irregular'
+        | 'signature_missing'
+        | 'stale_dated'
+        | 'stop_payment'
         | 'stripe_rejected'
+        | 'unable_to_locate_account'
+        | 'uncollected_funds'
+        | 'unusable_image'
+        | 'warranty_breach'
         | OtherString;
     }
 

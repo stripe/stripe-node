@@ -865,9 +865,14 @@ export type Event =
   | TaxSettingsUpdatedEvent
   | TaxRateCreatedEvent
   | TaxRateUpdatedEvent
+  | TerminalDeviceAssetVersionAppReviewApprovedEvent
+  | TerminalDeviceAssetVersionAppReviewRejectedEvent
   | TerminalReaderActionFailedEvent
   | TerminalReaderActionSucceededEvent
   | TerminalReaderActionUpdatedEvent
+  | TerminalReaderDeploymentDeferredEvent
+  | TerminalReaderDeploymentFailedEvent
+  | TerminalReaderDeploymentSucceededEvent
   | TestHelpersTestClockAdvancingEvent
   | TestHelpersTestClockCreatedEvent
   | TestHelpersTestClockDeletedEvent
@@ -5213,6 +5218,40 @@ export namespace TaxRateUpdatedEvent {
 }
 
 /**
+ * Occurs whenever a device asset version has been reviewed and approved.
+ */
+export interface TerminalDeviceAssetVersionAppReviewApprovedEvent
+  extends EventBase {
+  type: 'terminal.device_asset_version.app_review_approved';
+  data: TerminalDeviceAssetVersionAppReviewApprovedEvent.Data;
+}
+
+export namespace TerminalDeviceAssetVersionAppReviewApprovedEvent {
+  export interface Data extends Event.Data {
+    object: Terminal.DeviceAssetVersion;
+
+    previous_attributes?: Partial<Terminal.DeviceAssetVersion>;
+  }
+}
+
+/**
+ * Occurs whenever a device asset version has been reviewed and rejected.
+ */
+export interface TerminalDeviceAssetVersionAppReviewRejectedEvent
+  extends EventBase {
+  type: 'terminal.device_asset_version.app_review_rejected';
+  data: TerminalDeviceAssetVersionAppReviewRejectedEvent.Data;
+}
+
+export namespace TerminalDeviceAssetVersionAppReviewRejectedEvent {
+  export interface Data extends Event.Data {
+    object: Terminal.DeviceAssetVersion;
+
+    previous_attributes?: Partial<Terminal.DeviceAssetVersion>;
+  }
+}
+
+/**
  * Occurs whenever an action sent to a Terminal reader failed.
  */
 export interface TerminalReaderActionFailedEvent extends EventBase {
@@ -5253,6 +5292,54 @@ export interface TerminalReaderActionUpdatedEvent extends EventBase {
 }
 
 export namespace TerminalReaderActionUpdatedEvent {
+  export interface Data extends Event.Data {
+    object: Terminal.Reader;
+
+    previous_attributes?: Partial<Terminal.Reader>;
+  }
+}
+
+/**
+ * Occurs whenever a reader's asset deployment has deferred
+ */
+export interface TerminalReaderDeploymentDeferredEvent extends EventBase {
+  type: 'terminal.reader.deployment_deferred';
+  data: TerminalReaderDeploymentDeferredEvent.Data;
+}
+
+export namespace TerminalReaderDeploymentDeferredEvent {
+  export interface Data extends Event.Data {
+    object: Terminal.Reader;
+
+    previous_attributes?: Partial<Terminal.Reader>;
+  }
+}
+
+/**
+ * Occurs whenever a reader's asset deployment has failed.
+ */
+export interface TerminalReaderDeploymentFailedEvent extends EventBase {
+  type: 'terminal.reader.deployment_failed';
+  data: TerminalReaderDeploymentFailedEvent.Data;
+}
+
+export namespace TerminalReaderDeploymentFailedEvent {
+  export interface Data extends Event.Data {
+    object: Terminal.Reader;
+
+    previous_attributes?: Partial<Terminal.Reader>;
+  }
+}
+
+/**
+ * Occurs whenever a reader's asset deployment has succeeded.
+ */
+export interface TerminalReaderDeploymentSucceededEvent extends EventBase {
+  type: 'terminal.reader.deployment_succeeded';
+  data: TerminalReaderDeploymentSucceededEvent.Data;
+}
+
+export namespace TerminalReaderDeploymentSucceededEvent {
   export interface Data extends Event.Data {
     object: Terminal.Reader;
 
