@@ -71,7 +71,7 @@ export interface SetupAttempt {
   flow_directions: Array<SetupAttempt.FlowDirection> | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -419,6 +419,11 @@ export namespace SetupAttempt {
       network: string | null;
 
       /**
+       * If this card has network token credentials, this contains the details of the network token credentials.
+       */
+      network_token?: Card.NetworkToken | null;
+
+      /**
        * Populated if this authorization used 3D Secure authentication.
        */
       three_d_secure: Card.ThreeDSecure | null;
@@ -604,6 +609,33 @@ export namespace SetupAttempt {
          * If a CVC was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.
          */
         cvc_check: string | null;
+      }
+
+      export interface NetworkToken {
+        /**
+         * Two-digit number representing the network token's expiration month.
+         */
+        exp_month?: number;
+
+        /**
+         * Four-digit number representing the network token's expiration year.
+         */
+        exp_year?: number;
+
+        /**
+         * Uniquely identifies this particular network token number.
+         */
+        fingerprint?: string;
+
+        /**
+         * The last four digits of the network token.
+         */
+        last4?: string;
+
+        /**
+         * Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
+         */
+        used: boolean;
       }
 
       export interface ThreeDSecure {
@@ -813,6 +845,7 @@ export namespace SetupAttempt {
       | 'bank_account_unusable'
       | 'bank_account_unverified'
       | 'bank_account_verification_failed'
+      | 'billing_cycle_anchor_invalid_timestamp'
       | 'billing_invalid_mandate'
       | 'bitcoin_upgrade_required'
       | 'capability_not_active'

@@ -479,7 +479,7 @@ export interface PaymentIntent {
   latest_charge: string | Charge | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -830,6 +830,7 @@ export namespace PaymentIntent {
     | 'twint'
     | 'upi'
     | 'us_bank_account'
+    | 'vipps'
     | 'wechat_pay'
     | 'wero'
     | 'zip'
@@ -1029,6 +1030,8 @@ export namespace PaymentIntent {
 
     lodging_data?: Array<PaymentDetails.LodgingDatum>;
 
+    money_services?: PaymentDetails.MoneyServices;
+
     /**
      * A unique value assigned by the business to identify the transaction. Required for L2 and L3 rates.
      *
@@ -1175,6 +1178,8 @@ export namespace PaymentIntent {
     upi?: PaymentMethodOptions.Upi;
 
     us_bank_account?: PaymentMethodOptions.UsBankAccount;
+
+    vipps?: PaymentMethodOptions.Vipps;
 
     wechat_pay?: PaymentMethodOptions.WechatPay;
 
@@ -1422,6 +1427,7 @@ export namespace PaymentIntent {
       | 'bank_account_unusable'
       | 'bank_account_unverified'
       | 'bank_account_verification_failed'
+      | 'billing_cycle_anchor_invalid_timestamp'
       | 'billing_invalid_mandate'
       | 'bitcoin_upgrade_required'
       | 'capability_not_active'
@@ -1828,27 +1834,27 @@ export namespace PaymentIntent {
       /**
        * The raw data string used to generate QR code, it should be used together with QR code library.
        */
-      data?: string;
+      data: string;
 
       /**
        * The date (unix timestamp) when the PIX expires.
        */
-      expires_at?: number;
+      expires_at: number;
 
       /**
        * The URL to the hosted pix instructions page, which allows customers to view the pix QR code.
        */
-      hosted_instructions_url?: string;
+      hosted_instructions_url: string;
 
       /**
        * The image_url_png string used to render png QR code
        */
-      image_url_png?: string;
+      image_url_png: string;
 
       /**
        * The image_url_svg string used to render svg QR code
        */
-      image_url_svg?: string;
+      image_url_svg: string;
     }
 
     export interface PromptpayDisplayQrCode {
@@ -2699,6 +2705,17 @@ export namespace PaymentIntent {
       renter_name?: string;
 
       total?: LodgingDatum.Total;
+    }
+
+    export interface MoneyServices {
+      account_funding?: MoneyServices.AccountFunding;
+
+      beneficiary_details?: MoneyServices.BeneficiaryDetails;
+
+      /**
+       * The type of money services transaction.
+       */
+      transaction_type?: MoneyServices.TransactionType;
     }
 
     export interface Subscription {
@@ -3688,6 +3705,170 @@ export namespace PaymentIntent {
       }
     }
 
+    export namespace MoneyServices {
+      export interface AccountFunding {
+        sender_details?: AccountFunding.SenderDetails;
+      }
+
+      export interface BeneficiaryDetails {
+        address?: BeneficiaryDetails.Address;
+
+        date_of_birth?: BeneficiaryDetails.DateOfBirth;
+
+        /**
+         * Email address.
+         */
+        email?: string;
+
+        /**
+         * Given name (first name).
+         */
+        given_name?: string;
+
+        /**
+         * Phone number.
+         */
+        phone?: string;
+
+        /**
+         * Surname (last name).
+         */
+        surname?: string;
+      }
+
+      export type TransactionType = 'account_funding' | OtherString;
+
+      export namespace AccountFunding {
+        export interface SenderDetails {
+          address?: SenderDetails.Address;
+
+          date_of_birth?: SenderDetails.DateOfBirth;
+
+          /**
+           * Email address.
+           */
+          email?: string;
+
+          /**
+           * Given name (first name).
+           */
+          given_name?: string;
+
+          /**
+           * Phone number.
+           */
+          phone?: string;
+
+          /**
+           * Surname (last name).
+           */
+          surname?: string;
+        }
+
+        export namespace SenderDetails {
+          export interface Address {
+            /**
+             * City, district, suburb, town, or village.
+             */
+            city?: string;
+
+            /**
+             * Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+             */
+            country?: string;
+
+            /**
+             * Address line 1 (e.g., street, PO Box, or company name).
+             */
+            line1?: string;
+
+            /**
+             * Address line 2 (e.g., apartment, suite, unit, or building).
+             */
+            line2?: string;
+
+            /**
+             * ZIP or postal code.
+             */
+            postal_code?: string;
+
+            /**
+             * State, county, province, or region.
+             */
+            state?: string;
+          }
+
+          export interface DateOfBirth {
+            /**
+             * Day of birth, between 1 and 31.
+             */
+            day: number;
+
+            /**
+             * Month of birth, between 1 and 12.
+             */
+            month: number;
+
+            /**
+             * Four-digit year of birth.
+             */
+            year: number;
+          }
+        }
+      }
+
+      export namespace BeneficiaryDetails {
+        export interface Address {
+          /**
+           * City, district, suburb, town, or village.
+           */
+          city?: string;
+
+          /**
+           * Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+           */
+          country?: string;
+
+          /**
+           * Address line 1 (e.g., street, PO Box, or company name).
+           */
+          line1?: string;
+
+          /**
+           * Address line 2 (e.g., apartment, suite, unit, or building).
+           */
+          line2?: string;
+
+          /**
+           * ZIP or postal code.
+           */
+          postal_code?: string;
+
+          /**
+           * State, county, province, or region.
+           */
+          state?: string;
+        }
+
+        export interface DateOfBirth {
+          /**
+           * Day of birth, between 1 and 31.
+           */
+          day: number;
+
+          /**
+           * Month of birth, between 1 and 12.
+           */
+          month: number;
+
+          /**
+           * Four-digit year of birth.
+           */
+          year: number;
+        }
+      }
+    }
+
     export namespace Subscription {
       export interface Affiliate {
         /**
@@ -3949,9 +4130,11 @@ export namespace PaymentIntent {
       mandate_options: Card.MandateOptions | null;
 
       /**
-       * Selected network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can be only set confirm-time.
+       * Requested network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can only be set at confirm-time. Adhered on a best-effort basis and doesn't guarantee that the payment will process on the requested network.
        */
       network: Card.Network | null;
+
+      payment_details?: Card.PaymentDetails;
 
       /**
        * Request ability to [decrement the authorization](https://docs.stripe.com/payments/decremental-authorization) for this PaymentIntent.
@@ -4032,6 +4215,8 @@ export namespace PaymentIntent {
        * Controls when the funds will be captured from the customer's account.
        */
       capture_method?: CardPresent.CaptureMethod;
+
+      payment_details?: CardPresent.PaymentDetails;
 
       /**
        * Request ability to capture this payment beyond the standard [authorization validity window](https://docs.stripe.com/terminal/features/extended-authorizations#authorization-validity)
@@ -4815,6 +5000,24 @@ export namespace PaymentIntent {
       verification_method?: UsBankAccount.VerificationMethod;
     }
 
+    export interface Vipps {
+      /**
+       * Controls when the funds will be captured from the customer's account.
+       */
+      capture_method?: 'manual';
+
+      /**
+       * Indicates that you intend to make future payments with this PaymentIntent's payment method.
+       *
+       * If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+       *
+       * If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+       *
+       * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+       */
+      setup_future_usage?: 'none';
+    }
+
     export interface WechatPay {
       /**
        * The app ID registered with WeChat Pay. Only required when client is ios, android, or mini_program.
@@ -5097,6 +5300,10 @@ export namespace PaymentIntent {
         | 'visa'
         | OtherString;
 
+      export interface PaymentDetails {
+        money_services?: PaymentDetails.MoneyServices;
+      }
+
       export type RequestDecrementalAuthorization =
         | 'if_available'
         | 'never'
@@ -5220,6 +5427,30 @@ export namespace PaymentIntent {
           | OtherString;
       }
 
+      export namespace PaymentDetails {
+        export interface MoneyServices {
+          account_funding?: MoneyServices.AccountFunding;
+        }
+
+        export namespace MoneyServices {
+          export interface AccountFunding {
+            /**
+             * The category of digital asset being acquired through this account funding transaction.
+             */
+            digital_asset_category?: AccountFunding.DigitalAssetCategory;
+          }
+
+          export namespace AccountFunding {
+            export type DigitalAssetCategory =
+              | 'blockchain_native'
+              | 'nft'
+              | 'other_non_fiat'
+              | 'stablecoin'
+              | OtherString;
+          }
+        }
+      }
+
       export namespace StatementDetails {
         export interface Address {
           /**
@@ -5258,11 +5489,39 @@ export namespace PaymentIntent {
     export namespace CardPresent {
       export type CaptureMethod = 'manual' | 'manual_preferred';
 
+      export interface PaymentDetails {
+        money_services?: PaymentDetails.MoneyServices;
+      }
+
       export interface Routing {
         /**
          * Requested routing priority
          */
         requested_priority: Routing.RequestedPriority | null;
+      }
+
+      export namespace PaymentDetails {
+        export interface MoneyServices {
+          account_funding?: MoneyServices.AccountFunding;
+        }
+
+        export namespace MoneyServices {
+          export interface AccountFunding {
+            /**
+             * The category of digital asset being acquired through this account funding transaction.
+             */
+            digital_asset_category?: AccountFunding.DigitalAssetCategory;
+          }
+
+          export namespace AccountFunding {
+            export type DigitalAssetCategory =
+              | 'blockchain_native'
+              | 'nft'
+              | 'other_non_fiat'
+              | 'stablecoin'
+              | OtherString;
+          }
+        }
       }
 
       export namespace Routing {
@@ -6213,6 +6472,7 @@ export namespace PaymentIntentCreateParams {
     | 'twint'
     | 'upi'
     | 'us_bank_account'
+    | 'vipps'
     | 'wechat_pay'
     | 'wero'
     | 'zip'
@@ -6276,6 +6536,11 @@ export namespace PaymentIntentCreateParams {
      * Lodging data for this PaymentIntent.
      */
     lodging_data?: Emptyable<Array<PaymentDetails.LodgingDatum>>;
+
+    /**
+     * Money services details for this PaymentIntent.
+     */
+    money_services?: Emptyable<PaymentDetails.MoneyServices>;
 
     /**
      * A unique value assigned by the business to identify the transaction. Required for L2 and L3 rates.
@@ -6622,6 +6887,11 @@ export namespace PaymentIntentCreateParams {
     us_bank_account?: PaymentMethodData.UsBankAccount;
 
     /**
+     * If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+     */
+    vipps?: PaymentMethodData.Vipps;
+
+    /**
      * If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
      */
     wechat_pay?: PaymentMethodData.WechatPay;
@@ -6909,7 +7179,7 @@ export namespace PaymentIntentCreateParams {
     sequra?: Emptyable<PaymentMethodOptions.Sequra>;
 
     /**
-     * If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay payment method options.
+     * If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay / SPayLater payment method options.
      */
     shopeepay?: Emptyable<PaymentMethodOptions.Shopeepay>;
 
@@ -6949,6 +7219,11 @@ export namespace PaymentIntentCreateParams {
     us_bank_account?: Emptyable<PaymentMethodOptions.UsBankAccount>;
 
     /**
+     * If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
+     */
+    vipps?: Emptyable<PaymentMethodOptions.Vipps>;
+
+    /**
      * If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
      */
     wechat_pay?: Emptyable<PaymentMethodOptions.WechatPay>;
@@ -6965,6 +7240,11 @@ export namespace PaymentIntentCreateParams {
   }
 
   export interface RadarOptions {
+    /**
+     * Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+     */
+    is_free_trial?: boolean;
+
     /**
      * The referrer URL of the current checkout session. You can use this to supply session-level referrer data when a Radar Session isn't available or doesn't contain a referrer.
      */
@@ -7812,6 +8092,23 @@ export namespace PaymentIntentCreateParams {
       total: LodgingDatum.Total;
     }
 
+    export interface MoneyServices {
+      /**
+       * Account funding transaction details including sender information.
+       */
+      account_funding?: Emptyable<MoneyServices.AccountFunding>;
+
+      /**
+       * Inline identity details for the beneficiary of this transaction.
+       */
+      beneficiary_details?: Emptyable<MoneyServices.BeneficiaryDetails>;
+
+      /**
+       * The type of money services transaction.
+       */
+      transaction_type?: Emptyable<MoneyServices.TransactionType>;
+    }
+
     export interface Subscription {
       /**
        * Affiliate details for this purchase.
@@ -8118,7 +8415,7 @@ export namespace PaymentIntentCreateParams {
           month: number;
 
           /**
-           * Year of birth (must be greater than 1900).
+           * Year of birth (1900 or later).
            */
           year: number;
         }
@@ -9117,6 +9414,126 @@ export namespace PaymentIntentCreateParams {
       }
     }
 
+    export namespace MoneyServices {
+      export interface AccountFunding {
+        /**
+         * Inline identity details for the sender of this account funding transaction.
+         */
+        sender_details?: Emptyable<AccountFunding.SenderDetails>;
+      }
+
+      export interface BeneficiaryDetails {
+        /**
+         * An opaque identifier for the beneficiary's account (e.g. bank account number, card first6+last4, or other unique identifier).
+         */
+        account_reference?: string;
+
+        /**
+         * Address.
+         */
+        address?: AddressParam;
+
+        /**
+         * Date of birth.
+         */
+        date_of_birth?: BeneficiaryDetails.DateOfBirth;
+
+        /**
+         * Email address.
+         */
+        email?: string;
+
+        /**
+         * Given (first) name.
+         */
+        given_name?: string;
+
+        /**
+         * Phone number.
+         */
+        phone?: string;
+
+        /**
+         * Surname (family name).
+         */
+        surname?: string;
+      }
+
+      export type TransactionType = 'account_funding' | OtherString;
+
+      export namespace AccountFunding {
+        export interface SenderDetails {
+          /**
+           * Address.
+           */
+          address?: AddressParam;
+
+          /**
+           * Date of birth.
+           */
+          date_of_birth?: SenderDetails.DateOfBirth;
+
+          /**
+           * Email address.
+           */
+          email?: string;
+
+          /**
+           * Given (first) name.
+           */
+          given_name?: string;
+
+          /**
+           * Phone number.
+           */
+          phone?: string;
+
+          /**
+           * Surname (family name).
+           */
+          surname?: string;
+        }
+
+        export namespace SenderDetails {
+          export interface DateOfBirth {
+            /**
+             * Day of birth, between 1 and 31.
+             */
+            day: number;
+
+            /**
+             * Month of birth, between 1 and 12.
+             */
+            month: number;
+
+            /**
+             * Four-digit year of birth.
+             */
+            year: number;
+          }
+        }
+      }
+
+      export namespace BeneficiaryDetails {
+        export interface DateOfBirth {
+          /**
+           * Day of birth, between 1 and 31.
+           */
+          day: number;
+
+          /**
+           * Month of birth, between 1 and 12.
+           */
+          month: number;
+
+          /**
+           * Four-digit year of birth.
+           */
+          year: number;
+        }
+      }
+    }
+
     export namespace Subscription {
       export interface Affiliate {
         /**
@@ -9502,6 +9919,7 @@ export namespace PaymentIntentCreateParams {
       | 'twint'
       | 'upi'
       | 'us_bank_account'
+      | 'vipps'
       | 'wechat_pay'
       | 'wero'
       | 'zip'
@@ -9544,7 +9962,14 @@ export namespace PaymentIntentCreateParams {
        * Routing number of the bank account.
        */
       routing_number?: string;
+
+      /**
+       * The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+       */
+      token?: string;
     }
+
+    export interface Vipps {}
 
     export interface WechatPay {}
 
@@ -10099,6 +10524,16 @@ export namespace PaymentIntentCreateParams {
       network?: Card.Network;
 
       /**
+       * Network Token specific transaction options.
+       */
+      network_token?: Card.NetworkToken;
+
+      /**
+       * Payment details for payment method specific funding fields.
+       */
+      payment_details?: Card.PaymentDetails;
+
+      /**
        * Request ability to [decrement the authorization](https://docs.stripe.com/payments/decremental-authorization) for this PaymentIntent.
        */
       request_decremental_authorization?: Card.RequestDecrementalAuthorization;
@@ -10198,6 +10633,11 @@ export namespace PaymentIntentCreateParams {
        * If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
        */
       capture_method?: CardPresent.CaptureMethod;
+
+      /**
+       * Payment details for payment method specific funding transaction fields.
+       */
+      payment_details?: CardPresent.PaymentDetails;
 
       /**
        * Request ability to capture this payment beyond the standard [authorization validity window](https://docs.stripe.com/terminal/features/extended-authorizations#authorization-validity)
@@ -11148,6 +11588,30 @@ export namespace PaymentIntentCreateParams {
       verification_method?: UsBankAccount.VerificationMethod;
     }
 
+    export interface Vipps {
+      /**
+       * Controls when the funds are captured from the customer's account.
+       *
+       * If provided, this parameter overrides the behavior of the top-level [capture_method](https://docs.stripe.com/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type.
+       *
+       * If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
+       */
+      capture_method?: Emptyable<'manual'>;
+
+      /**
+       * Indicates that you intend to make future payments with this PaymentIntent's payment method.
+       *
+       * If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+       *
+       * If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+       *
+       * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+       *
+       * If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+       */
+      setup_future_usage?: 'none';
+    }
+
     export interface WechatPay {
       /**
        * The app ID registered with WeChat Pay. Only required when client is ios, android, or mini_program.
@@ -11434,6 +11898,30 @@ export namespace PaymentIntentCreateParams {
         | 'visa'
         | OtherString;
 
+      export interface NetworkToken {
+        /**
+         * The cryptogram, also known as the "token authentication verification value" (TAVV).
+         * This value is base64-encoded and is retrieved from your Token Service
+         * Provider.
+         */
+        cryptogram: string;
+
+        /**
+         * The Electronic Commerce Indicator (ECI) is returned by your Token Service
+         * Provider along with a cryptogram for some networks. Please note that if
+         * used alongside 3-D Secure, this ECI should still be the ECI returned by
+         * your Token Service Provider.
+         */
+        electronic_commerce_indicator?: NetworkToken.ElectronicCommerceIndicator;
+      }
+
+      export interface PaymentDetails {
+        /**
+         * Money services details for payment method specific funding fields.
+         */
+        money_services?: PaymentDetails.MoneyServices;
+      }
+
       export type RequestDecrementalAuthorization =
         | 'if_available'
         | 'never'
@@ -11584,6 +12072,43 @@ export namespace PaymentIntentCreateParams {
           | OtherString;
       }
 
+      export namespace NetworkToken {
+        export type ElectronicCommerceIndicator =
+          | '02'
+          | '05'
+          | '06'
+          | '07'
+          | '20'
+          | OtherString;
+      }
+
+      export namespace PaymentDetails {
+        export interface MoneyServices {
+          /**
+           * Payment method specific account funding transaction details.
+           */
+          account_funding?: MoneyServices.AccountFunding;
+        }
+
+        export namespace MoneyServices {
+          export interface AccountFunding {
+            /**
+             * The category of digital asset being acquired through this account funding transaction.
+             */
+            digital_asset_category?: AccountFunding.DigitalAssetCategory;
+          }
+
+          export namespace AccountFunding {
+            export type DigitalAssetCategory =
+              | 'blockchain_native'
+              | 'nft'
+              | 'other_non_fiat'
+              | 'stablecoin'
+              | OtherString;
+          }
+        }
+      }
+
       export namespace ThreeDSecure {
         export type AresTransStatus =
           | 'A'
@@ -11661,11 +12186,45 @@ export namespace PaymentIntentCreateParams {
     export namespace CardPresent {
       export type CaptureMethod = 'manual' | 'manual_preferred';
 
+      export interface PaymentDetails {
+        /**
+         * Money services details for payment method specific funding fields.
+         */
+        money_services?: PaymentDetails.MoneyServices;
+      }
+
       export interface Routing {
         /**
          * Routing requested priority
          */
         requested_priority?: Routing.RequestedPriority;
+      }
+
+      export namespace PaymentDetails {
+        export interface MoneyServices {
+          /**
+           * Payment method specific account funding transaction details.
+           */
+          account_funding?: MoneyServices.AccountFunding;
+        }
+
+        export namespace MoneyServices {
+          export interface AccountFunding {
+            /**
+             * The category of digital asset being acquired through this account funding transaction.
+             */
+            digital_asset_category?: AccountFunding.DigitalAssetCategory;
+          }
+
+          export namespace AccountFunding {
+            export type DigitalAssetCategory =
+              | 'blockchain_native'
+              | 'nft'
+              | 'other_non_fiat'
+              | 'stablecoin'
+              | OtherString;
+          }
+        }
       }
 
       export namespace Routing {
@@ -13899,6 +14458,7 @@ export namespace PaymentIntentUpdateParams {
     | 'twint'
     | 'upi'
     | 'us_bank_account'
+    | 'vipps'
     | 'wechat_pay'
     | 'wero'
     | 'zip'
@@ -13960,6 +14520,11 @@ export namespace PaymentIntentUpdateParams {
      * Lodging data for this PaymentIntent.
      */
     lodging_data?: Emptyable<Array<PaymentDetails.LodgingDatum>>;
+
+    /**
+     * Money services details for this PaymentIntent.
+     */
+    money_services?: Emptyable<PaymentDetails.MoneyServices>;
 
     /**
      * A unique value assigned by the business to identify the transaction. Required for L2 and L3 rates.
@@ -14306,6 +14871,11 @@ export namespace PaymentIntentUpdateParams {
     us_bank_account?: PaymentMethodData.UsBankAccount;
 
     /**
+     * If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+     */
+    vipps?: PaymentMethodData.Vipps;
+
+    /**
      * If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
      */
     wechat_pay?: PaymentMethodData.WechatPay;
@@ -14593,7 +15163,7 @@ export namespace PaymentIntentUpdateParams {
     sequra?: Emptyable<PaymentMethodOptions.Sequra>;
 
     /**
-     * If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay payment method options.
+     * If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay / SPayLater payment method options.
      */
     shopeepay?: Emptyable<PaymentMethodOptions.Shopeepay>;
 
@@ -14631,6 +15201,11 @@ export namespace PaymentIntentUpdateParams {
      * If this is a `us_bank_account` PaymentMethod, this sub-hash contains details about the US bank account payment method options.
      */
     us_bank_account?: Emptyable<PaymentMethodOptions.UsBankAccount>;
+
+    /**
+     * If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
+     */
+    vipps?: Emptyable<PaymentMethodOptions.Vipps>;
 
     /**
      * If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
@@ -15450,6 +16025,23 @@ export namespace PaymentIntentUpdateParams {
       total: LodgingDatum.Total;
     }
 
+    export interface MoneyServices {
+      /**
+       * Account funding transaction details including sender information.
+       */
+      account_funding?: Emptyable<MoneyServices.AccountFunding>;
+
+      /**
+       * Inline identity details for the beneficiary of this transaction.
+       */
+      beneficiary_details?: Emptyable<MoneyServices.BeneficiaryDetails>;
+
+      /**
+       * The type of money services transaction.
+       */
+      transaction_type?: Emptyable<MoneyServices.TransactionType>;
+    }
+
     export interface Subscription {
       /**
        * Affiliate details for this purchase.
@@ -15756,7 +16348,7 @@ export namespace PaymentIntentUpdateParams {
           month: number;
 
           /**
-           * Year of birth (must be greater than 1900).
+           * Year of birth (1900 or later).
            */
           year: number;
         }
@@ -16755,6 +17347,126 @@ export namespace PaymentIntentUpdateParams {
       }
     }
 
+    export namespace MoneyServices {
+      export interface AccountFunding {
+        /**
+         * Inline identity details for the sender of this account funding transaction.
+         */
+        sender_details?: Emptyable<AccountFunding.SenderDetails>;
+      }
+
+      export interface BeneficiaryDetails {
+        /**
+         * An opaque identifier for the beneficiary's account (e.g. bank account number, card first6+last4, or other unique identifier).
+         */
+        account_reference?: string;
+
+        /**
+         * Address.
+         */
+        address?: AddressParam;
+
+        /**
+         * Date of birth.
+         */
+        date_of_birth?: BeneficiaryDetails.DateOfBirth;
+
+        /**
+         * Email address.
+         */
+        email?: string;
+
+        /**
+         * Given (first) name.
+         */
+        given_name?: string;
+
+        /**
+         * Phone number.
+         */
+        phone?: string;
+
+        /**
+         * Surname (family name).
+         */
+        surname?: string;
+      }
+
+      export type TransactionType = 'account_funding' | OtherString;
+
+      export namespace AccountFunding {
+        export interface SenderDetails {
+          /**
+           * Address.
+           */
+          address?: AddressParam;
+
+          /**
+           * Date of birth.
+           */
+          date_of_birth?: SenderDetails.DateOfBirth;
+
+          /**
+           * Email address.
+           */
+          email?: string;
+
+          /**
+           * Given (first) name.
+           */
+          given_name?: string;
+
+          /**
+           * Phone number.
+           */
+          phone?: string;
+
+          /**
+           * Surname (family name).
+           */
+          surname?: string;
+        }
+
+        export namespace SenderDetails {
+          export interface DateOfBirth {
+            /**
+             * Day of birth, between 1 and 31.
+             */
+            day: number;
+
+            /**
+             * Month of birth, between 1 and 12.
+             */
+            month: number;
+
+            /**
+             * Four-digit year of birth.
+             */
+            year: number;
+          }
+        }
+      }
+
+      export namespace BeneficiaryDetails {
+        export interface DateOfBirth {
+          /**
+           * Day of birth, between 1 and 31.
+           */
+          day: number;
+
+          /**
+           * Month of birth, between 1 and 12.
+           */
+          month: number;
+
+          /**
+           * Four-digit year of birth.
+           */
+          year: number;
+        }
+      }
+    }
+
     export namespace Subscription {
       export interface Affiliate {
         /**
@@ -17140,6 +17852,7 @@ export namespace PaymentIntentUpdateParams {
       | 'twint'
       | 'upi'
       | 'us_bank_account'
+      | 'vipps'
       | 'wechat_pay'
       | 'wero'
       | 'zip'
@@ -17182,7 +17895,14 @@ export namespace PaymentIntentUpdateParams {
        * Routing number of the bank account.
        */
       routing_number?: string;
+
+      /**
+       * The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+       */
+      token?: string;
     }
+
+    export interface Vipps {}
 
     export interface WechatPay {}
 
@@ -17737,6 +18457,16 @@ export namespace PaymentIntentUpdateParams {
       network?: Card.Network;
 
       /**
+       * Network Token specific transaction options.
+       */
+      network_token?: Card.NetworkToken;
+
+      /**
+       * Payment details for payment method specific funding fields.
+       */
+      payment_details?: Card.PaymentDetails;
+
+      /**
        * Request ability to [decrement the authorization](https://docs.stripe.com/payments/decremental-authorization) for this PaymentIntent.
        */
       request_decremental_authorization?: Card.RequestDecrementalAuthorization;
@@ -17836,6 +18566,11 @@ export namespace PaymentIntentUpdateParams {
        * If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
        */
       capture_method?: CardPresent.CaptureMethod;
+
+      /**
+       * Payment details for payment method specific funding transaction fields.
+       */
+      payment_details?: CardPresent.PaymentDetails;
 
       /**
        * Request ability to capture this payment beyond the standard [authorization validity window](https://docs.stripe.com/terminal/features/extended-authorizations#authorization-validity)
@@ -18786,6 +19521,30 @@ export namespace PaymentIntentUpdateParams {
       verification_method?: UsBankAccount.VerificationMethod;
     }
 
+    export interface Vipps {
+      /**
+       * Controls when the funds are captured from the customer's account.
+       *
+       * If provided, this parameter overrides the behavior of the top-level [capture_method](https://docs.stripe.com/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type.
+       *
+       * If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
+       */
+      capture_method?: Emptyable<'manual'>;
+
+      /**
+       * Indicates that you intend to make future payments with this PaymentIntent's payment method.
+       *
+       * If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+       *
+       * If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+       *
+       * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+       *
+       * If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+       */
+      setup_future_usage?: 'none';
+    }
+
     export interface WechatPay {
       /**
        * The app ID registered with WeChat Pay. Only required when client is ios, android, or mini_program.
@@ -19072,6 +19831,30 @@ export namespace PaymentIntentUpdateParams {
         | 'visa'
         | OtherString;
 
+      export interface NetworkToken {
+        /**
+         * The cryptogram, also known as the "token authentication verification value" (TAVV).
+         * This value is base64-encoded and is retrieved from your Token Service
+         * Provider.
+         */
+        cryptogram: string;
+
+        /**
+         * The Electronic Commerce Indicator (ECI) is returned by your Token Service
+         * Provider along with a cryptogram for some networks. Please note that if
+         * used alongside 3-D Secure, this ECI should still be the ECI returned by
+         * your Token Service Provider.
+         */
+        electronic_commerce_indicator?: NetworkToken.ElectronicCommerceIndicator;
+      }
+
+      export interface PaymentDetails {
+        /**
+         * Money services details for payment method specific funding fields.
+         */
+        money_services?: PaymentDetails.MoneyServices;
+      }
+
       export type RequestDecrementalAuthorization =
         | 'if_available'
         | 'never'
@@ -19222,6 +20005,43 @@ export namespace PaymentIntentUpdateParams {
           | OtherString;
       }
 
+      export namespace NetworkToken {
+        export type ElectronicCommerceIndicator =
+          | '02'
+          | '05'
+          | '06'
+          | '07'
+          | '20'
+          | OtherString;
+      }
+
+      export namespace PaymentDetails {
+        export interface MoneyServices {
+          /**
+           * Payment method specific account funding transaction details.
+           */
+          account_funding?: MoneyServices.AccountFunding;
+        }
+
+        export namespace MoneyServices {
+          export interface AccountFunding {
+            /**
+             * The category of digital asset being acquired through this account funding transaction.
+             */
+            digital_asset_category?: AccountFunding.DigitalAssetCategory;
+          }
+
+          export namespace AccountFunding {
+            export type DigitalAssetCategory =
+              | 'blockchain_native'
+              | 'nft'
+              | 'other_non_fiat'
+              | 'stablecoin'
+              | OtherString;
+          }
+        }
+      }
+
       export namespace ThreeDSecure {
         export type AresTransStatus =
           | 'A'
@@ -19299,11 +20119,45 @@ export namespace PaymentIntentUpdateParams {
     export namespace CardPresent {
       export type CaptureMethod = 'manual' | 'manual_preferred';
 
+      export interface PaymentDetails {
+        /**
+         * Money services details for payment method specific funding fields.
+         */
+        money_services?: PaymentDetails.MoneyServices;
+      }
+
       export interface Routing {
         /**
          * Routing requested priority
          */
         requested_priority?: Routing.RequestedPriority;
+      }
+
+      export namespace PaymentDetails {
+        export interface MoneyServices {
+          /**
+           * Payment method specific account funding transaction details.
+           */
+          account_funding?: MoneyServices.AccountFunding;
+        }
+
+        export namespace MoneyServices {
+          export interface AccountFunding {
+            /**
+             * The category of digital asset being acquired through this account funding transaction.
+             */
+            digital_asset_category?: AccountFunding.DigitalAssetCategory;
+          }
+
+          export namespace AccountFunding {
+            export type DigitalAssetCategory =
+              | 'blockchain_native'
+              | 'nft'
+              | 'other_non_fiat'
+              | 'stablecoin'
+              | OtherString;
+          }
+        }
       }
 
       export namespace Routing {
@@ -22419,7 +23273,7 @@ export namespace PaymentIntentCaptureParams {
           month: number;
 
           /**
-           * Year of birth (must be greater than 1900).
+           * Year of birth (1900 or later).
            */
           year: number;
         }
@@ -23788,6 +24642,7 @@ export namespace PaymentIntentConfirmParams {
     | 'twint'
     | 'upi'
     | 'us_bank_account'
+    | 'vipps'
     | 'wechat_pay'
     | 'wero'
     | 'zip'
@@ -23851,6 +24706,11 @@ export namespace PaymentIntentConfirmParams {
      * Lodging data for this PaymentIntent.
      */
     lodging_data?: Emptyable<Array<PaymentDetails.LodgingDatum>>;
+
+    /**
+     * Money services details for this PaymentIntent.
+     */
+    money_services?: Emptyable<PaymentDetails.MoneyServices>;
 
     /**
      * A unique value assigned by the business to identify the transaction. Required for L2 and L3 rates.
@@ -24197,6 +25057,11 @@ export namespace PaymentIntentConfirmParams {
     us_bank_account?: PaymentMethodData.UsBankAccount;
 
     /**
+     * If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+     */
+    vipps?: PaymentMethodData.Vipps;
+
+    /**
      * If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
      */
     wechat_pay?: PaymentMethodData.WechatPay;
@@ -24484,7 +25349,7 @@ export namespace PaymentIntentConfirmParams {
     sequra?: Emptyable<PaymentMethodOptions.Sequra>;
 
     /**
-     * If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay payment method options.
+     * If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay / SPayLater payment method options.
      */
     shopeepay?: Emptyable<PaymentMethodOptions.Shopeepay>;
 
@@ -24524,6 +25389,11 @@ export namespace PaymentIntentConfirmParams {
     us_bank_account?: Emptyable<PaymentMethodOptions.UsBankAccount>;
 
     /**
+     * If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
+     */
+    vipps?: Emptyable<PaymentMethodOptions.Vipps>;
+
+    /**
      * If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
      */
     wechat_pay?: Emptyable<PaymentMethodOptions.WechatPay>;
@@ -24540,6 +25410,11 @@ export namespace PaymentIntentConfirmParams {
   }
 
   export interface RadarOptions {
+    /**
+     * Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+     */
+    is_free_trial?: boolean;
+
     /**
      * The referrer URL of the current checkout session. You can use this to supply session-level referrer data when a Radar Session isn't available or doesn't contain a referrer.
      */
@@ -25345,6 +26220,23 @@ export namespace PaymentIntentConfirmParams {
       total: LodgingDatum.Total;
     }
 
+    export interface MoneyServices {
+      /**
+       * Account funding transaction details including sender information.
+       */
+      account_funding?: Emptyable<MoneyServices.AccountFunding>;
+
+      /**
+       * Inline identity details for the beneficiary of this transaction.
+       */
+      beneficiary_details?: Emptyable<MoneyServices.BeneficiaryDetails>;
+
+      /**
+       * The type of money services transaction.
+       */
+      transaction_type?: Emptyable<MoneyServices.TransactionType>;
+    }
+
     export interface Subscription {
       /**
        * Affiliate details for this purchase.
@@ -25651,7 +26543,7 @@ export namespace PaymentIntentConfirmParams {
           month: number;
 
           /**
-           * Year of birth (must be greater than 1900).
+           * Year of birth (1900 or later).
            */
           year: number;
         }
@@ -26650,6 +27542,126 @@ export namespace PaymentIntentConfirmParams {
       }
     }
 
+    export namespace MoneyServices {
+      export interface AccountFunding {
+        /**
+         * Inline identity details for the sender of this account funding transaction.
+         */
+        sender_details?: Emptyable<AccountFunding.SenderDetails>;
+      }
+
+      export interface BeneficiaryDetails {
+        /**
+         * An opaque identifier for the beneficiary's account (e.g. bank account number, card first6+last4, or other unique identifier).
+         */
+        account_reference?: string;
+
+        /**
+         * Address.
+         */
+        address?: AddressParam;
+
+        /**
+         * Date of birth.
+         */
+        date_of_birth?: BeneficiaryDetails.DateOfBirth;
+
+        /**
+         * Email address.
+         */
+        email?: string;
+
+        /**
+         * Given (first) name.
+         */
+        given_name?: string;
+
+        /**
+         * Phone number.
+         */
+        phone?: string;
+
+        /**
+         * Surname (family name).
+         */
+        surname?: string;
+      }
+
+      export type TransactionType = 'account_funding' | OtherString;
+
+      export namespace AccountFunding {
+        export interface SenderDetails {
+          /**
+           * Address.
+           */
+          address?: AddressParam;
+
+          /**
+           * Date of birth.
+           */
+          date_of_birth?: SenderDetails.DateOfBirth;
+
+          /**
+           * Email address.
+           */
+          email?: string;
+
+          /**
+           * Given (first) name.
+           */
+          given_name?: string;
+
+          /**
+           * Phone number.
+           */
+          phone?: string;
+
+          /**
+           * Surname (family name).
+           */
+          surname?: string;
+        }
+
+        export namespace SenderDetails {
+          export interface DateOfBirth {
+            /**
+             * Day of birth, between 1 and 31.
+             */
+            day: number;
+
+            /**
+             * Month of birth, between 1 and 12.
+             */
+            month: number;
+
+            /**
+             * Four-digit year of birth.
+             */
+            year: number;
+          }
+        }
+      }
+
+      export namespace BeneficiaryDetails {
+        export interface DateOfBirth {
+          /**
+           * Day of birth, between 1 and 31.
+           */
+          day: number;
+
+          /**
+           * Month of birth, between 1 and 12.
+           */
+          month: number;
+
+          /**
+           * Four-digit year of birth.
+           */
+          year: number;
+        }
+      }
+    }
+
     export namespace Subscription {
       export interface Affiliate {
         /**
@@ -27035,6 +28047,7 @@ export namespace PaymentIntentConfirmParams {
       | 'twint'
       | 'upi'
       | 'us_bank_account'
+      | 'vipps'
       | 'wechat_pay'
       | 'wero'
       | 'zip'
@@ -27077,7 +28090,14 @@ export namespace PaymentIntentConfirmParams {
        * Routing number of the bank account.
        */
       routing_number?: string;
+
+      /**
+       * The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+       */
+      token?: string;
     }
+
+    export interface Vipps {}
 
     export interface WechatPay {}
 
@@ -27632,6 +28652,16 @@ export namespace PaymentIntentConfirmParams {
       network?: Card.Network;
 
       /**
+       * Network Token specific transaction options.
+       */
+      network_token?: Card.NetworkToken;
+
+      /**
+       * Payment details for payment method specific funding fields.
+       */
+      payment_details?: Card.PaymentDetails;
+
+      /**
        * Request ability to [decrement the authorization](https://docs.stripe.com/payments/decremental-authorization) for this PaymentIntent.
        */
       request_decremental_authorization?: Card.RequestDecrementalAuthorization;
@@ -27731,6 +28761,11 @@ export namespace PaymentIntentConfirmParams {
        * If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
        */
       capture_method?: CardPresent.CaptureMethod;
+
+      /**
+       * Payment details for payment method specific funding transaction fields.
+       */
+      payment_details?: CardPresent.PaymentDetails;
 
       /**
        * Request ability to capture this payment beyond the standard [authorization validity window](https://docs.stripe.com/terminal/features/extended-authorizations#authorization-validity)
@@ -28681,6 +29716,30 @@ export namespace PaymentIntentConfirmParams {
       verification_method?: UsBankAccount.VerificationMethod;
     }
 
+    export interface Vipps {
+      /**
+       * Controls when the funds are captured from the customer's account.
+       *
+       * If provided, this parameter overrides the behavior of the top-level [capture_method](https://docs.stripe.com/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type.
+       *
+       * If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
+       */
+      capture_method?: Emptyable<'manual'>;
+
+      /**
+       * Indicates that you intend to make future payments with this PaymentIntent's payment method.
+       *
+       * If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+       *
+       * If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+       *
+       * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+       *
+       * If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+       */
+      setup_future_usage?: 'none';
+    }
+
     export interface WechatPay {
       /**
        * The app ID registered with WeChat Pay. Only required when client is ios, android, or mini_program.
@@ -28967,6 +30026,30 @@ export namespace PaymentIntentConfirmParams {
         | 'visa'
         | OtherString;
 
+      export interface NetworkToken {
+        /**
+         * The cryptogram, also known as the "token authentication verification value" (TAVV).
+         * This value is base64-encoded and is retrieved from your Token Service
+         * Provider.
+         */
+        cryptogram: string;
+
+        /**
+         * The Electronic Commerce Indicator (ECI) is returned by your Token Service
+         * Provider along with a cryptogram for some networks. Please note that if
+         * used alongside 3-D Secure, this ECI should still be the ECI returned by
+         * your Token Service Provider.
+         */
+        electronic_commerce_indicator?: NetworkToken.ElectronicCommerceIndicator;
+      }
+
+      export interface PaymentDetails {
+        /**
+         * Money services details for payment method specific funding fields.
+         */
+        money_services?: PaymentDetails.MoneyServices;
+      }
+
       export type RequestDecrementalAuthorization =
         | 'if_available'
         | 'never'
@@ -29117,6 +30200,43 @@ export namespace PaymentIntentConfirmParams {
           | OtherString;
       }
 
+      export namespace NetworkToken {
+        export type ElectronicCommerceIndicator =
+          | '02'
+          | '05'
+          | '06'
+          | '07'
+          | '20'
+          | OtherString;
+      }
+
+      export namespace PaymentDetails {
+        export interface MoneyServices {
+          /**
+           * Payment method specific account funding transaction details.
+           */
+          account_funding?: MoneyServices.AccountFunding;
+        }
+
+        export namespace MoneyServices {
+          export interface AccountFunding {
+            /**
+             * The category of digital asset being acquired through this account funding transaction.
+             */
+            digital_asset_category?: AccountFunding.DigitalAssetCategory;
+          }
+
+          export namespace AccountFunding {
+            export type DigitalAssetCategory =
+              | 'blockchain_native'
+              | 'nft'
+              | 'other_non_fiat'
+              | 'stablecoin'
+              | OtherString;
+          }
+        }
+      }
+
       export namespace ThreeDSecure {
         export type AresTransStatus =
           | 'A'
@@ -29194,11 +30314,45 @@ export namespace PaymentIntentConfirmParams {
     export namespace CardPresent {
       export type CaptureMethod = 'manual' | 'manual_preferred';
 
+      export interface PaymentDetails {
+        /**
+         * Money services details for payment method specific funding fields.
+         */
+        money_services?: PaymentDetails.MoneyServices;
+      }
+
       export interface Routing {
         /**
          * Routing requested priority
          */
         requested_priority?: Routing.RequestedPriority;
+      }
+
+      export namespace PaymentDetails {
+        export interface MoneyServices {
+          /**
+           * Payment method specific account funding transaction details.
+           */
+          account_funding?: MoneyServices.AccountFunding;
+        }
+
+        export namespace MoneyServices {
+          export interface AccountFunding {
+            /**
+             * The category of digital asset being acquired through this account funding transaction.
+             */
+            digital_asset_category?: AccountFunding.DigitalAssetCategory;
+          }
+
+          export namespace AccountFunding {
+            export type DigitalAssetCategory =
+              | 'blockchain_native'
+              | 'nft'
+              | 'other_non_fiat'
+              | 'stablecoin'
+              | OtherString;
+          }
+        }
       }
 
       export namespace Routing {

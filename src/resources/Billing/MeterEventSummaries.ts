@@ -12,7 +12,7 @@ export interface MeterEventSummary {
   object: 'billing.meter_event_summary';
 
   /**
-   * Aggregated value of all the events within `start_time` (inclusive) and `end_time` (inclusive). The aggregation strategy is defined on meter via `default_aggregation`.
+   * Aggregated value of all the events within `start_time` (inclusive) and `end_time` (exclusive). The aggregation strategy is defined on meter via `default_aggregation`.
    */
   aggregated_value: number;
 
@@ -22,7 +22,7 @@ export interface MeterEventSummary {
   end_time: number;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 

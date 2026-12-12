@@ -84,12 +84,12 @@ export interface Feature {
   object: 'entitlements.feature';
 
   /**
-   * Inactive features cannot be attached to new products and will not be returned from the features list endpoint.
+   * Inactive features cannot be attached to new products. The features list endpoint returns them unless you set `archived` to `false`.
    */
   active: boolean;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -142,7 +142,7 @@ export namespace Entitlements {
 export namespace Entitlements {
   export interface FeatureUpdateParams {
     /**
-     * Inactive features cannot be attached to new products and will not be returned from the features list endpoint.
+     * Inactive features cannot be attached to new products. The features list endpoint returns them unless you set `archived` to `false`.
      */
     active?: boolean;
 

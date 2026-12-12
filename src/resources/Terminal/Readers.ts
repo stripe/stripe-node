@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec
 
 import {StripeResource} from '../../StripeResource.js';
+import {DeviceDeployGroup} from './DeviceDeployGroups.js';
 import {Location} from './Locations.js';
 import {PaymentIntent} from './../PaymentIntents.js';
 import {PaymentMethod} from './../PaymentMethods.js';
@@ -8,6 +9,7 @@ import {SetupIntent} from './../SetupIntents.js';
 import {CustomerSource} from './../CustomerSources.js';
 import {Charge} from './../Charges.js';
 import {Refund} from './../Refunds.js';
+import {DeviceAssetVersion} from './DeviceAssetVersions.js';
 import {
   Emptyable,
   MetadataParam,
@@ -110,7 +112,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params: Terminal.ReaderCollectInputsParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/collect_inputs`,
@@ -125,7 +127,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params: Terminal.ReaderCollectPaymentMethodParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/collect_payment_method`,
@@ -140,7 +142,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params: Terminal.ReaderConfirmPaymentIntentParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/confirm_payment_intent`,
@@ -155,7 +157,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params: Terminal.ReaderProcessPaymentIntentParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/process_payment_intent`,
@@ -170,7 +172,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params: Terminal.ReaderProcessSetupIntentParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/process_setup_intent`,
@@ -185,7 +187,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params?: Terminal.ReaderRefundPaymentParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/refund_payment`,
@@ -200,7 +202,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params: Terminal.ReaderSetReaderDisplayParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/set_reader_display`,
@@ -231,6 +233,26 @@ export interface Reader {
   deleted?: void;
 
   /**
+   * Details about the last deployment for this Reader.
+   */
+  deployment_details: Reader.DeploymentDetails | null;
+
+  /**
+   * The DeviceDeployGroup which this reader belongs to.
+   */
+  device_deploy_group: string | DeviceDeployGroup | null;
+
+  /**
+   * The reported device health of the reader. Device health is currently available only for smart readers. `needs_attention` indicates a reported security issue. Informational only, reports can originate from unauthenticated devices, so this field should not be used to block payments or money movement.
+   */
+  device_health: Reader.DeviceHealth;
+
+  /**
+   * The reported conditions affecting the reader's device health. Empty when device health is unavailable or no conditions are reported. Informational only, reports can originate from unauthenticated devices, so this field should not be used to block payments or money movement.
+   */
+  device_health_details: Array<Reader.DeviceHealthDetail>;
+
+  /**
    * The current software version of the reader.
    */
   device_sw_version: string | null;
@@ -251,12 +273,17 @@ export interface Reader {
   label: string;
 
   /**
+   * The last time this reader reported to Stripe backend. Measured in seconds since the Unix epoch.
+   */
+  last_reported_at: number | null;
+
+  /**
    * The last time this reader reported to Stripe backend. Timestamp is measured in milliseconds since the Unix epoch. Unlike most other Stripe timestamp fields which use seconds, this field uses milliseconds.
    */
   last_seen_at: number | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -274,6 +301,11 @@ export interface Reader {
    * Serial number of the reader.
    */
   serial_number: string;
+
+  /**
+   * A description of software versions on this reader.
+   */
+  software: Reader.Software | null;
 
   /**
    * The networking status of the reader. This value is `null` for mobile readers. We do not recommend using this field in flows that may block taking payments.
@@ -404,6 +436,31 @@ export namespace Reader {
     type: Action.Type;
   }
 
+  export interface DeploymentDetails {
+    /**
+     * The result of the update
+     */
+    completion_status: DeploymentDetails.CompletionStatus;
+
+    /**
+     * The DeployPlan this reader most recently checked for updates against
+     */
+    latest_deploy_plan: string;
+  }
+
+  export type DeviceHealth =
+    | 'needs_attention'
+    | 'no_issues_detected'
+    | 'unavailable'
+    | OtherString;
+
+  export interface DeviceHealthDetail {
+    /**
+     * The type of condition affecting the reader's device health.
+     */
+    type: DeviceHealthDetail.Type;
+  }
+
   export type DeviceType =
     | 'bbpos_chipper2x'
     | 'bbpos_wisepad3'
@@ -432,6 +489,18 @@ export namespace Reader {
     | 'verifone_v660p'
     | 'verifone_v660p_devkit'
     | OtherString;
+
+  export interface Software {
+    /**
+     * list of installed android apks on this reader
+     */
+    device_asset_versions?: Array<string | DeviceAssetVersion>;
+
+    /**
+     * A description of software versions on this reader
+     */
+    version: string;
+  }
 
   export type Status = 'offline' | 'online' | OtherString;
 
@@ -573,6 +642,11 @@ export namespace Reader {
       collect_config?: CollectPaymentMethod.CollectConfig;
 
       /**
+       * Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
+       */
+      currency?: string;
+
+      /**
        * Most recent PaymentIntent processed by the reader.
        */
       payment_intent: string | PaymentIntent;
@@ -585,6 +659,11 @@ export namespace Reader {
        * Related guides: [Payment Methods](https://docs.stripe.com/payments/payment-methods) and [More Payment Scenarios](https://docs.stripe.com/payments/more-payment-scenarios).
        */
       payment_method?: PaymentMethod;
+
+      /**
+       * Represents a surcharge to be displayed on the reader
+       */
+      surcharge?: CollectPaymentMethod.Surcharge;
     }
 
     export interface ConfirmPaymentIntent {
@@ -597,6 +676,11 @@ export namespace Reader {
        * Represents a per-transaction override of a reader configuration
        */
       confirm_config?: ConfirmPaymentIntent.ConfirmConfig;
+
+      /**
+       * Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
+       */
+      currency?: string;
 
       /**
        * Most recent PaymentIntent processed by the reader.
@@ -756,6 +840,7 @@ export namespace Reader {
         | 'bank_account_unusable'
         | 'bank_account_unverified'
         | 'bank_account_verification_failed'
+        | 'billing_cycle_anchor_invalid_timestamp'
         | 'billing_invalid_mandate'
         | 'bitcoin_upgrade_required'
         | 'capability_not_active'
@@ -1162,9 +1247,26 @@ export namespace Reader {
         skip_tipping?: boolean;
 
         /**
+         * Surcharge notice to be displayed to the cardholder on the reader screen.
+         */
+        surcharge_notice?: string;
+
+        /**
          * Represents a per-transaction tipping configuration
          */
         tipping?: CollectConfig.Tipping;
+      }
+
+      export interface Surcharge {
+        /**
+         * The maximum surcharge amount allowed for this PaymentIntent. Not returned when surcharge validation is disabled.
+         */
+        maximum_amount?: number;
+
+        /**
+         * Whether a surcharge can be applied to this PaymentIntent.
+         */
+        status: Surcharge.Status;
       }
 
       export namespace CollectConfig {
@@ -1175,14 +1277,60 @@ export namespace Reader {
           amount_eligible?: number;
         }
       }
+
+      export namespace Surcharge {
+        export type Status = 'available' | 'unavailable' | OtherString;
+      }
     }
 
     export namespace ConfirmPaymentIntent {
       export interface ConfirmConfig {
         /**
+         * Surcharge amount to be used when confirming the PaymentIntent
+         */
+        amount_surcharge?: number;
+
+        /**
          * If the customer doesn't abandon authenticating the payment, they're redirected to this URL after completion.
          */
         return_url?: string;
+
+        /**
+         * Configure surcharge related parameters for the transaction.
+         */
+        surcharge?: ConfirmConfig.Surcharge | null;
+      }
+
+      export namespace ConfirmConfig {
+        export interface Surcharge {
+          /**
+           * Surcharge amount to be used when confirming the PaymentIntent
+           */
+          amount: number;
+
+          /**
+           * The consent information for the surcharge.
+           */
+          consent?: Surcharge.Consent | null;
+        }
+
+        export namespace Surcharge {
+          export interface Consent {
+            /**
+             * Surcharge amount to be used when confirming the PaymentIntent
+             */
+            collection: Consent.Collection;
+
+            /**
+             * The notice to display to the customer when collecting consent for surcharging.
+             */
+            notice: string | null;
+          }
+
+          export namespace Consent {
+            export type Collection = 'disabled' | 'enabled' | OtherString;
+          }
+        }
       }
     }
 
@@ -1310,6 +1458,23 @@ export namespace Reader {
       }
     }
   }
+
+  export namespace DeploymentDetails {
+    export type CompletionStatus =
+      | 'deferred_battery_insufficient'
+      | 'deferred_user'
+      | 'failed_download'
+      | 'failed_install'
+      | 'failed_unknown'
+      | 'pending'
+      | 'served'
+      | 'success'
+      | OtherString;
+  }
+
+  export namespace DeviceHealthDetail {
+    export type Type = 'unrecoverable_tamper' | OtherString;
+  }
 }
 export namespace Terminal {
   export interface ReaderCreateParams {
@@ -1368,6 +1533,26 @@ export namespace Terminal {
 export namespace Terminal {
   export interface ReaderListParams extends PaginationParams {
     /**
+     * Filters readers by deployment details
+     */
+    deployment_details?: ReaderListParams.DeploymentDetails;
+
+    /**
+     * Filters readers by device deploy group
+     */
+    device_deploy_group?: string;
+
+    /**
+     * Filters readers by device health
+     */
+    device_health?: ReaderListParams.DeviceHealth;
+
+    /**
+     * Filters readers by a device health condition type
+     */
+    device_health_details?: ReaderListParams.DeviceHealthDetails;
+
+    /**
      * Filters readers by device type
      */
     device_type?: ReaderListParams.DeviceType;
@@ -1394,6 +1579,26 @@ export namespace Terminal {
   }
 
   export namespace ReaderListParams {
+    export interface DeploymentDetails {
+      /**
+       * Filters readers by deployment completion status
+       */
+      completion_statuses: Array<DeploymentDetails.CompletionStatus>;
+    }
+
+    export type DeviceHealth =
+      | 'needs_attention'
+      | 'no_issues_detected'
+      | 'unavailable'
+      | OtherString;
+
+    export interface DeviceHealthDetails {
+      /**
+       * Filters readers by a device health condition type.
+       */
+      type?: DeviceHealthDetails.Type;
+    }
+
     export type DeviceType =
       | 'bbpos_chipper2x'
       | 'bbpos_wisepad3'
@@ -1424,6 +1629,23 @@ export namespace Terminal {
       | OtherString;
 
     export type Status = 'offline' | 'online' | OtherString;
+
+    export namespace DeploymentDetails {
+      export type CompletionStatus =
+        | 'deferred_battery_insufficient'
+        | 'deferred_user'
+        | 'failed_download'
+        | 'failed_install'
+        | 'failed_unknown'
+        | 'pending'
+        | 'served'
+        | 'success'
+        | OtherString;
+    }
+
+    export namespace DeviceHealthDetails {
+      export type Type = 'unrecoverable_tamper' | OtherString;
+    }
   }
 }
 export namespace Terminal {
@@ -1604,6 +1826,11 @@ export namespace Terminal {
       skip_tipping?: boolean;
 
       /**
+       * Surcharge notice that will be displayed to the customer on the reader screen
+       */
+      surcharge_notice?: string;
+
+      /**
        * Tipping configuration for this transaction.
        */
       tipping?: CollectConfig.Tipping;
@@ -1646,9 +1873,62 @@ export namespace Terminal {
   export namespace ReaderConfirmPaymentIntentParams {
     export interface ConfirmConfig {
       /**
+       * Surcharge amount to use when confirming the PaymentIntent. Use `confirm_config[surcharge][amount]` instead.
+       */
+      amount_surcharge?: number;
+
+      /**
        * The URL to redirect your customer back to after they authenticate or cancel their payment on the payment method's app or site. If you'd prefer to redirect to a mobile application, you can alternatively supply an application URI scheme.
        */
       return_url?: string;
+
+      /**
+       * Configure surcharge related parameters for the transaction.
+       */
+      surcharge?: ConfirmConfig.Surcharge;
+    }
+
+    export namespace ConfirmConfig {
+      export interface Surcharge {
+        /**
+         * The surcharge amount to apply to the transaction in cents.
+         */
+        amount: number;
+
+        /**
+         * The consent information for the surcharge.
+         */
+        consent?: Surcharge.Consent;
+      }
+
+      export namespace Surcharge {
+        export interface Consent {
+          /**
+           * Whether to collect consent for surcharging.
+           */
+          collection: Consent.Collection;
+
+          /**
+           * The notice to display to the customer when collecting consent for surcharging.
+           */
+          notice?: string;
+
+          /**
+           * The simulated consent result. Only available for simulated readers in a sandbox with consent collection enabled.
+           */
+          simulated_result?: Consent.SimulatedResult;
+        }
+
+        export namespace Consent {
+          export type Collection = 'disabled' | 'enabled' | OtherString;
+
+          export type SimulatedResult =
+            | 'accepted'
+            | 'declined'
+            | 'timeout'
+            | OtherString;
+        }
+      }
     }
   }
 }

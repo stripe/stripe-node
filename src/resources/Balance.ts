@@ -39,7 +39,7 @@ export interface Balance {
   issuing?: Balance.Issuing;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -63,6 +63,11 @@ export namespace Balance {
      * Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
      */
     currency: string;
+
+    /**
+     * Funds eligible for [currency conversion](https://docs.stripe.com/api/v2/money-management/currency-conversions?api-version=preview).
+     */
+    for_currency_conversion?: Available.ForCurrencyConversion | null;
 
     source_types?: Available.SourceTypes;
   }
@@ -146,6 +151,18 @@ export namespace Balance {
   }
 
   export namespace Available {
+    export interface ForCurrencyConversion {
+      /**
+       * Balance amount eligible for conversion.
+       */
+      amount: number;
+
+      /**
+       * Supported destination currencies.
+       */
+      to_currencies: Array<string>;
+    }
+
     export interface SourceTypes {
       /**
        * Amount coming from [legacy US ACH payments](https://docs.stripe.com/ach-deprecated).

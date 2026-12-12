@@ -7,7 +7,7 @@ import {RequestOptions, Response} from '../../../lib.js';
 
 export class PersonalizationDesignResource extends StripeResource {
   /**
-   * Updates the status of the specified testmode personalization design object to active.
+   * Updates the status of the specified personalization design object in a sandbox to active.
    */
   activate(
     id: string,
@@ -24,7 +24,7 @@ export class PersonalizationDesignResource extends StripeResource {
     ) as any;
   }
   /**
-   * Updates the status of the specified testmode personalization design object to inactive.
+   * Updates the status of the specified personalization design object in a sandbox to inactive.
    */
   deactivate(
     id: string,
@@ -41,7 +41,7 @@ export class PersonalizationDesignResource extends StripeResource {
     ) as any;
   }
   /**
-   * Updates the status of the specified testmode personalization design object to rejected.
+   * Updates the status of the specified personalization design object in a sandbox to rejected.
    */
   reject(
     id: string,

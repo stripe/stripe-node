@@ -82,11 +82,6 @@ export interface ReceivedDebit {
   livemode: boolean;
 
   /**
-   * A link to the Stripe-hosted receipt for this ReceivedDebit.
-   */
-  receipt_url?: string;
-
-  /**
    * Open Enum. The status of the ReceivedDebit.
    */
   status: ReceivedDebit.Status;
@@ -128,6 +123,11 @@ export namespace ReceivedDebit {
      * Open Enum. The type of the payment method used to originate the debit.
      */
     payment_method_type: BankTransfer.PaymentMethodType;
+
+    /**
+     * The ID of the SpendingMandate associated with this debit.
+     */
+    spending_mandate?: string;
 
     /**
      * The statement descriptor set by the originator of the debit.
@@ -251,9 +251,12 @@ export namespace ReceivedDebit {
     export namespace Failed {
       export type Reason =
         | 'capability_inactive'
+        | 'debits_disabled'
         | 'financial_address_inactive'
         | 'insufficient_funds'
+        | 'no_mandate'
         | 'stripe_rejected'
+        | 'transaction_limit_exceeded'
         | OtherString;
     }
   }
@@ -275,6 +278,11 @@ export namespace V2 {
        * The page limit.
        */
       limit?: number;
+
+      /**
+       * Filter by the SpendingMandate ID.
+       */
+      spending_mandate?: string;
     }
 
     export namespace ReceivedDebitListParams {

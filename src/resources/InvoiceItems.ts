@@ -265,7 +265,7 @@ export interface InvoiceItem {
   invoicing_rules?: Array<InvoiceItem.InvoicingRule>;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -351,6 +351,11 @@ export namespace InvoiceItem {
 
   export interface Parent {
     /**
+     * Details about the contract that generated this invoice item
+     */
+    contract_details?: Parent.ContractDetails | null;
+
+    /**
      * Details about the subscription that generated this invoice item
      */
     subscription_details: Parent.SubscriptionDetails | null;
@@ -358,7 +363,7 @@ export namespace InvoiceItem {
     /**
      * The type of parent that generated this invoice item
      */
-    type: 'subscription_details';
+    type: Parent.Type;
   }
 
   export interface Period {
@@ -404,6 +409,18 @@ export namespace InvoiceItem {
   }
 
   export namespace Parent {
+    export interface ContractDetails {
+      /**
+       * The contract that generated this invoice item
+       */
+      contract: string;
+
+      /**
+       * The saved source term followed by applied override terms, or null when references were not recorded.
+       */
+      terms: Array<ContractDetails.Term> | null;
+    }
+
     export interface SubscriptionDetails {
       /**
        * The subscription that generated this invoice item
@@ -414,6 +431,29 @@ export namespace InvoiceItem {
        * The subscription item that generated this invoice item
        */
       subscription_item?: string;
+    }
+
+    export type Type =
+      | 'contract_details'
+      | 'subscription_details'
+      | OtherString;
+
+    export namespace ContractDetails {
+      export interface Term {
+        /**
+         * Whether the term supplies the source price or an applied override.
+         */
+        role: Term.Role;
+
+        /**
+         * The contract term applied to this item.
+         */
+        term: string;
+      }
+
+      export namespace Term {
+        export type Role = 'override' | 'source' | OtherString;
+      }
     }
   }
 

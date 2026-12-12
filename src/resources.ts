@@ -20,7 +20,6 @@ import {AuthorizationResource as FinancialConnectionsAuthorizations} from './res
 import {AuthorizationResource as IssuingAuthorizations} from './resources/Issuing/Authorizations.js';
 import {AuthorizationResource as TestHelpersIssuingAuthorizations} from './resources/TestHelpers/Issuing/Authorizations.js';
 import {BatchJobResource as V2CoreBatchJobs} from './resources/V2/Core/BatchJobs.js';
-import {BillSettingResource as V2BillingBillSettings} from './resources/V2/Billing/BillSettings.js';
 import {BillingEvaluationResource as RadarBillingEvaluations} from './resources/Radar/BillingEvaluations.js';
 import {BusinessProfileResource as V2NetworkBusinessProfiles} from './resources/V2/Network/BusinessProfiles.js';
 import {CalculationResource as TaxCalculations} from './resources/Tax/Calculations.js';
@@ -28,18 +27,23 @@ import {CardholderResource as IssuingCardholders} from './resources/Issuing/Card
 import {CardResource as IssuingCards} from './resources/Issuing/Cards.js';
 import {CardResource as TestHelpersIssuingCards} from './resources/TestHelpers/Issuing/Cards.js';
 import {ClaimableSandboxResource as V2CoreClaimableSandboxes} from './resources/V2/Core/ClaimableSandboxes.js';
-import {CollectionSettingResource as V2BillingCollectionSettings} from './resources/V2/Billing/CollectionSettings.js';
 import {ConfigurationResource as BillingPortalConfigurations} from './resources/BillingPortal/Configurations.js';
 import {ConfigurationResource as TerminalConfigurations} from './resources/Terminal/Configurations.js';
 import {ConfirmationTokenResource as TestHelpersConfirmationTokens} from './resources/TestHelpers/ConfirmationTokens.js';
 import {ConnectionTokenResource as TerminalConnectionTokens} from './resources/Terminal/ConnectionTokens.js';
+import {ContractResource as V2BillingContracts} from './resources/V2/Billing/Contracts.js';
 import {CreditBalanceSummaryResource as BillingCreditBalanceSummary} from './resources/Billing/CreditBalanceSummary.js';
 import {CreditBalanceTransactionResource as BillingCreditBalanceTransactions} from './resources/Billing/CreditBalanceTransactions.js';
 import {CreditGrantResource as BillingCreditGrants} from './resources/Billing/CreditGrants.js';
 import {CreditReversalResource as TreasuryCreditReversals} from './resources/Treasury/CreditReversals.js';
 import {CreditUnderwritingRecordResource as IssuingCreditUnderwritingRecords} from './resources/Issuing/CreditUnderwritingRecords.js';
+import {CurrencyConversionResource as V2MoneyManagementCurrencyConversions} from './resources/V2/MoneyManagement/CurrencyConversions.js';
 import {CustomerResource as TestHelpersCustomers} from './resources/TestHelpers/Customers.js';
 import {DebitReversalResource as TreasuryDebitReversals} from './resources/Treasury/DebitReversals.js';
+import {DeployPlanResource as TerminalDeployPlans} from './resources/Terminal/DeployPlans.js';
+import {DeviceAssetVersionResource as TerminalDeviceAssetVersions} from './resources/Terminal/DeviceAssetVersions.js';
+import {DeviceAssetResource as TerminalDeviceAssets} from './resources/Terminal/DeviceAssets.js';
+import {DeviceDeployGroupResource as TerminalDeviceDeployGroups} from './resources/Terminal/DeviceDeployGroups.js';
 import {DisputeSettlementDetailResource as IssuingDisputeSettlementDetails} from './resources/Issuing/DisputeSettlementDetails.js';
 import {DisputeResource as IssuingDisputes} from './resources/Issuing/Disputes.js';
 import {EarlyFraudWarningResource as RadarEarlyFraudWarnings} from './resources/Radar/EarlyFraudWarnings.js';
@@ -79,6 +83,7 @@ import {MeterEventResource as V2BillingMeterEvents} from './resources/V2/Billing
 import {MeterUsageResource as BillingAnalyticsMeterUsage} from './resources/Billing/Analytics/MeterUsage.js';
 import {MeterResource as BillingMeters} from './resources/Billing/Meters.js';
 import {MoneyManagementResource as V2TestHelpersMoneyManagement} from './resources/V2/TestHelpers/MoneyManagement.js';
+import {OffSessionPaymentResource as V2PaymentsOffSessionPayments} from './resources/V2/Payments/OffSessionPayments.js';
 import {OnboardingLinkResource as TerminalOnboardingLinks} from './resources/Terminal/OnboardingLinks.js';
 import {OrderResource as ClimateOrders} from './resources/Climate/Orders.js';
 import {OutboundPaymentQuoteResource as V2MoneyManagementOutboundPaymentQuotes} from './resources/V2/MoneyManagement/OutboundPaymentQuotes.js';
@@ -98,7 +103,6 @@ import {PersonalizationDesignResource as TestHelpersIssuingPersonalizationDesign
 import {PhysicalBundleResource as IssuingPhysicalBundles} from './resources/Issuing/PhysicalBundles.js';
 import {PlanResource as ReservePlans} from './resources/Reserve/Plans.js';
 import {ProductResource as ClimateProducts} from './resources/Climate/Products.js';
-import {ProfileResource as V2BillingProfiles} from './resources/V2/Billing/Profiles.js';
 import {QueryRunResource as V2DataQueryRuns} from './resources/V2/Data/QueryRuns.js';
 import {QueryRunResource as V2DataReportingQueryRuns} from './resources/V2/Data/Reporting/QueryRuns.js';
 import {ReaderCollectedDatumResource as TerminalReaderCollectedData} from './resources/Terminal/ReaderCollectedData.js';
@@ -127,6 +131,7 @@ import {SessionResource as BillingPortalSessions} from './resources/BillingPorta
 import {SessionResource as CheckoutSessions} from './resources/Checkout/Sessions.js';
 import {SessionResource as FinancialConnectionsSessions} from './resources/FinancialConnections/Sessions.js';
 import {SettingResource as TaxSettings} from './resources/Tax/Settings.js';
+import {SpendingMandateResource as V2MoneyManagementSpendingMandates} from './resources/V2/MoneyManagement/SpendingMandates.js';
 import {SupplierResource as ClimateSuppliers} from './resources/Climate/Suppliers.js';
 import {TestClockResource as TestHelpersTestClocks} from './resources/TestHelpers/TestClocks.js';
 import {TokenResource as IssuingTokens} from './resources/Issuing/Tokens.js';
@@ -316,6 +321,10 @@ export const Tax = resourceNamespace('tax', {
 export const Terminal = resourceNamespace('terminal', {
   Configurations: TerminalConfigurations,
   ConnectionTokens: TerminalConnectionTokens,
+  DeployPlans: TerminalDeployPlans,
+  DeviceAssetVersions: TerminalDeviceAssetVersions,
+  DeviceAssets: TerminalDeviceAssets,
+  DeviceDeployGroups: TerminalDeviceDeployGroups,
   Locations: TerminalLocations,
   OnboardingLinks: TerminalOnboardingLinks,
   ReaderCollectedData: TerminalReaderCollectedData,
@@ -366,13 +375,11 @@ export const Treasury = resourceNamespace('treasury', {
 });
 export const V2 = resourceNamespace('v2', {
   Billing: resourceNamespace('billing', {
-    BillSettings: V2BillingBillSettings,
-    CollectionSettings: V2BillingCollectionSettings,
+    Contracts: V2BillingContracts,
     MeterEventAdjustments: V2BillingMeterEventAdjustments,
     MeterEventSession: V2BillingMeterEventSession,
     MeterEventStream: V2BillingMeterEventStream,
     MeterEvents: V2BillingMeterEvents,
-    Profiles: V2BillingProfiles,
   }),
   Commerce: resourceNamespace('commerce', {
     ProductCatalog: resourceNamespace('productCatalog', {
@@ -409,6 +416,7 @@ export const V2 = resourceNamespace('v2', {
   Iam: resourceNamespace('iam', {ActivityLogs: V2IamActivityLogs}),
   MoneyManagement: resourceNamespace('moneyManagement', {
     Adjustments: V2MoneyManagementAdjustments,
+    CurrencyConversions: V2MoneyManagementCurrencyConversions,
     FinancialAccounts: V2MoneyManagementFinancialAccounts,
     FinancialAddresses: V2MoneyManagementFinancialAddresses,
     InboundTransfers: V2MoneyManagementInboundTransfers,
@@ -422,6 +430,7 @@ export const V2 = resourceNamespace('v2', {
     ReceivedCredits: V2MoneyManagementReceivedCredits,
     ReceivedDebits: V2MoneyManagementReceivedDebits,
     RecipientVerifications: V2MoneyManagementRecipientVerifications,
+    SpendingMandates: V2MoneyManagementSpendingMandates,
     TransactionEntries: V2MoneyManagementTransactionEntries,
     Transactions: V2MoneyManagementTransactions,
     TestHelpers: resourceNamespace('testHelpers', {
@@ -433,6 +442,9 @@ export const V2 = resourceNamespace('v2', {
   }),
   OrchestratedCommerce: resourceNamespace('orchestratedCommerce', {
     Agreements: V2OrchestratedCommerceAgreements,
+  }),
+  Payments: resourceNamespace('payments', {
+    OffSessionPayments: V2PaymentsOffSessionPayments,
   }),
   Signals: resourceNamespace('signals', {
     AccountActivities: V2SignalsAccountActivities,

@@ -240,7 +240,7 @@ export interface SetupIntent {
   latest_attempt: string | SetupAttempt | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -491,6 +491,7 @@ export namespace SetupIntent {
     | 'twint'
     | 'upi'
     | 'us_bank_account'
+    | 'vipps'
     | 'wechat_pay'
     | 'wero'
     | 'zip'
@@ -735,6 +736,7 @@ export namespace SetupIntent {
       | 'bank_account_unusable'
       | 'bank_account_unverified'
       | 'bank_account_verification_failed'
+      | 'billing_cycle_anchor_invalid_timestamp'
       | 'billing_invalid_mandate'
       | 'bitcoin_upgrade_required'
       | 'capability_not_active'
@@ -1700,6 +1702,11 @@ export interface SetupIntentCreateParams {
   payment_method_options?: SetupIntentCreateParams.PaymentMethodOptions;
 
   /**
+   * Options to configure Radar.
+   */
+  radar_options?: SetupIntentCreateParams.RadarOptions;
+
+  /**
    * The URL to redirect your customer back to after they authenticate or cancel their payment on the payment method's app or site. To redirect to a mobile application, you can alternatively supply an application URI scheme. This parameter can only be used with [`confirm=true`](https://docs.stripe.com/api/setup_intents/create#create_setup_intent-confirm).
    */
   return_url?: string;
@@ -1898,6 +1905,7 @@ export namespace SetupIntentCreateParams {
     | 'twint'
     | 'upi'
     | 'us_bank_account'
+    | 'vipps'
     | 'wechat_pay'
     | 'wero'
     | 'zip'
@@ -2244,6 +2252,11 @@ export namespace SetupIntentCreateParams {
     us_bank_account?: PaymentMethodData.UsBankAccount;
 
     /**
+     * If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+     */
+    vipps?: PaymentMethodData.Vipps;
+
+    /**
      * If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
      */
     wechat_pay?: PaymentMethodData.WechatPay;
@@ -2334,6 +2347,13 @@ export namespace SetupIntentCreateParams {
      * If this is a `us_bank_account` SetupIntent, this sub-hash contains details about the US bank account payment method options.
      */
     us_bank_account?: PaymentMethodOptions.UsBankAccount;
+  }
+
+  export interface RadarOptions {
+    /**
+     * Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+     */
+    is_free_trial?: boolean;
   }
 
   export interface SingleUse {
@@ -2755,6 +2775,7 @@ export namespace SetupIntentCreateParams {
       | 'twint'
       | 'upi'
       | 'us_bank_account'
+      | 'vipps'
       | 'wechat_pay'
       | 'wero'
       | 'zip'
@@ -2797,7 +2818,14 @@ export namespace SetupIntentCreateParams {
        * Routing number of the bank account.
        */
       routing_number?: string;
+
+      /**
+       * The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+       */
+      token?: string;
     }
+
+    export interface Vipps {}
 
     export interface WechatPay {}
 
@@ -3101,6 +3129,11 @@ export namespace SetupIntentCreateParams {
       network?: Card.Network;
 
       /**
+       * Network Token specific transaction options.
+       */
+      network_token?: Card.NetworkToken;
+
+      /**
        * We strongly recommend that you rely on our SCA Engine to automatically prompt your customers for authentication based on risk level and [other requirements](https://docs.stripe.com/strong-customer-authentication). However, if you wish to request 3D Secure based on logic from your own fraud engine, provide this option. If not provided, this value defaults to `automatic`. Read our guide on [manually requesting 3D Secure](https://docs.stripe.com/payments/3d-secure/authentication-flow#manual-three-ds) for more information on how this configuration interacts with Radar and our SCA Engine.
        */
       request_three_d_secure?: Card.RequestThreeDSecure;
@@ -3353,6 +3386,23 @@ export namespace SetupIntentCreateParams {
         | 'visa'
         | OtherString;
 
+      export interface NetworkToken {
+        /**
+         * The cryptogram, also known as the "token authentication verification value" (TAVV).
+         * This value is base64-encoded and is retrieved from your Token Service
+         * Provider.
+         */
+        cryptogram: string;
+
+        /**
+         * The Electronic Commerce Indicator (ECI) is returned by your Token Service
+         * Provider along with a cryptogram for some networks. Please note that if
+         * used alongside 3-D Secure, this ECI should still be the ECI returned by
+         * your Token Service Provider.
+         */
+        electronic_commerce_indicator?: NetworkToken.ElectronicCommerceIndicator;
+      }
+
       export type RequestThreeDSecure =
         | 'any'
         | 'automatic'
@@ -3419,6 +3469,16 @@ export namespace SetupIntentCreateParams {
           | 'sporadic'
           | 'week'
           | 'year'
+          | OtherString;
+      }
+
+      export namespace NetworkToken {
+        export type ElectronicCommerceIndicator =
+          | '02'
+          | '05'
+          | '06'
+          | '07'
+          | '20'
           | OtherString;
       }
 
@@ -4143,6 +4203,7 @@ export namespace SetupIntentUpdateParams {
     | 'twint'
     | 'upi'
     | 'us_bank_account'
+    | 'vipps'
     | 'wechat_pay'
     | 'wero'
     | 'zip'
@@ -4480,6 +4541,11 @@ export namespace SetupIntentUpdateParams {
      * If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
      */
     us_bank_account?: PaymentMethodData.UsBankAccount;
+
+    /**
+     * If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+     */
+    vipps?: PaymentMethodData.Vipps;
 
     /**
      * If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
@@ -4933,6 +4999,7 @@ export namespace SetupIntentUpdateParams {
       | 'twint'
       | 'upi'
       | 'us_bank_account'
+      | 'vipps'
       | 'wechat_pay'
       | 'wero'
       | 'zip'
@@ -4975,7 +5042,14 @@ export namespace SetupIntentUpdateParams {
        * Routing number of the bank account.
        */
       routing_number?: string;
+
+      /**
+       * The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+       */
+      token?: string;
     }
+
+    export interface Vipps {}
 
     export interface WechatPay {}
 
@@ -5279,6 +5353,11 @@ export namespace SetupIntentUpdateParams {
       network?: Card.Network;
 
       /**
+       * Network Token specific transaction options.
+       */
+      network_token?: Card.NetworkToken;
+
+      /**
        * We strongly recommend that you rely on our SCA Engine to automatically prompt your customers for authentication based on risk level and [other requirements](https://docs.stripe.com/strong-customer-authentication). However, if you wish to request 3D Secure based on logic from your own fraud engine, provide this option. If not provided, this value defaults to `automatic`. Read our guide on [manually requesting 3D Secure](https://docs.stripe.com/payments/3d-secure/authentication-flow#manual-three-ds) for more information on how this configuration interacts with Radar and our SCA Engine.
        */
       request_three_d_secure?: Card.RequestThreeDSecure;
@@ -5531,6 +5610,23 @@ export namespace SetupIntentUpdateParams {
         | 'visa'
         | OtherString;
 
+      export interface NetworkToken {
+        /**
+         * The cryptogram, also known as the "token authentication verification value" (TAVV).
+         * This value is base64-encoded and is retrieved from your Token Service
+         * Provider.
+         */
+        cryptogram: string;
+
+        /**
+         * The Electronic Commerce Indicator (ECI) is returned by your Token Service
+         * Provider along with a cryptogram for some networks. Please note that if
+         * used alongside 3-D Secure, this ECI should still be the ECI returned by
+         * your Token Service Provider.
+         */
+        electronic_commerce_indicator?: NetworkToken.ElectronicCommerceIndicator;
+      }
+
       export type RequestThreeDSecure =
         | 'any'
         | 'automatic'
@@ -5597,6 +5693,16 @@ export namespace SetupIntentUpdateParams {
           | 'sporadic'
           | 'week'
           | 'year'
+          | OtherString;
+      }
+
+      export namespace NetworkToken {
+        export type ElectronicCommerceIndicator =
+          | '02'
+          | '05'
+          | '06'
+          | '07'
+          | '20'
           | OtherString;
       }
 
@@ -6158,6 +6264,11 @@ export interface SetupIntentConfirmParams {
   payment_method_options?: SetupIntentConfirmParams.PaymentMethodOptions;
 
   /**
+   * Options to configure Radar.
+   */
+  radar_options?: SetupIntentConfirmParams.RadarOptions;
+
+  /**
    * The URL to redirect your customer back to after they authenticate on the payment method's app or site.
    * If you'd prefer to redirect to a mobile application, you can alternatively supply an application URI scheme.
    * This parameter is only used for cards and other redirect-based payment methods.
@@ -6611,6 +6722,11 @@ export namespace SetupIntentConfirmParams {
     us_bank_account?: PaymentMethodData.UsBankAccount;
 
     /**
+     * If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+     */
+    vipps?: PaymentMethodData.Vipps;
+
+    /**
      * If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
      */
     wechat_pay?: PaymentMethodData.WechatPay;
@@ -6701,6 +6817,13 @@ export namespace SetupIntentConfirmParams {
      * If this is a `us_bank_account` SetupIntent, this sub-hash contains details about the US bank account payment method options.
      */
     us_bank_account?: PaymentMethodOptions.UsBankAccount;
+  }
+
+  export interface RadarOptions {
+    /**
+     * Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+     */
+    is_free_trial?: boolean;
   }
 
   export namespace MandateData {
@@ -7104,6 +7227,7 @@ export namespace SetupIntentConfirmParams {
       | 'twint'
       | 'upi'
       | 'us_bank_account'
+      | 'vipps'
       | 'wechat_pay'
       | 'wero'
       | 'zip'
@@ -7146,7 +7270,14 @@ export namespace SetupIntentConfirmParams {
        * Routing number of the bank account.
        */
       routing_number?: string;
+
+      /**
+       * The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+       */
+      token?: string;
     }
+
+    export interface Vipps {}
 
     export interface WechatPay {}
 
@@ -7450,6 +7581,11 @@ export namespace SetupIntentConfirmParams {
       network?: Card.Network;
 
       /**
+       * Network Token specific transaction options.
+       */
+      network_token?: Card.NetworkToken;
+
+      /**
        * We strongly recommend that you rely on our SCA Engine to automatically prompt your customers for authentication based on risk level and [other requirements](https://docs.stripe.com/strong-customer-authentication). However, if you wish to request 3D Secure based on logic from your own fraud engine, provide this option. If not provided, this value defaults to `automatic`. Read our guide on [manually requesting 3D Secure](https://docs.stripe.com/payments/3d-secure/authentication-flow#manual-three-ds) for more information on how this configuration interacts with Radar and our SCA Engine.
        */
       request_three_d_secure?: Card.RequestThreeDSecure;
@@ -7702,6 +7838,23 @@ export namespace SetupIntentConfirmParams {
         | 'visa'
         | OtherString;
 
+      export interface NetworkToken {
+        /**
+         * The cryptogram, also known as the "token authentication verification value" (TAVV).
+         * This value is base64-encoded and is retrieved from your Token Service
+         * Provider.
+         */
+        cryptogram: string;
+
+        /**
+         * The Electronic Commerce Indicator (ECI) is returned by your Token Service
+         * Provider along with a cryptogram for some networks. Please note that if
+         * used alongside 3-D Secure, this ECI should still be the ECI returned by
+         * your Token Service Provider.
+         */
+        electronic_commerce_indicator?: NetworkToken.ElectronicCommerceIndicator;
+      }
+
       export type RequestThreeDSecure =
         | 'any'
         | 'automatic'
@@ -7768,6 +7921,16 @@ export namespace SetupIntentConfirmParams {
           | 'sporadic'
           | 'week'
           | 'year'
+          | OtherString;
+      }
+
+      export namespace NetworkToken {
+        export type ElectronicCommerceIndicator =
+          | '02'
+          | '05'
+          | '06'
+          | '07'
+          | '20'
           | OtherString;
       }
 

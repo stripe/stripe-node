@@ -12,7 +12,7 @@ import {RequestOptions, Response} from '../../lib.js';
 
 export class ConfirmationTokenResource extends StripeResource {
   /**
-   * Creates a test mode Confirmation Token server side for your integration tests.
+   * Creates a test Confirmation Token server side for your integration tests.
    */
   create(
     params?: TestHelpers.ConfirmationTokenCreateParams,
@@ -397,6 +397,11 @@ export namespace TestHelpers {
        * If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
        */
       us_bank_account?: PaymentMethodData.UsBankAccount;
+
+      /**
+       * If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+       */
+      vipps?: PaymentMethodData.Vipps;
 
       /**
        * If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
@@ -799,6 +804,7 @@ export namespace TestHelpers {
         | 'twint'
         | 'upi'
         | 'us_bank_account'
+        | 'vipps'
         | 'wechat_pay'
         | 'wero'
         | 'zip'
@@ -841,7 +847,14 @@ export namespace TestHelpers {
          * Routing number of the bank account.
          */
         routing_number?: string;
+
+        /**
+         * The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+         */
+        token?: string;
       }
+
+      export interface Vipps {}
 
       export interface WechatPay {}
 

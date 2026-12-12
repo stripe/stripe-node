@@ -41,12 +41,12 @@ export interface ConfirmationToken {
   created: number;
 
   /**
-   * Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent.
+   * Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent. If unused, the ConfirmationToken expires 12 hours after creation.
    */
   expires_at: number | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -260,6 +260,8 @@ export namespace ConfirmationToken {
     upi?: PaymentMethodPreview.Upi;
 
     us_bank_account?: PaymentMethodPreview.UsBankAccount;
+
+    vipps?: PaymentMethodPreview.Vipps;
 
     wechat_pay?: PaymentMethodPreview.WechatPay;
 
@@ -562,6 +564,11 @@ export namespace ConfirmationToken {
        * The last four digits of the card.
        */
       last4: string;
+
+      /**
+       * If this card has a network token credential, this contains the details of the network token credential.
+       */
+      network_token?: Card.NetworkToken | null;
 
       /**
        * Contains information about card networks that can be used to process the payment.
@@ -1099,6 +1106,7 @@ export namespace ConfirmationToken {
       | 'twint'
       | 'upi'
       | 'us_bank_account'
+      | 'vipps'
       | 'wechat_pay'
       | 'wero'
       | 'zip'
@@ -1163,6 +1171,8 @@ export namespace ConfirmationToken {
       status_details: UsBankAccount.StatusDetails | null;
     }
 
+    export interface Vipps {}
+
     export interface WechatPay {}
 
     export interface Wero {}
@@ -1202,6 +1212,38 @@ export namespace ConfirmationToken {
          * The ID of the SetupAttempt that generated this PaymentMethod, if any.
          */
         setup_attempt: string | SetupAttempt | null;
+      }
+
+      export interface NetworkToken {
+        /**
+         * Two-digit number representing the network token's expiration month.
+         */
+        exp_month: number | null;
+
+        /**
+         * Four-digit number representing the network token's expiration year.
+         */
+        exp_year: number | null;
+
+        /**
+         * Uniquely identifies this particular network token number.
+         */
+        fingerprint: string | null;
+
+        /**
+         * The last four digits of the network token.
+         */
+        last4: string | null;
+
+        /**
+         * The source integration type of the network token.
+         */
+        source: NetworkToken.Source | null;
+
+        /**
+         * The status of the network token.
+         */
+        status: NetworkToken.Status | null;
       }
 
       export interface Networks {
@@ -1492,6 +1534,18 @@ export namespace ConfirmationToken {
             }
           }
         }
+      }
+
+      export namespace NetworkToken {
+        export type Source = 'stripe_managed' | 'user_provided' | OtherString;
+
+        export type Status =
+          | 'active'
+          | 'failed'
+          | 'inactive'
+          | 'provisioning'
+          | 'revoked'
+          | OtherString;
       }
 
       export namespace Wallet {

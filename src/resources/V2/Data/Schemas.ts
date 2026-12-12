@@ -49,11 +49,6 @@ export interface Schema {
   columns: Array<Schema.Column>;
 
   /**
-   * The dataset the table belongs to.
-   */
-  dataset: Schema.Dataset;
-
-  /**
    * A description of the table.
    */
   description: string;
@@ -115,8 +110,6 @@ export namespace Schema {
      */
     type: Column.Type;
   }
-
-  export type Dataset = 'analytical' | OtherString;
 
   export interface RelevantReport {
     /**
@@ -192,11 +185,6 @@ export namespace V2 {
   export namespace Data {
     export interface SchemaListParams {
       /**
-       * If supplied, only return schemas belonging to this dataset.
-       */
-      dataset?: SchemaListParams.Dataset;
-
-      /**
        * Any optional includes (see https://docs.stripe.com/api-includable-response-values).
        */
       include?: Array<SchemaListParams.Include>;
@@ -213,8 +201,6 @@ export namespace V2 {
     }
 
     export namespace SchemaListParams {
-      export type Dataset = 'analytical' | OtherString;
-
       export type Include = 'columns' | OtherString;
     }
   }

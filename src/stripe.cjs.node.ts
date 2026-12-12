@@ -705,7 +705,11 @@ declare namespace StripeConstructor {
       export type CompanyTaxIdVerification = Stripe_.AccountCreateParams.Documents.CompanyTaxIdVerification;
       export type ProofOfAddress = Stripe_.AccountCreateParams.Documents.ProofOfAddress;
       export type ProofOfBusinessPresence = Stripe_.AccountCreateParams.Documents.ProofOfBusinessPresence;
+      export type ProofOfRegistration = Stripe_.AccountCreateParams.Documents.ProofOfRegistration;
       export type ProofOfUltimateBeneficialOwnership = Stripe_.AccountCreateParams.Documents.ProofOfUltimateBeneficialOwnership;
+      export namespace ProofOfRegistration {
+        export type Signer = Stripe_.AccountCreateParams.Documents.ProofOfRegistration.Signer;
+      }
       export namespace ProofOfUltimateBeneficialOwnership {
         export type Signer = Stripe_.AccountCreateParams.Documents.ProofOfUltimateBeneficialOwnership.Signer;
       }
@@ -1584,6 +1588,7 @@ declare namespace StripeConstructor {
     export type RefundAndDisputePrefunding = Stripe_.Balance.RefundAndDisputePrefunding;
     export type RiskReserved = Stripe_.Balance.RiskReserved;
     export namespace Available {
+      export type ForCurrencyConversion = Stripe_.Balance.Available.ForCurrencyConversion;
       export type SourceTypes = Stripe_.Balance.Available.SourceTypes;
     }
     export namespace ConnectReserved {
@@ -2104,6 +2109,7 @@ declare namespace StripeConstructor {
       export type Twint = Stripe_.Charge.PaymentMethodDetails.Twint;
       export type Upi = Stripe_.Charge.PaymentMethodDetails.Upi;
       export type UsBankAccount = Stripe_.Charge.PaymentMethodDetails.UsBankAccount;
+      export type Vipps = Stripe_.Charge.PaymentMethodDetails.Vipps;
       export type Wechat = Stripe_.Charge.PaymentMethodDetails.Wechat;
       export type WechatPay = Stripe_.Charge.PaymentMethodDetails.WechatPay;
       export type Wero = Stripe_.Charge.PaymentMethodDetails.Wero;
@@ -2124,6 +2130,7 @@ declare namespace StripeConstructor {
         export type PreferredLanguage = Stripe_.Charge.PaymentMethodDetails.Bancontact.PreferredLanguage;
       }
       export namespace Card {
+        export type AccountFunding = Stripe_.Charge.PaymentMethodDetails.Card.AccountFunding;
         export type Checks = Stripe_.Charge.PaymentMethodDetails.Card.Checks;
         export type DecrementalAuthorization = Stripe_.Charge.PaymentMethodDetails.Card.DecrementalAuthorization;
         export type ExtendedAuthorization = Stripe_.Charge.PaymentMethodDetails.Card.ExtendedAuthorization;
@@ -2138,6 +2145,9 @@ declare namespace StripeConstructor {
         export type StoredCredentialUsage = Stripe_.Charge.PaymentMethodDetails.Card.StoredCredentialUsage;
         export type ThreeDSecure = Stripe_.Charge.PaymentMethodDetails.Card.ThreeDSecure;
         export type Wallet = Stripe_.Charge.PaymentMethodDetails.Card.Wallet;
+        export namespace AccountFunding {
+          export type Status = Stripe_.Charge.PaymentMethodDetails.Card.AccountFunding.Status;
+        }
         export namespace DecrementalAuthorization {
           export type Status = Stripe_.Charge.PaymentMethodDetails.Card.DecrementalAuthorization.Status;
         }
@@ -2301,6 +2311,9 @@ declare namespace StripeConstructor {
         export type AccountHolderType = Stripe_.Charge.PaymentMethodDetails.UsBankAccount.AccountHolderType;
         export type AccountType = Stripe_.Charge.PaymentMethodDetails.UsBankAccount.AccountType;
       }
+      export namespace Vipps {
+        export type Card = Stripe_.Charge.PaymentMethodDetails.Vipps.Card;
+      }
     }
     export namespace Redaction {
       export type Status = Stripe_.Charge.Redaction.Status;
@@ -2396,12 +2409,14 @@ declare namespace StripeConstructor {
       export type Type = Stripe_.ConfirmationToken.PaymentMethodPreview.Type;
       export type Upi = Stripe_.ConfirmationToken.PaymentMethodPreview.Upi;
       export type UsBankAccount = Stripe_.ConfirmationToken.PaymentMethodPreview.UsBankAccount;
+      export type Vipps = Stripe_.ConfirmationToken.PaymentMethodPreview.Vipps;
       export type WechatPay = Stripe_.ConfirmationToken.PaymentMethodPreview.WechatPay;
       export type Wero = Stripe_.ConfirmationToken.PaymentMethodPreview.Wero;
       export type Zip = Stripe_.ConfirmationToken.PaymentMethodPreview.Zip;
       export namespace Card {
         export type Checks = Stripe_.ConfirmationToken.PaymentMethodPreview.Card.Checks;
         export type GeneratedFrom = Stripe_.ConfirmationToken.PaymentMethodPreview.Card.GeneratedFrom;
+        export type NetworkToken = Stripe_.ConfirmationToken.PaymentMethodPreview.Card.NetworkToken;
         export type Networks = Stripe_.ConfirmationToken.PaymentMethodPreview.Card.Networks;
         export type RegulatedStatus = Stripe_.ConfirmationToken.PaymentMethodPreview.Card.RegulatedStatus;
         export type ThreeDSecureUsage = Stripe_.ConfirmationToken.PaymentMethodPreview.Card.ThreeDSecureUsage;
@@ -2423,6 +2438,10 @@ declare namespace StripeConstructor {
               }
             }
           }
+        }
+        export namespace NetworkToken {
+          export type Source = Stripe_.ConfirmationToken.PaymentMethodPreview.Card.NetworkToken.Source;
+          export type Status = Stripe_.ConfirmationToken.PaymentMethodPreview.Card.NetworkToken.Status;
         }
         export namespace Wallet {
           export type AmexExpressCheckout = Stripe_.ConfirmationToken.PaymentMethodPreview.Card.Wallet.AmexExpressCheckout;
@@ -2856,6 +2875,7 @@ declare namespace StripeConstructor {
       }
     }
     export namespace EvidenceDetails {
+      export type AppealMethod = Stripe_.Dispute.EvidenceDetails.AppealMethod;
       export type EnhancedEligibility = Stripe_.Dispute.EvidenceDetails.EnhancedEligibility;
       export type SubmissionMethod = Stripe_.Dispute.EvidenceDetails.SubmissionMethod;
       export namespace EnhancedEligibility {
@@ -3799,9 +3819,13 @@ declare namespace StripeConstructor {
       export type Type = Stripe_.Invoice.LastFinalizationError.Type;
     }
     export namespace Parent {
+      export type ContractDetails = Stripe_.Invoice.Parent.ContractDetails;
       export type QuoteDetails = Stripe_.Invoice.Parent.QuoteDetails;
       export type SubscriptionDetails = Stripe_.Invoice.Parent.SubscriptionDetails;
       export type Type = Stripe_.Invoice.Parent.Type;
+      export namespace ContractDetails {
+        export type BillingReason = Stripe_.Invoice.Parent.ContractDetails.BillingReason;
+      }
       export namespace SubscriptionDetails {
         export type PauseCollection = Stripe_.Invoice.Parent.SubscriptionDetails.PauseCollection;
         export namespace PauseCollection {
@@ -3966,7 +3990,15 @@ declare namespace StripeConstructor {
       export type Type = Stripe_.InvoiceItem.InvoicingRule.Type;
     }
     export namespace Parent {
+      export type ContractDetails = Stripe_.InvoiceItem.Parent.ContractDetails;
       export type SubscriptionDetails = Stripe_.InvoiceItem.Parent.SubscriptionDetails;
+      export type Type = Stripe_.InvoiceItem.Parent.Type;
+      export namespace ContractDetails {
+        export type Term = Stripe_.InvoiceItem.Parent.ContractDetails.Term;
+        export namespace Term {
+          export type Role = Stripe_.InvoiceItem.Parent.ContractDetails.Term.Role;
+        }
+      }
     }
     export namespace Pricing {
       export type PriceDetails = Stripe_.InvoiceItem.Pricing.PriceDetails;
@@ -4696,10 +4728,14 @@ declare namespace StripeConstructor {
     export type AmountRequested = Stripe_.PaymentAttemptRecord.AmountRequested;
     export type CustomerDetails = Stripe_.PaymentAttemptRecord.CustomerDetails;
     export type CustomerPresence = Stripe_.PaymentAttemptRecord.CustomerPresence;
+    export type FailureDetails = Stripe_.PaymentAttemptRecord.FailureDetails;
     export type PaymentMethodDetails = Stripe_.PaymentAttemptRecord.PaymentMethodDetails;
     export type ProcessorDetails = Stripe_.PaymentAttemptRecord.ProcessorDetails;
     export type ReportedBy = Stripe_.PaymentAttemptRecord.ReportedBy;
     export type ShippingDetails = Stripe_.PaymentAttemptRecord.ShippingDetails;
+    export namespace FailureDetails {
+      export type Type = Stripe_.PaymentAttemptRecord.FailureDetails.Type;
+    }
     export namespace PaymentMethodDetails {
       export type AchCreditTransfer = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.AchCreditTransfer;
       export type AchDebit = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.AchDebit;
@@ -4770,6 +4806,7 @@ declare namespace StripeConstructor {
       export type Twint = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Twint;
       export type Upi = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Upi;
       export type UsBankAccount = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.UsBankAccount;
+      export type Vipps = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Vipps;
       export type Wechat = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Wechat;
       export type WechatPay = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.WechatPay;
       export type Wero = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Wero;
@@ -4877,6 +4914,34 @@ declare namespace StripeConstructor {
       export namespace KrCard {
         export type Brand = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.KrCard.Brand;
       }
+      export namespace Link {
+        export type FundingSource = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource;
+        export namespace FundingSource {
+          export type Card = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card;
+          export type Type = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Type;
+          export namespace Card {
+            export type Brand = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.Brand;
+            export type Checks = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.Checks;
+            export type Funding = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.Funding;
+            export type Network = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.Network;
+            export type NetworkToken = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.NetworkToken;
+            export type ThreeDSecure = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure;
+            export namespace Checks {
+              export type AddressLine1Check = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.Checks.AddressLine1Check;
+              export type AddressPostalCodeCheck = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.Checks.AddressPostalCodeCheck;
+              export type CvcCheck = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.Checks.CvcCheck;
+            }
+            export namespace ThreeDSecure {
+              export type AuthenticationFlow = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.AuthenticationFlow;
+              export type ElectronicCommerceIndicator = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.ElectronicCommerceIndicator;
+              export type ExemptionIndicator = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.ExemptionIndicator;
+              export type Result = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.Result;
+              export type ResultReason = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.ResultReason;
+              export type Version = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.Version;
+            }
+          }
+        }
+      }
       export namespace Mobilepay {
         export type Card = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Mobilepay.Card;
       }
@@ -4904,9 +4969,14 @@ declare namespace StripeConstructor {
         export type AccountHolderType = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.UsBankAccount.AccountHolderType;
         export type AccountType = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.UsBankAccount.AccountType;
       }
+      export namespace Vipps {
+        export type Card = Stripe_.PaymentAttemptRecord.PaymentMethodDetails.Vipps.Card;
+      }
     }
     export namespace ProcessorDetails {
       export type Custom = Stripe_.PaymentAttemptRecord.ProcessorDetails.Custom;
+      export type Stripe = Stripe_.PaymentAttemptRecord.ProcessorDetails.Stripe;
+      export type Type = Stripe_.PaymentAttemptRecord.ProcessorDetails.Type;
     }
   }
   export namespace PaymentIntentCreateParams {
@@ -4974,6 +5044,7 @@ declare namespace StripeConstructor {
       export type FlightDatum = Stripe_.PaymentIntentCreateParams.PaymentDetails.FlightDatum;
       export type Lodging = Stripe_.PaymentIntentCreateParams.PaymentDetails.Lodging;
       export type LodgingDatum = Stripe_.PaymentIntentCreateParams.PaymentDetails.LodgingDatum;
+      export type MoneyServices = Stripe_.PaymentIntentCreateParams.PaymentDetails.MoneyServices;
       export type Subscription = Stripe_.PaymentIntentCreateParams.PaymentDetails.Subscription;
       export namespace CarRental {
         export type Affiliate = Stripe_.PaymentIntentCreateParams.PaymentDetails.CarRental.Affiliate;
@@ -5120,6 +5191,20 @@ declare namespace StripeConstructor {
           }
         }
       }
+      export namespace MoneyServices {
+        export type AccountFunding = Stripe_.PaymentIntentCreateParams.PaymentDetails.MoneyServices.AccountFunding;
+        export type BeneficiaryDetails = Stripe_.PaymentIntentCreateParams.PaymentDetails.MoneyServices.BeneficiaryDetails;
+        export type TransactionType = Stripe_.PaymentIntentCreateParams.PaymentDetails.MoneyServices.TransactionType;
+        export namespace AccountFunding {
+          export type SenderDetails = Stripe_.PaymentIntentCreateParams.PaymentDetails.MoneyServices.AccountFunding.SenderDetails;
+          export namespace SenderDetails {
+            export type DateOfBirth = Stripe_.PaymentIntentCreateParams.PaymentDetails.MoneyServices.AccountFunding.SenderDetails.DateOfBirth;
+          }
+        }
+        export namespace BeneficiaryDetails {
+          export type DateOfBirth = Stripe_.PaymentIntentCreateParams.PaymentDetails.MoneyServices.BeneficiaryDetails.DateOfBirth;
+        }
+      }
       export namespace Subscription {
         export type Affiliate = Stripe_.PaymentIntentCreateParams.PaymentDetails.Subscription.Affiliate;
         export type BillingInterval = Stripe_.PaymentIntentCreateParams.PaymentDetails.Subscription.BillingInterval;
@@ -5193,6 +5278,7 @@ declare namespace StripeConstructor {
       export type Type = Stripe_.PaymentIntentCreateParams.PaymentMethodData.Type;
       export type Upi = Stripe_.PaymentIntentCreateParams.PaymentMethodData.Upi;
       export type UsBankAccount = Stripe_.PaymentIntentCreateParams.PaymentMethodData.UsBankAccount;
+      export type Vipps = Stripe_.PaymentIntentCreateParams.PaymentMethodData.Vipps;
       export type WechatPay = Stripe_.PaymentIntentCreateParams.PaymentMethodData.WechatPay;
       export type Wero = Stripe_.PaymentIntentCreateParams.PaymentMethodData.Wero;
       export type Zip = Stripe_.PaymentIntentCreateParams.PaymentMethodData.Zip;
@@ -5302,6 +5388,7 @@ declare namespace StripeConstructor {
       export type Twint = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.Twint;
       export type Upi = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.Upi;
       export type UsBankAccount = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.UsBankAccount;
+      export type Vipps = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.Vipps;
       export type WechatPay = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.WechatPay;
       export type Wero = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.Wero;
       export type Zip = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.Zip;
@@ -5348,6 +5435,8 @@ declare namespace StripeConstructor {
         export type Installments = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.Card.Installments;
         export type MandateOptions = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.Card.MandateOptions;
         export type Network = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.Card.Network;
+        export type NetworkToken = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.Card.NetworkToken;
+        export type PaymentDetails = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.Card.PaymentDetails;
         export type RequestDecrementalAuthorization = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.Card.RequestDecrementalAuthorization;
         export type RequestExtendedAuthorization = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.Card.RequestExtendedAuthorization;
         export type RequestIncrementalAuthorization = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.Card.RequestIncrementalAuthorization;
@@ -5370,6 +5459,18 @@ declare namespace StripeConstructor {
           export type AmountType = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.Card.MandateOptions.AmountType;
           export type Interval = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.Card.MandateOptions.Interval;
         }
+        export namespace NetworkToken {
+          export type ElectronicCommerceIndicator = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.Card.NetworkToken.ElectronicCommerceIndicator;
+        }
+        export namespace PaymentDetails {
+          export type MoneyServices = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.Card.PaymentDetails.MoneyServices;
+          export namespace MoneyServices {
+            export type AccountFunding = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.Card.PaymentDetails.MoneyServices.AccountFunding;
+            export namespace AccountFunding {
+              export type DigitalAssetCategory = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.Card.PaymentDetails.MoneyServices.AccountFunding.DigitalAssetCategory;
+            }
+          }
+        }
         export namespace ThreeDSecure {
           export type AresTransStatus = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.Card.ThreeDSecure.AresTransStatus;
           export type ElectronicCommerceIndicator = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.Card.ThreeDSecure.ElectronicCommerceIndicator;
@@ -5386,7 +5487,17 @@ declare namespace StripeConstructor {
       }
       export namespace CardPresent {
         export type CaptureMethod = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.CardPresent.CaptureMethod;
+        export type PaymentDetails = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.CardPresent.PaymentDetails;
         export type Routing = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.CardPresent.Routing;
+        export namespace PaymentDetails {
+          export type MoneyServices = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.CardPresent.PaymentDetails.MoneyServices;
+          export namespace MoneyServices {
+            export type AccountFunding = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.CardPresent.PaymentDetails.MoneyServices.AccountFunding;
+            export namespace AccountFunding {
+              export type DigitalAssetCategory = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.CardPresent.PaymentDetails.MoneyServices.AccountFunding.DigitalAssetCategory;
+            }
+          }
+        }
         export namespace Routing {
           export type RequestedPriority = Stripe_.PaymentIntentCreateParams.PaymentMethodOptions.CardPresent.Routing.RequestedPriority;
         }
@@ -5678,6 +5789,7 @@ declare namespace StripeConstructor {
       export type FlightDatum = Stripe_.PaymentIntentUpdateParams.PaymentDetails.FlightDatum;
       export type Lodging = Stripe_.PaymentIntentUpdateParams.PaymentDetails.Lodging;
       export type LodgingDatum = Stripe_.PaymentIntentUpdateParams.PaymentDetails.LodgingDatum;
+      export type MoneyServices = Stripe_.PaymentIntentUpdateParams.PaymentDetails.MoneyServices;
       export type Subscription = Stripe_.PaymentIntentUpdateParams.PaymentDetails.Subscription;
       export namespace CarRental {
         export type Affiliate = Stripe_.PaymentIntentUpdateParams.PaymentDetails.CarRental.Affiliate;
@@ -5824,6 +5936,20 @@ declare namespace StripeConstructor {
           }
         }
       }
+      export namespace MoneyServices {
+        export type AccountFunding = Stripe_.PaymentIntentUpdateParams.PaymentDetails.MoneyServices.AccountFunding;
+        export type BeneficiaryDetails = Stripe_.PaymentIntentUpdateParams.PaymentDetails.MoneyServices.BeneficiaryDetails;
+        export type TransactionType = Stripe_.PaymentIntentUpdateParams.PaymentDetails.MoneyServices.TransactionType;
+        export namespace AccountFunding {
+          export type SenderDetails = Stripe_.PaymentIntentUpdateParams.PaymentDetails.MoneyServices.AccountFunding.SenderDetails;
+          export namespace SenderDetails {
+            export type DateOfBirth = Stripe_.PaymentIntentUpdateParams.PaymentDetails.MoneyServices.AccountFunding.SenderDetails.DateOfBirth;
+          }
+        }
+        export namespace BeneficiaryDetails {
+          export type DateOfBirth = Stripe_.PaymentIntentUpdateParams.PaymentDetails.MoneyServices.BeneficiaryDetails.DateOfBirth;
+        }
+      }
       export namespace Subscription {
         export type Affiliate = Stripe_.PaymentIntentUpdateParams.PaymentDetails.Subscription.Affiliate;
         export type BillingInterval = Stripe_.PaymentIntentUpdateParams.PaymentDetails.Subscription.BillingInterval;
@@ -5897,6 +6023,7 @@ declare namespace StripeConstructor {
       export type Type = Stripe_.PaymentIntentUpdateParams.PaymentMethodData.Type;
       export type Upi = Stripe_.PaymentIntentUpdateParams.PaymentMethodData.Upi;
       export type UsBankAccount = Stripe_.PaymentIntentUpdateParams.PaymentMethodData.UsBankAccount;
+      export type Vipps = Stripe_.PaymentIntentUpdateParams.PaymentMethodData.Vipps;
       export type WechatPay = Stripe_.PaymentIntentUpdateParams.PaymentMethodData.WechatPay;
       export type Wero = Stripe_.PaymentIntentUpdateParams.PaymentMethodData.Wero;
       export type Zip = Stripe_.PaymentIntentUpdateParams.PaymentMethodData.Zip;
@@ -6006,6 +6133,7 @@ declare namespace StripeConstructor {
       export type Twint = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.Twint;
       export type Upi = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.Upi;
       export type UsBankAccount = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.UsBankAccount;
+      export type Vipps = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.Vipps;
       export type WechatPay = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.WechatPay;
       export type Wero = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.Wero;
       export type Zip = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.Zip;
@@ -6052,6 +6180,8 @@ declare namespace StripeConstructor {
         export type Installments = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.Card.Installments;
         export type MandateOptions = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.Card.MandateOptions;
         export type Network = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.Card.Network;
+        export type NetworkToken = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.Card.NetworkToken;
+        export type PaymentDetails = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.Card.PaymentDetails;
         export type RequestDecrementalAuthorization = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.Card.RequestDecrementalAuthorization;
         export type RequestExtendedAuthorization = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.Card.RequestExtendedAuthorization;
         export type RequestIncrementalAuthorization = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.Card.RequestIncrementalAuthorization;
@@ -6074,6 +6204,18 @@ declare namespace StripeConstructor {
           export type AmountType = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.Card.MandateOptions.AmountType;
           export type Interval = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.Card.MandateOptions.Interval;
         }
+        export namespace NetworkToken {
+          export type ElectronicCommerceIndicator = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.Card.NetworkToken.ElectronicCommerceIndicator;
+        }
+        export namespace PaymentDetails {
+          export type MoneyServices = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.Card.PaymentDetails.MoneyServices;
+          export namespace MoneyServices {
+            export type AccountFunding = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.Card.PaymentDetails.MoneyServices.AccountFunding;
+            export namespace AccountFunding {
+              export type DigitalAssetCategory = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.Card.PaymentDetails.MoneyServices.AccountFunding.DigitalAssetCategory;
+            }
+          }
+        }
         export namespace ThreeDSecure {
           export type AresTransStatus = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.Card.ThreeDSecure.AresTransStatus;
           export type ElectronicCommerceIndicator = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.Card.ThreeDSecure.ElectronicCommerceIndicator;
@@ -6090,7 +6232,17 @@ declare namespace StripeConstructor {
       }
       export namespace CardPresent {
         export type CaptureMethod = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.CaptureMethod;
+        export type PaymentDetails = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.PaymentDetails;
         export type Routing = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.Routing;
+        export namespace PaymentDetails {
+          export type MoneyServices = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.PaymentDetails.MoneyServices;
+          export namespace MoneyServices {
+            export type AccountFunding = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.PaymentDetails.MoneyServices.AccountFunding;
+            export namespace AccountFunding {
+              export type DigitalAssetCategory = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.PaymentDetails.MoneyServices.AccountFunding.DigitalAssetCategory;
+            }
+          }
+        }
         export namespace Routing {
           export type RequestedPriority = Stripe_.PaymentIntentUpdateParams.PaymentMethodOptions.CardPresent.Routing.RequestedPriority;
         }
@@ -6584,6 +6736,7 @@ declare namespace StripeConstructor {
       export type FlightDatum = Stripe_.PaymentIntentConfirmParams.PaymentDetails.FlightDatum;
       export type Lodging = Stripe_.PaymentIntentConfirmParams.PaymentDetails.Lodging;
       export type LodgingDatum = Stripe_.PaymentIntentConfirmParams.PaymentDetails.LodgingDatum;
+      export type MoneyServices = Stripe_.PaymentIntentConfirmParams.PaymentDetails.MoneyServices;
       export type Subscription = Stripe_.PaymentIntentConfirmParams.PaymentDetails.Subscription;
       export namespace CarRental {
         export type Affiliate = Stripe_.PaymentIntentConfirmParams.PaymentDetails.CarRental.Affiliate;
@@ -6730,6 +6883,20 @@ declare namespace StripeConstructor {
           }
         }
       }
+      export namespace MoneyServices {
+        export type AccountFunding = Stripe_.PaymentIntentConfirmParams.PaymentDetails.MoneyServices.AccountFunding;
+        export type BeneficiaryDetails = Stripe_.PaymentIntentConfirmParams.PaymentDetails.MoneyServices.BeneficiaryDetails;
+        export type TransactionType = Stripe_.PaymentIntentConfirmParams.PaymentDetails.MoneyServices.TransactionType;
+        export namespace AccountFunding {
+          export type SenderDetails = Stripe_.PaymentIntentConfirmParams.PaymentDetails.MoneyServices.AccountFunding.SenderDetails;
+          export namespace SenderDetails {
+            export type DateOfBirth = Stripe_.PaymentIntentConfirmParams.PaymentDetails.MoneyServices.AccountFunding.SenderDetails.DateOfBirth;
+          }
+        }
+        export namespace BeneficiaryDetails {
+          export type DateOfBirth = Stripe_.PaymentIntentConfirmParams.PaymentDetails.MoneyServices.BeneficiaryDetails.DateOfBirth;
+        }
+      }
       export namespace Subscription {
         export type Affiliate = Stripe_.PaymentIntentConfirmParams.PaymentDetails.Subscription.Affiliate;
         export type BillingInterval = Stripe_.PaymentIntentConfirmParams.PaymentDetails.Subscription.BillingInterval;
@@ -6803,6 +6970,7 @@ declare namespace StripeConstructor {
       export type Type = Stripe_.PaymentIntentConfirmParams.PaymentMethodData.Type;
       export type Upi = Stripe_.PaymentIntentConfirmParams.PaymentMethodData.Upi;
       export type UsBankAccount = Stripe_.PaymentIntentConfirmParams.PaymentMethodData.UsBankAccount;
+      export type Vipps = Stripe_.PaymentIntentConfirmParams.PaymentMethodData.Vipps;
       export type WechatPay = Stripe_.PaymentIntentConfirmParams.PaymentMethodData.WechatPay;
       export type Wero = Stripe_.PaymentIntentConfirmParams.PaymentMethodData.Wero;
       export type Zip = Stripe_.PaymentIntentConfirmParams.PaymentMethodData.Zip;
@@ -6912,6 +7080,7 @@ declare namespace StripeConstructor {
       export type Twint = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.Twint;
       export type Upi = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.Upi;
       export type UsBankAccount = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.UsBankAccount;
+      export type Vipps = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.Vipps;
       export type WechatPay = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.WechatPay;
       export type Wero = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.Wero;
       export type Zip = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.Zip;
@@ -6958,6 +7127,8 @@ declare namespace StripeConstructor {
         export type Installments = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.Card.Installments;
         export type MandateOptions = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.Card.MandateOptions;
         export type Network = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.Card.Network;
+        export type NetworkToken = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.Card.NetworkToken;
+        export type PaymentDetails = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.Card.PaymentDetails;
         export type RequestDecrementalAuthorization = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.Card.RequestDecrementalAuthorization;
         export type RequestExtendedAuthorization = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.Card.RequestExtendedAuthorization;
         export type RequestIncrementalAuthorization = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.Card.RequestIncrementalAuthorization;
@@ -6980,6 +7151,18 @@ declare namespace StripeConstructor {
           export type AmountType = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.Card.MandateOptions.AmountType;
           export type Interval = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.Card.MandateOptions.Interval;
         }
+        export namespace NetworkToken {
+          export type ElectronicCommerceIndicator = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.Card.NetworkToken.ElectronicCommerceIndicator;
+        }
+        export namespace PaymentDetails {
+          export type MoneyServices = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.Card.PaymentDetails.MoneyServices;
+          export namespace MoneyServices {
+            export type AccountFunding = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.Card.PaymentDetails.MoneyServices.AccountFunding;
+            export namespace AccountFunding {
+              export type DigitalAssetCategory = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.Card.PaymentDetails.MoneyServices.AccountFunding.DigitalAssetCategory;
+            }
+          }
+        }
         export namespace ThreeDSecure {
           export type AresTransStatus = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.Card.ThreeDSecure.AresTransStatus;
           export type ElectronicCommerceIndicator = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.Card.ThreeDSecure.ElectronicCommerceIndicator;
@@ -6996,7 +7179,17 @@ declare namespace StripeConstructor {
       }
       export namespace CardPresent {
         export type CaptureMethod = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.CardPresent.CaptureMethod;
+        export type PaymentDetails = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.CardPresent.PaymentDetails;
         export type Routing = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.CardPresent.Routing;
+        export namespace PaymentDetails {
+          export type MoneyServices = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.CardPresent.PaymentDetails.MoneyServices;
+          export namespace MoneyServices {
+            export type AccountFunding = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.CardPresent.PaymentDetails.MoneyServices.AccountFunding;
+            export namespace AccountFunding {
+              export type DigitalAssetCategory = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.CardPresent.PaymentDetails.MoneyServices.AccountFunding.DigitalAssetCategory;
+            }
+          }
+        }
         export namespace Routing {
           export type RequestedPriority = Stripe_.PaymentIntentConfirmParams.PaymentMethodOptions.CardPresent.Routing.RequestedPriority;
         }
@@ -7432,6 +7625,7 @@ declare namespace StripeConstructor {
       export type EventDetails = Stripe_.PaymentIntent.PaymentDetails.EventDetails;
       export type FlightDatum = Stripe_.PaymentIntent.PaymentDetails.FlightDatum;
       export type LodgingDatum = Stripe_.PaymentIntent.PaymentDetails.LodgingDatum;
+      export type MoneyServices = Stripe_.PaymentIntent.PaymentDetails.MoneyServices;
       export type Subscription = Stripe_.PaymentIntent.PaymentDetails.Subscription;
       export namespace CarRental {
         export type Affiliate = Stripe_.PaymentIntent.PaymentDetails.CarRental.Affiliate;
@@ -7544,6 +7738,22 @@ declare namespace StripeConstructor {
           }
         }
       }
+      export namespace MoneyServices {
+        export type AccountFunding = Stripe_.PaymentIntent.PaymentDetails.MoneyServices.AccountFunding;
+        export type BeneficiaryDetails = Stripe_.PaymentIntent.PaymentDetails.MoneyServices.BeneficiaryDetails;
+        export type TransactionType = Stripe_.PaymentIntent.PaymentDetails.MoneyServices.TransactionType;
+        export namespace AccountFunding {
+          export type SenderDetails = Stripe_.PaymentIntent.PaymentDetails.MoneyServices.AccountFunding.SenderDetails;
+          export namespace SenderDetails {
+            export type Address = Stripe_.PaymentIntent.PaymentDetails.MoneyServices.AccountFunding.SenderDetails.Address;
+            export type DateOfBirth = Stripe_.PaymentIntent.PaymentDetails.MoneyServices.AccountFunding.SenderDetails.DateOfBirth;
+          }
+        }
+        export namespace BeneficiaryDetails {
+          export type Address = Stripe_.PaymentIntent.PaymentDetails.MoneyServices.BeneficiaryDetails.Address;
+          export type DateOfBirth = Stripe_.PaymentIntent.PaymentDetails.MoneyServices.BeneficiaryDetails.DateOfBirth;
+        }
+      }
       export namespace Subscription {
         export type Affiliate = Stripe_.PaymentIntent.PaymentDetails.Subscription.Affiliate;
         export type BillingInterval = Stripe_.PaymentIntent.PaymentDetails.Subscription.BillingInterval;
@@ -7615,6 +7825,7 @@ declare namespace StripeConstructor {
       export type Twint = Stripe_.PaymentIntent.PaymentMethodOptions.Twint;
       export type Upi = Stripe_.PaymentIntent.PaymentMethodOptions.Upi;
       export type UsBankAccount = Stripe_.PaymentIntent.PaymentMethodOptions.UsBankAccount;
+      export type Vipps = Stripe_.PaymentIntent.PaymentMethodOptions.Vipps;
       export type WechatPay = Stripe_.PaymentIntent.PaymentMethodOptions.WechatPay;
       export type Wero = Stripe_.PaymentIntent.PaymentMethodOptions.Wero;
       export type Zip = Stripe_.PaymentIntent.PaymentMethodOptions.Zip;
@@ -7661,6 +7872,7 @@ declare namespace StripeConstructor {
         export type Installments = Stripe_.PaymentIntent.PaymentMethodOptions.Card.Installments;
         export type MandateOptions = Stripe_.PaymentIntent.PaymentMethodOptions.Card.MandateOptions;
         export type Network = Stripe_.PaymentIntent.PaymentMethodOptions.Card.Network;
+        export type PaymentDetails = Stripe_.PaymentIntent.PaymentMethodOptions.Card.PaymentDetails;
         export type RequestDecrementalAuthorization = Stripe_.PaymentIntent.PaymentMethodOptions.Card.RequestDecrementalAuthorization;
         export type RequestExtendedAuthorization = Stripe_.PaymentIntent.PaymentMethodOptions.Card.RequestExtendedAuthorization;
         export type RequestIncrementalAuthorization = Stripe_.PaymentIntent.PaymentMethodOptions.Card.RequestIncrementalAuthorization;
@@ -7686,13 +7898,32 @@ declare namespace StripeConstructor {
           export type AmountType = Stripe_.PaymentIntent.PaymentMethodOptions.Card.MandateOptions.AmountType;
           export type Interval = Stripe_.PaymentIntent.PaymentMethodOptions.Card.MandateOptions.Interval;
         }
+        export namespace PaymentDetails {
+          export type MoneyServices = Stripe_.PaymentIntent.PaymentMethodOptions.Card.PaymentDetails.MoneyServices;
+          export namespace MoneyServices {
+            export type AccountFunding = Stripe_.PaymentIntent.PaymentMethodOptions.Card.PaymentDetails.MoneyServices.AccountFunding;
+            export namespace AccountFunding {
+              export type DigitalAssetCategory = Stripe_.PaymentIntent.PaymentMethodOptions.Card.PaymentDetails.MoneyServices.AccountFunding.DigitalAssetCategory;
+            }
+          }
+        }
         export namespace StatementDetails {
           export type Address = Stripe_.PaymentIntent.PaymentMethodOptions.Card.StatementDetails.Address;
         }
       }
       export namespace CardPresent {
         export type CaptureMethod = Stripe_.PaymentIntent.PaymentMethodOptions.CardPresent.CaptureMethod;
+        export type PaymentDetails = Stripe_.PaymentIntent.PaymentMethodOptions.CardPresent.PaymentDetails;
         export type Routing = Stripe_.PaymentIntent.PaymentMethodOptions.CardPresent.Routing;
+        export namespace PaymentDetails {
+          export type MoneyServices = Stripe_.PaymentIntent.PaymentMethodOptions.CardPresent.PaymentDetails.MoneyServices;
+          export namespace MoneyServices {
+            export type AccountFunding = Stripe_.PaymentIntent.PaymentMethodOptions.CardPresent.PaymentDetails.MoneyServices.AccountFunding;
+            export namespace AccountFunding {
+              export type DigitalAssetCategory = Stripe_.PaymentIntent.PaymentMethodOptions.CardPresent.PaymentDetails.MoneyServices.AccountFunding.DigitalAssetCategory;
+            }
+          }
+        }
         export namespace Routing {
           export type RequestedPriority = Stripe_.PaymentIntent.PaymentMethodOptions.CardPresent.Routing.RequestedPriority;
         }
@@ -8271,10 +8502,12 @@ declare namespace StripeConstructor {
     export type Type = Stripe_.PaymentMethodCreateParams.Type;
     export type Upi = Stripe_.PaymentMethodCreateParams.Upi;
     export type UsBankAccount = Stripe_.PaymentMethodCreateParams.UsBankAccount;
+    export type Vipps = Stripe_.PaymentMethodCreateParams.Vipps;
     export type WechatPay = Stripe_.PaymentMethodCreateParams.WechatPay;
     export type Wero = Stripe_.PaymentMethodCreateParams.Wero;
     export type Zip = Stripe_.PaymentMethodCreateParams.Zip;
     export namespace Card {
+      export type NetworkToken = Stripe_.PaymentMethodCreateParams.Card.NetworkToken;
       export type Networks = Stripe_.PaymentMethodCreateParams.Card.Networks;
       export namespace Networks {
         export type Preferred = Stripe_.PaymentMethodCreateParams.Card.Networks.Preferred;
@@ -8329,6 +8562,7 @@ declare namespace StripeConstructor {
     export type Card = Stripe_.PaymentMethodUpdateParams.Card;
     export type UsBankAccount = Stripe_.PaymentMethodUpdateParams.UsBankAccount;
     export namespace Card {
+      export type NetworkToken = Stripe_.PaymentMethodUpdateParams.Card.NetworkToken;
       export type Networks = Stripe_.PaymentMethodUpdateParams.Card.Networks;
       export namespace Networks {
         export type Preferred = Stripe_.PaymentMethodUpdateParams.Card.Networks.Preferred;
@@ -8412,12 +8646,14 @@ declare namespace StripeConstructor {
     export type Type = Stripe_.PaymentMethod.Type;
     export type Upi = Stripe_.PaymentMethod.Upi;
     export type UsBankAccount = Stripe_.PaymentMethod.UsBankAccount;
+    export type Vipps = Stripe_.PaymentMethod.Vipps;
     export type WechatPay = Stripe_.PaymentMethod.WechatPay;
     export type Wero = Stripe_.PaymentMethod.Wero;
     export type Zip = Stripe_.PaymentMethod.Zip;
     export namespace Card {
       export type Checks = Stripe_.PaymentMethod.Card.Checks;
       export type GeneratedFrom = Stripe_.PaymentMethod.Card.GeneratedFrom;
+      export type NetworkToken = Stripe_.PaymentMethod.Card.NetworkToken;
       export type Networks = Stripe_.PaymentMethod.Card.Networks;
       export type RegulatedStatus = Stripe_.PaymentMethod.Card.RegulatedStatus;
       export type ThreeDSecureUsage = Stripe_.PaymentMethod.Card.ThreeDSecureUsage;
@@ -8439,6 +8675,10 @@ declare namespace StripeConstructor {
             }
           }
         }
+      }
+      export namespace NetworkToken {
+        export type Source = Stripe_.PaymentMethod.Card.NetworkToken.Source;
+        export type Status = Stripe_.PaymentMethod.Card.NetworkToken.Status;
       }
       export namespace Wallet {
         export type AmexExpressCheckout = Stripe_.PaymentMethod.Card.Wallet.AmexExpressCheckout;
@@ -8584,6 +8824,7 @@ declare namespace StripeConstructor {
     export type Twint = Stripe_.PaymentMethodConfigurationCreateParams.Twint;
     export type Upi = Stripe_.PaymentMethodConfigurationCreateParams.Upi;
     export type UsBankAccount = Stripe_.PaymentMethodConfigurationCreateParams.UsBankAccount;
+    export type Vipps = Stripe_.PaymentMethodConfigurationCreateParams.Vipps;
     export type WechatPay = Stripe_.PaymentMethodConfigurationCreateParams.WechatPay;
     export type Wero = Stripe_.PaymentMethodConfigurationCreateParams.Wero;
     export type Zip = Stripe_.PaymentMethodConfigurationCreateParams.Zip;
@@ -8971,6 +9212,12 @@ declare namespace StripeConstructor {
         export type Preference = Stripe_.PaymentMethodConfigurationCreateParams.UsBankAccount.DisplayPreference.Preference;
       }
     }
+    export namespace Vipps {
+      export type DisplayPreference = Stripe_.PaymentMethodConfigurationCreateParams.Vipps.DisplayPreference;
+      export namespace DisplayPreference {
+        export type Preference = Stripe_.PaymentMethodConfigurationCreateParams.Vipps.DisplayPreference.Preference;
+      }
+    }
     export namespace WechatPay {
       export type DisplayPreference = Stripe_.PaymentMethodConfigurationCreateParams.WechatPay.DisplayPreference;
       export namespace DisplayPreference {
@@ -9055,6 +9302,7 @@ declare namespace StripeConstructor {
     export type Twint = Stripe_.PaymentMethodConfigurationUpdateParams.Twint;
     export type Upi = Stripe_.PaymentMethodConfigurationUpdateParams.Upi;
     export type UsBankAccount = Stripe_.PaymentMethodConfigurationUpdateParams.UsBankAccount;
+    export type Vipps = Stripe_.PaymentMethodConfigurationUpdateParams.Vipps;
     export type WechatPay = Stripe_.PaymentMethodConfigurationUpdateParams.WechatPay;
     export type Wero = Stripe_.PaymentMethodConfigurationUpdateParams.Wero;
     export type Zip = Stripe_.PaymentMethodConfigurationUpdateParams.Zip;
@@ -9442,6 +9690,12 @@ declare namespace StripeConstructor {
         export type Preference = Stripe_.PaymentMethodConfigurationUpdateParams.UsBankAccount.DisplayPreference.Preference;
       }
     }
+    export namespace Vipps {
+      export type DisplayPreference = Stripe_.PaymentMethodConfigurationUpdateParams.Vipps.DisplayPreference;
+      export namespace DisplayPreference {
+        export type Preference = Stripe_.PaymentMethodConfigurationUpdateParams.Vipps.DisplayPreference.Preference;
+      }
+    }
     export namespace WechatPay {
       export type DisplayPreference = Stripe_.PaymentMethodConfigurationUpdateParams.WechatPay.DisplayPreference;
       export namespace DisplayPreference {
@@ -9524,6 +9778,7 @@ declare namespace StripeConstructor {
     export type Twint = Stripe_.PaymentMethodConfiguration.Twint;
     export type Upi = Stripe_.PaymentMethodConfiguration.Upi;
     export type UsBankAccount = Stripe_.PaymentMethodConfiguration.UsBankAccount;
+    export type Vipps = Stripe_.PaymentMethodConfiguration.Vipps;
     export type WechatPay = Stripe_.PaymentMethodConfiguration.WechatPay;
     export type Wero = Stripe_.PaymentMethodConfiguration.Wero;
     export type Zip = Stripe_.PaymentMethodConfiguration.Zip;
@@ -9961,6 +10216,13 @@ declare namespace StripeConstructor {
         export type Value = Stripe_.PaymentMethodConfiguration.UsBankAccount.DisplayPreference.Value;
       }
     }
+    export namespace Vipps {
+      export type DisplayPreference = Stripe_.PaymentMethodConfiguration.Vipps.DisplayPreference;
+      export namespace DisplayPreference {
+        export type Preference = Stripe_.PaymentMethodConfiguration.Vipps.DisplayPreference.Preference;
+        export type Value = Stripe_.PaymentMethodConfiguration.Vipps.DisplayPreference.Value;
+      }
+    }
     export namespace WechatPay {
       export type DisplayPreference = Stripe_.PaymentMethodConfiguration.WechatPay.DisplayPreference;
       export namespace DisplayPreference {
@@ -10135,10 +10397,14 @@ declare namespace StripeConstructor {
     export type AmountRequested = Stripe_.PaymentRecord.AmountRequested;
     export type CustomerDetails = Stripe_.PaymentRecord.CustomerDetails;
     export type CustomerPresence = Stripe_.PaymentRecord.CustomerPresence;
+    export type FailureDetails = Stripe_.PaymentRecord.FailureDetails;
     export type PaymentMethodDetails = Stripe_.PaymentRecord.PaymentMethodDetails;
     export type ProcessorDetails = Stripe_.PaymentRecord.ProcessorDetails;
     export type ReportedBy = Stripe_.PaymentRecord.ReportedBy;
     export type ShippingDetails = Stripe_.PaymentRecord.ShippingDetails;
+    export namespace FailureDetails {
+      export type Type = Stripe_.PaymentRecord.FailureDetails.Type;
+    }
     export namespace PaymentMethodDetails {
       export type AchCreditTransfer = Stripe_.PaymentRecord.PaymentMethodDetails.AchCreditTransfer;
       export type AchDebit = Stripe_.PaymentRecord.PaymentMethodDetails.AchDebit;
@@ -10209,6 +10475,7 @@ declare namespace StripeConstructor {
       export type Twint = Stripe_.PaymentRecord.PaymentMethodDetails.Twint;
       export type Upi = Stripe_.PaymentRecord.PaymentMethodDetails.Upi;
       export type UsBankAccount = Stripe_.PaymentRecord.PaymentMethodDetails.UsBankAccount;
+      export type Vipps = Stripe_.PaymentRecord.PaymentMethodDetails.Vipps;
       export type Wechat = Stripe_.PaymentRecord.PaymentMethodDetails.Wechat;
       export type WechatPay = Stripe_.PaymentRecord.PaymentMethodDetails.WechatPay;
       export type Wero = Stripe_.PaymentRecord.PaymentMethodDetails.Wero;
@@ -10316,6 +10583,34 @@ declare namespace StripeConstructor {
       export namespace KrCard {
         export type Brand = Stripe_.PaymentRecord.PaymentMethodDetails.KrCard.Brand;
       }
+      export namespace Link {
+        export type FundingSource = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource;
+        export namespace FundingSource {
+          export type Card = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card;
+          export type Type = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Type;
+          export namespace Card {
+            export type Brand = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.Brand;
+            export type Checks = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.Checks;
+            export type Funding = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.Funding;
+            export type Network = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.Network;
+            export type NetworkToken = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.NetworkToken;
+            export type ThreeDSecure = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure;
+            export namespace Checks {
+              export type AddressLine1Check = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.Checks.AddressLine1Check;
+              export type AddressPostalCodeCheck = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.Checks.AddressPostalCodeCheck;
+              export type CvcCheck = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.Checks.CvcCheck;
+            }
+            export namespace ThreeDSecure {
+              export type AuthenticationFlow = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.AuthenticationFlow;
+              export type ElectronicCommerceIndicator = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.ElectronicCommerceIndicator;
+              export type ExemptionIndicator = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.ExemptionIndicator;
+              export type Result = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.Result;
+              export type ResultReason = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.ResultReason;
+              export type Version = Stripe_.PaymentRecord.PaymentMethodDetails.Link.FundingSource.Card.ThreeDSecure.Version;
+            }
+          }
+        }
+      }
       export namespace Mobilepay {
         export type Card = Stripe_.PaymentRecord.PaymentMethodDetails.Mobilepay.Card;
       }
@@ -10343,9 +10638,14 @@ declare namespace StripeConstructor {
         export type AccountHolderType = Stripe_.PaymentRecord.PaymentMethodDetails.UsBankAccount.AccountHolderType;
         export type AccountType = Stripe_.PaymentRecord.PaymentMethodDetails.UsBankAccount.AccountType;
       }
+      export namespace Vipps {
+        export type Card = Stripe_.PaymentRecord.PaymentMethodDetails.Vipps.Card;
+      }
     }
     export namespace ProcessorDetails {
       export type Custom = Stripe_.PaymentRecord.ProcessorDetails.Custom;
+      export type Stripe = Stripe_.PaymentRecord.ProcessorDetails.Stripe;
+      export type Type = Stripe_.PaymentRecord.ProcessorDetails.Type;
     }
   }
   export namespace PayoutCreateParams {
@@ -11162,6 +11462,7 @@ declare namespace StripeConstructor {
       }
       export namespace Card {
         export type Checks = Stripe_.SetupAttempt.PaymentMethodDetails.Card.Checks;
+        export type NetworkToken = Stripe_.SetupAttempt.PaymentMethodDetails.Card.NetworkToken;
         export type ThreeDSecure = Stripe_.SetupAttempt.PaymentMethodDetails.Card.ThreeDSecure;
         export type Wallet = Stripe_.SetupAttempt.PaymentMethodDetails.Card.Wallet;
         export namespace ThreeDSecure {
@@ -11204,6 +11505,7 @@ declare namespace StripeConstructor {
     export type MandateData = Stripe_.SetupIntentCreateParams.MandateData;
     export type PaymentMethodData = Stripe_.SetupIntentCreateParams.PaymentMethodData;
     export type PaymentMethodOptions = Stripe_.SetupIntentCreateParams.PaymentMethodOptions;
+    export type RadarOptions = Stripe_.SetupIntentCreateParams.RadarOptions;
     export type SingleUse = Stripe_.SetupIntentCreateParams.SingleUse;
     export type Usage = Stripe_.SetupIntentCreateParams.Usage;
     export namespace AutomaticPaymentMethods {
@@ -11282,6 +11584,7 @@ declare namespace StripeConstructor {
       export type Type = Stripe_.SetupIntentCreateParams.PaymentMethodData.Type;
       export type Upi = Stripe_.SetupIntentCreateParams.PaymentMethodData.Upi;
       export type UsBankAccount = Stripe_.SetupIntentCreateParams.PaymentMethodData.UsBankAccount;
+      export type Vipps = Stripe_.SetupIntentCreateParams.PaymentMethodData.Vipps;
       export type WechatPay = Stripe_.SetupIntentCreateParams.PaymentMethodData.WechatPay;
       export type Wero = Stripe_.SetupIntentCreateParams.PaymentMethodData.Wero;
       export type Zip = Stripe_.SetupIntentCreateParams.PaymentMethodData.Zip;
@@ -11363,12 +11666,16 @@ declare namespace StripeConstructor {
       export namespace Card {
         export type MandateOptions = Stripe_.SetupIntentCreateParams.PaymentMethodOptions.Card.MandateOptions;
         export type Network = Stripe_.SetupIntentCreateParams.PaymentMethodOptions.Card.Network;
+        export type NetworkToken = Stripe_.SetupIntentCreateParams.PaymentMethodOptions.Card.NetworkToken;
         export type RequestThreeDSecure = Stripe_.SetupIntentCreateParams.PaymentMethodOptions.Card.RequestThreeDSecure;
         export type SetupCredentialUsage = Stripe_.SetupIntentCreateParams.PaymentMethodOptions.Card.SetupCredentialUsage;
         export type ThreeDSecure = Stripe_.SetupIntentCreateParams.PaymentMethodOptions.Card.ThreeDSecure;
         export namespace MandateOptions {
           export type AmountType = Stripe_.SetupIntentCreateParams.PaymentMethodOptions.Card.MandateOptions.AmountType;
           export type Interval = Stripe_.SetupIntentCreateParams.PaymentMethodOptions.Card.MandateOptions.Interval;
+        }
+        export namespace NetworkToken {
+          export type ElectronicCommerceIndicator = Stripe_.SetupIntentCreateParams.PaymentMethodOptions.Card.NetworkToken.ElectronicCommerceIndicator;
         }
         export namespace ThreeDSecure {
           export type AresTransStatus = Stripe_.SetupIntentCreateParams.PaymentMethodOptions.Card.ThreeDSecure.AresTransStatus;
@@ -11515,6 +11822,7 @@ declare namespace StripeConstructor {
       export type Type = Stripe_.SetupIntentUpdateParams.PaymentMethodData.Type;
       export type Upi = Stripe_.SetupIntentUpdateParams.PaymentMethodData.Upi;
       export type UsBankAccount = Stripe_.SetupIntentUpdateParams.PaymentMethodData.UsBankAccount;
+      export type Vipps = Stripe_.SetupIntentUpdateParams.PaymentMethodData.Vipps;
       export type WechatPay = Stripe_.SetupIntentUpdateParams.PaymentMethodData.WechatPay;
       export type Wero = Stripe_.SetupIntentUpdateParams.PaymentMethodData.Wero;
       export type Zip = Stripe_.SetupIntentUpdateParams.PaymentMethodData.Zip;
@@ -11596,12 +11904,16 @@ declare namespace StripeConstructor {
       export namespace Card {
         export type MandateOptions = Stripe_.SetupIntentUpdateParams.PaymentMethodOptions.Card.MandateOptions;
         export type Network = Stripe_.SetupIntentUpdateParams.PaymentMethodOptions.Card.Network;
+        export type NetworkToken = Stripe_.SetupIntentUpdateParams.PaymentMethodOptions.Card.NetworkToken;
         export type RequestThreeDSecure = Stripe_.SetupIntentUpdateParams.PaymentMethodOptions.Card.RequestThreeDSecure;
         export type SetupCredentialUsage = Stripe_.SetupIntentUpdateParams.PaymentMethodOptions.Card.SetupCredentialUsage;
         export type ThreeDSecure = Stripe_.SetupIntentUpdateParams.PaymentMethodOptions.Card.ThreeDSecure;
         export namespace MandateOptions {
           export type AmountType = Stripe_.SetupIntentUpdateParams.PaymentMethodOptions.Card.MandateOptions.AmountType;
           export type Interval = Stripe_.SetupIntentUpdateParams.PaymentMethodOptions.Card.MandateOptions.Interval;
+        }
+        export namespace NetworkToken {
+          export type ElectronicCommerceIndicator = Stripe_.SetupIntentUpdateParams.PaymentMethodOptions.Card.NetworkToken.ElectronicCommerceIndicator;
         }
         export namespace ThreeDSecure {
           export type AresTransStatus = Stripe_.SetupIntentUpdateParams.PaymentMethodOptions.Card.ThreeDSecure.AresTransStatus;
@@ -11685,6 +11997,7 @@ declare namespace StripeConstructor {
     export type MandateData = Stripe_.SetupIntentConfirmParams.MandateData;
     export type PaymentMethodData = Stripe_.SetupIntentConfirmParams.PaymentMethodData;
     export type PaymentMethodOptions = Stripe_.SetupIntentConfirmParams.PaymentMethodOptions;
+    export type RadarOptions = Stripe_.SetupIntentConfirmParams.RadarOptions;
     export namespace MandateData {
       export type CustomerAcceptance = Stripe_.SetupIntentConfirmParams.MandateData.CustomerAcceptance;
       export namespace CustomerAcceptance {
@@ -11758,6 +12071,7 @@ declare namespace StripeConstructor {
       export type Type = Stripe_.SetupIntentConfirmParams.PaymentMethodData.Type;
       export type Upi = Stripe_.SetupIntentConfirmParams.PaymentMethodData.Upi;
       export type UsBankAccount = Stripe_.SetupIntentConfirmParams.PaymentMethodData.UsBankAccount;
+      export type Vipps = Stripe_.SetupIntentConfirmParams.PaymentMethodData.Vipps;
       export type WechatPay = Stripe_.SetupIntentConfirmParams.PaymentMethodData.WechatPay;
       export type Wero = Stripe_.SetupIntentConfirmParams.PaymentMethodData.Wero;
       export type Zip = Stripe_.SetupIntentConfirmParams.PaymentMethodData.Zip;
@@ -11839,12 +12153,16 @@ declare namespace StripeConstructor {
       export namespace Card {
         export type MandateOptions = Stripe_.SetupIntentConfirmParams.PaymentMethodOptions.Card.MandateOptions;
         export type Network = Stripe_.SetupIntentConfirmParams.PaymentMethodOptions.Card.Network;
+        export type NetworkToken = Stripe_.SetupIntentConfirmParams.PaymentMethodOptions.Card.NetworkToken;
         export type RequestThreeDSecure = Stripe_.SetupIntentConfirmParams.PaymentMethodOptions.Card.RequestThreeDSecure;
         export type SetupCredentialUsage = Stripe_.SetupIntentConfirmParams.PaymentMethodOptions.Card.SetupCredentialUsage;
         export type ThreeDSecure = Stripe_.SetupIntentConfirmParams.PaymentMethodOptions.Card.ThreeDSecure;
         export namespace MandateOptions {
           export type AmountType = Stripe_.SetupIntentConfirmParams.PaymentMethodOptions.Card.MandateOptions.AmountType;
           export type Interval = Stripe_.SetupIntentConfirmParams.PaymentMethodOptions.Card.MandateOptions.Interval;
+        }
+        export namespace NetworkToken {
+          export type ElectronicCommerceIndicator = Stripe_.SetupIntentConfirmParams.PaymentMethodOptions.Card.NetworkToken.ElectronicCommerceIndicator;
         }
         export namespace ThreeDSecure {
           export type AresTransStatus = Stripe_.SetupIntentConfirmParams.PaymentMethodOptions.Card.ThreeDSecure.AresTransStatus;
@@ -12664,6 +12982,7 @@ declare namespace StripeConstructor {
     export type BillingSchedule = Stripe_.Subscription.BillingSchedule;
     export type BillingThresholds = Stripe_.Subscription.BillingThresholds;
     export type CancellationDetails = Stripe_.Subscription.CancellationDetails;
+    export type CollectionDetails = Stripe_.Subscription.CollectionDetails;
     export type CollectionMethod = Stripe_.Subscription.CollectionMethod;
     export type InvoiceSettings = Stripe_.Subscription.InvoiceSettings;
     export type LastPriceMigrationError = Stripe_.Subscription.LastPriceMigrationError;
@@ -12705,6 +13024,13 @@ declare namespace StripeConstructor {
     export namespace CancellationDetails {
       export type Feedback = Stripe_.Subscription.CancellationDetails.Feedback;
       export type Reason = Stripe_.Subscription.CancellationDetails.Reason;
+    }
+    export namespace CollectionDetails {
+      export type RequiresAttention = Stripe_.Subscription.CollectionDetails.RequiresAttention;
+      export namespace RequiresAttention {
+        export type FailedInvoiceFinalization = Stripe_.Subscription.CollectionDetails.RequiresAttention.FailedInvoiceFinalization;
+        export type Reason = Stripe_.Subscription.CollectionDetails.RequiresAttention.Reason;
+      }
     }
     export namespace InvoiceSettings {
       export type CustomField = Stripe_.Subscription.InvoiceSettings.CustomField;
@@ -13963,9 +14289,16 @@ declare namespace StripeConstructor {
     export type TaxCalculationReference = Stripe_.InvoiceLineItem.TaxCalculationReference;
     export type Tax = Stripe_.InvoiceLineItem.Tax;
     export namespace Parent {
+      export type ContractDetails = Stripe_.InvoiceLineItem.Parent.ContractDetails;
       export type InvoiceItemDetails = Stripe_.InvoiceLineItem.Parent.InvoiceItemDetails;
       export type SubscriptionItemDetails = Stripe_.InvoiceLineItem.Parent.SubscriptionItemDetails;
       export type Type = Stripe_.InvoiceLineItem.Parent.Type;
+      export namespace ContractDetails {
+        export type Term = Stripe_.InvoiceLineItem.Parent.ContractDetails.Term;
+        export namespace Term {
+          export type Role = Stripe_.InvoiceLineItem.Parent.ContractDetails.Term.Role;
+        }
+      }
       export namespace InvoiceItemDetails {
         export type ProrationDetails = Stripe_.InvoiceLineItem.Parent.InvoiceItemDetails.ProrationDetails;
         export namespace ProrationDetails {
@@ -14057,9 +14390,13 @@ declare namespace StripeConstructor {
       export type Type = Stripe_.QuotePreviewInvoice.LastFinalizationError.Type;
     }
     export namespace Parent {
+      export type ContractDetails = Stripe_.QuotePreviewInvoice.Parent.ContractDetails;
       export type QuoteDetails = Stripe_.QuotePreviewInvoice.Parent.QuoteDetails;
       export type SubscriptionDetails = Stripe_.QuotePreviewInvoice.Parent.SubscriptionDetails;
       export type Type = Stripe_.QuotePreviewInvoice.Parent.Type;
+      export namespace ContractDetails {
+        export type BillingReason = Stripe_.QuotePreviewInvoice.Parent.ContractDetails.BillingReason;
+      }
       export namespace SubscriptionDetails {
         export type PauseCollection = Stripe_.QuotePreviewInvoice.Parent.SubscriptionDetails.PauseCollection;
         export namespace PauseCollection {
@@ -14582,6 +14919,7 @@ declare namespace StripeConstructor {
       export type BusinessProfile = Stripe_.BillingPortal.ConfigurationCreateParams.BusinessProfile;
       export type LoginPage = Stripe_.BillingPortal.ConfigurationCreateParams.LoginPage;
       export namespace Features {
+        export type BrowserBinding = Stripe_.BillingPortal.ConfigurationCreateParams.Features.BrowserBinding;
         export type CustomerUpdate = Stripe_.BillingPortal.ConfigurationCreateParams.Features.CustomerUpdate;
         export type InvoiceHistory = Stripe_.BillingPortal.ConfigurationCreateParams.Features.InvoiceHistory;
         export type PaymentMethodUpdate = Stripe_.BillingPortal.ConfigurationCreateParams.Features.PaymentMethodUpdate;
@@ -14633,6 +14971,7 @@ declare namespace StripeConstructor {
       export type Features = Stripe_.BillingPortal.Configuration.Features;
       export type LoginPage = Stripe_.BillingPortal.Configuration.LoginPage;
       export namespace Features {
+        export type BrowserBinding = Stripe_.BillingPortal.Configuration.Features.BrowserBinding;
         export type CustomerUpdate = Stripe_.BillingPortal.Configuration.Features.CustomerUpdate;
         export type InvoiceHistory = Stripe_.BillingPortal.Configuration.Features.InvoiceHistory;
         export type PaymentMethodUpdate = Stripe_.BillingPortal.Configuration.Features.PaymentMethodUpdate;
@@ -16526,6 +16865,7 @@ declare namespace StripeConstructor {
       export type CustomerDetails = Stripe_.Radar.PaymentEvaluationCreateParams.CustomerDetails;
       export type PaymentDetails = Stripe_.Radar.PaymentEvaluationCreateParams.PaymentDetails;
       export type ClientDeviceMetadataDetails = Stripe_.Radar.PaymentEvaluationCreateParams.ClientDeviceMetadataDetails;
+      export type RequestedSignal = Stripe_.Radar.PaymentEvaluationCreateParams.RequestedSignal;
       export namespace PaymentDetails {
         export type MoneyMovementDetails = Stripe_.Radar.PaymentEvaluationCreateParams.PaymentDetails.MoneyMovementDetails;
         export type PaymentMethodDetails = Stripe_.Radar.PaymentEvaluationCreateParams.PaymentDetails.PaymentMethodDetails;
@@ -16543,6 +16883,7 @@ declare namespace StripeConstructor {
       }
     }
     export namespace PaymentEvaluation {
+      export type AdditionalDetails = Stripe_.Radar.PaymentEvaluation.AdditionalDetails;
       export type ClientDeviceMetadataDetails = Stripe_.Radar.PaymentEvaluation.ClientDeviceMetadataDetails;
       export type CustomerDetails = Stripe_.Radar.PaymentEvaluation.CustomerDetails;
       export type Event = Stripe_.Radar.PaymentEvaluation.Event;
@@ -16550,6 +16891,12 @@ declare namespace StripeConstructor {
       export type PaymentDetails = Stripe_.Radar.PaymentEvaluation.PaymentDetails;
       export type RecommendedAction = Stripe_.Radar.PaymentEvaluation.RecommendedAction;
       export type Signals = Stripe_.Radar.PaymentEvaluation.Signals;
+      export namespace AdditionalDetails {
+        export type NameVerification = Stripe_.Radar.PaymentEvaluation.AdditionalDetails.NameVerification;
+        export namespace NameVerification {
+          export type Outcome = Stripe_.Radar.PaymentEvaluation.AdditionalDetails.NameVerification.Outcome;
+        }
+      }
       export namespace Event {
         export type DisputeOpened = Stripe_.Radar.PaymentEvaluation.Event.DisputeOpened;
         export type EarlyFraudWarningReceived = Stripe_.Radar.PaymentEvaluation.Event.EarlyFraudWarningReceived;
@@ -16616,9 +16963,17 @@ declare namespace StripeConstructor {
         }
       }
       export namespace Signals {
+        export type Bot = Stripe_.Radar.PaymentEvaluation.Signals.Bot;
+        export type CardTesting = Stripe_.Radar.PaymentEvaluation.Signals.CardTesting;
         export type EarlyFraudWarning = Stripe_.Radar.PaymentEvaluation.Signals.EarlyFraudWarning;
         export type FraudulentDispute = Stripe_.Radar.PaymentEvaluation.Signals.FraudulentDispute;
         export type FraudulentPayment = Stripe_.Radar.PaymentEvaluation.Signals.FraudulentPayment;
+        export namespace Bot {
+          export type RiskLevel = Stripe_.Radar.PaymentEvaluation.Signals.Bot.RiskLevel;
+        }
+        export namespace CardTesting {
+          export type RiskLevel = Stripe_.Radar.PaymentEvaluation.Signals.CardTesting.RiskLevel;
+        }
         export namespace EarlyFraudWarning {
           export type RiskLevel = Stripe_.Radar.PaymentEvaluation.Signals.EarlyFraudWarning.RiskLevel;
         }
@@ -17917,6 +18272,37 @@ declare namespace StripeConstructor {
     export type ConnectionToken = Stripe_.Terminal.ConnectionToken;
     export type ConnectionTokenCreateParams = Stripe_.Terminal.ConnectionTokenCreateParams;
     export type ConnectionTokenResource = Stripe_.Terminal.ConnectionTokenResource;
+    export type DeployPlan = Stripe_.Terminal.DeployPlan;
+    export type DeployPlanCreateParams = Stripe_.Terminal.DeployPlanCreateParams;
+    export type DeployPlanRetrieveParams = Stripe_.Terminal.DeployPlanRetrieveParams;
+    export type DeployPlanListParams = Stripe_.Terminal.DeployPlanListParams;
+    export type DeployPlanActivateParams = Stripe_.Terminal.DeployPlanActivateParams;
+    export type DeployPlanAdvanceParams = Stripe_.Terminal.DeployPlanAdvanceParams;
+    export type DeployPlanPauseParams = Stripe_.Terminal.DeployPlanPauseParams;
+    export type DeployPlanResource = Stripe_.Terminal.DeployPlanResource;
+    export type DeviceAsset = Stripe_.Terminal.DeviceAsset;
+    export type DeviceAssetCreateParams = Stripe_.Terminal.DeviceAssetCreateParams;
+    export type DeviceAssetRetrieveParams = Stripe_.Terminal.DeviceAssetRetrieveParams;
+    export type DeviceAssetListParams = Stripe_.Terminal.DeviceAssetListParams;
+    export type DeviceAssetArchiveParams = Stripe_.Terminal.DeviceAssetArchiveParams;
+    export type DeviceAssetUnarchiveParams = Stripe_.Terminal.DeviceAssetUnarchiveParams;
+    export type DeviceAssetResource = Stripe_.Terminal.DeviceAssetResource;
+    export type DeviceAssetVersion = Stripe_.Terminal.DeviceAssetVersion;
+    export type DeviceAssetVersionCreateParams = Stripe_.Terminal.DeviceAssetVersionCreateParams;
+    export type DeviceAssetVersionRetrieveParams = Stripe_.Terminal.DeviceAssetVersionRetrieveParams;
+    export type DeviceAssetVersionUpdateParams = Stripe_.Terminal.DeviceAssetVersionUpdateParams;
+    export type DeviceAssetVersionListParams = Stripe_.Terminal.DeviceAssetVersionListParams;
+    export type DeviceAssetVersionArchiveParams = Stripe_.Terminal.DeviceAssetVersionArchiveParams;
+    export type DeviceAssetVersionUnarchiveParams = Stripe_.Terminal.DeviceAssetVersionUnarchiveParams;
+    export type DeviceAssetVersionResource = Stripe_.Terminal.DeviceAssetVersionResource;
+    export type DeviceDeployGroup = Stripe_.Terminal.DeviceDeployGroup;
+    export type DeletedDeviceDeployGroup = Stripe_.Terminal.DeletedDeviceDeployGroup;
+    export type DeviceDeployGroupCreateParams = Stripe_.Terminal.DeviceDeployGroupCreateParams;
+    export type DeviceDeployGroupRetrieveParams = Stripe_.Terminal.DeviceDeployGroupRetrieveParams;
+    export type DeviceDeployGroupUpdateParams = Stripe_.Terminal.DeviceDeployGroupUpdateParams;
+    export type DeviceDeployGroupListParams = Stripe_.Terminal.DeviceDeployGroupListParams;
+    export type DeviceDeployGroupDeleteParams = Stripe_.Terminal.DeviceDeployGroupDeleteParams;
+    export type DeviceDeployGroupResource = Stripe_.Terminal.DeviceDeployGroupResource;
     export type Location = Stripe_.Terminal.Location;
     export type DeletedLocation = Stripe_.Terminal.DeletedLocation;
     export type LocationCreateParams = Stripe_.Terminal.LocationCreateParams;
@@ -18041,12 +18427,85 @@ declare namespace StripeConstructor {
         export type Type = Stripe_.Terminal.Configuration.Wifi.Type;
       }
     }
+    export namespace DeployPlanCreateParams {
+      export type MandatoryUpdateConfiguration = Stripe_.Terminal.DeployPlanCreateParams.MandatoryUpdateConfiguration;
+      export type PreferredDeviceAssets = Stripe_.Terminal.DeployPlanCreateParams.PreferredDeviceAssets;
+      export namespace MandatoryUpdateConfiguration {
+        export type Deferred = Stripe_.Terminal.DeployPlanCreateParams.MandatoryUpdateConfiguration.Deferred;
+        export type Immediate = Stripe_.Terminal.DeployPlanCreateParams.MandatoryUpdateConfiguration.Immediate;
+        export type Never = Stripe_.Terminal.DeployPlanCreateParams.MandatoryUpdateConfiguration.Never;
+        export type Type = Stripe_.Terminal.DeployPlanCreateParams.MandatoryUpdateConfiguration.Type;
+      }
+      export namespace PreferredDeviceAssets {
+        export type AndroidApk = Stripe_.Terminal.DeployPlanCreateParams.PreferredDeviceAssets.AndroidApk;
+      }
+    }
+    export namespace DeployPlan {
+      export type ActivatedRolloutStage = Stripe_.Terminal.DeployPlan.ActivatedRolloutStage;
+      export type CurrentRolloutStage = Stripe_.Terminal.DeployPlan.CurrentRolloutStage;
+      export type InstallDeployStatus = Stripe_.Terminal.DeployPlan.InstallDeployStatus;
+      export type MandatoryUpdateConfiguration = Stripe_.Terminal.DeployPlan.MandatoryUpdateConfiguration;
+      export type PreferredDeviceAssets = Stripe_.Terminal.DeployPlan.PreferredDeviceAssets;
+      export type Status = Stripe_.Terminal.DeployPlan.Status;
+      export type UninstallDeployStatus = Stripe_.Terminal.DeployPlan.UninstallDeployStatus;
+      export namespace InstallDeployStatus {
+        export type Progress = Stripe_.Terminal.DeployPlan.InstallDeployStatus.Progress;
+      }
+      export namespace MandatoryUpdateConfiguration {
+        export type Deferred = Stripe_.Terminal.DeployPlan.MandatoryUpdateConfiguration.Deferred;
+        export type Immediate = Stripe_.Terminal.DeployPlan.MandatoryUpdateConfiguration.Immediate;
+        export type Never = Stripe_.Terminal.DeployPlan.MandatoryUpdateConfiguration.Never;
+        export type Type = Stripe_.Terminal.DeployPlan.MandatoryUpdateConfiguration.Type;
+      }
+      export namespace PreferredDeviceAssets {
+        export type AndroidApk = Stripe_.Terminal.DeployPlan.PreferredDeviceAssets.AndroidApk;
+      }
+      export namespace UninstallDeployStatus {
+        export type Progress = Stripe_.Terminal.DeployPlan.UninstallDeployStatus.Progress;
+      }
+    }
+    export namespace DeviceAssetCreateParams {
+      export type Type = Stripe_.Terminal.DeviceAssetCreateParams.Type;
+      export type AndroidApk = Stripe_.Terminal.DeviceAssetCreateParams.AndroidApk;
+    }
+    export namespace DeviceAsset {
+      export type AndroidApk = Stripe_.Terminal.DeviceAsset.AndroidApk;
+      export type Status = Stripe_.Terminal.DeviceAsset.Status;
+      export type Type = Stripe_.Terminal.DeviceAsset.Type;
+    }
+    export namespace DeviceAssetVersionCreateParams {
+      export type CompatibleDeviceType = Stripe_.Terminal.DeviceAssetVersionCreateParams.CompatibleDeviceType;
+      export type AppReview = Stripe_.Terminal.DeviceAssetVersionCreateParams.AppReview;
+    }
+    export namespace DeviceAssetVersion {
+      export type AndroidApk = Stripe_.Terminal.DeviceAssetVersion.AndroidApk;
+      export type CompatibleDeviceType = Stripe_.Terminal.DeviceAssetVersion.CompatibleDeviceType;
+      export type Status = Stripe_.Terminal.DeviceAssetVersion.Status;
+      export type Type = Stripe_.Terminal.DeviceAssetVersion.Type;
+      export namespace AndroidApk {
+        export type AppReview = Stripe_.Terminal.DeviceAssetVersion.AndroidApk.AppReview;
+        export namespace AppReview {
+          export type P2peComplianceStatus = Stripe_.Terminal.DeviceAssetVersion.AndroidApk.AppReview.P2peComplianceStatus;
+        }
+      }
+    }
+    export namespace DeviceDeployGroupCreateParams {
+      export type CompatibleDeviceType = Stripe_.Terminal.DeviceDeployGroupCreateParams.CompatibleDeviceType;
+    }
+    export namespace DeviceDeployGroup {
+      export type CompatibleDeviceType = Stripe_.Terminal.DeviceDeployGroup.CompatibleDeviceType;
+      export type PreferredDeviceAssets = Stripe_.Terminal.DeviceDeployGroup.PreferredDeviceAssets;
+      export namespace PreferredDeviceAssets {
+        export type AndroidApk = Stripe_.Terminal.DeviceDeployGroup.PreferredDeviceAssets.AndroidApk;
+      }
+    }
     export namespace LocationCreateParams {
       export type Address = Stripe_.Terminal.LocationCreateParams.Address;
     }
     export namespace Location {
       export type AddressKana = Stripe_.Terminal.Location.AddressKana;
       export type AddressKanji = Stripe_.Terminal.Location.AddressKanji;
+      export type DeviceDeployGroupDetails = Stripe_.Terminal.Location.DeviceDeployGroupDetails;
     }
     export namespace OnboardingLinkCreateParams {
       export type LinkOptions = Stripe_.Terminal.OnboardingLinkCreateParams.LinkOptions;
@@ -18065,7 +18524,11 @@ declare namespace StripeConstructor {
     }
     export namespace Reader {
       export type Action = Stripe_.Terminal.Reader.Action;
+      export type DeploymentDetails = Stripe_.Terminal.Reader.DeploymentDetails;
+      export type DeviceHealth = Stripe_.Terminal.Reader.DeviceHealth;
+      export type DeviceHealthDetail = Stripe_.Terminal.Reader.DeviceHealthDetail;
       export type DeviceType = Stripe_.Terminal.Reader.DeviceType;
+      export type Software = Stripe_.Terminal.Reader.Software;
       export type Status = Stripe_.Terminal.Reader.Status;
       export namespace Action {
         export type ApiError = Stripe_.Terminal.Reader.Action.ApiError;
@@ -18109,12 +18572,25 @@ declare namespace StripeConstructor {
         }
         export namespace CollectPaymentMethod {
           export type CollectConfig = Stripe_.Terminal.Reader.Action.CollectPaymentMethod.CollectConfig;
+          export type Surcharge = Stripe_.Terminal.Reader.Action.CollectPaymentMethod.Surcharge;
           export namespace CollectConfig {
             export type Tipping = Stripe_.Terminal.Reader.Action.CollectPaymentMethod.CollectConfig.Tipping;
+          }
+          export namespace Surcharge {
+            export type Status = Stripe_.Terminal.Reader.Action.CollectPaymentMethod.Surcharge.Status;
           }
         }
         export namespace ConfirmPaymentIntent {
           export type ConfirmConfig = Stripe_.Terminal.Reader.Action.ConfirmPaymentIntent.ConfirmConfig;
+          export namespace ConfirmConfig {
+            export type Surcharge = Stripe_.Terminal.Reader.Action.ConfirmPaymentIntent.ConfirmConfig.Surcharge;
+            export namespace Surcharge {
+              export type Consent = Stripe_.Terminal.Reader.Action.ConfirmPaymentIntent.ConfirmConfig.Surcharge.Consent;
+              export namespace Consent {
+                export type Collection = Stripe_.Terminal.Reader.Action.ConfirmPaymentIntent.ConfirmConfig.Surcharge.Consent.Collection;
+              }
+            }
+          }
         }
         export namespace PrintContent {
           export type Image = Stripe_.Terminal.Reader.Action.PrintContent.Image;
@@ -18138,6 +18614,12 @@ declare namespace StripeConstructor {
             export type LineItem = Stripe_.Terminal.Reader.Action.SetReaderDisplay.Cart.LineItem;
           }
         }
+      }
+      export namespace DeploymentDetails {
+        export type CompletionStatus = Stripe_.Terminal.Reader.DeploymentDetails.CompletionStatus;
+      }
+      export namespace DeviceHealthDetail {
+        export type Type = Stripe_.Terminal.Reader.DeviceHealthDetail.Type;
       }
     }
     export namespace ReaderCollectedData {
@@ -18714,18 +19196,15 @@ declare namespace StripeConstructor {
   export namespace V2 {
     export type DeletedObject = Stripe_.V2.DeletedObject;
     export namespace Billing {
-      export type BillSetting = Stripe_.V2.Billing.BillSetting;
-      export type BillSettingCreateParams = Stripe_.V2.Billing.BillSettingCreateParams;
-      export type BillSettingRetrieveParams = Stripe_.V2.Billing.BillSettingRetrieveParams;
-      export type BillSettingUpdateParams = Stripe_.V2.Billing.BillSettingUpdateParams;
-      export type BillSettingListParams = Stripe_.V2.Billing.BillSettingListParams;
-      export type BillSettingResource = Stripe_.V2.Billing.BillSettingResource;
-      export type CollectionSetting = Stripe_.V2.Billing.CollectionSetting;
-      export type CollectionSettingCreateParams = Stripe_.V2.Billing.CollectionSettingCreateParams;
-      export type CollectionSettingRetrieveParams = Stripe_.V2.Billing.CollectionSettingRetrieveParams;
-      export type CollectionSettingUpdateParams = Stripe_.V2.Billing.CollectionSettingUpdateParams;
-      export type CollectionSettingListParams = Stripe_.V2.Billing.CollectionSettingListParams;
-      export type CollectionSettingResource = Stripe_.V2.Billing.CollectionSettingResource;
+      export type Contract = Stripe_.V2.Billing.Contract;
+      export type ContractCreateParams = Stripe_.V2.Billing.ContractCreateParams;
+      export type ContractRetrieveParams = Stripe_.V2.Billing.ContractRetrieveParams;
+      export type ContractUpdateParams = Stripe_.V2.Billing.ContractUpdateParams;
+      export type ContractListParams = Stripe_.V2.Billing.ContractListParams;
+      export type ContractDeleteParams = Stripe_.V2.Billing.ContractDeleteParams;
+      export type ContractActivateParams = Stripe_.V2.Billing.ContractActivateParams;
+      export type ContractCancelParams = Stripe_.V2.Billing.ContractCancelParams;
+      export type ContractResource = Stripe_.V2.Billing.ContractResource;
       export type MeterEvent = Stripe_.V2.Billing.MeterEvent;
       export type MeterEventCreateParams = Stripe_.V2.Billing.MeterEventCreateParams;
       export type MeterEventResource = Stripe_.V2.Billing.MeterEventResource;
@@ -18735,158 +19214,139 @@ declare namespace StripeConstructor {
       export type MeterEventSession = Stripe_.V2.Billing.MeterEventSession;
       export type MeterEventSessionCreateParams = Stripe_.V2.Billing.MeterEventSessionCreateParams;
       export type MeterEventSessionResource = Stripe_.V2.Billing.MeterEventSessionResource;
-      export type Profile = Stripe_.V2.Billing.Profile;
-      export type ProfileCreateParams = Stripe_.V2.Billing.ProfileCreateParams;
-      export type ProfileRetrieveParams = Stripe_.V2.Billing.ProfileRetrieveParams;
-      export type ProfileUpdateParams = Stripe_.V2.Billing.ProfileUpdateParams;
-      export type ProfileListParams = Stripe_.V2.Billing.ProfileListParams;
-      export type ProfileResource = Stripe_.V2.Billing.ProfileResource;
-      export type BillSettingVersion = Stripe_.V2.Billing.BillSettingVersion;
-      export type CollectionSettingVersion = Stripe_.V2.Billing.CollectionSettingVersion;
-      export namespace BillSettingCreateParams {
-        export type Calculation = Stripe_.V2.Billing.BillSettingCreateParams.Calculation;
-        export type Invoice = Stripe_.V2.Billing.BillSettingCreateParams.Invoice;
-        export namespace Calculation {
-          export type Tax = Stripe_.V2.Billing.BillSettingCreateParams.Calculation.Tax;
+      export type ContractTerm = Stripe_.V2.Billing.ContractTerm;
+      export type ContractTermQuantityChange = Stripe_.V2.Billing.ContractTermQuantityChange;
+      export namespace ContractCreateParams {
+        export type BillingCycleAnchor = Stripe_.V2.Billing.ContractCreateParams.BillingCycleAnchor;
+        export type BillingSettings = Stripe_.V2.Billing.ContractCreateParams.BillingSettings;
+        export type Include = Stripe_.V2.Billing.ContractCreateParams.Include;
+        export type Term = Stripe_.V2.Billing.ContractCreateParams.Term;
+        export namespace BillingCycleAnchor {
+          export type Config = Stripe_.V2.Billing.ContractCreateParams.BillingCycleAnchor.Config;
+          export type Type = Stripe_.V2.Billing.ContractCreateParams.BillingCycleAnchor.Type;
+        }
+        export namespace BillingSettings {
+          export type CollectionMethod = Stripe_.V2.Billing.ContractCreateParams.BillingSettings.CollectionMethod;
+          export type InvoiceTimeUntilDue = Stripe_.V2.Billing.ContractCreateParams.BillingSettings.InvoiceTimeUntilDue;
+          export type Tax = Stripe_.V2.Billing.ContractCreateParams.BillingSettings.Tax;
+          export namespace InvoiceTimeUntilDue {
+            export type Interval = Stripe_.V2.Billing.ContractCreateParams.BillingSettings.InvoiceTimeUntilDue.Interval;
+          }
           export namespace Tax {
-            export type Type = Stripe_.V2.Billing.BillSettingCreateParams.Calculation.Tax.Type;
+            export type Type = Stripe_.V2.Billing.ContractCreateParams.BillingSettings.Tax.Type;
           }
         }
-        export namespace Invoice {
-          export type TimeUntilDue = Stripe_.V2.Billing.BillSettingCreateParams.Invoice.TimeUntilDue;
-          export namespace TimeUntilDue {
-            export type Interval = Stripe_.V2.Billing.BillSettingCreateParams.Invoice.TimeUntilDue.Interval;
+        export namespace Term {
+          export type PricingOverride = Stripe_.V2.Billing.ContractCreateParams.Term.PricingOverride;
+          export type RecurringPrice = Stripe_.V2.Billing.ContractCreateParams.Term.RecurringPrice;
+          export type ScheduledFee = Stripe_.V2.Billing.ContractCreateParams.Term.ScheduledFee;
+          export type TimeCommitment = Stripe_.V2.Billing.ContractCreateParams.Term.TimeCommitment;
+          export type Type = Stripe_.V2.Billing.ContractCreateParams.Term.Type;
+          export namespace PricingOverride {
+            export type Criterion = Stripe_.V2.Billing.ContractCreateParams.Term.PricingOverride.Criterion;
+            export type EndsAt = Stripe_.V2.Billing.ContractCreateParams.Term.PricingOverride.EndsAt;
+            export type Multiply = Stripe_.V2.Billing.ContractCreateParams.Term.PricingOverride.Multiply;
+            export type Overwrite = Stripe_.V2.Billing.ContractCreateParams.Term.PricingOverride.Overwrite;
+            export type StartsAt = Stripe_.V2.Billing.ContractCreateParams.Term.PricingOverride.StartsAt;
+            export type Type = Stripe_.V2.Billing.ContractCreateParams.Term.PricingOverride.Type;
+            export namespace Criterion {
+              export type Term = Stripe_.V2.Billing.ContractCreateParams.Term.PricingOverride.Criterion.Term;
+              export type Type = Stripe_.V2.Billing.ContractCreateParams.Term.PricingOverride.Criterion.Type;
+              export namespace Term {
+                export type Type = Stripe_.V2.Billing.ContractCreateParams.Term.PricingOverride.Criterion.Term.Type;
+              }
+            }
+            export namespace EndsAt {
+              export type Type = Stripe_.V2.Billing.ContractCreateParams.Term.PricingOverride.EndsAt.Type;
+            }
+            export namespace Overwrite {
+              export type BillingScheme = Stripe_.V2.Billing.ContractCreateParams.Term.PricingOverride.Overwrite.BillingScheme;
+              export type Tier = Stripe_.V2.Billing.ContractCreateParams.Term.PricingOverride.Overwrite.Tier;
+              export type TiersMode = Stripe_.V2.Billing.ContractCreateParams.Term.PricingOverride.Overwrite.TiersMode;
+            }
+            export namespace StartsAt {
+              export type Type = Stripe_.V2.Billing.ContractCreateParams.Term.PricingOverride.StartsAt.Type;
+            }
+          }
+          export namespace RecurringPrice {
+            export type EndsAt = Stripe_.V2.Billing.ContractCreateParams.Term.RecurringPrice.EndsAt;
+            export type StartsAt = Stripe_.V2.Billing.ContractCreateParams.Term.RecurringPrice.StartsAt;
+            export namespace EndsAt {
+              export type Type = Stripe_.V2.Billing.ContractCreateParams.Term.RecurringPrice.EndsAt.Type;
+            }
+            export namespace StartsAt {
+              export type Type = Stripe_.V2.Billing.ContractCreateParams.Term.RecurringPrice.StartsAt.Type;
+            }
+          }
+          export namespace ScheduledFee {
+            export type BillSchedule = Stripe_.V2.Billing.ContractCreateParams.Term.ScheduledFee.BillSchedule;
+            export type ServicePeriod = Stripe_.V2.Billing.ContractCreateParams.Term.ScheduledFee.ServicePeriod;
+            export namespace BillSchedule {
+              export type Custom = Stripe_.V2.Billing.ContractCreateParams.Term.ScheduledFee.BillSchedule.Custom;
+              export type Type = Stripe_.V2.Billing.ContractCreateParams.Term.ScheduledFee.BillSchedule.Type;
+              export namespace Custom {
+                export type BillAt = Stripe_.V2.Billing.ContractCreateParams.Term.ScheduledFee.BillSchedule.Custom.BillAt;
+                export namespace BillAt {
+                  export type Type = Stripe_.V2.Billing.ContractCreateParams.Term.ScheduledFee.BillSchedule.Custom.BillAt.Type;
+                }
+              }
+            }
+            export namespace ServicePeriod {
+              export type EndsAt = Stripe_.V2.Billing.ContractCreateParams.Term.ScheduledFee.ServicePeriod.EndsAt;
+              export type StartsAt = Stripe_.V2.Billing.ContractCreateParams.Term.ScheduledFee.ServicePeriod.StartsAt;
+              export namespace EndsAt {
+                export type Type = Stripe_.V2.Billing.ContractCreateParams.Term.ScheduledFee.ServicePeriod.EndsAt.Type;
+              }
+              export namespace StartsAt {
+                export type Type = Stripe_.V2.Billing.ContractCreateParams.Term.ScheduledFee.ServicePeriod.StartsAt.Type;
+              }
+            }
+          }
+          export namespace TimeCommitment {
+            export type EndsAt = Stripe_.V2.Billing.ContractCreateParams.Term.TimeCommitment.EndsAt;
+            export type NoticePeriod = Stripe_.V2.Billing.ContractCreateParams.Term.TimeCommitment.NoticePeriod;
+            export type RecurringInterval = Stripe_.V2.Billing.ContractCreateParams.Term.TimeCommitment.RecurringInterval;
+            export type StartsAt = Stripe_.V2.Billing.ContractCreateParams.Term.TimeCommitment.StartsAt;
+            export type Type = Stripe_.V2.Billing.ContractCreateParams.Term.TimeCommitment.Type;
+            export namespace EndsAt {
+              export type Type = Stripe_.V2.Billing.ContractCreateParams.Term.TimeCommitment.EndsAt.Type;
+            }
+            export namespace NoticePeriod {
+              export type Interval = Stripe_.V2.Billing.ContractCreateParams.Term.TimeCommitment.NoticePeriod.Interval;
+            }
+            export namespace RecurringInterval {
+              export type Interval = Stripe_.V2.Billing.ContractCreateParams.Term.TimeCommitment.RecurringInterval.Interval;
+            }
+            export namespace StartsAt {
+              export type Type = Stripe_.V2.Billing.ContractCreateParams.Term.TimeCommitment.StartsAt.Type;
+            }
           }
         }
       }
-      export namespace BillSetting {
-        export type Calculation = Stripe_.V2.Billing.BillSetting.Calculation;
-        export type Invoice = Stripe_.V2.Billing.BillSetting.Invoice;
-        export namespace Calculation {
-          export type Tax = Stripe_.V2.Billing.BillSetting.Calculation.Tax;
+      export namespace Contract {
+        export type BillingCycleAnchor = Stripe_.V2.Billing.Contract.BillingCycleAnchor;
+        export type BillingSettings = Stripe_.V2.Billing.Contract.BillingSettings;
+        export type Cancellation = Stripe_.V2.Billing.Contract.Cancellation;
+        export type CollectionStatus = Stripe_.V2.Billing.Contract.CollectionStatus;
+        export type CollectionStatusTransitions = Stripe_.V2.Billing.Contract.CollectionStatusTransitions;
+        export type Status = Stripe_.V2.Billing.Contract.Status;
+        export type StatusTransitions = Stripe_.V2.Billing.Contract.StatusTransitions;
+        export namespace BillingSettings {
+          export type CollectionMethod = Stripe_.V2.Billing.Contract.BillingSettings.CollectionMethod;
+          export type InvoiceTimeUntilDue = Stripe_.V2.Billing.Contract.BillingSettings.InvoiceTimeUntilDue;
+          export type Tax = Stripe_.V2.Billing.Contract.BillingSettings.Tax;
+          export namespace InvoiceTimeUntilDue {
+            export type Interval = Stripe_.V2.Billing.Contract.BillingSettings.InvoiceTimeUntilDue.Interval;
+          }
           export namespace Tax {
-            export type Type = Stripe_.V2.Billing.BillSetting.Calculation.Tax.Type;
+            export type Type = Stripe_.V2.Billing.Contract.BillingSettings.Tax.Type;
           }
         }
-        export namespace Invoice {
-          export type TimeUntilDue = Stripe_.V2.Billing.BillSetting.Invoice.TimeUntilDue;
-          export namespace TimeUntilDue {
-            export type Interval = Stripe_.V2.Billing.BillSetting.Invoice.TimeUntilDue.Interval;
-          }
-        }
-      }
-      export namespace CollectionSettingCreateParams {
-        export type CollectionMethod = Stripe_.V2.Billing.CollectionSettingCreateParams.CollectionMethod;
-        export type EmailDelivery = Stripe_.V2.Billing.CollectionSettingCreateParams.EmailDelivery;
-        export type PaymentMethodOptions = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions;
-        export namespace EmailDelivery {
-          export type PaymentDue = Stripe_.V2.Billing.CollectionSettingCreateParams.EmailDelivery.PaymentDue;
-        }
-        export namespace PaymentMethodOptions {
-          export type AcssDebit = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.AcssDebit;
-          export type Bancontact = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.Bancontact;
-          export type Card = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.Card;
-          export type CustomerBalance = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.CustomerBalance;
-          export type Konbini = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.Konbini;
-          export type SepaDebit = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.SepaDebit;
-          export type UsBankAccount = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.UsBankAccount;
-          export namespace AcssDebit {
-            export type MandateOptions = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.AcssDebit.MandateOptions;
-            export type VerificationMethod = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.AcssDebit.VerificationMethod;
-            export namespace MandateOptions {
-              export type TransactionType = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.AcssDebit.MandateOptions.TransactionType;
-            }
-          }
-          export namespace Bancontact {
-            export type PreferredLanguage = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.Bancontact.PreferredLanguage;
-          }
-          export namespace Card {
-            export type MandateOptions = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.Card.MandateOptions;
-            export type RequestThreeDSecure = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.Card.RequestThreeDSecure;
-            export namespace MandateOptions {
-              export type AmountType = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.Card.MandateOptions.AmountType;
-            }
-          }
-          export namespace CustomerBalance {
-            export type BankTransfer = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.CustomerBalance.BankTransfer;
-            export type FundingType = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.CustomerBalance.FundingType;
-            export namespace BankTransfer {
-              export type EuBankTransfer = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.CustomerBalance.BankTransfer.EuBankTransfer;
-              export type Type = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.CustomerBalance.BankTransfer.Type;
-              export namespace EuBankTransfer {
-                export type Country = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.CustomerBalance.BankTransfer.EuBankTransfer.Country;
-              }
-            }
-          }
-          export namespace UsBankAccount {
-            export type FinancialConnections = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.UsBankAccount.FinancialConnections;
-            export type VerificationMethod = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.UsBankAccount.VerificationMethod;
-            export namespace FinancialConnections {
-              export type Filters = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.UsBankAccount.FinancialConnections.Filters;
-              export type Permission = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.UsBankAccount.FinancialConnections.Permission;
-              export type Prefetch = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.UsBankAccount.FinancialConnections.Prefetch;
-              export namespace Filters {
-                export type AccountSubcategory = Stripe_.V2.Billing.CollectionSettingCreateParams.PaymentMethodOptions.UsBankAccount.FinancialConnections.Filters.AccountSubcategory;
-              }
-            }
-          }
-        }
-      }
-      export namespace CollectionSetting {
-        export type CollectionMethod = Stripe_.V2.Billing.CollectionSetting.CollectionMethod;
-        export type EmailDelivery = Stripe_.V2.Billing.CollectionSetting.EmailDelivery;
-        export type PaymentMethodOptions = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions;
-        export namespace EmailDelivery {
-          export type PaymentDue = Stripe_.V2.Billing.CollectionSetting.EmailDelivery.PaymentDue;
-        }
-        export namespace PaymentMethodOptions {
-          export type AcssDebit = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.AcssDebit;
-          export type Bancontact = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.Bancontact;
-          export type Card = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.Card;
-          export type CustomerBalance = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.CustomerBalance;
-          export type Konbini = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.Konbini;
-          export type SepaDebit = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.SepaDebit;
-          export type UsBankAccount = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.UsBankAccount;
-          export namespace AcssDebit {
-            export type MandateOptions = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.AcssDebit.MandateOptions;
-            export type VerificationMethod = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.AcssDebit.VerificationMethod;
-            export namespace MandateOptions {
-              export type TransactionType = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.AcssDebit.MandateOptions.TransactionType;
-            }
-          }
-          export namespace Bancontact {
-            export type PreferredLanguage = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.Bancontact.PreferredLanguage;
-          }
-          export namespace Card {
-            export type MandateOptions = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.Card.MandateOptions;
-            export type RequestThreeDSecure = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.Card.RequestThreeDSecure;
-            export namespace MandateOptions {
-              export type AmountType = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.Card.MandateOptions.AmountType;
-            }
-          }
-          export namespace CustomerBalance {
-            export type BankTransfer = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.CustomerBalance.BankTransfer;
-            export type FundingType = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.CustomerBalance.FundingType;
-            export namespace BankTransfer {
-              export type EuBankTransfer = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.CustomerBalance.BankTransfer.EuBankTransfer;
-              export type Type = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.CustomerBalance.BankTransfer.Type;
-              export namespace EuBankTransfer {
-                export type Country = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.CustomerBalance.BankTransfer.EuBankTransfer.Country;
-              }
-            }
-          }
-          export namespace UsBankAccount {
-            export type FinancialConnections = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.UsBankAccount.FinancialConnections;
-            export type VerificationMethod = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.UsBankAccount.VerificationMethod;
-            export namespace FinancialConnections {
-              export type Filters = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.UsBankAccount.FinancialConnections.Filters;
-              export type Permission = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.UsBankAccount.FinancialConnections.Permission;
-              export type Prefetch = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.UsBankAccount.FinancialConnections.Prefetch;
-              export namespace Filters {
-                export type AccountSubcategory = Stripe_.V2.Billing.CollectionSetting.PaymentMethodOptions.UsBankAccount.FinancialConnections.Filters.AccountSubcategory;
-              }
-            }
-          }
+        export namespace Cancellation {
+          export type EffectiveAt = Stripe_.V2.Billing.Contract.Cancellation.EffectiveAt;
+          export type Feedback = Stripe_.V2.Billing.Contract.Cancellation.Feedback;
+          export type Reason = Stripe_.V2.Billing.Contract.Cancellation.Reason;
+          export type RequestedAt = Stripe_.V2.Billing.Contract.Cancellation.RequestedAt;
         }
       }
       export namespace MeterEventAdjustmentCreateParams {
@@ -18898,79 +19358,61 @@ declare namespace StripeConstructor {
         export type Status = Stripe_.V2.Billing.MeterEventAdjustment.Status;
         export type Type = Stripe_.V2.Billing.MeterEventAdjustment.Type;
       }
-      export namespace Profile {
-        export type Status = Stripe_.V2.Billing.Profile.Status;
-      }
-      export namespace BillSettingVersion {
-        export type Calculation = Stripe_.V2.Billing.BillSettingVersion.Calculation;
-        export type Invoice = Stripe_.V2.Billing.BillSettingVersion.Invoice;
-        export namespace Calculation {
-          export type Tax = Stripe_.V2.Billing.BillSettingVersion.Calculation.Tax;
-          export namespace Tax {
-            export type Type = Stripe_.V2.Billing.BillSettingVersion.Calculation.Tax.Type;
+      export namespace ContractTerm {
+        export type PricingOverride = Stripe_.V2.Billing.ContractTerm.PricingOverride;
+        export type RecurringPrice = Stripe_.V2.Billing.ContractTerm.RecurringPrice;
+        export type ScheduledFee = Stripe_.V2.Billing.ContractTerm.ScheduledFee;
+        export type TimeCommitment = Stripe_.V2.Billing.ContractTerm.TimeCommitment;
+        export type Type = Stripe_.V2.Billing.ContractTerm.Type;
+        export namespace PricingOverride {
+          export type Criterion = Stripe_.V2.Billing.ContractTerm.PricingOverride.Criterion;
+          export type EndsAt = Stripe_.V2.Billing.ContractTerm.PricingOverride.EndsAt;
+          export type Multiply = Stripe_.V2.Billing.ContractTerm.PricingOverride.Multiply;
+          export type Overwrite = Stripe_.V2.Billing.ContractTerm.PricingOverride.Overwrite;
+          export type StartsAt = Stripe_.V2.Billing.ContractTerm.PricingOverride.StartsAt;
+          export type Type = Stripe_.V2.Billing.ContractTerm.PricingOverride.Type;
+          export namespace Criterion {
+            export type Type = Stripe_.V2.Billing.ContractTerm.PricingOverride.Criterion.Type;
+          }
+          export namespace Overwrite {
+            export type BillingScheme = Stripe_.V2.Billing.ContractTerm.PricingOverride.Overwrite.BillingScheme;
+            export type Tier = Stripe_.V2.Billing.ContractTerm.PricingOverride.Overwrite.Tier;
+            export type TiersMode = Stripe_.V2.Billing.ContractTerm.PricingOverride.Overwrite.TiersMode;
           }
         }
-        export namespace Invoice {
-          export type TimeUntilDue = Stripe_.V2.Billing.BillSettingVersion.Invoice.TimeUntilDue;
-          export namespace TimeUntilDue {
-            export type Interval = Stripe_.V2.Billing.BillSettingVersion.Invoice.TimeUntilDue.Interval;
+        export namespace RecurringPrice {
+          export type EndsAt = Stripe_.V2.Billing.ContractTerm.RecurringPrice.EndsAt;
+          export type StartsAt = Stripe_.V2.Billing.ContractTerm.RecurringPrice.StartsAt;
+        }
+        export namespace ScheduledFee {
+          export type BillSchedule = Stripe_.V2.Billing.ContractTerm.ScheduledFee.BillSchedule;
+          export type ServicePeriod = Stripe_.V2.Billing.ContractTerm.ScheduledFee.ServicePeriod;
+          export namespace BillSchedule {
+            export type Custom = Stripe_.V2.Billing.ContractTerm.ScheduledFee.BillSchedule.Custom;
+            export type Type = Stripe_.V2.Billing.ContractTerm.ScheduledFee.BillSchedule.Type;
+            export namespace Custom {
+              export type BillAt = Stripe_.V2.Billing.ContractTerm.ScheduledFee.BillSchedule.Custom.BillAt;
+            }
+          }
+          export namespace ServicePeriod {
+            export type EndsAt = Stripe_.V2.Billing.ContractTerm.ScheduledFee.ServicePeriod.EndsAt;
+            export type StartsAt = Stripe_.V2.Billing.ContractTerm.ScheduledFee.ServicePeriod.StartsAt;
           }
         }
-      }
-      export namespace CollectionSettingVersion {
-        export type CollectionMethod = Stripe_.V2.Billing.CollectionSettingVersion.CollectionMethod;
-        export type EmailDelivery = Stripe_.V2.Billing.CollectionSettingVersion.EmailDelivery;
-        export type PaymentMethodOptions = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions;
-        export namespace EmailDelivery {
-          export type PaymentDue = Stripe_.V2.Billing.CollectionSettingVersion.EmailDelivery.PaymentDue;
-        }
-        export namespace PaymentMethodOptions {
-          export type AcssDebit = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.AcssDebit;
-          export type Bancontact = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.Bancontact;
-          export type Card = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.Card;
-          export type CustomerBalance = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.CustomerBalance;
-          export type Konbini = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.Konbini;
-          export type SepaDebit = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.SepaDebit;
-          export type UsBankAccount = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.UsBankAccount;
-          export namespace AcssDebit {
-            export type MandateOptions = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.AcssDebit.MandateOptions;
-            export type VerificationMethod = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.AcssDebit.VerificationMethod;
-            export namespace MandateOptions {
-              export type TransactionType = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.AcssDebit.MandateOptions.TransactionType;
-            }
+        export namespace TimeCommitment {
+          export type EndsAt = Stripe_.V2.Billing.ContractTerm.TimeCommitment.EndsAt;
+          export type NoticePeriod = Stripe_.V2.Billing.ContractTerm.TimeCommitment.NoticePeriod;
+          export type RecurringInterval = Stripe_.V2.Billing.ContractTerm.TimeCommitment.RecurringInterval;
+          export type StartsAt = Stripe_.V2.Billing.ContractTerm.TimeCommitment.StartsAt;
+          export type Type = Stripe_.V2.Billing.ContractTerm.TimeCommitment.Type;
+          export namespace NoticePeriod {
+            export type Interval = Stripe_.V2.Billing.ContractTerm.TimeCommitment.NoticePeriod.Interval;
           }
-          export namespace Bancontact {
-            export type PreferredLanguage = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.Bancontact.PreferredLanguage;
+          export namespace RecurringInterval {
+            export type Interval = Stripe_.V2.Billing.ContractTerm.TimeCommitment.RecurringInterval.Interval;
           }
-          export namespace Card {
-            export type MandateOptions = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.Card.MandateOptions;
-            export type RequestThreeDSecure = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.Card.RequestThreeDSecure;
-            export namespace MandateOptions {
-              export type AmountType = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.Card.MandateOptions.AmountType;
-            }
-          }
-          export namespace CustomerBalance {
-            export type BankTransfer = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.CustomerBalance.BankTransfer;
-            export type FundingType = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.CustomerBalance.FundingType;
-            export namespace BankTransfer {
-              export type EuBankTransfer = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.CustomerBalance.BankTransfer.EuBankTransfer;
-              export type Type = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.CustomerBalance.BankTransfer.Type;
-              export namespace EuBankTransfer {
-                export type Country = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.CustomerBalance.BankTransfer.EuBankTransfer.Country;
-              }
-            }
-          }
-          export namespace UsBankAccount {
-            export type FinancialConnections = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.UsBankAccount.FinancialConnections;
-            export type VerificationMethod = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.UsBankAccount.VerificationMethod;
-            export namespace FinancialConnections {
-              export type Filters = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.UsBankAccount.FinancialConnections.Filters;
-              export type Permission = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.UsBankAccount.FinancialConnections.Permission;
-              export type Prefetch = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.UsBankAccount.FinancialConnections.Prefetch;
-              export namespace Filters {
-                export type AccountSubcategory = Stripe_.V2.Billing.CollectionSettingVersion.PaymentMethodOptions.UsBankAccount.FinancialConnections.Filters.AccountSubcategory;
-              }
-            }
+          export namespace StartsAt {
+            export type Type = Stripe_.V2.Billing.ContractTerm.TimeCommitment.StartsAt.Type;
           }
         }
       }
@@ -18982,6 +19424,8 @@ declare namespace StripeConstructor {
       export type AccountUpdateParams = Stripe_.V2.Core.AccountUpdateParams;
       export type AccountListParams = Stripe_.V2.Core.AccountListParams;
       export type AccountCloseParams = Stripe_.V2.Core.AccountCloseParams;
+      export type AccountRejectParams = Stripe_.V2.Core.AccountRejectParams;
+      export type AccountUnrejectParams = Stripe_.V2.Core.AccountUnrejectParams;
       export type AccountResource = Stripe_.V2.Core.AccountResource;
       export type AccountLink = Stripe_.V2.Core.AccountLink;
       export type AccountLinkCreateParams = Stripe_.V2.Core.AccountLinkCreateParams;
@@ -19081,6 +19525,7 @@ declare namespace StripeConstructor {
               export type AlmaPayments = Stripe_.V2.Core.AccountCreateParams.Configuration.Merchant.Capabilities.AlmaPayments;
               export type AmazonPayPayments = Stripe_.V2.Core.AccountCreateParams.Configuration.Merchant.Capabilities.AmazonPayPayments;
               export type AuBecsDebitPayments = Stripe_.V2.Core.AccountCreateParams.Configuration.Merchant.Capabilities.AuBecsDebitPayments;
+              export type AutomaticIndirectTax = Stripe_.V2.Core.AccountCreateParams.Configuration.Merchant.Capabilities.AutomaticIndirectTax;
               export type BacsDebitPayments = Stripe_.V2.Core.AccountCreateParams.Configuration.Merchant.Capabilities.BacsDebitPayments;
               export type BancontactPayments = Stripe_.V2.Core.AccountCreateParams.Configuration.Merchant.Capabilities.BancontactPayments;
               export type BilliePayments = Stripe_.V2.Core.AccountCreateParams.Configuration.Merchant.Capabilities.BilliePayments;
@@ -19126,6 +19571,7 @@ declare namespace StripeConstructor {
               export type SwishPayments = Stripe_.V2.Core.AccountCreateParams.Configuration.Merchant.Capabilities.SwishPayments;
               export type TwintPayments = Stripe_.V2.Core.AccountCreateParams.Configuration.Merchant.Capabilities.TwintPayments;
               export type UsBankTransferPayments = Stripe_.V2.Core.AccountCreateParams.Configuration.Merchant.Capabilities.UsBankTransferPayments;
+              export type WeroPayments = Stripe_.V2.Core.AccountCreateParams.Configuration.Merchant.Capabilities.WeroPayments;
               export type ZipPayments = Stripe_.V2.Core.AccountCreateParams.Configuration.Merchant.Capabilities.ZipPayments;
             }
             export namespace CardPayments {
@@ -19176,6 +19622,7 @@ declare namespace StripeConstructor {
                 export namespace Inbound {
                   export type Aud = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.BusinessStorage.Inbound.Aud;
                   export type Cad = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.BusinessStorage.Inbound.Cad;
+                  export type Dkk = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.BusinessStorage.Inbound.Dkk;
                   export type Eur = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.BusinessStorage.Inbound.Eur;
                   export type Gbp = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.BusinessStorage.Inbound.Gbp;
                   export type Usd = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.BusinessStorage.Inbound.Usd;
@@ -19183,6 +19630,7 @@ declare namespace StripeConstructor {
                 export namespace Outbound {
                   export type Aud = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.BusinessStorage.Outbound.Aud;
                   export type Cad = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.BusinessStorage.Outbound.Cad;
+                  export type Dkk = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.BusinessStorage.Outbound.Dkk;
                   export type Eur = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.BusinessStorage.Outbound.Eur;
                   export type Gbp = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.BusinessStorage.Outbound.Gbp;
                   export type Usd = Stripe_.V2.Core.AccountCreateParams.Configuration.MoneyManager.Capabilities.BusinessStorage.Outbound.Usd;
@@ -19222,6 +19670,7 @@ declare namespace StripeConstructor {
                 export type Local = Stripe_.V2.Core.AccountCreateParams.Configuration.Recipient.Capabilities.BankAccounts.Local;
                 export type Rtp = Stripe_.V2.Core.AccountCreateParams.Configuration.Recipient.Capabilities.BankAccounts.Rtp;
                 export type Sepa = Stripe_.V2.Core.AccountCreateParams.Configuration.Recipient.Capabilities.BankAccounts.Sepa;
+                export type SepaInstant = Stripe_.V2.Core.AccountCreateParams.Configuration.Recipient.Capabilities.BankAccounts.SepaInstant;
                 export type Swift = Stripe_.V2.Core.AccountCreateParams.Configuration.Recipient.Capabilities.BankAccounts.Swift;
               }
               export namespace StripeBalance {
@@ -19329,6 +19778,7 @@ declare namespace StripeConstructor {
               export type Kanji = Stripe_.V2.Core.AccountCreateParams.Identity.BusinessDetails.ScriptAddresses.Kanji;
             }
             export namespace ScriptNames {
+              export type Chinese = Stripe_.V2.Core.AccountCreateParams.Identity.BusinessDetails.ScriptNames.Chinese;
               export type Kana = Stripe_.V2.Core.AccountCreateParams.Identity.BusinessDetails.ScriptNames.Kana;
               export type Kanji = Stripe_.V2.Core.AccountCreateParams.Identity.BusinessDetails.ScriptNames.Kanji;
             }
@@ -19380,6 +19830,7 @@ declare namespace StripeConstructor {
               export type Kanji = Stripe_.V2.Core.AccountCreateParams.Identity.Individual.ScriptAddresses.Kanji;
             }
             export namespace ScriptNames {
+              export type Chinese = Stripe_.V2.Core.AccountCreateParams.Identity.Individual.ScriptNames.Chinese;
               export type Kana = Stripe_.V2.Core.AccountCreateParams.Identity.Individual.ScriptNames.Kana;
               export type Kanji = Stripe_.V2.Core.AccountCreateParams.Identity.Individual.ScriptNames.Kanji;
             }
@@ -19393,6 +19844,7 @@ declare namespace StripeConstructor {
         export type Defaults = Stripe_.V2.Core.Account.Defaults;
         export type FutureRequirements = Stripe_.V2.Core.Account.FutureRequirements;
         export type Identity = Stripe_.V2.Core.Account.Identity;
+        export type Rejection = Stripe_.V2.Core.Account.Rejection;
         export type Requirements = Stripe_.V2.Core.Account.Requirements;
         export namespace Configuration {
           export type Customer = Stripe_.V2.Core.Account.Configuration.Customer;
@@ -19454,6 +19906,7 @@ declare namespace StripeConstructor {
               export type AlmaPayments = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.AlmaPayments;
               export type AmazonPayPayments = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.AmazonPayPayments;
               export type AuBecsDebitPayments = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.AuBecsDebitPayments;
+              export type AutomaticIndirectTax = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.AutomaticIndirectTax;
               export type BacsDebitPayments = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.BacsDebitPayments;
               export type BancontactPayments = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.BancontactPayments;
               export type BilliePayments = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.BilliePayments;
@@ -19500,6 +19953,7 @@ declare namespace StripeConstructor {
               export type SwishPayments = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.SwishPayments;
               export type TwintPayments = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.TwintPayments;
               export type UsBankTransferPayments = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.UsBankTransferPayments;
+              export type WeroPayments = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.WeroPayments;
               export type ZipPayments = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.ZipPayments;
               export namespace AchDebitPayments {
                 export type Status = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.AchDebitPayments.Status;
@@ -19555,6 +20009,14 @@ declare namespace StripeConstructor {
                 export namespace StatusDetail {
                   export type Code = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.AuBecsDebitPayments.StatusDetail.Code;
                   export type Resolution = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.AuBecsDebitPayments.StatusDetail.Resolution;
+                }
+              }
+              export namespace AutomaticIndirectTax {
+                export type Status = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.AutomaticIndirectTax.Status;
+                export type StatusDetail = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.AutomaticIndirectTax.StatusDetail;
+                export namespace StatusDetail {
+                  export type Code = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.AutomaticIndirectTax.StatusDetail.Code;
+                  export type Resolution = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.AutomaticIndirectTax.StatusDetail.Resolution;
                 }
               }
               export namespace BacsDebitPayments {
@@ -19928,6 +20390,14 @@ declare namespace StripeConstructor {
                   export type Resolution = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.UsBankTransferPayments.StatusDetail.Resolution;
                 }
               }
+              export namespace WeroPayments {
+                export type Status = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.WeroPayments.Status;
+                export type StatusDetail = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.WeroPayments.StatusDetail;
+                export namespace StatusDetail {
+                  export type Code = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.WeroPayments.StatusDetail.Code;
+                  export type Resolution = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.WeroPayments.StatusDetail.Resolution;
+                }
+              }
               export namespace ZipPayments {
                 export type Status = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.ZipPayments.Status;
                 export type StatusDetail = Stripe_.V2.Core.Account.Configuration.Merchant.Capabilities.ZipPayments.StatusDetail;
@@ -19986,6 +20456,7 @@ declare namespace StripeConstructor {
                 export namespace Inbound {
                   export type Aud = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Inbound.Aud;
                   export type Cad = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Inbound.Cad;
+                  export type Dkk = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Inbound.Dkk;
                   export type Eur = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Inbound.Eur;
                   export type Gbp = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Inbound.Gbp;
                   export type Usd = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Inbound.Usd;
@@ -20003,6 +20474,14 @@ declare namespace StripeConstructor {
                     export namespace StatusDetail {
                       export type Code = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Inbound.Cad.StatusDetail.Code;
                       export type Resolution = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Inbound.Cad.StatusDetail.Resolution;
+                    }
+                  }
+                  export namespace Dkk {
+                    export type Status = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Inbound.Dkk.Status;
+                    export type StatusDetail = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Inbound.Dkk.StatusDetail;
+                    export namespace StatusDetail {
+                      export type Code = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Inbound.Dkk.StatusDetail.Code;
+                      export type Resolution = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Inbound.Dkk.StatusDetail.Resolution;
                     }
                   }
                   export namespace Eur {
@@ -20033,6 +20512,7 @@ declare namespace StripeConstructor {
                 export namespace Outbound {
                   export type Aud = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Outbound.Aud;
                   export type Cad = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Outbound.Cad;
+                  export type Dkk = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Outbound.Dkk;
                   export type Eur = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Outbound.Eur;
                   export type Gbp = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Outbound.Gbp;
                   export type Usd = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Outbound.Usd;
@@ -20050,6 +20530,14 @@ declare namespace StripeConstructor {
                     export namespace StatusDetail {
                       export type Code = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Outbound.Cad.StatusDetail.Code;
                       export type Resolution = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Outbound.Cad.StatusDetail.Resolution;
+                    }
+                  }
+                  export namespace Dkk {
+                    export type Status = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Outbound.Dkk.Status;
+                    export type StatusDetail = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Outbound.Dkk.StatusDetail;
+                    export namespace StatusDetail {
+                      export type Code = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Outbound.Dkk.StatusDetail.Code;
+                      export type Resolution = Stripe_.V2.Core.Account.Configuration.MoneyManager.Capabilities.BusinessStorage.Outbound.Dkk.StatusDetail.Resolution;
                     }
                   }
                   export namespace Eur {
@@ -20176,6 +20664,7 @@ declare namespace StripeConstructor {
                 export type Local = Stripe_.V2.Core.Account.Configuration.Recipient.Capabilities.BankAccounts.Local;
                 export type Rtp = Stripe_.V2.Core.Account.Configuration.Recipient.Capabilities.BankAccounts.Rtp;
                 export type Sepa = Stripe_.V2.Core.Account.Configuration.Recipient.Capabilities.BankAccounts.Sepa;
+                export type SepaInstant = Stripe_.V2.Core.Account.Configuration.Recipient.Capabilities.BankAccounts.SepaInstant;
                 export type Swift = Stripe_.V2.Core.Account.Configuration.Recipient.Capabilities.BankAccounts.Swift;
                 export namespace Ach {
                   export type Status = Stripe_.V2.Core.Account.Configuration.Recipient.Capabilities.BankAccounts.Ach.Status;
@@ -20223,6 +20712,14 @@ declare namespace StripeConstructor {
                   export namespace StatusDetail {
                     export type Code = Stripe_.V2.Core.Account.Configuration.Recipient.Capabilities.BankAccounts.Sepa.StatusDetail.Code;
                     export type Resolution = Stripe_.V2.Core.Account.Configuration.Recipient.Capabilities.BankAccounts.Sepa.StatusDetail.Resolution;
+                  }
+                }
+                export namespace SepaInstant {
+                  export type Status = Stripe_.V2.Core.Account.Configuration.Recipient.Capabilities.BankAccounts.SepaInstant.Status;
+                  export type StatusDetail = Stripe_.V2.Core.Account.Configuration.Recipient.Capabilities.BankAccounts.SepaInstant.StatusDetail;
+                  export namespace StatusDetail {
+                    export type Code = Stripe_.V2.Core.Account.Configuration.Recipient.Capabilities.BankAccounts.SepaInstant.StatusDetail.Code;
+                    export type Resolution = Stripe_.V2.Core.Account.Configuration.Recipient.Capabilities.BankAccounts.SepaInstant.StatusDetail.Resolution;
                   }
                 }
                 export namespace Swift {
@@ -20278,6 +20775,7 @@ declare namespace StripeConstructor {
           export type Profile = Stripe_.V2.Core.Account.Defaults.Profile;
           export type Responsibilities = Stripe_.V2.Core.Account.Defaults.Responsibilities;
           export namespace Responsibilities {
+            export type ApplicationController = Stripe_.V2.Core.Account.Defaults.Responsibilities.ApplicationController;
             export type FeesCollector = Stripe_.V2.Core.Account.Defaults.Responsibilities.FeesCollector;
             export type LossesCollector = Stripe_.V2.Core.Account.Defaults.Responsibilities.LossesCollector;
             export type RequirementsCollector = Stripe_.V2.Core.Account.Defaults.Responsibilities.RequirementsCollector;
@@ -20439,6 +20937,7 @@ declare namespace StripeConstructor {
               export type Kanji = Stripe_.V2.Core.Account.Identity.BusinessDetails.ScriptAddresses.Kanji;
             }
             export namespace ScriptNames {
+              export type Chinese = Stripe_.V2.Core.Account.Identity.BusinessDetails.ScriptNames.Chinese;
               export type Kana = Stripe_.V2.Core.Account.Identity.BusinessDetails.ScriptNames.Kana;
               export type Kanji = Stripe_.V2.Core.Account.Identity.BusinessDetails.ScriptNames.Kanji;
             }
@@ -20494,9 +20993,16 @@ declare namespace StripeConstructor {
               export type Kanji = Stripe_.V2.Core.Account.Identity.Individual.ScriptAddresses.Kanji;
             }
             export namespace ScriptNames {
+              export type Chinese = Stripe_.V2.Core.Account.Identity.Individual.ScriptNames.Chinese;
               export type Kana = Stripe_.V2.Core.Account.Identity.Individual.ScriptNames.Kana;
               export type Kanji = Stripe_.V2.Core.Account.Identity.Individual.ScriptNames.Kanji;
             }
+          }
+        }
+        export namespace Rejection {
+          export type PlatformRejection = Stripe_.V2.Core.Account.Rejection.PlatformRejection;
+          export namespace PlatformRejection {
+            export type Reason = Stripe_.V2.Core.Account.Rejection.PlatformRejection.Reason;
           }
         }
         export namespace Requirements {
@@ -20704,6 +21210,7 @@ declare namespace StripeConstructor {
               export type Kanji = Stripe_.V2.Core.AccountTokenCreateParams.Identity.BusinessDetails.ScriptAddresses.Kanji;
             }
             export namespace ScriptNames {
+              export type Chinese = Stripe_.V2.Core.AccountTokenCreateParams.Identity.BusinessDetails.ScriptNames.Chinese;
               export type Kana = Stripe_.V2.Core.AccountTokenCreateParams.Identity.BusinessDetails.ScriptNames.Kana;
               export type Kanji = Stripe_.V2.Core.AccountTokenCreateParams.Identity.BusinessDetails.ScriptNames.Kanji;
             }
@@ -20755,6 +21262,7 @@ declare namespace StripeConstructor {
               export type Kanji = Stripe_.V2.Core.AccountTokenCreateParams.Identity.Individual.ScriptAddresses.Kanji;
             }
             export namespace ScriptNames {
+              export type Chinese = Stripe_.V2.Core.AccountTokenCreateParams.Identity.Individual.ScriptNames.Chinese;
               export type Kana = Stripe_.V2.Core.AccountTokenCreateParams.Identity.Individual.ScriptNames.Kana;
               export type Kanji = Stripe_.V2.Core.AccountTokenCreateParams.Identity.Individual.ScriptNames.Kanji;
             }
@@ -20913,6 +21421,7 @@ declare namespace StripeConstructor {
         export type AmazonEventbridge = Stripe_.V2.Core.EventDestinationCreateParams.AmazonEventbridge;
         export type AzureEventGrid = Stripe_.V2.Core.EventDestinationCreateParams.AzureEventGrid;
         export type Include = Stripe_.V2.Core.EventDestinationCreateParams.Include;
+        export type Status = Stripe_.V2.Core.EventDestinationCreateParams.Status;
         export type WebhookEndpoint = Stripe_.V2.Core.EventDestinationCreateParams.WebhookEndpoint;
       }
       export namespace EventDestination {
@@ -20987,6 +21496,7 @@ declare namespace StripeConstructor {
           export type Kanji = Stripe_.V2.Core.AccountPerson.ScriptAddresses.Kanji;
         }
         export namespace ScriptNames {
+          export type Chinese = Stripe_.V2.Core.AccountPerson.ScriptNames.Chinese;
           export type Kana = Stripe_.V2.Core.AccountPerson.ScriptNames.Kana;
           export type Kanji = Stripe_.V2.Core.AccountPerson.ScriptNames.Kanji;
         }
@@ -21063,6 +21573,7 @@ declare namespace StripeConstructor {
       export type QueryRun = Stripe_.V2.Data.QueryRun;
       export type QueryRunCreateParams = Stripe_.V2.Data.QueryRunCreateParams;
       export type QueryRunRetrieveParams = Stripe_.V2.Data.QueryRunRetrieveParams;
+      export type QueryRunListParams = Stripe_.V2.Data.QueryRunListParams;
       export type QueryRunResource = Stripe_.V2.Data.QueryRunResource;
       export type Report = Stripe_.V2.Data.Report;
       export type ReportRetrieveParams = Stripe_.V2.Data.ReportRetrieveParams;
@@ -21071,13 +21582,13 @@ declare namespace StripeConstructor {
       export type ReportRun = Stripe_.V2.Data.ReportRun;
       export type ReportRunCreateParams = Stripe_.V2.Data.ReportRunCreateParams;
       export type ReportRunRetrieveParams = Stripe_.V2.Data.ReportRunRetrieveParams;
+      export type ReportRunListParams = Stripe_.V2.Data.ReportRunListParams;
       export type ReportRunResource = Stripe_.V2.Data.ReportRunResource;
       export type Schema = Stripe_.V2.Data.Schema;
       export type SchemaRetrieveParams = Stripe_.V2.Data.SchemaRetrieveParams;
       export type SchemaListParams = Stripe_.V2.Data.SchemaListParams;
       export type SchemaResource = Stripe_.V2.Data.SchemaResource;
       export namespace QueryRunCreateParams {
-        export type Dataset = Stripe_.V2.Data.QueryRunCreateParams.Dataset;
         export type Format = Stripe_.V2.Data.QueryRunCreateParams.Format;
         export type Query = Stripe_.V2.Data.QueryRunCreateParams.Query;
         export type Parameters = Stripe_.V2.Data.QueryRunCreateParams.Parameters;
@@ -21087,13 +21598,13 @@ declare namespace StripeConstructor {
         }
       }
       export namespace QueryRun {
-        export type Dataset = Stripe_.V2.Data.QueryRun.Dataset;
         export type Format = Stripe_.V2.Data.QueryRun.Format;
         export type Query = Stripe_.V2.Data.QueryRun.Query;
         export type Result = Stripe_.V2.Data.QueryRun.Result;
         export type ResultOptions = Stripe_.V2.Data.QueryRun.ResultOptions;
         export type Status = Stripe_.V2.Data.QueryRun.Status;
         export type StatusDetails = Stripe_.V2.Data.QueryRun.StatusDetails;
+        export type StatusTransitions = Stripe_.V2.Data.QueryRun.StatusTransitions;
         export namespace Result {
           export type File = Stripe_.V2.Data.QueryRun.Result.File;
           export type Inline = Stripe_.V2.Data.QueryRun.Result.Inline;
@@ -21155,6 +21666,7 @@ declare namespace StripeConstructor {
         export type ResultOptions = Stripe_.V2.Data.ReportRun.ResultOptions;
         export type Status = Stripe_.V2.Data.ReportRun.Status;
         export type StatusDetails = Stripe_.V2.Data.ReportRun.StatusDetails;
+        export type StatusTransitions = Stripe_.V2.Data.ReportRun.StatusTransitions;
         export namespace Result {
           export type File = Stripe_.V2.Data.ReportRun.Result.File;
           export type Inline = Stripe_.V2.Data.ReportRun.Result.Inline;
@@ -21187,7 +21699,6 @@ declare namespace StripeConstructor {
       }
       export namespace Schema {
         export type Column = Stripe_.V2.Data.Schema.Column;
-        export type Dataset = Stripe_.V2.Data.Schema.Dataset;
         export type RelevantReport = Stripe_.V2.Data.Schema.RelevantReport;
         export namespace Column {
           export type ForeignKeysFrom = Stripe_.V2.Data.Schema.Column.ForeignKeysFrom;
@@ -21274,6 +21785,7 @@ declare namespace StripeConstructor {
         export type Type = Stripe_.V2.Iam.ActivityLog.Type;
         export namespace Actor {
           export type ApiKey = Stripe_.V2.Iam.ActivityLog.Actor.ApiKey;
+          export type StripeAction = Stripe_.V2.Iam.ActivityLog.Actor.StripeAction;
           export type Type = Stripe_.V2.Iam.ActivityLog.Actor.Type;
           export type User = Stripe_.V2.Iam.ActivityLog.Actor.User;
         }
@@ -21287,6 +21799,7 @@ declare namespace StripeConstructor {
           export type Radar = Stripe_.V2.Iam.ActivityLog.Details.Radar;
           export type Scim = Stripe_.V2.Iam.ActivityLog.Details.Scim;
           export type Sso = Stripe_.V2.Iam.ActivityLog.Details.Sso;
+          export type StripeAccess = Stripe_.V2.Iam.ActivityLog.Details.StripeAccess;
           export type Type = Stripe_.V2.Iam.ActivityLog.Details.Type;
           export type UserAccess = Stripe_.V2.Iam.ActivityLog.Details.UserAccess;
           export type UserInvite = Stripe_.V2.Iam.ActivityLog.Details.UserInvite;
@@ -21350,8 +21863,18 @@ declare namespace StripeConstructor {
           export namespace Sso {
             export type Mandate = Stripe_.V2.Iam.ActivityLog.Details.Sso.Mandate;
           }
+          export namespace StripeAccess {
+            export type Reason = Stripe_.V2.Iam.ActivityLog.Details.StripeAccess.Reason;
+            export namespace Reason {
+              export type AccessRequest = Stripe_.V2.Iam.ActivityLog.Details.StripeAccess.Reason.AccessRequest;
+              export type SupportRelationship = Stripe_.V2.Iam.ActivityLog.Details.StripeAccess.Reason.SupportRelationship;
+              export type SupportTicket = Stripe_.V2.Iam.ActivityLog.Details.StripeAccess.Reason.SupportTicket;
+              export type Type = Stripe_.V2.Iam.ActivityLog.Details.StripeAccess.Reason.Type;
+            }
+          }
           export namespace UserAccess {
             export type DashboardClient = Stripe_.V2.Iam.ActivityLog.Details.UserAccess.DashboardClient;
+            export type DenialReason = Stripe_.V2.Iam.ActivityLog.Details.UserAccess.DenialReason;
             export type Network = Stripe_.V2.Iam.ActivityLog.Details.UserAccess.Network;
             export type Risk = Stripe_.V2.Iam.ActivityLog.Details.UserAccess.Risk;
             export type Surface = Stripe_.V2.Iam.ActivityLog.Details.UserAccess.Surface;
@@ -21377,6 +21900,11 @@ declare namespace StripeConstructor {
       export type AdjustmentRetrieveParams = Stripe_.V2.MoneyManagement.AdjustmentRetrieveParams;
       export type AdjustmentListParams = Stripe_.V2.MoneyManagement.AdjustmentListParams;
       export type AdjustmentResource = Stripe_.V2.MoneyManagement.AdjustmentResource;
+      export type CurrencyConversion = Stripe_.V2.MoneyManagement.CurrencyConversion;
+      export type CurrencyConversionCreateParams = Stripe_.V2.MoneyManagement.CurrencyConversionCreateParams;
+      export type CurrencyConversionRetrieveParams = Stripe_.V2.MoneyManagement.CurrencyConversionRetrieveParams;
+      export type CurrencyConversionListParams = Stripe_.V2.MoneyManagement.CurrencyConversionListParams;
+      export type CurrencyConversionResource = Stripe_.V2.MoneyManagement.CurrencyConversionResource;
       export type FinancialAccount = Stripe_.V2.MoneyManagement.FinancialAccount;
       export type FinancialAccountCreateParams = Stripe_.V2.MoneyManagement.FinancialAccountCreateParams;
       export type FinancialAccountRetrieveParams = Stripe_.V2.MoneyManagement.FinancialAccountRetrieveParams;
@@ -21410,6 +21938,7 @@ declare namespace StripeConstructor {
       export type OutboundSetupIntentUpdateParams = Stripe_.V2.MoneyManagement.OutboundSetupIntentUpdateParams;
       export type OutboundSetupIntentListParams = Stripe_.V2.MoneyManagement.OutboundSetupIntentListParams;
       export type OutboundSetupIntentCancelParams = Stripe_.V2.MoneyManagement.OutboundSetupIntentCancelParams;
+      export type OutboundSetupIntentCreateFromFinancialConnectionsParams = Stripe_.V2.MoneyManagement.OutboundSetupIntentCreateFromFinancialConnectionsParams;
       export type OutboundSetupIntentResource = Stripe_.V2.MoneyManagement.OutboundSetupIntentResource;
       export type OutboundTransfer = Stripe_.V2.MoneyManagement.OutboundTransfer;
       export type OutboundTransferCreateParams = Stripe_.V2.MoneyManagement.OutboundTransferCreateParams;
@@ -21450,6 +21979,13 @@ declare namespace StripeConstructor {
       export type RecipientVerificationRetrieveParams = Stripe_.V2.MoneyManagement.RecipientVerificationRetrieveParams;
       export type RecipientVerificationAcknowledgeParams = Stripe_.V2.MoneyManagement.RecipientVerificationAcknowledgeParams;
       export type RecipientVerificationResource = Stripe_.V2.MoneyManagement.RecipientVerificationResource;
+      export type SpendingMandate = Stripe_.V2.MoneyManagement.SpendingMandate;
+      export type SpendingMandateCreateParams = Stripe_.V2.MoneyManagement.SpendingMandateCreateParams;
+      export type SpendingMandateRetrieveParams = Stripe_.V2.MoneyManagement.SpendingMandateRetrieveParams;
+      export type SpendingMandateUpdateParams = Stripe_.V2.MoneyManagement.SpendingMandateUpdateParams;
+      export type SpendingMandateListParams = Stripe_.V2.MoneyManagement.SpendingMandateListParams;
+      export type SpendingMandateCancelParams = Stripe_.V2.MoneyManagement.SpendingMandateCancelParams;
+      export type SpendingMandateResource = Stripe_.V2.MoneyManagement.SpendingMandateResource;
       export type Transaction = Stripe_.V2.MoneyManagement.Transaction;
       export type TransactionRetrieveParams = Stripe_.V2.MoneyManagement.TransactionRetrieveParams;
       export type TransactionUpdateParams = Stripe_.V2.MoneyManagement.TransactionUpdateParams;
@@ -21461,6 +21997,7 @@ declare namespace StripeConstructor {
       export type TransactionEntryListParams = Stripe_.V2.MoneyManagement.TransactionEntryListParams;
       export type TransactionEntryResource = Stripe_.V2.MoneyManagement.TransactionEntryResource;
       export type FinancialAddressCreditSimulation = Stripe_.V2.MoneyManagement.FinancialAddressCreditSimulation;
+      export type FinancialAddressDebitSimulation = Stripe_.V2.MoneyManagement.FinancialAddressDebitSimulation;
       export type FinancialAddressGeneratedMicrodeposits = Stripe_.V2.MoneyManagement.FinancialAddressGeneratedMicrodeposits;
       export namespace Adjustment {
         export type AdjustedFlow = Stripe_.V2.MoneyManagement.Adjustment.AdjustedFlow;
@@ -21468,16 +22005,36 @@ declare namespace StripeConstructor {
           export type Type = Stripe_.V2.MoneyManagement.Adjustment.AdjustedFlow.Type;
         }
       }
+      export namespace CurrencyConversionCreateParams {
+        export type From = Stripe_.V2.MoneyManagement.CurrencyConversionCreateParams.From;
+        export type To = Stripe_.V2.MoneyManagement.CurrencyConversionCreateParams.To;
+        export type BalanceType = Stripe_.V2.MoneyManagement.CurrencyConversionCreateParams.BalanceType;
+      }
+      export namespace CurrencyConversion {
+        export type BalanceType = Stripe_.V2.MoneyManagement.CurrencyConversion.BalanceType;
+        export type From = Stripe_.V2.MoneyManagement.CurrencyConversion.From;
+        export type To = Stripe_.V2.MoneyManagement.CurrencyConversion.To;
+      }
       export namespace FinancialAccountCreateParams {
         export type Storage = Stripe_.V2.MoneyManagement.FinancialAccountCreateParams.Storage;
       }
       export namespace FinancialAccount {
         export type Balance = Stripe_.V2.MoneyManagement.FinancialAccount.Balance;
+        export type FlowSettings = Stripe_.V2.MoneyManagement.FinancialAccount.FlowSettings;
         export type Other = Stripe_.V2.MoneyManagement.FinancialAccount.Other;
         export type Status = Stripe_.V2.MoneyManagement.FinancialAccount.Status;
         export type StatusDetails = Stripe_.V2.MoneyManagement.FinancialAccount.StatusDetails;
         export type Storage = Stripe_.V2.MoneyManagement.FinancialAccount.Storage;
         export type Type = Stripe_.V2.MoneyManagement.FinancialAccount.Type;
+        export namespace FlowSettings {
+          export type ReceivedDebits = Stripe_.V2.MoneyManagement.FinancialAccount.FlowSettings.ReceivedDebits;
+          export namespace ReceivedDebits {
+            export type Ach = Stripe_.V2.MoneyManagement.FinancialAccount.FlowSettings.ReceivedDebits.Ach;
+            export namespace Ach {
+              export type MandateBehavior = Stripe_.V2.MoneyManagement.FinancialAccount.FlowSettings.ReceivedDebits.Ach.MandateBehavior;
+            }
+          }
+        }
         export namespace StatusDetails {
           export type Closed = Stripe_.V2.MoneyManagement.FinancialAccount.StatusDetails.Closed;
           export namespace Closed {
@@ -21997,6 +22554,31 @@ declare namespace StripeConstructor {
           export type ProvidedBusinessType = Stripe_.V2.MoneyManagement.RecipientVerification.MatchResultDetails.ProvidedBusinessType;
         }
       }
+      export namespace SpendingMandateCreateParams {
+        export type Type = Stripe_.V2.MoneyManagement.SpendingMandateCreateParams.Type;
+        export type BankTransfer = Stripe_.V2.MoneyManagement.SpendingMandateCreateParams.BankTransfer;
+        export namespace BankTransfer {
+          export type Ach = Stripe_.V2.MoneyManagement.SpendingMandateCreateParams.BankTransfer.Ach;
+          export type Network = Stripe_.V2.MoneyManagement.SpendingMandateCreateParams.BankTransfer.Network;
+        }
+      }
+      export namespace SpendingMandate {
+        export type BankTransfer = Stripe_.V2.MoneyManagement.SpendingMandate.BankTransfer;
+        export type Status = Stripe_.V2.MoneyManagement.SpendingMandate.Status;
+        export type StatusDetails = Stripe_.V2.MoneyManagement.SpendingMandate.StatusDetails;
+        export type StatusTransitions = Stripe_.V2.MoneyManagement.SpendingMandate.StatusTransitions;
+        export type Type = Stripe_.V2.MoneyManagement.SpendingMandate.Type;
+        export namespace BankTransfer {
+          export type Ach = Stripe_.V2.MoneyManagement.SpendingMandate.BankTransfer.Ach;
+          export type Network = Stripe_.V2.MoneyManagement.SpendingMandate.BankTransfer.Network;
+        }
+        export namespace StatusDetails {
+          export type Canceled = Stripe_.V2.MoneyManagement.SpendingMandate.StatusDetails.Canceled;
+          export namespace Canceled {
+            export type Reason = Stripe_.V2.MoneyManagement.SpendingMandate.StatusDetails.Canceled.Reason;
+          }
+        }
+      }
       export namespace Transaction {
         export type BalanceImpact = Stripe_.V2.MoneyManagement.Transaction.BalanceImpact;
         export type Category = Stripe_.V2.MoneyManagement.Transaction.Category;
@@ -22054,6 +22636,68 @@ declare namespace StripeConstructor {
         export type TerminatedBy = Stripe_.V2.OrchestratedCommerce.Agreement.TerminatedBy;
       }
     }
+    export namespace Payments {
+      export type OffSessionPayment = Stripe_.V2.Payments.OffSessionPayment;
+      export type OffSessionPaymentCreateParams = Stripe_.V2.Payments.OffSessionPaymentCreateParams;
+      export type OffSessionPaymentRetrieveParams = Stripe_.V2.Payments.OffSessionPaymentRetrieveParams;
+      export type OffSessionPaymentUpdateParams = Stripe_.V2.Payments.OffSessionPaymentUpdateParams;
+      export type OffSessionPaymentListParams = Stripe_.V2.Payments.OffSessionPaymentListParams;
+      export type OffSessionPaymentCancelParams = Stripe_.V2.Payments.OffSessionPaymentCancelParams;
+      export type OffSessionPaymentPauseParams = Stripe_.V2.Payments.OffSessionPaymentPauseParams;
+      export type OffSessionPaymentResumeParams = Stripe_.V2.Payments.OffSessionPaymentResumeParams;
+      export type OffSessionPaymentResource = Stripe_.V2.Payments.OffSessionPaymentResource;
+      export namespace OffSessionPaymentCreateParams {
+        export type Retries = Stripe_.V2.Payments.OffSessionPaymentCreateParams.Retries;
+        export type AutomaticTax = Stripe_.V2.Payments.OffSessionPaymentCreateParams.AutomaticTax;
+        export type Item = Stripe_.V2.Payments.OffSessionPaymentCreateParams.Item;
+        export type PaymentMethodOptions = Stripe_.V2.Payments.OffSessionPaymentCreateParams.PaymentMethodOptions;
+        export type RawAmount = Stripe_.V2.Payments.OffSessionPaymentCreateParams.RawAmount;
+        export namespace Item {
+          export type OneTimePrice = Stripe_.V2.Payments.OffSessionPaymentCreateParams.Item.OneTimePrice;
+          export type Type = Stripe_.V2.Payments.OffSessionPaymentCreateParams.Item.Type;
+          export namespace OneTimePrice {
+            export type Item = Stripe_.V2.Payments.OffSessionPaymentCreateParams.Item.OneTimePrice.Item;
+            export namespace Item {
+              export type PriceData = Stripe_.V2.Payments.OffSessionPaymentCreateParams.Item.OneTimePrice.Item.PriceData;
+              export namespace PriceData {
+                export type ProductData = Stripe_.V2.Payments.OffSessionPaymentCreateParams.Item.OneTimePrice.Item.PriceData.ProductData;
+                export type TaxBehavior = Stripe_.V2.Payments.OffSessionPaymentCreateParams.Item.OneTimePrice.Item.PriceData.TaxBehavior;
+                export namespace ProductData {
+                  export type TaxDetails = Stripe_.V2.Payments.OffSessionPaymentCreateParams.Item.OneTimePrice.Item.PriceData.ProductData.TaxDetails;
+                }
+              }
+            }
+          }
+        }
+        export namespace PaymentMethodOptions {
+          export type Card = Stripe_.V2.Payments.OffSessionPaymentCreateParams.PaymentMethodOptions.Card;
+          export namespace Card {
+            export type StoredCredentialUsage = Stripe_.V2.Payments.OffSessionPaymentCreateParams.PaymentMethodOptions.Card.StoredCredentialUsage;
+          }
+        }
+      }
+      export namespace OffSessionPayment {
+        export type AutomaticTax = Stripe_.V2.Payments.OffSessionPayment.AutomaticTax;
+        export type FailureReason = Stripe_.V2.Payments.OffSessionPayment.FailureReason;
+        export type Item = Stripe_.V2.Payments.OffSessionPayment.Item;
+        export type Retries = Stripe_.V2.Payments.OffSessionPayment.Retries;
+        export type Status = Stripe_.V2.Payments.OffSessionPayment.Status;
+        export type TotalDetails = Stripe_.V2.Payments.OffSessionPayment.TotalDetails;
+        export namespace AutomaticTax {
+          export type Liability = Stripe_.V2.Payments.OffSessionPayment.AutomaticTax.Liability;
+          export namespace Liability {
+            export type Type = Stripe_.V2.Payments.OffSessionPayment.AutomaticTax.Liability.Type;
+          }
+        }
+        export namespace Item {
+          export type OneTimePrice = Stripe_.V2.Payments.OffSessionPayment.Item.OneTimePrice;
+          export type Type = Stripe_.V2.Payments.OffSessionPayment.Item.Type;
+          export namespace OneTimePrice {
+            export type Item = Stripe_.V2.Payments.OffSessionPayment.Item.OneTimePrice.Item;
+          }
+        }
+      }
+    }
     export namespace Signals {
       export type AccountActivity = Stripe_.V2.Signals.AccountActivity;
       export type AccountActivityCreateParams = Stripe_.V2.Signals.AccountActivityCreateParams;
@@ -22079,12 +22723,8 @@ declare namespace StripeConstructor {
           export type Data = Stripe_.V2.Signals.AccountActivityCreateParams.AccountDetails.Data;
           export namespace Data {
             export type Defaults = Stripe_.V2.Signals.AccountActivityCreateParams.AccountDetails.Data.Defaults;
-            export type Identity = Stripe_.V2.Signals.AccountActivityCreateParams.AccountDetails.Data.Identity;
             export namespace Defaults {
               export type Profile = Stripe_.V2.Signals.AccountActivityCreateParams.AccountDetails.Data.Defaults.Profile;
-            }
-            export namespace Identity {
-              export type BusinessDetails = Stripe_.V2.Signals.AccountActivityCreateParams.AccountDetails.Data.Identity.BusinessDetails;
             }
           }
         }
@@ -22118,12 +22758,8 @@ declare namespace StripeConstructor {
           export type Data = Stripe_.V2.Signals.AccountActivity.AccountDetails.Data;
           export namespace Data {
             export type Defaults = Stripe_.V2.Signals.AccountActivity.AccountDetails.Data.Defaults;
-            export type Identity = Stripe_.V2.Signals.AccountActivity.AccountDetails.Data.Identity;
             export namespace Defaults {
               export type Profile = Stripe_.V2.Signals.AccountActivity.AccountDetails.Data.Defaults.Profile;
-            }
-            export namespace Identity {
-              export type BusinessDetails = Stripe_.V2.Signals.AccountActivity.AccountDetails.Data.Identity.BusinessDetails;
             }
           }
         }
@@ -22208,6 +22844,7 @@ declare namespace StripeConstructor {
           export type UserAccountSharing = Stripe_.V2.Signals.AccountEvaluation.EvaluatedSignals.UserAccountSharing;
           export type UserMultiAccounting = Stripe_.V2.Signals.AccountEvaluation.EvaluatedSignals.UserMultiAccounting;
           export namespace FraudulentWebsite {
+            export type AdditionalDetails = Stripe_.V2.Signals.AccountEvaluation.EvaluatedSignals.FraudulentWebsite.AdditionalDetails;
             export type RiskLevel = Stripe_.V2.Signals.AccountEvaluation.EvaluatedSignals.FraudulentWebsite.RiskLevel;
           }
           export namespace UserAccountSharing {
@@ -22237,6 +22874,7 @@ declare namespace StripeConstructor {
           }
         }
         export namespace FraudulentWebsite {
+          export type AdditionalDetails = Stripe_.V2.Signals.AccountSignal.FraudulentWebsite.AdditionalDetails;
           export type RiskLevel = Stripe_.V2.Signals.AccountSignal.FraudulentWebsite.RiskLevel;
         }
         export namespace UserAccountSharing {
@@ -22286,12 +22924,32 @@ declare namespace StripeConstructor {
     export type V1AccountApplicationAuthorizedEventNotification = Stripe_.V2.Core.Events.V1AccountApplicationAuthorizedEventNotification;
     export type V1AccountApplicationDeauthorizedEvent = Stripe_.V2.Core.Events.V1AccountApplicationDeauthorizedEvent;
     export type V1AccountApplicationDeauthorizedEventNotification = Stripe_.V2.Core.Events.V1AccountApplicationDeauthorizedEventNotification;
+    export type V1AccountBusinessTypeChangedEvent = Stripe_.V2.Core.Events.V1AccountBusinessTypeChangedEvent;
+    export type V1AccountBusinessTypeChangedEventNotification = Stripe_.V2.Core.Events.V1AccountBusinessTypeChangedEventNotification;
+    export type V1AccountDetailsSubmittedEvent = Stripe_.V2.Core.Events.V1AccountDetailsSubmittedEvent;
+    export type V1AccountDetailsSubmittedEventNotification = Stripe_.V2.Core.Events.V1AccountDetailsSubmittedEventNotification;
     export type V1AccountExternalAccountCreatedEvent = Stripe_.V2.Core.Events.V1AccountExternalAccountCreatedEvent;
     export type V1AccountExternalAccountCreatedEventNotification = Stripe_.V2.Core.Events.V1AccountExternalAccountCreatedEventNotification;
+    export type V1AccountExternalAccountDefaultForCurrencyChangedEvent = Stripe_.V2.Core.Events.V1AccountExternalAccountDefaultForCurrencyChangedEvent;
+    export type V1AccountExternalAccountDefaultForCurrencyChangedEventNotification = Stripe_.V2.Core.Events.V1AccountExternalAccountDefaultForCurrencyChangedEventNotification;
     export type V1AccountExternalAccountDeletedEvent = Stripe_.V2.Core.Events.V1AccountExternalAccountDeletedEvent;
     export type V1AccountExternalAccountDeletedEventNotification = Stripe_.V2.Core.Events.V1AccountExternalAccountDeletedEventNotification;
+    export type V1AccountExternalAccountErroredEvent = Stripe_.V2.Core.Events.V1AccountExternalAccountErroredEvent;
+    export type V1AccountExternalAccountErroredEventNotification = Stripe_.V2.Core.Events.V1AccountExternalAccountErroredEventNotification;
+    export type V1AccountExternalAccountPayoutMethodAddedEvent = Stripe_.V2.Core.Events.V1AccountExternalAccountPayoutMethodAddedEvent;
+    export type V1AccountExternalAccountPayoutMethodAddedEventNotification = Stripe_.V2.Core.Events.V1AccountExternalAccountPayoutMethodAddedEventNotification;
+    export type V1AccountExternalAccountPayoutMethodRemovedEvent = Stripe_.V2.Core.Events.V1AccountExternalAccountPayoutMethodRemovedEvent;
+    export type V1AccountExternalAccountPayoutMethodRemovedEventNotification = Stripe_.V2.Core.Events.V1AccountExternalAccountPayoutMethodRemovedEventNotification;
+    export type V1AccountExternalAccountTokenizedAccountNumberDeactivatedEvent = Stripe_.V2.Core.Events.V1AccountExternalAccountTokenizedAccountNumberDeactivatedEvent;
+    export type V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification = Stripe_.V2.Core.Events.V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification;
     export type V1AccountExternalAccountUpdatedEvent = Stripe_.V2.Core.Events.V1AccountExternalAccountUpdatedEvent;
     export type V1AccountExternalAccountUpdatedEventNotification = Stripe_.V2.Core.Events.V1AccountExternalAccountUpdatedEventNotification;
+    export type V1AccountExternalAccountVerificationFailedEvent = Stripe_.V2.Core.Events.V1AccountExternalAccountVerificationFailedEvent;
+    export type V1AccountExternalAccountVerificationFailedEventNotification = Stripe_.V2.Core.Events.V1AccountExternalAccountVerificationFailedEventNotification;
+    export type V1AccountRequirementsChangedEvent = Stripe_.V2.Core.Events.V1AccountRequirementsChangedEvent;
+    export type V1AccountRequirementsChangedEventNotification = Stripe_.V2.Core.Events.V1AccountRequirementsChangedEventNotification;
+    export type V1AccountTosAcceptanceChangedEvent = Stripe_.V2.Core.Events.V1AccountTosAcceptanceChangedEvent;
+    export type V1AccountTosAcceptanceChangedEventNotification = Stripe_.V2.Core.Events.V1AccountTosAcceptanceChangedEventNotification;
     export type V1AccountUpdatedEvent = Stripe_.V2.Core.Events.V1AccountUpdatedEvent;
     export type V1AccountUpdatedEventNotification = Stripe_.V2.Core.Events.V1AccountUpdatedEventNotification;
     export type V1ApplicationFeeCreatedEvent = Stripe_.V2.Core.Events.V1ApplicationFeeCreatedEvent;
@@ -22300,6 +22958,12 @@ declare namespace StripeConstructor {
     export type V1ApplicationFeeRefundUpdatedEventNotification = Stripe_.V2.Core.Events.V1ApplicationFeeRefundUpdatedEventNotification;
     export type V1ApplicationFeeRefundedEvent = Stripe_.V2.Core.Events.V1ApplicationFeeRefundedEvent;
     export type V1ApplicationFeeRefundedEventNotification = Stripe_.V2.Core.Events.V1ApplicationFeeRefundedEventNotification;
+    export type V1AppsInstallCreatedEvent = Stripe_.V2.Core.Events.V1AppsInstallCreatedEvent;
+    export type V1AppsInstallCreatedEventNotification = Stripe_.V2.Core.Events.V1AppsInstallCreatedEventNotification;
+    export type V1AppsInstallDeletedEvent = Stripe_.V2.Core.Events.V1AppsInstallDeletedEvent;
+    export type V1AppsInstallDeletedEventNotification = Stripe_.V2.Core.Events.V1AppsInstallDeletedEventNotification;
+    export type V1AppsInstallUpdatedEvent = Stripe_.V2.Core.Events.V1AppsInstallUpdatedEvent;
+    export type V1AppsInstallUpdatedEventNotification = Stripe_.V2.Core.Events.V1AppsInstallUpdatedEventNotification;
     export type V1BalanceAvailableEvent = Stripe_.V2.Core.Events.V1BalanceAvailableEvent;
     export type V1BalanceAvailableEventNotification = Stripe_.V2.Core.Events.V1BalanceAvailableEventNotification;
     export type V1BalanceSettingsUpdatedEvent = Stripe_.V2.Core.Events.V1BalanceSettingsUpdatedEvent;
@@ -22310,8 +22974,12 @@ declare namespace StripeConstructor {
     export type V1BillingCreditBalanceTransactionCreatedEventNotification = Stripe_.V2.Core.Events.V1BillingCreditBalanceTransactionCreatedEventNotification;
     export type V1BillingCreditGrantCreatedEvent = Stripe_.V2.Core.Events.V1BillingCreditGrantCreatedEvent;
     export type V1BillingCreditGrantCreatedEventNotification = Stripe_.V2.Core.Events.V1BillingCreditGrantCreatedEventNotification;
+    export type V1BillingCreditGrantExpiresAtChangedEvent = Stripe_.V2.Core.Events.V1BillingCreditGrantExpiresAtChangedEvent;
+    export type V1BillingCreditGrantExpiresAtChangedEventNotification = Stripe_.V2.Core.Events.V1BillingCreditGrantExpiresAtChangedEventNotification;
     export type V1BillingCreditGrantUpdatedEvent = Stripe_.V2.Core.Events.V1BillingCreditGrantUpdatedEvent;
     export type V1BillingCreditGrantUpdatedEventNotification = Stripe_.V2.Core.Events.V1BillingCreditGrantUpdatedEventNotification;
+    export type V1BillingCreditGrantVoidedEvent = Stripe_.V2.Core.Events.V1BillingCreditGrantVoidedEvent;
+    export type V1BillingCreditGrantVoidedEventNotification = Stripe_.V2.Core.Events.V1BillingCreditGrantVoidedEventNotification;
     export type V1BillingMeterCreatedEvent = Stripe_.V2.Core.Events.V1BillingMeterCreatedEvent;
     export type V1BillingMeterCreatedEventNotification = Stripe_.V2.Core.Events.V1BillingMeterCreatedEventNotification;
     export type V1BillingMeterDeactivatedEvent = Stripe_.V2.Core.Events.V1BillingMeterDeactivatedEvent;
@@ -22326,32 +22994,86 @@ declare namespace StripeConstructor {
     export type V1BillingMeterUpdatedEventNotification = Stripe_.V2.Core.Events.V1BillingMeterUpdatedEventNotification;
     export type V1BillingPortalConfigurationCreatedEvent = Stripe_.V2.Core.Events.V1BillingPortalConfigurationCreatedEvent;
     export type V1BillingPortalConfigurationCreatedEventNotification = Stripe_.V2.Core.Events.V1BillingPortalConfigurationCreatedEventNotification;
+    export type V1BillingPortalConfigurationDeactivatedEvent = Stripe_.V2.Core.Events.V1BillingPortalConfigurationDeactivatedEvent;
+    export type V1BillingPortalConfigurationDeactivatedEventNotification = Stripe_.V2.Core.Events.V1BillingPortalConfigurationDeactivatedEventNotification;
+    export type V1BillingPortalConfigurationFeaturesChangedEvent = Stripe_.V2.Core.Events.V1BillingPortalConfigurationFeaturesChangedEvent;
+    export type V1BillingPortalConfigurationFeaturesChangedEventNotification = Stripe_.V2.Core.Events.V1BillingPortalConfigurationFeaturesChangedEventNotification;
+    export type V1BillingPortalConfigurationReactivatedEvent = Stripe_.V2.Core.Events.V1BillingPortalConfigurationReactivatedEvent;
+    export type V1BillingPortalConfigurationReactivatedEventNotification = Stripe_.V2.Core.Events.V1BillingPortalConfigurationReactivatedEventNotification;
     export type V1BillingPortalConfigurationUpdatedEvent = Stripe_.V2.Core.Events.V1BillingPortalConfigurationUpdatedEvent;
     export type V1BillingPortalConfigurationUpdatedEventNotification = Stripe_.V2.Core.Events.V1BillingPortalConfigurationUpdatedEventNotification;
     export type V1BillingPortalSessionCreatedEvent = Stripe_.V2.Core.Events.V1BillingPortalSessionCreatedEvent;
     export type V1BillingPortalSessionCreatedEventNotification = Stripe_.V2.Core.Events.V1BillingPortalSessionCreatedEventNotification;
+    export type V1CapabilityActiveEvent = Stripe_.V2.Core.Events.V1CapabilityActiveEvent;
+    export type V1CapabilityActiveEventNotification = Stripe_.V2.Core.Events.V1CapabilityActiveEventNotification;
+    export type V1CapabilityInactiveEvent = Stripe_.V2.Core.Events.V1CapabilityInactiveEvent;
+    export type V1CapabilityInactiveEventNotification = Stripe_.V2.Core.Events.V1CapabilityInactiveEventNotification;
+    export type V1CapabilityRequirementsChangedEvent = Stripe_.V2.Core.Events.V1CapabilityRequirementsChangedEvent;
+    export type V1CapabilityRequirementsChangedEventNotification = Stripe_.V2.Core.Events.V1CapabilityRequirementsChangedEventNotification;
+    export type V1CapabilityUnrequestedEvent = Stripe_.V2.Core.Events.V1CapabilityUnrequestedEvent;
+    export type V1CapabilityUnrequestedEventNotification = Stripe_.V2.Core.Events.V1CapabilityUnrequestedEventNotification;
     export type V1CapabilityUpdatedEvent = Stripe_.V2.Core.Events.V1CapabilityUpdatedEvent;
     export type V1CapabilityUpdatedEventNotification = Stripe_.V2.Core.Events.V1CapabilityUpdatedEventNotification;
     export type V1CashBalanceFundsAvailableEvent = Stripe_.V2.Core.Events.V1CashBalanceFundsAvailableEvent;
     export type V1CashBalanceFundsAvailableEventNotification = Stripe_.V2.Core.Events.V1CashBalanceFundsAvailableEventNotification;
+    export type V1ChargeBalanceTransactionCreatedEvent = Stripe_.V2.Core.Events.V1ChargeBalanceTransactionCreatedEvent;
+    export type V1ChargeBalanceTransactionCreatedEventNotification = Stripe_.V2.Core.Events.V1ChargeBalanceTransactionCreatedEventNotification;
     export type V1ChargeCapturedEvent = Stripe_.V2.Core.Events.V1ChargeCapturedEvent;
     export type V1ChargeCapturedEventNotification = Stripe_.V2.Core.Events.V1ChargeCapturedEventNotification;
+    export type V1ChargeDisputeAppealNeedsResponseEvent = Stripe_.V2.Core.Events.V1ChargeDisputeAppealNeedsResponseEvent;
+    export type V1ChargeDisputeAppealNeedsResponseEventNotification = Stripe_.V2.Core.Events.V1ChargeDisputeAppealNeedsResponseEventNotification;
+    export type V1ChargeDisputeAppealUnderReviewEvent = Stripe_.V2.Core.Events.V1ChargeDisputeAppealUnderReviewEvent;
+    export type V1ChargeDisputeAppealUnderReviewEventNotification = Stripe_.V2.Core.Events.V1ChargeDisputeAppealUnderReviewEventNotification;
     export type V1ChargeDisputeClosedEvent = Stripe_.V2.Core.Events.V1ChargeDisputeClosedEvent;
     export type V1ChargeDisputeClosedEventNotification = Stripe_.V2.Core.Events.V1ChargeDisputeClosedEventNotification;
     export type V1ChargeDisputeCreatedEvent = Stripe_.V2.Core.Events.V1ChargeDisputeCreatedEvent;
     export type V1ChargeDisputeCreatedEventNotification = Stripe_.V2.Core.Events.V1ChargeDisputeCreatedEventNotification;
+    export type V1ChargeDisputeEnhancedEligibilityChangedEvent = Stripe_.V2.Core.Events.V1ChargeDisputeEnhancedEligibilityChangedEvent;
+    export type V1ChargeDisputeEnhancedEligibilityChangedEventNotification = Stripe_.V2.Core.Events.V1ChargeDisputeEnhancedEligibilityChangedEventNotification;
+    export type V1ChargeDisputeEvidenceDueByChangedEvent = Stripe_.V2.Core.Events.V1ChargeDisputeEvidenceDueByChangedEvent;
+    export type V1ChargeDisputeEvidenceDueByChangedEventNotification = Stripe_.V2.Core.Events.V1ChargeDisputeEvidenceDueByChangedEventNotification;
     export type V1ChargeDisputeFundsReinstatedEvent = Stripe_.V2.Core.Events.V1ChargeDisputeFundsReinstatedEvent;
     export type V1ChargeDisputeFundsReinstatedEventNotification = Stripe_.V2.Core.Events.V1ChargeDisputeFundsReinstatedEventNotification;
     export type V1ChargeDisputeFundsWithdrawnEvent = Stripe_.V2.Core.Events.V1ChargeDisputeFundsWithdrawnEvent;
     export type V1ChargeDisputeFundsWithdrawnEventNotification = Stripe_.V2.Core.Events.V1ChargeDisputeFundsWithdrawnEventNotification;
+    export type V1ChargeDisputeLostEvent = Stripe_.V2.Core.Events.V1ChargeDisputeLostEvent;
+    export type V1ChargeDisputeLostEventNotification = Stripe_.V2.Core.Events.V1ChargeDisputeLostEventNotification;
+    export type V1ChargeDisputeNeedsResponseEvent = Stripe_.V2.Core.Events.V1ChargeDisputeNeedsResponseEvent;
+    export type V1ChargeDisputeNeedsResponseEventNotification = Stripe_.V2.Core.Events.V1ChargeDisputeNeedsResponseEventNotification;
+    export type V1ChargeDisputePreventedEvent = Stripe_.V2.Core.Events.V1ChargeDisputePreventedEvent;
+    export type V1ChargeDisputePreventedEventNotification = Stripe_.V2.Core.Events.V1ChargeDisputePreventedEventNotification;
+    export type V1ChargeDisputeSmartDisputesAvailableEvent = Stripe_.V2.Core.Events.V1ChargeDisputeSmartDisputesAvailableEvent;
+    export type V1ChargeDisputeSmartDisputesAvailableEventNotification = Stripe_.V2.Core.Events.V1ChargeDisputeSmartDisputesAvailableEventNotification;
+    export type V1ChargeDisputeSmartDisputesRequiresEvidenceEvent = Stripe_.V2.Core.Events.V1ChargeDisputeSmartDisputesRequiresEvidenceEvent;
+    export type V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification = Stripe_.V2.Core.Events.V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification;
+    export type V1ChargeDisputeSmartDisputesUnavailableEvent = Stripe_.V2.Core.Events.V1ChargeDisputeSmartDisputesUnavailableEvent;
+    export type V1ChargeDisputeSmartDisputesUnavailableEventNotification = Stripe_.V2.Core.Events.V1ChargeDisputeSmartDisputesUnavailableEventNotification;
+    export type V1ChargeDisputeUnderReviewEvent = Stripe_.V2.Core.Events.V1ChargeDisputeUnderReviewEvent;
+    export type V1ChargeDisputeUnderReviewEventNotification = Stripe_.V2.Core.Events.V1ChargeDisputeUnderReviewEventNotification;
     export type V1ChargeDisputeUpdatedEvent = Stripe_.V2.Core.Events.V1ChargeDisputeUpdatedEvent;
     export type V1ChargeDisputeUpdatedEventNotification = Stripe_.V2.Core.Events.V1ChargeDisputeUpdatedEventNotification;
+    export type V1ChargeDisputeWarningClosedEvent = Stripe_.V2.Core.Events.V1ChargeDisputeWarningClosedEvent;
+    export type V1ChargeDisputeWarningClosedEventNotification = Stripe_.V2.Core.Events.V1ChargeDisputeWarningClosedEventNotification;
+    export type V1ChargeDisputeWarningNeedsResponseEvent = Stripe_.V2.Core.Events.V1ChargeDisputeWarningNeedsResponseEvent;
+    export type V1ChargeDisputeWarningNeedsResponseEventNotification = Stripe_.V2.Core.Events.V1ChargeDisputeWarningNeedsResponseEventNotification;
+    export type V1ChargeDisputeWarningUnderReviewEvent = Stripe_.V2.Core.Events.V1ChargeDisputeWarningUnderReviewEvent;
+    export type V1ChargeDisputeWarningUnderReviewEventNotification = Stripe_.V2.Core.Events.V1ChargeDisputeWarningUnderReviewEventNotification;
+    export type V1ChargeDisputeWonEvent = Stripe_.V2.Core.Events.V1ChargeDisputeWonEvent;
+    export type V1ChargeDisputeWonEventNotification = Stripe_.V2.Core.Events.V1ChargeDisputeWonEventNotification;
+    export type V1ChargeDisputedEvent = Stripe_.V2.Core.Events.V1ChargeDisputedEvent;
+    export type V1ChargeDisputedEventNotification = Stripe_.V2.Core.Events.V1ChargeDisputedEventNotification;
     export type V1ChargeExpiredEvent = Stripe_.V2.Core.Events.V1ChargeExpiredEvent;
     export type V1ChargeExpiredEventNotification = Stripe_.V2.Core.Events.V1ChargeExpiredEventNotification;
     export type V1ChargeFailedEvent = Stripe_.V2.Core.Events.V1ChargeFailedEvent;
     export type V1ChargeFailedEventNotification = Stripe_.V2.Core.Events.V1ChargeFailedEventNotification;
+    export type V1ChargeFraudDetailsUpdatedEvent = Stripe_.V2.Core.Events.V1ChargeFraudDetailsUpdatedEvent;
+    export type V1ChargeFraudDetailsUpdatedEventNotification = Stripe_.V2.Core.Events.V1ChargeFraudDetailsUpdatedEventNotification;
     export type V1ChargePendingEvent = Stripe_.V2.Core.Events.V1ChargePendingEvent;
     export type V1ChargePendingEventNotification = Stripe_.V2.Core.Events.V1ChargePendingEventNotification;
+    export type V1ChargeReauthorizationFailedEvent = Stripe_.V2.Core.Events.V1ChargeReauthorizationFailedEvent;
+    export type V1ChargeReauthorizationFailedEventNotification = Stripe_.V2.Core.Events.V1ChargeReauthorizationFailedEventNotification;
+    export type V1ChargeReauthorizationSucceededEvent = Stripe_.V2.Core.Events.V1ChargeReauthorizationSucceededEvent;
+    export type V1ChargeReauthorizationSucceededEventNotification = Stripe_.V2.Core.Events.V1ChargeReauthorizationSucceededEventNotification;
     export type V1ChargeRefundUpdatedEvent = Stripe_.V2.Core.Events.V1ChargeRefundUpdatedEvent;
     export type V1ChargeRefundUpdatedEventNotification = Stripe_.V2.Core.Events.V1ChargeRefundUpdatedEventNotification;
     export type V1ChargeRefundedEvent = Stripe_.V2.Core.Events.V1ChargeRefundedEvent;
@@ -22366,6 +23088,8 @@ declare namespace StripeConstructor {
     export type V1CheckoutSessionAsyncPaymentSucceededEventNotification = Stripe_.V2.Core.Events.V1CheckoutSessionAsyncPaymentSucceededEventNotification;
     export type V1CheckoutSessionCompletedEvent = Stripe_.V2.Core.Events.V1CheckoutSessionCompletedEvent;
     export type V1CheckoutSessionCompletedEventNotification = Stripe_.V2.Core.Events.V1CheckoutSessionCompletedEventNotification;
+    export type V1CheckoutSessionCreatedEvent = Stripe_.V2.Core.Events.V1CheckoutSessionCreatedEvent;
+    export type V1CheckoutSessionCreatedEventNotification = Stripe_.V2.Core.Events.V1CheckoutSessionCreatedEventNotification;
     export type V1CheckoutSessionExpiredEvent = Stripe_.V2.Core.Events.V1CheckoutSessionExpiredEvent;
     export type V1CheckoutSessionExpiredEventNotification = Stripe_.V2.Core.Events.V1CheckoutSessionExpiredEventNotification;
     export type V1ClimateOrderCanceledEvent = Stripe_.V2.Core.Events.V1ClimateOrderCanceledEvent;
@@ -22394,10 +23118,16 @@ declare namespace StripeConstructor {
     export type V1CreditNoteUpdatedEventNotification = Stripe_.V2.Core.Events.V1CreditNoteUpdatedEventNotification;
     export type V1CreditNoteVoidedEvent = Stripe_.V2.Core.Events.V1CreditNoteVoidedEvent;
     export type V1CreditNoteVoidedEventNotification = Stripe_.V2.Core.Events.V1CreditNoteVoidedEventNotification;
+    export type V1CustomerAddressChangedEvent = Stripe_.V2.Core.Events.V1CustomerAddressChangedEvent;
+    export type V1CustomerAddressChangedEventNotification = Stripe_.V2.Core.Events.V1CustomerAddressChangedEventNotification;
     export type V1CustomerCreatedEvent = Stripe_.V2.Core.Events.V1CustomerCreatedEvent;
     export type V1CustomerCreatedEventNotification = Stripe_.V2.Core.Events.V1CustomerCreatedEventNotification;
+    export type V1CustomerDefaultSourceChangedEvent = Stripe_.V2.Core.Events.V1CustomerDefaultSourceChangedEvent;
+    export type V1CustomerDefaultSourceChangedEventNotification = Stripe_.V2.Core.Events.V1CustomerDefaultSourceChangedEventNotification;
     export type V1CustomerDeletedEvent = Stripe_.V2.Core.Events.V1CustomerDeletedEvent;
     export type V1CustomerDeletedEventNotification = Stripe_.V2.Core.Events.V1CustomerDeletedEventNotification;
+    export type V1CustomerDelinquentEvent = Stripe_.V2.Core.Events.V1CustomerDelinquentEvent;
+    export type V1CustomerDelinquentEventNotification = Stripe_.V2.Core.Events.V1CustomerDelinquentEventNotification;
     export type V1CustomerDiscountCreatedEvent = Stripe_.V2.Core.Events.V1CustomerDiscountCreatedEvent;
     export type V1CustomerDiscountCreatedEventNotification = Stripe_.V2.Core.Events.V1CustomerDiscountCreatedEventNotification;
     export type V1CustomerDiscountDeletedEvent = Stripe_.V2.Core.Events.V1CustomerDiscountDeletedEvent;
@@ -22406,6 +23136,24 @@ declare namespace StripeConstructor {
     export type V1CustomerDiscountSourceChangedEventNotification = Stripe_.V2.Core.Events.V1CustomerDiscountSourceChangedEventNotification;
     export type V1CustomerDiscountUpdatedEvent = Stripe_.V2.Core.Events.V1CustomerDiscountUpdatedEvent;
     export type V1CustomerDiscountUpdatedEventNotification = Stripe_.V2.Core.Events.V1CustomerDiscountUpdatedEventNotification;
+    export type V1CustomerInvoiceSettingsChangedEvent = Stripe_.V2.Core.Events.V1CustomerInvoiceSettingsChangedEvent;
+    export type V1CustomerInvoiceSettingsChangedEventNotification = Stripe_.V2.Core.Events.V1CustomerInvoiceSettingsChangedEventNotification;
+    export type V1CustomerNoLongerDelinquentEvent = Stripe_.V2.Core.Events.V1CustomerNoLongerDelinquentEvent;
+    export type V1CustomerNoLongerDelinquentEventNotification = Stripe_.V2.Core.Events.V1CustomerNoLongerDelinquentEventNotification;
+    export type V1CustomerNoLongerTaxExemptEvent = Stripe_.V2.Core.Events.V1CustomerNoLongerTaxExemptEvent;
+    export type V1CustomerNoLongerTaxExemptEventNotification = Stripe_.V2.Core.Events.V1CustomerNoLongerTaxExemptEventNotification;
+    export type V1CustomerSourceErroredEvent = Stripe_.V2.Core.Events.V1CustomerSourceErroredEvent;
+    export type V1CustomerSourceErroredEventNotification = Stripe_.V2.Core.Events.V1CustomerSourceErroredEventNotification;
+    export type V1CustomerSourceExpirationChangedEvent = Stripe_.V2.Core.Events.V1CustomerSourceExpirationChangedEvent;
+    export type V1CustomerSourceExpirationChangedEventNotification = Stripe_.V2.Core.Events.V1CustomerSourceExpirationChangedEventNotification;
+    export type V1CustomerSourceTokenizedAccountNumberDeactivatedEvent = Stripe_.V2.Core.Events.V1CustomerSourceTokenizedAccountNumberDeactivatedEvent;
+    export type V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification = Stripe_.V2.Core.Events.V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification;
+    export type V1CustomerSourceValidatedEvent = Stripe_.V2.Core.Events.V1CustomerSourceValidatedEvent;
+    export type V1CustomerSourceValidatedEventNotification = Stripe_.V2.Core.Events.V1CustomerSourceValidatedEventNotification;
+    export type V1CustomerSourceVerificationFailedEvent = Stripe_.V2.Core.Events.V1CustomerSourceVerificationFailedEvent;
+    export type V1CustomerSourceVerificationFailedEventNotification = Stripe_.V2.Core.Events.V1CustomerSourceVerificationFailedEventNotification;
+    export type V1CustomerSourceVerifiedEvent = Stripe_.V2.Core.Events.V1CustomerSourceVerifiedEvent;
+    export type V1CustomerSourceVerifiedEventNotification = Stripe_.V2.Core.Events.V1CustomerSourceVerifiedEventNotification;
     export type V1CustomerSubscriptionActiveEvent = Stripe_.V2.Core.Events.V1CustomerSubscriptionActiveEvent;
     export type V1CustomerSubscriptionActiveEventNotification = Stripe_.V2.Core.Events.V1CustomerSubscriptionActiveEventNotification;
     export type V1CustomerSubscriptionCancelAtChangedEvent = Stripe_.V2.Core.Events.V1CustomerSubscriptionCancelAtChangedEvent;
@@ -22440,6 +23188,8 @@ declare namespace StripeConstructor {
     export type V1CustomerSubscriptionPendingUpdateExpiredEventNotification = Stripe_.V2.Core.Events.V1CustomerSubscriptionPendingUpdateExpiredEventNotification;
     export type V1CustomerSubscriptionResumedEvent = Stripe_.V2.Core.Events.V1CustomerSubscriptionResumedEvent;
     export type V1CustomerSubscriptionResumedEventNotification = Stripe_.V2.Core.Events.V1CustomerSubscriptionResumedEventNotification;
+    export type V1CustomerSubscriptionTrialEndChangedEvent = Stripe_.V2.Core.Events.V1CustomerSubscriptionTrialEndChangedEvent;
+    export type V1CustomerSubscriptionTrialEndChangedEventNotification = Stripe_.V2.Core.Events.V1CustomerSubscriptionTrialEndChangedEventNotification;
     export type V1CustomerSubscriptionTrialWillEndEvent = Stripe_.V2.Core.Events.V1CustomerSubscriptionTrialWillEndEvent;
     export type V1CustomerSubscriptionTrialWillEndEventNotification = Stripe_.V2.Core.Events.V1CustomerSubscriptionTrialWillEndEventNotification;
     export type V1CustomerSubscriptionTrialingEvent = Stripe_.V2.Core.Events.V1CustomerSubscriptionTrialingEvent;
@@ -22448,12 +23198,22 @@ declare namespace StripeConstructor {
     export type V1CustomerSubscriptionUnpaidEventNotification = Stripe_.V2.Core.Events.V1CustomerSubscriptionUnpaidEventNotification;
     export type V1CustomerSubscriptionUpdatedEvent = Stripe_.V2.Core.Events.V1CustomerSubscriptionUpdatedEvent;
     export type V1CustomerSubscriptionUpdatedEventNotification = Stripe_.V2.Core.Events.V1CustomerSubscriptionUpdatedEventNotification;
+    export type V1CustomerTaxExemptEvent = Stripe_.V2.Core.Events.V1CustomerTaxExemptEvent;
+    export type V1CustomerTaxExemptEventNotification = Stripe_.V2.Core.Events.V1CustomerTaxExemptEventNotification;
+    export type V1CustomerTaxExemptReverseEvent = Stripe_.V2.Core.Events.V1CustomerTaxExemptReverseEvent;
+    export type V1CustomerTaxExemptReverseEventNotification = Stripe_.V2.Core.Events.V1CustomerTaxExemptReverseEventNotification;
     export type V1CustomerTaxIdCreatedEvent = Stripe_.V2.Core.Events.V1CustomerTaxIdCreatedEvent;
     export type V1CustomerTaxIdCreatedEventNotification = Stripe_.V2.Core.Events.V1CustomerTaxIdCreatedEventNotification;
     export type V1CustomerTaxIdDeletedEvent = Stripe_.V2.Core.Events.V1CustomerTaxIdDeletedEvent;
     export type V1CustomerTaxIdDeletedEventNotification = Stripe_.V2.Core.Events.V1CustomerTaxIdDeletedEventNotification;
+    export type V1CustomerTaxIdUnavailableEvent = Stripe_.V2.Core.Events.V1CustomerTaxIdUnavailableEvent;
+    export type V1CustomerTaxIdUnavailableEventNotification = Stripe_.V2.Core.Events.V1CustomerTaxIdUnavailableEventNotification;
+    export type V1CustomerTaxIdUnverifiedEvent = Stripe_.V2.Core.Events.V1CustomerTaxIdUnverifiedEvent;
+    export type V1CustomerTaxIdUnverifiedEventNotification = Stripe_.V2.Core.Events.V1CustomerTaxIdUnverifiedEventNotification;
     export type V1CustomerTaxIdUpdatedEvent = Stripe_.V2.Core.Events.V1CustomerTaxIdUpdatedEvent;
     export type V1CustomerTaxIdUpdatedEventNotification = Stripe_.V2.Core.Events.V1CustomerTaxIdUpdatedEventNotification;
+    export type V1CustomerTaxIdVerifiedEvent = Stripe_.V2.Core.Events.V1CustomerTaxIdVerifiedEvent;
+    export type V1CustomerTaxIdVerifiedEventNotification = Stripe_.V2.Core.Events.V1CustomerTaxIdVerifiedEventNotification;
     export type V1CustomerUpdatedEvent = Stripe_.V2.Core.Events.V1CustomerUpdatedEvent;
     export type V1CustomerUpdatedEventNotification = Stripe_.V2.Core.Events.V1CustomerUpdatedEventNotification;
     export type V1CustomerCashBalanceTransactionCreatedEvent = Stripe_.V2.Core.Events.V1CustomerCashBalanceTransactionCreatedEvent;
@@ -22584,52 +23344,142 @@ declare namespace StripeConstructor {
     export type V1InvoiceitemDiscountAddedEventNotification = Stripe_.V2.Core.Events.V1InvoiceitemDiscountAddedEventNotification;
     export type V1InvoiceitemDiscountRemovedEvent = Stripe_.V2.Core.Events.V1InvoiceitemDiscountRemovedEvent;
     export type V1InvoiceitemDiscountRemovedEventNotification = Stripe_.V2.Core.Events.V1InvoiceitemDiscountRemovedEventNotification;
+    export type V1IssuingAuthorizationClosedEvent = Stripe_.V2.Core.Events.V1IssuingAuthorizationClosedEvent;
+    export type V1IssuingAuthorizationClosedEventNotification = Stripe_.V2.Core.Events.V1IssuingAuthorizationClosedEventNotification;
     export type V1IssuingAuthorizationCreatedEvent = Stripe_.V2.Core.Events.V1IssuingAuthorizationCreatedEvent;
     export type V1IssuingAuthorizationCreatedEventNotification = Stripe_.V2.Core.Events.V1IssuingAuthorizationCreatedEventNotification;
-    export type V1IssuingAuthorizationRequestEvent = Stripe_.V2.Core.Events.V1IssuingAuthorizationRequestEvent;
-    export type V1IssuingAuthorizationRequestEventNotification = Stripe_.V2.Core.Events.V1IssuingAuthorizationRequestEventNotification;
+    export type V1IssuingAuthorizationExpiredEvent = Stripe_.V2.Core.Events.V1IssuingAuthorizationExpiredEvent;
+    export type V1IssuingAuthorizationExpiredEventNotification = Stripe_.V2.Core.Events.V1IssuingAuthorizationExpiredEventNotification;
+    export type V1IssuingAuthorizationReversedEvent = Stripe_.V2.Core.Events.V1IssuingAuthorizationReversedEvent;
+    export type V1IssuingAuthorizationReversedEventNotification = Stripe_.V2.Core.Events.V1IssuingAuthorizationReversedEventNotification;
     export type V1IssuingAuthorizationUpdatedEvent = Stripe_.V2.Core.Events.V1IssuingAuthorizationUpdatedEvent;
     export type V1IssuingAuthorizationUpdatedEventNotification = Stripe_.V2.Core.Events.V1IssuingAuthorizationUpdatedEventNotification;
+    export type V1IssuingCardActivatedEvent = Stripe_.V2.Core.Events.V1IssuingCardActivatedEvent;
+    export type V1IssuingCardActivatedEventNotification = Stripe_.V2.Core.Events.V1IssuingCardActivatedEventNotification;
+    export type V1IssuingCardCanceledEvent = Stripe_.V2.Core.Events.V1IssuingCardCanceledEvent;
+    export type V1IssuingCardCanceledEventNotification = Stripe_.V2.Core.Events.V1IssuingCardCanceledEventNotification;
+    export type V1IssuingCardCardDeliveredEvent = Stripe_.V2.Core.Events.V1IssuingCardCardDeliveredEvent;
+    export type V1IssuingCardCardDeliveredEventNotification = Stripe_.V2.Core.Events.V1IssuingCardCardDeliveredEventNotification;
+    export type V1IssuingCardCardDeliveryFailedEvent = Stripe_.V2.Core.Events.V1IssuingCardCardDeliveryFailedEvent;
+    export type V1IssuingCardCardDeliveryFailedEventNotification = Stripe_.V2.Core.Events.V1IssuingCardCardDeliveryFailedEventNotification;
+    export type V1IssuingCardCardReturnedEvent = Stripe_.V2.Core.Events.V1IssuingCardCardReturnedEvent;
+    export type V1IssuingCardCardReturnedEventNotification = Stripe_.V2.Core.Events.V1IssuingCardCardReturnedEventNotification;
+    export type V1IssuingCardCardShippedEvent = Stripe_.V2.Core.Events.V1IssuingCardCardShippedEvent;
+    export type V1IssuingCardCardShippedEventNotification = Stripe_.V2.Core.Events.V1IssuingCardCardShippedEventNotification;
     export type V1IssuingCardCreatedEvent = Stripe_.V2.Core.Events.V1IssuingCardCreatedEvent;
     export type V1IssuingCardCreatedEventNotification = Stripe_.V2.Core.Events.V1IssuingCardCreatedEventNotification;
+    export type V1IssuingCardDeactivatedEvent = Stripe_.V2.Core.Events.V1IssuingCardDeactivatedEvent;
+    export type V1IssuingCardDeactivatedEventNotification = Stripe_.V2.Core.Events.V1IssuingCardDeactivatedEventNotification;
+    export type V1IssuingCardOfflinePinActiveEvent = Stripe_.V2.Core.Events.V1IssuingCardOfflinePinActiveEvent;
+    export type V1IssuingCardOfflinePinActiveEventNotification = Stripe_.V2.Core.Events.V1IssuingCardOfflinePinActiveEventNotification;
+    export type V1IssuingCardOfflinePinBlockedEvent = Stripe_.V2.Core.Events.V1IssuingCardOfflinePinBlockedEvent;
+    export type V1IssuingCardOfflinePinBlockedEventNotification = Stripe_.V2.Core.Events.V1IssuingCardOfflinePinBlockedEventNotification;
+    export type V1IssuingCardOfflinePinUpdatingEvent = Stripe_.V2.Core.Events.V1IssuingCardOfflinePinUpdatingEvent;
+    export type V1IssuingCardOfflinePinUpdatingEventNotification = Stripe_.V2.Core.Events.V1IssuingCardOfflinePinUpdatingEventNotification;
+    export type V1IssuingCardOnlinePinActiveEvent = Stripe_.V2.Core.Events.V1IssuingCardOnlinePinActiveEvent;
+    export type V1IssuingCardOnlinePinActiveEventNotification = Stripe_.V2.Core.Events.V1IssuingCardOnlinePinActiveEventNotification;
+    export type V1IssuingCardOnlinePinBlockedEvent = Stripe_.V2.Core.Events.V1IssuingCardOnlinePinBlockedEvent;
+    export type V1IssuingCardOnlinePinBlockedEventNotification = Stripe_.V2.Core.Events.V1IssuingCardOnlinePinBlockedEventNotification;
+    export type V1IssuingCardReplacedEvent = Stripe_.V2.Core.Events.V1IssuingCardReplacedEvent;
+    export type V1IssuingCardReplacedEventNotification = Stripe_.V2.Core.Events.V1IssuingCardReplacedEventNotification;
     export type V1IssuingCardUpdatedEvent = Stripe_.V2.Core.Events.V1IssuingCardUpdatedEvent;
     export type V1IssuingCardUpdatedEventNotification = Stripe_.V2.Core.Events.V1IssuingCardUpdatedEventNotification;
+    export type V1IssuingCardholderActivatedEvent = Stripe_.V2.Core.Events.V1IssuingCardholderActivatedEvent;
+    export type V1IssuingCardholderActivatedEventNotification = Stripe_.V2.Core.Events.V1IssuingCardholderActivatedEventNotification;
+    export type V1IssuingCardholderBillingAddressChangedEvent = Stripe_.V2.Core.Events.V1IssuingCardholderBillingAddressChangedEvent;
+    export type V1IssuingCardholderBillingAddressChangedEventNotification = Stripe_.V2.Core.Events.V1IssuingCardholderBillingAddressChangedEventNotification;
+    export type V1IssuingCardholderBlockedEvent = Stripe_.V2.Core.Events.V1IssuingCardholderBlockedEvent;
+    export type V1IssuingCardholderBlockedEventNotification = Stripe_.V2.Core.Events.V1IssuingCardholderBlockedEventNotification;
     export type V1IssuingCardholderCreatedEvent = Stripe_.V2.Core.Events.V1IssuingCardholderCreatedEvent;
     export type V1IssuingCardholderCreatedEventNotification = Stripe_.V2.Core.Events.V1IssuingCardholderCreatedEventNotification;
+    export type V1IssuingCardholderDeactivatedEvent = Stripe_.V2.Core.Events.V1IssuingCardholderDeactivatedEvent;
+    export type V1IssuingCardholderDeactivatedEventNotification = Stripe_.V2.Core.Events.V1IssuingCardholderDeactivatedEventNotification;
+    export type V1IssuingCardholderRequirementsChangedEvent = Stripe_.V2.Core.Events.V1IssuingCardholderRequirementsChangedEvent;
+    export type V1IssuingCardholderRequirementsChangedEventNotification = Stripe_.V2.Core.Events.V1IssuingCardholderRequirementsChangedEventNotification;
+    export type V1IssuingCardholderSpendingControlsChangedEvent = Stripe_.V2.Core.Events.V1IssuingCardholderSpendingControlsChangedEvent;
+    export type V1IssuingCardholderSpendingControlsChangedEventNotification = Stripe_.V2.Core.Events.V1IssuingCardholderSpendingControlsChangedEventNotification;
     export type V1IssuingCardholderUpdatedEvent = Stripe_.V2.Core.Events.V1IssuingCardholderUpdatedEvent;
     export type V1IssuingCardholderUpdatedEventNotification = Stripe_.V2.Core.Events.V1IssuingCardholderUpdatedEventNotification;
     export type V1IssuingDisputeClosedEvent = Stripe_.V2.Core.Events.V1IssuingDisputeClosedEvent;
     export type V1IssuingDisputeClosedEventNotification = Stripe_.V2.Core.Events.V1IssuingDisputeClosedEventNotification;
     export type V1IssuingDisputeCreatedEvent = Stripe_.V2.Core.Events.V1IssuingDisputeCreatedEvent;
     export type V1IssuingDisputeCreatedEventNotification = Stripe_.V2.Core.Events.V1IssuingDisputeCreatedEventNotification;
+    export type V1IssuingDisputeExpiredEvent = Stripe_.V2.Core.Events.V1IssuingDisputeExpiredEvent;
+    export type V1IssuingDisputeExpiredEventNotification = Stripe_.V2.Core.Events.V1IssuingDisputeExpiredEventNotification;
     export type V1IssuingDisputeFundsReinstatedEvent = Stripe_.V2.Core.Events.V1IssuingDisputeFundsReinstatedEvent;
     export type V1IssuingDisputeFundsReinstatedEventNotification = Stripe_.V2.Core.Events.V1IssuingDisputeFundsReinstatedEventNotification;
     export type V1IssuingDisputeFundsRescindedEvent = Stripe_.V2.Core.Events.V1IssuingDisputeFundsRescindedEvent;
     export type V1IssuingDisputeFundsRescindedEventNotification = Stripe_.V2.Core.Events.V1IssuingDisputeFundsRescindedEventNotification;
+    export type V1IssuingDisputeLostEvent = Stripe_.V2.Core.Events.V1IssuingDisputeLostEvent;
+    export type V1IssuingDisputeLostEventNotification = Stripe_.V2.Core.Events.V1IssuingDisputeLostEventNotification;
     export type V1IssuingDisputeSubmittedEvent = Stripe_.V2.Core.Events.V1IssuingDisputeSubmittedEvent;
     export type V1IssuingDisputeSubmittedEventNotification = Stripe_.V2.Core.Events.V1IssuingDisputeSubmittedEventNotification;
     export type V1IssuingDisputeUpdatedEvent = Stripe_.V2.Core.Events.V1IssuingDisputeUpdatedEvent;
     export type V1IssuingDisputeUpdatedEventNotification = Stripe_.V2.Core.Events.V1IssuingDisputeUpdatedEventNotification;
+    export type V1IssuingDisputeWonEvent = Stripe_.V2.Core.Events.V1IssuingDisputeWonEvent;
+    export type V1IssuingDisputeWonEventNotification = Stripe_.V2.Core.Events.V1IssuingDisputeWonEventNotification;
     export type V1IssuingPersonalizationDesignActivatedEvent = Stripe_.V2.Core.Events.V1IssuingPersonalizationDesignActivatedEvent;
     export type V1IssuingPersonalizationDesignActivatedEventNotification = Stripe_.V2.Core.Events.V1IssuingPersonalizationDesignActivatedEventNotification;
+    export type V1IssuingPersonalizationDesignCreatedEvent = Stripe_.V2.Core.Events.V1IssuingPersonalizationDesignCreatedEvent;
+    export type V1IssuingPersonalizationDesignCreatedEventNotification = Stripe_.V2.Core.Events.V1IssuingPersonalizationDesignCreatedEventNotification;
     export type V1IssuingPersonalizationDesignDeactivatedEvent = Stripe_.V2.Core.Events.V1IssuingPersonalizationDesignDeactivatedEvent;
     export type V1IssuingPersonalizationDesignDeactivatedEventNotification = Stripe_.V2.Core.Events.V1IssuingPersonalizationDesignDeactivatedEventNotification;
     export type V1IssuingPersonalizationDesignRejectedEvent = Stripe_.V2.Core.Events.V1IssuingPersonalizationDesignRejectedEvent;
     export type V1IssuingPersonalizationDesignRejectedEventNotification = Stripe_.V2.Core.Events.V1IssuingPersonalizationDesignRejectedEventNotification;
     export type V1IssuingPersonalizationDesignUpdatedEvent = Stripe_.V2.Core.Events.V1IssuingPersonalizationDesignUpdatedEvent;
     export type V1IssuingPersonalizationDesignUpdatedEventNotification = Stripe_.V2.Core.Events.V1IssuingPersonalizationDesignUpdatedEventNotification;
+    export type V1IssuingTokenActivatedEvent = Stripe_.V2.Core.Events.V1IssuingTokenActivatedEvent;
+    export type V1IssuingTokenActivatedEventNotification = Stripe_.V2.Core.Events.V1IssuingTokenActivatedEventNotification;
     export type V1IssuingTokenCreatedEvent = Stripe_.V2.Core.Events.V1IssuingTokenCreatedEvent;
     export type V1IssuingTokenCreatedEventNotification = Stripe_.V2.Core.Events.V1IssuingTokenCreatedEventNotification;
+    export type V1IssuingTokenDeletedEvent = Stripe_.V2.Core.Events.V1IssuingTokenDeletedEvent;
+    export type V1IssuingTokenDeletedEventNotification = Stripe_.V2.Core.Events.V1IssuingTokenDeletedEventNotification;
+    export type V1IssuingTokenMigratedEvent = Stripe_.V2.Core.Events.V1IssuingTokenMigratedEvent;
+    export type V1IssuingTokenMigratedEventNotification = Stripe_.V2.Core.Events.V1IssuingTokenMigratedEventNotification;
+    export type V1IssuingTokenSuspendedEvent = Stripe_.V2.Core.Events.V1IssuingTokenSuspendedEvent;
+    export type V1IssuingTokenSuspendedEventNotification = Stripe_.V2.Core.Events.V1IssuingTokenSuspendedEventNotification;
     export type V1IssuingTokenUpdatedEvent = Stripe_.V2.Core.Events.V1IssuingTokenUpdatedEvent;
     export type V1IssuingTokenUpdatedEventNotification = Stripe_.V2.Core.Events.V1IssuingTokenUpdatedEventNotification;
     export type V1IssuingTransactionCreatedEvent = Stripe_.V2.Core.Events.V1IssuingTransactionCreatedEvent;
     export type V1IssuingTransactionCreatedEventNotification = Stripe_.V2.Core.Events.V1IssuingTransactionCreatedEventNotification;
+    export type V1IssuingTransactionDisputeLinkedEvent = Stripe_.V2.Core.Events.V1IssuingTransactionDisputeLinkedEvent;
+    export type V1IssuingTransactionDisputeLinkedEventNotification = Stripe_.V2.Core.Events.V1IssuingTransactionDisputeLinkedEventNotification;
     export type V1IssuingTransactionPurchaseDetailsReceiptUpdatedEvent = Stripe_.V2.Core.Events.V1IssuingTransactionPurchaseDetailsReceiptUpdatedEvent;
     export type V1IssuingTransactionPurchaseDetailsReceiptUpdatedEventNotification = Stripe_.V2.Core.Events.V1IssuingTransactionPurchaseDetailsReceiptUpdatedEventNotification;
     export type V1IssuingTransactionUpdatedEvent = Stripe_.V2.Core.Events.V1IssuingTransactionUpdatedEvent;
     export type V1IssuingTransactionUpdatedEventNotification = Stripe_.V2.Core.Events.V1IssuingTransactionUpdatedEventNotification;
+    export type V1MandateActiveEvent = Stripe_.V2.Core.Events.V1MandateActiveEvent;
+    export type V1MandateActiveEventNotification = Stripe_.V2.Core.Events.V1MandateActiveEventNotification;
+    export type V1MandateInactiveEvent = Stripe_.V2.Core.Events.V1MandateInactiveEvent;
+    export type V1MandateInactiveEventNotification = Stripe_.V2.Core.Events.V1MandateInactiveEventNotification;
+    export type V1MandatePendingEvent = Stripe_.V2.Core.Events.V1MandatePendingEvent;
+    export type V1MandatePendingEventNotification = Stripe_.V2.Core.Events.V1MandatePendingEventNotification;
     export type V1MandateUpdatedEvent = Stripe_.V2.Core.Events.V1MandateUpdatedEvent;
     export type V1MandateUpdatedEventNotification = Stripe_.V2.Core.Events.V1MandateUpdatedEventNotification;
+    export type V1PaymentAttemptRecordEntryAnomalousGuaranteedEvent = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryAnomalousGuaranteedEvent;
+    export type V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification;
+    export type V1PaymentAttemptRecordEntryAuthenticatedEvent = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryAuthenticatedEvent;
+    export type V1PaymentAttemptRecordEntryAuthenticatedEventNotification = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryAuthenticatedEventNotification;
+    export type V1PaymentAttemptRecordEntryAuthorizedEvent = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryAuthorizedEvent;
+    export type V1PaymentAttemptRecordEntryAuthorizedEventNotification = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryAuthorizedEventNotification;
+    export type V1PaymentAttemptRecordEntryCanceledEvent = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryCanceledEvent;
+    export type V1PaymentAttemptRecordEntryCanceledEventNotification = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryCanceledEventNotification;
+    export type V1PaymentAttemptRecordEntryCaptureInitiatedEvent = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryCaptureInitiatedEvent;
+    export type V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification;
+    export type V1PaymentAttemptRecordEntryCaptureSettledEvent = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryCaptureSettledEvent;
+    export type V1PaymentAttemptRecordEntryCaptureSettledEventNotification = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryCaptureSettledEventNotification;
+    export type V1PaymentAttemptRecordEntryFailedEvent = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryFailedEvent;
+    export type V1PaymentAttemptRecordEntryFailedEventNotification = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryFailedEventNotification;
+    export type V1PaymentAttemptRecordEntryGuaranteedEvent = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryGuaranteedEvent;
+    export type V1PaymentAttemptRecordEntryGuaranteedEventNotification = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryGuaranteedEventNotification;
+    export type V1PaymentAttemptRecordEntryInitiatedEvent = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryInitiatedEvent;
+    export type V1PaymentAttemptRecordEntryInitiatedEventNotification = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryInitiatedEventNotification;
+    export type V1PaymentAttemptRecordEntryRefundFailedEvent = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryRefundFailedEvent;
+    export type V1PaymentAttemptRecordEntryRefundFailedEventNotification = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryRefundFailedEventNotification;
+    export type V1PaymentAttemptRecordEntryRefundInitiatedEvent = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryRefundInitiatedEvent;
+    export type V1PaymentAttemptRecordEntryRefundInitiatedEventNotification = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryRefundInitiatedEventNotification;
+    export type V1PaymentAttemptRecordEntryRefundedEvent = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryRefundedEvent;
+    export type V1PaymentAttemptRecordEntryRefundedEventNotification = Stripe_.V2.Core.Events.V1PaymentAttemptRecordEntryRefundedEventNotification;
     export type V1PaymentIntentAmountCapturableUpdatedEvent = Stripe_.V2.Core.Events.V1PaymentIntentAmountCapturableUpdatedEvent;
     export type V1PaymentIntentAmountCapturableUpdatedEventNotification = Stripe_.V2.Core.Events.V1PaymentIntentAmountCapturableUpdatedEventNotification;
     export type V1PaymentIntentCanceledEvent = Stripe_.V2.Core.Events.V1PaymentIntentCanceledEvent;
@@ -22644,16 +23494,28 @@ declare namespace StripeConstructor {
     export type V1PaymentIntentProcessingEventNotification = Stripe_.V2.Core.Events.V1PaymentIntentProcessingEventNotification;
     export type V1PaymentIntentRequiresActionEvent = Stripe_.V2.Core.Events.V1PaymentIntentRequiresActionEvent;
     export type V1PaymentIntentRequiresActionEventNotification = Stripe_.V2.Core.Events.V1PaymentIntentRequiresActionEventNotification;
+    export type V1PaymentIntentRequiresCaptureEvent = Stripe_.V2.Core.Events.V1PaymentIntentRequiresCaptureEvent;
+    export type V1PaymentIntentRequiresCaptureEventNotification = Stripe_.V2.Core.Events.V1PaymentIntentRequiresCaptureEventNotification;
+    export type V1PaymentIntentRequiresReauthorizationEvent = Stripe_.V2.Core.Events.V1PaymentIntentRequiresReauthorizationEvent;
+    export type V1PaymentIntentRequiresReauthorizationEventNotification = Stripe_.V2.Core.Events.V1PaymentIntentRequiresReauthorizationEventNotification;
     export type V1PaymentIntentSucceededEvent = Stripe_.V2.Core.Events.V1PaymentIntentSucceededEvent;
     export type V1PaymentIntentSucceededEventNotification = Stripe_.V2.Core.Events.V1PaymentIntentSucceededEventNotification;
+    export type V1PaymentLinkActivatedEvent = Stripe_.V2.Core.Events.V1PaymentLinkActivatedEvent;
+    export type V1PaymentLinkActivatedEventNotification = Stripe_.V2.Core.Events.V1PaymentLinkActivatedEventNotification;
     export type V1PaymentLinkCreatedEvent = Stripe_.V2.Core.Events.V1PaymentLinkCreatedEvent;
     export type V1PaymentLinkCreatedEventNotification = Stripe_.V2.Core.Events.V1PaymentLinkCreatedEventNotification;
+    export type V1PaymentLinkDeactivatedEvent = Stripe_.V2.Core.Events.V1PaymentLinkDeactivatedEvent;
+    export type V1PaymentLinkDeactivatedEventNotification = Stripe_.V2.Core.Events.V1PaymentLinkDeactivatedEventNotification;
     export type V1PaymentLinkUpdatedEvent = Stripe_.V2.Core.Events.V1PaymentLinkUpdatedEvent;
     export type V1PaymentLinkUpdatedEventNotification = Stripe_.V2.Core.Events.V1PaymentLinkUpdatedEventNotification;
+    export type V1PaymentMethodAllowRedisplayChangedEvent = Stripe_.V2.Core.Events.V1PaymentMethodAllowRedisplayChangedEvent;
+    export type V1PaymentMethodAllowRedisplayChangedEventNotification = Stripe_.V2.Core.Events.V1PaymentMethodAllowRedisplayChangedEventNotification;
     export type V1PaymentMethodAttachedEvent = Stripe_.V2.Core.Events.V1PaymentMethodAttachedEvent;
     export type V1PaymentMethodAttachedEventNotification = Stripe_.V2.Core.Events.V1PaymentMethodAttachedEventNotification;
     export type V1PaymentMethodAutomaticallyUpdatedEvent = Stripe_.V2.Core.Events.V1PaymentMethodAutomaticallyUpdatedEvent;
     export type V1PaymentMethodAutomaticallyUpdatedEventNotification = Stripe_.V2.Core.Events.V1PaymentMethodAutomaticallyUpdatedEventNotification;
+    export type V1PaymentMethodCreatedEvent = Stripe_.V2.Core.Events.V1PaymentMethodCreatedEvent;
+    export type V1PaymentMethodCreatedEventNotification = Stripe_.V2.Core.Events.V1PaymentMethodCreatedEventNotification;
     export type V1PaymentMethodDetachedEvent = Stripe_.V2.Core.Events.V1PaymentMethodDetachedEvent;
     export type V1PaymentMethodDetachedEventNotification = Stripe_.V2.Core.Events.V1PaymentMethodDetachedEventNotification;
     export type V1PaymentMethodUpdatedEvent = Stripe_.V2.Core.Events.V1PaymentMethodUpdatedEvent;
@@ -22664,16 +23526,26 @@ declare namespace StripeConstructor {
     export type V1PayoutCreatedEventNotification = Stripe_.V2.Core.Events.V1PayoutCreatedEventNotification;
     export type V1PayoutFailedEvent = Stripe_.V2.Core.Events.V1PayoutFailedEvent;
     export type V1PayoutFailedEventNotification = Stripe_.V2.Core.Events.V1PayoutFailedEventNotification;
+    export type V1PayoutInTransitEvent = Stripe_.V2.Core.Events.V1PayoutInTransitEvent;
+    export type V1PayoutInTransitEventNotification = Stripe_.V2.Core.Events.V1PayoutInTransitEventNotification;
     export type V1PayoutPaidEvent = Stripe_.V2.Core.Events.V1PayoutPaidEvent;
     export type V1PayoutPaidEventNotification = Stripe_.V2.Core.Events.V1PayoutPaidEventNotification;
     export type V1PayoutReconciliationCompletedEvent = Stripe_.V2.Core.Events.V1PayoutReconciliationCompletedEvent;
     export type V1PayoutReconciliationCompletedEventNotification = Stripe_.V2.Core.Events.V1PayoutReconciliationCompletedEventNotification;
     export type V1PayoutUpdatedEvent = Stripe_.V2.Core.Events.V1PayoutUpdatedEvent;
     export type V1PayoutUpdatedEventNotification = Stripe_.V2.Core.Events.V1PayoutUpdatedEventNotification;
+    export type V1PersonAddressChangedEvent = Stripe_.V2.Core.Events.V1PersonAddressChangedEvent;
+    export type V1PersonAddressChangedEventNotification = Stripe_.V2.Core.Events.V1PersonAddressChangedEventNotification;
     export type V1PersonCreatedEvent = Stripe_.V2.Core.Events.V1PersonCreatedEvent;
     export type V1PersonCreatedEventNotification = Stripe_.V2.Core.Events.V1PersonCreatedEventNotification;
     export type V1PersonDeletedEvent = Stripe_.V2.Core.Events.V1PersonDeletedEvent;
     export type V1PersonDeletedEventNotification = Stripe_.V2.Core.Events.V1PersonDeletedEventNotification;
+    export type V1PersonIdNumberChangedEvent = Stripe_.V2.Core.Events.V1PersonIdNumberChangedEvent;
+    export type V1PersonIdNumberChangedEventNotification = Stripe_.V2.Core.Events.V1PersonIdNumberChangedEventNotification;
+    export type V1PersonRelationshipChangedEvent = Stripe_.V2.Core.Events.V1PersonRelationshipChangedEvent;
+    export type V1PersonRelationshipChangedEventNotification = Stripe_.V2.Core.Events.V1PersonRelationshipChangedEventNotification;
+    export type V1PersonRequirementsChangedEvent = Stripe_.V2.Core.Events.V1PersonRequirementsChangedEvent;
+    export type V1PersonRequirementsChangedEventNotification = Stripe_.V2.Core.Events.V1PersonRequirementsChangedEventNotification;
     export type V1PersonUpdatedEvent = Stripe_.V2.Core.Events.V1PersonUpdatedEvent;
     export type V1PersonUpdatedEventNotification = Stripe_.V2.Core.Events.V1PersonUpdatedEventNotification;
     export type V1PlanCreatedEvent = Stripe_.V2.Core.Events.V1PlanCreatedEvent;
@@ -22724,16 +23596,34 @@ declare namespace StripeConstructor {
     export type V1QuoteCreatedEventNotification = Stripe_.V2.Core.Events.V1QuoteCreatedEventNotification;
     export type V1QuoteFinalizedEvent = Stripe_.V2.Core.Events.V1QuoteFinalizedEvent;
     export type V1QuoteFinalizedEventNotification = Stripe_.V2.Core.Events.V1QuoteFinalizedEventNotification;
+    export type V1RadarEarlyFraudWarningActionableChangedEvent = Stripe_.V2.Core.Events.V1RadarEarlyFraudWarningActionableChangedEvent;
+    export type V1RadarEarlyFraudWarningActionableChangedEventNotification = Stripe_.V2.Core.Events.V1RadarEarlyFraudWarningActionableChangedEventNotification;
     export type V1RadarEarlyFraudWarningCreatedEvent = Stripe_.V2.Core.Events.V1RadarEarlyFraudWarningCreatedEvent;
     export type V1RadarEarlyFraudWarningCreatedEventNotification = Stripe_.V2.Core.Events.V1RadarEarlyFraudWarningCreatedEventNotification;
     export type V1RadarEarlyFraudWarningUpdatedEvent = Stripe_.V2.Core.Events.V1RadarEarlyFraudWarningUpdatedEvent;
     export type V1RadarEarlyFraudWarningUpdatedEventNotification = Stripe_.V2.Core.Events.V1RadarEarlyFraudWarningUpdatedEventNotification;
+    export type V1RefundCanceledEvent = Stripe_.V2.Core.Events.V1RefundCanceledEvent;
+    export type V1RefundCanceledEventNotification = Stripe_.V2.Core.Events.V1RefundCanceledEventNotification;
     export type V1RefundCreatedEvent = Stripe_.V2.Core.Events.V1RefundCreatedEvent;
     export type V1RefundCreatedEventNotification = Stripe_.V2.Core.Events.V1RefundCreatedEventNotification;
     export type V1RefundFailedEvent = Stripe_.V2.Core.Events.V1RefundFailedEvent;
     export type V1RefundFailedEventNotification = Stripe_.V2.Core.Events.V1RefundFailedEventNotification;
+    export type V1RefundPendingEvent = Stripe_.V2.Core.Events.V1RefundPendingEvent;
+    export type V1RefundPendingEventNotification = Stripe_.V2.Core.Events.V1RefundPendingEventNotification;
+    export type V1RefundRequiresActionEvent = Stripe_.V2.Core.Events.V1RefundRequiresActionEvent;
+    export type V1RefundRequiresActionEventNotification = Stripe_.V2.Core.Events.V1RefundRequiresActionEventNotification;
+    export type V1RefundSucceededEvent = Stripe_.V2.Core.Events.V1RefundSucceededEvent;
+    export type V1RefundSucceededEventNotification = Stripe_.V2.Core.Events.V1RefundSucceededEventNotification;
     export type V1RefundUpdatedEvent = Stripe_.V2.Core.Events.V1RefundUpdatedEvent;
     export type V1RefundUpdatedEventNotification = Stripe_.V2.Core.Events.V1RefundUpdatedEventNotification;
+    export type V1ReportingReportTypeDataAvailableEvent = Stripe_.V2.Core.Events.V1ReportingReportTypeDataAvailableEvent;
+    export type V1ReportingReportTypeDataAvailableEventNotification = Stripe_.V2.Core.Events.V1ReportingReportTypeDataAvailableEventNotification;
+    export type V1ReserveHoldReleaseScheduleChangedEvent = Stripe_.V2.Core.Events.V1ReserveHoldReleaseScheduleChangedEvent;
+    export type V1ReserveHoldReleaseScheduleChangedEventNotification = Stripe_.V2.Core.Events.V1ReserveHoldReleaseScheduleChangedEventNotification;
+    export type V1ReservePlanPercentChangedEvent = Stripe_.V2.Core.Events.V1ReservePlanPercentChangedEvent;
+    export type V1ReservePlanPercentChangedEventNotification = Stripe_.V2.Core.Events.V1ReservePlanPercentChangedEventNotification;
+    export type V1ReviewApprovedEvent = Stripe_.V2.Core.Events.V1ReviewApprovedEvent;
+    export type V1ReviewApprovedEventNotification = Stripe_.V2.Core.Events.V1ReviewApprovedEventNotification;
     export type V1ReviewClosedEvent = Stripe_.V2.Core.Events.V1ReviewClosedEvent;
     export type V1ReviewClosedEventNotification = Stripe_.V2.Core.Events.V1ReviewClosedEventNotification;
     export type V1ReviewOpenedEvent = Stripe_.V2.Core.Events.V1ReviewOpenedEvent;
@@ -22742,8 +23632,14 @@ declare namespace StripeConstructor {
     export type V1SetupIntentCanceledEventNotification = Stripe_.V2.Core.Events.V1SetupIntentCanceledEventNotification;
     export type V1SetupIntentCreatedEvent = Stripe_.V2.Core.Events.V1SetupIntentCreatedEvent;
     export type V1SetupIntentCreatedEventNotification = Stripe_.V2.Core.Events.V1SetupIntentCreatedEventNotification;
+    export type V1SetupIntentProcessingEvent = Stripe_.V2.Core.Events.V1SetupIntentProcessingEvent;
+    export type V1SetupIntentProcessingEventNotification = Stripe_.V2.Core.Events.V1SetupIntentProcessingEventNotification;
     export type V1SetupIntentRequiresActionEvent = Stripe_.V2.Core.Events.V1SetupIntentRequiresActionEvent;
     export type V1SetupIntentRequiresActionEventNotification = Stripe_.V2.Core.Events.V1SetupIntentRequiresActionEventNotification;
+    export type V1SetupIntentRequiresConfirmationEvent = Stripe_.V2.Core.Events.V1SetupIntentRequiresConfirmationEvent;
+    export type V1SetupIntentRequiresConfirmationEventNotification = Stripe_.V2.Core.Events.V1SetupIntentRequiresConfirmationEventNotification;
+    export type V1SetupIntentRequiresPaymentMethodEvent = Stripe_.V2.Core.Events.V1SetupIntentRequiresPaymentMethodEvent;
+    export type V1SetupIntentRequiresPaymentMethodEventNotification = Stripe_.V2.Core.Events.V1SetupIntentRequiresPaymentMethodEventNotification;
     export type V1SetupIntentSetupFailedEvent = Stripe_.V2.Core.Events.V1SetupIntentSetupFailedEvent;
     export type V1SetupIntentSetupFailedEventNotification = Stripe_.V2.Core.Events.V1SetupIntentSetupFailedEventNotification;
     export type V1SetupIntentSucceededEvent = Stripe_.V2.Core.Events.V1SetupIntentSucceededEvent;
@@ -22754,10 +23650,26 @@ declare namespace StripeConstructor {
     export type V1SourceCanceledEventNotification = Stripe_.V2.Core.Events.V1SourceCanceledEventNotification;
     export type V1SourceChargeableEvent = Stripe_.V2.Core.Events.V1SourceChargeableEvent;
     export type V1SourceChargeableEventNotification = Stripe_.V2.Core.Events.V1SourceChargeableEventNotification;
+    export type V1SourceConsumedEvent = Stripe_.V2.Core.Events.V1SourceConsumedEvent;
+    export type V1SourceConsumedEventNotification = Stripe_.V2.Core.Events.V1SourceConsumedEventNotification;
     export type V1SourceFailedEvent = Stripe_.V2.Core.Events.V1SourceFailedEvent;
     export type V1SourceFailedEventNotification = Stripe_.V2.Core.Events.V1SourceFailedEventNotification;
+    export type V1SourceMandateNotificationPendingEvent = Stripe_.V2.Core.Events.V1SourceMandateNotificationPendingEvent;
+    export type V1SourceMandateNotificationPendingEventNotification = Stripe_.V2.Core.Events.V1SourceMandateNotificationPendingEventNotification;
+    export type V1SourceMandateNotificationSubmittedEvent = Stripe_.V2.Core.Events.V1SourceMandateNotificationSubmittedEvent;
+    export type V1SourceMandateNotificationSubmittedEventNotification = Stripe_.V2.Core.Events.V1SourceMandateNotificationSubmittedEventNotification;
+    export type V1SourceMandateRevokedEvent = Stripe_.V2.Core.Events.V1SourceMandateRevokedEvent;
+    export type V1SourceMandateRevokedEventNotification = Stripe_.V2.Core.Events.V1SourceMandateRevokedEventNotification;
+    export type V1SourcePendingEvent = Stripe_.V2.Core.Events.V1SourcePendingEvent;
+    export type V1SourcePendingEventNotification = Stripe_.V2.Core.Events.V1SourcePendingEventNotification;
     export type V1SourceRefundAttributesRequiredEvent = Stripe_.V2.Core.Events.V1SourceRefundAttributesRequiredEvent;
     export type V1SourceRefundAttributesRequiredEventNotification = Stripe_.V2.Core.Events.V1SourceRefundAttributesRequiredEventNotification;
+    export type V1SourceTransactionFailedEvent = Stripe_.V2.Core.Events.V1SourceTransactionFailedEvent;
+    export type V1SourceTransactionFailedEventNotification = Stripe_.V2.Core.Events.V1SourceTransactionFailedEventNotification;
+    export type V1SourceTransactionPendingEvent = Stripe_.V2.Core.Events.V1SourceTransactionPendingEvent;
+    export type V1SourceTransactionPendingEventNotification = Stripe_.V2.Core.Events.V1SourceTransactionPendingEventNotification;
+    export type V1SourceTransactionSucceededEvent = Stripe_.V2.Core.Events.V1SourceTransactionSucceededEvent;
+    export type V1SourceTransactionSucceededEventNotification = Stripe_.V2.Core.Events.V1SourceTransactionSucceededEventNotification;
     export type V1SubscriptionScheduleAbortedEvent = Stripe_.V2.Core.Events.V1SubscriptionScheduleAbortedEvent;
     export type V1SubscriptionScheduleAbortedEventNotification = Stripe_.V2.Core.Events.V1SubscriptionScheduleAbortedEventNotification;
     export type V1SubscriptionScheduleCanceledEvent = Stripe_.V2.Core.Events.V1SubscriptionScheduleCanceledEvent;
@@ -22776,16 +23688,26 @@ declare namespace StripeConstructor {
     export type V1SubscriptionSchedulePhaseEndDateChangedEventNotification = Stripe_.V2.Core.Events.V1SubscriptionSchedulePhaseEndDateChangedEventNotification;
     export type V1SubscriptionSchedulePhaseRemovedEvent = Stripe_.V2.Core.Events.V1SubscriptionSchedulePhaseRemovedEvent;
     export type V1SubscriptionSchedulePhaseRemovedEventNotification = Stripe_.V2.Core.Events.V1SubscriptionSchedulePhaseRemovedEventNotification;
+    export type V1SubscriptionSchedulePhaseStartedEvent = Stripe_.V2.Core.Events.V1SubscriptionSchedulePhaseStartedEvent;
+    export type V1SubscriptionSchedulePhaseStartedEventNotification = Stripe_.V2.Core.Events.V1SubscriptionSchedulePhaseStartedEventNotification;
     export type V1SubscriptionSchedulePhaseTrialEndChangedEvent = Stripe_.V2.Core.Events.V1SubscriptionSchedulePhaseTrialEndChangedEvent;
     export type V1SubscriptionSchedulePhaseTrialEndChangedEventNotification = Stripe_.V2.Core.Events.V1SubscriptionSchedulePhaseTrialEndChangedEventNotification;
     export type V1SubscriptionScheduleReleasedEvent = Stripe_.V2.Core.Events.V1SubscriptionScheduleReleasedEvent;
     export type V1SubscriptionScheduleReleasedEventNotification = Stripe_.V2.Core.Events.V1SubscriptionScheduleReleasedEventNotification;
     export type V1SubscriptionScheduleUpdatedEvent = Stripe_.V2.Core.Events.V1SubscriptionScheduleUpdatedEvent;
     export type V1SubscriptionScheduleUpdatedEventNotification = Stripe_.V2.Core.Events.V1SubscriptionScheduleUpdatedEventNotification;
+    export type V1TaxSettingsActiveEvent = Stripe_.V2.Core.Events.V1TaxSettingsActiveEvent;
+    export type V1TaxSettingsActiveEventNotification = Stripe_.V2.Core.Events.V1TaxSettingsActiveEventNotification;
+    export type V1TaxSettingsPendingEvent = Stripe_.V2.Core.Events.V1TaxSettingsPendingEvent;
+    export type V1TaxSettingsPendingEventNotification = Stripe_.V2.Core.Events.V1TaxSettingsPendingEventNotification;
     export type V1TaxSettingsUpdatedEvent = Stripe_.V2.Core.Events.V1TaxSettingsUpdatedEvent;
     export type V1TaxSettingsUpdatedEventNotification = Stripe_.V2.Core.Events.V1TaxSettingsUpdatedEventNotification;
+    export type V1TaxRateActivatedEvent = Stripe_.V2.Core.Events.V1TaxRateActivatedEvent;
+    export type V1TaxRateActivatedEventNotification = Stripe_.V2.Core.Events.V1TaxRateActivatedEventNotification;
     export type V1TaxRateCreatedEvent = Stripe_.V2.Core.Events.V1TaxRateCreatedEvent;
     export type V1TaxRateCreatedEventNotification = Stripe_.V2.Core.Events.V1TaxRateCreatedEventNotification;
+    export type V1TaxRateDeactivatedEvent = Stripe_.V2.Core.Events.V1TaxRateDeactivatedEvent;
+    export type V1TaxRateDeactivatedEventNotification = Stripe_.V2.Core.Events.V1TaxRateDeactivatedEventNotification;
     export type V1TaxRateUpdatedEvent = Stripe_.V2.Core.Events.V1TaxRateUpdatedEvent;
     export type V1TaxRateUpdatedEventNotification = Stripe_.V2.Core.Events.V1TaxRateUpdatedEventNotification;
     export type V1TerminalReaderActionFailedEvent = Stripe_.V2.Core.Events.V1TerminalReaderActionFailedEvent;
@@ -22820,6 +23742,56 @@ declare namespace StripeConstructor {
     export type V1TransferReversedEventNotification = Stripe_.V2.Core.Events.V1TransferReversedEventNotification;
     export type V1TransferUpdatedEvent = Stripe_.V2.Core.Events.V1TransferUpdatedEvent;
     export type V1TransferUpdatedEventNotification = Stripe_.V2.Core.Events.V1TransferUpdatedEventNotification;
+    export type V1TreasuryReceivedDebitFailedEvent = Stripe_.V2.Core.Events.V1TreasuryReceivedDebitFailedEvent;
+    export type V1TreasuryReceivedDebitFailedEventNotification = Stripe_.V2.Core.Events.V1TreasuryReceivedDebitFailedEventNotification;
+    export type V1TreasuryReceivedDebitSucceededEvent = Stripe_.V2.Core.Events.V1TreasuryReceivedDebitSucceededEvent;
+    export type V1TreasuryReceivedDebitSucceededEventNotification = Stripe_.V2.Core.Events.V1TreasuryReceivedDebitSucceededEventNotification;
+    export type V2BillingContractActivatedEvent = Stripe_.V2.Core.Events.V2BillingContractActivatedEvent;
+    export type V2BillingContractActivatedEventNotification = Stripe_.V2.Core.Events.V2BillingContractActivatedEventNotification;
+    export type V2BillingContractCanceledEvent = Stripe_.V2.Core.Events.V2BillingContractCanceledEvent;
+    export type V2BillingContractCanceledEventNotification = Stripe_.V2.Core.Events.V2BillingContractCanceledEventNotification;
+    export type V2BillingContractCancellationScheduledEvent = Stripe_.V2.Core.Events.V2BillingContractCancellationScheduledEvent;
+    export type V2BillingContractCancellationScheduledEventNotification = Stripe_.V2.Core.Events.V2BillingContractCancellationScheduledEventNotification;
+    export type V2BillingContractCancellationUnscheduledEvent = Stripe_.V2.Core.Events.V2BillingContractCancellationUnscheduledEvent;
+    export type V2BillingContractCancellationUnscheduledEventNotification = Stripe_.V2.Core.Events.V2BillingContractCancellationUnscheduledEventNotification;
+    export type V2BillingContractCollectionBlockedEvent = Stripe_.V2.Core.Events.V2BillingContractCollectionBlockedEvent;
+    export type V2BillingContractCollectionBlockedEventNotification = Stripe_.V2.Core.Events.V2BillingContractCollectionBlockedEventNotification;
+    export type V2BillingContractCollectionCurrentEvent = Stripe_.V2.Core.Events.V2BillingContractCollectionCurrentEvent;
+    export type V2BillingContractCollectionCurrentEventNotification = Stripe_.V2.Core.Events.V2BillingContractCollectionCurrentEventNotification;
+    export type V2BillingContractCollectionPastDueEvent = Stripe_.V2.Core.Events.V2BillingContractCollectionPastDueEvent;
+    export type V2BillingContractCollectionPastDueEventNotification = Stripe_.V2.Core.Events.V2BillingContractCollectionPastDueEventNotification;
+    export type V2BillingContractCollectionUnpaidEvent = Stripe_.V2.Core.Events.V2BillingContractCollectionUnpaidEvent;
+    export type V2BillingContractCollectionUnpaidEventNotification = Stripe_.V2.Core.Events.V2BillingContractCollectionUnpaidEventNotification;
+    export type V2BillingContractCreatedEvent = Stripe_.V2.Core.Events.V2BillingContractCreatedEvent;
+    export type V2BillingContractCreatedEventNotification = Stripe_.V2.Core.Events.V2BillingContractCreatedEventNotification;
+    export type V2BillingContractEndedEvent = Stripe_.V2.Core.Events.V2BillingContractEndedEvent;
+    export type V2BillingContractEndedEventNotification = Stripe_.V2.Core.Events.V2BillingContractEndedEventNotification;
+    export type V2BillingContractUpdatedEvent = Stripe_.V2.Core.Events.V2BillingContractUpdatedEvent;
+    export type V2BillingContractUpdatedEventNotification = Stripe_.V2.Core.Events.V2BillingContractUpdatedEventNotification;
+    export type V2BillingContractTermCreatedEvent = Stripe_.V2.Core.Events.V2BillingContractTermCreatedEvent;
+    export type V2BillingContractTermCreatedEventNotification = Stripe_.V2.Core.Events.V2BillingContractTermCreatedEventNotification;
+    export type V2BillingContractTermDeletedEvent = Stripe_.V2.Core.Events.V2BillingContractTermDeletedEvent;
+    export type V2BillingContractTermDeletedEventNotification = Stripe_.V2.Core.Events.V2BillingContractTermDeletedEventNotification;
+    export type V2BillingContractTermPricingOverrideEndedEvent = Stripe_.V2.Core.Events.V2BillingContractTermPricingOverrideEndedEvent;
+    export type V2BillingContractTermPricingOverrideEndedEventNotification = Stripe_.V2.Core.Events.V2BillingContractTermPricingOverrideEndedEventNotification;
+    export type V2BillingContractTermPricingOverrideStartedEvent = Stripe_.V2.Core.Events.V2BillingContractTermPricingOverrideStartedEvent;
+    export type V2BillingContractTermPricingOverrideStartedEventNotification = Stripe_.V2.Core.Events.V2BillingContractTermPricingOverrideStartedEventNotification;
+    export type V2BillingContractTermRecurringPriceEndedEvent = Stripe_.V2.Core.Events.V2BillingContractTermRecurringPriceEndedEvent;
+    export type V2BillingContractTermRecurringPriceEndedEventNotification = Stripe_.V2.Core.Events.V2BillingContractTermRecurringPriceEndedEventNotification;
+    export type V2BillingContractTermRecurringPriceStartedEvent = Stripe_.V2.Core.Events.V2BillingContractTermRecurringPriceStartedEvent;
+    export type V2BillingContractTermRecurringPriceStartedEventNotification = Stripe_.V2.Core.Events.V2BillingContractTermRecurringPriceStartedEventNotification;
+    export type V2BillingContractTermScheduledFeeServicePeriodEndedEvent = Stripe_.V2.Core.Events.V2BillingContractTermScheduledFeeServicePeriodEndedEvent;
+    export type V2BillingContractTermScheduledFeeServicePeriodEndedEventNotification = Stripe_.V2.Core.Events.V2BillingContractTermScheduledFeeServicePeriodEndedEventNotification;
+    export type V2BillingContractTermScheduledFeeServicePeriodStartedEvent = Stripe_.V2.Core.Events.V2BillingContractTermScheduledFeeServicePeriodStartedEvent;
+    export type V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification = Stripe_.V2.Core.Events.V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification;
+    export type V2BillingContractTermTimeCommitmentEndedEvent = Stripe_.V2.Core.Events.V2BillingContractTermTimeCommitmentEndedEvent;
+    export type V2BillingContractTermTimeCommitmentEndedEventNotification = Stripe_.V2.Core.Events.V2BillingContractTermTimeCommitmentEndedEventNotification;
+    export type V2BillingContractTermTimeCommitmentRenewedEvent = Stripe_.V2.Core.Events.V2BillingContractTermTimeCommitmentRenewedEvent;
+    export type V2BillingContractTermTimeCommitmentRenewedEventNotification = Stripe_.V2.Core.Events.V2BillingContractTermTimeCommitmentRenewedEventNotification;
+    export type V2BillingContractTermTimeCommitmentStartedEvent = Stripe_.V2.Core.Events.V2BillingContractTermTimeCommitmentStartedEvent;
+    export type V2BillingContractTermTimeCommitmentStartedEventNotification = Stripe_.V2.Core.Events.V2BillingContractTermTimeCommitmentStartedEventNotification;
+    export type V2BillingContractTermUpdatedEvent = Stripe_.V2.Core.Events.V2BillingContractTermUpdatedEvent;
+    export type V2BillingContractTermUpdatedEventNotification = Stripe_.V2.Core.Events.V2BillingContractTermUpdatedEventNotification;
     export type V2CommerceProductCatalogImportsFailedEvent = Stripe_.V2.Core.Events.V2CommerceProductCatalogImportsFailedEvent;
     export type V2CommerceProductCatalogImportsFailedEventNotification = Stripe_.V2.Core.Events.V2CommerceProductCatalogImportsFailedEventNotification;
     export type V2CommerceProductCatalogImportsProcessingEvent = Stripe_.V2.Core.Events.V2CommerceProductCatalogImportsProcessingEvent;
@@ -22830,8 +23802,12 @@ declare namespace StripeConstructor {
     export type V2CommerceProductCatalogImportsSucceededWithErrorsEventNotification = Stripe_.V2.Core.Events.V2CommerceProductCatalogImportsSucceededWithErrorsEventNotification;
     export type V2CoreAccountClosedEvent = Stripe_.V2.Core.Events.V2CoreAccountClosedEvent;
     export type V2CoreAccountClosedEventNotification = Stripe_.V2.Core.Events.V2CoreAccountClosedEventNotification;
+    export type V2CoreAccountConnectedEvent = Stripe_.V2.Core.Events.V2CoreAccountConnectedEvent;
+    export type V2CoreAccountConnectedEventNotification = Stripe_.V2.Core.Events.V2CoreAccountConnectedEventNotification;
     export type V2CoreAccountCreatedEvent = Stripe_.V2.Core.Events.V2CoreAccountCreatedEvent;
     export type V2CoreAccountCreatedEventNotification = Stripe_.V2.Core.Events.V2CoreAccountCreatedEventNotification;
+    export type V2CoreAccountDisconnectedEvent = Stripe_.V2.Core.Events.V2CoreAccountDisconnectedEvent;
+    export type V2CoreAccountDisconnectedEventNotification = Stripe_.V2.Core.Events.V2CoreAccountDisconnectedEventNotification;
     export type V2CoreAccountUpdatedEvent = Stripe_.V2.Core.Events.V2CoreAccountUpdatedEvent;
     export type V2CoreAccountUpdatedEventNotification = Stripe_.V2.Core.Events.V2CoreAccountUpdatedEventNotification;
     export type V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEvent = Stripe_.V2.Core.Events.V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEvent;
@@ -23034,6 +24010,12 @@ declare namespace StripeConstructor {
     export type V2MoneyManagementRecipientVerificationCreatedEventNotification = Stripe_.V2.Core.Events.V2MoneyManagementRecipientVerificationCreatedEventNotification;
     export type V2MoneyManagementRecipientVerificationUpdatedEvent = Stripe_.V2.Core.Events.V2MoneyManagementRecipientVerificationUpdatedEvent;
     export type V2MoneyManagementRecipientVerificationUpdatedEventNotification = Stripe_.V2.Core.Events.V2MoneyManagementRecipientVerificationUpdatedEventNotification;
+    export type V2MoneyManagementSpendingMandateCanceledEvent = Stripe_.V2.Core.Events.V2MoneyManagementSpendingMandateCanceledEvent;
+    export type V2MoneyManagementSpendingMandateCanceledEventNotification = Stripe_.V2.Core.Events.V2MoneyManagementSpendingMandateCanceledEventNotification;
+    export type V2MoneyManagementSpendingMandateCreatedEvent = Stripe_.V2.Core.Events.V2MoneyManagementSpendingMandateCreatedEvent;
+    export type V2MoneyManagementSpendingMandateCreatedEventNotification = Stripe_.V2.Core.Events.V2MoneyManagementSpendingMandateCreatedEventNotification;
+    export type V2MoneyManagementSpendingMandateUpdatedEvent = Stripe_.V2.Core.Events.V2MoneyManagementSpendingMandateUpdatedEvent;
+    export type V2MoneyManagementSpendingMandateUpdatedEventNotification = Stripe_.V2.Core.Events.V2MoneyManagementSpendingMandateUpdatedEventNotification;
     export type V2MoneyManagementTransactionCreatedEvent = Stripe_.V2.Core.Events.V2MoneyManagementTransactionCreatedEvent;
     export type V2MoneyManagementTransactionCreatedEventNotification = Stripe_.V2.Core.Events.V2MoneyManagementTransactionCreatedEventNotification;
     export type V2MoneyManagementTransactionUpdatedEvent = Stripe_.V2.Core.Events.V2MoneyManagementTransactionUpdatedEvent;
@@ -23046,6 +24028,22 @@ declare namespace StripeConstructor {
     export type V2OrchestratedCommerceAgreementPartiallyConfirmedEventNotification = Stripe_.V2.Core.Events.V2OrchestratedCommerceAgreementPartiallyConfirmedEventNotification;
     export type V2OrchestratedCommerceAgreementTerminatedEvent = Stripe_.V2.Core.Events.V2OrchestratedCommerceAgreementTerminatedEvent;
     export type V2OrchestratedCommerceAgreementTerminatedEventNotification = Stripe_.V2.Core.Events.V2OrchestratedCommerceAgreementTerminatedEventNotification;
+    export type V2PaymentsOffSessionPaymentAttemptFailedEvent = Stripe_.V2.Core.Events.V2PaymentsOffSessionPaymentAttemptFailedEvent;
+    export type V2PaymentsOffSessionPaymentAttemptFailedEventNotification = Stripe_.V2.Core.Events.V2PaymentsOffSessionPaymentAttemptFailedEventNotification;
+    export type V2PaymentsOffSessionPaymentAttemptStartedEvent = Stripe_.V2.Core.Events.V2PaymentsOffSessionPaymentAttemptStartedEvent;
+    export type V2PaymentsOffSessionPaymentAttemptStartedEventNotification = Stripe_.V2.Core.Events.V2PaymentsOffSessionPaymentAttemptStartedEventNotification;
+    export type V2PaymentsOffSessionPaymentCanceledEvent = Stripe_.V2.Core.Events.V2PaymentsOffSessionPaymentCanceledEvent;
+    export type V2PaymentsOffSessionPaymentCanceledEventNotification = Stripe_.V2.Core.Events.V2PaymentsOffSessionPaymentCanceledEventNotification;
+    export type V2PaymentsOffSessionPaymentCreatedEvent = Stripe_.V2.Core.Events.V2PaymentsOffSessionPaymentCreatedEvent;
+    export type V2PaymentsOffSessionPaymentCreatedEventNotification = Stripe_.V2.Core.Events.V2PaymentsOffSessionPaymentCreatedEventNotification;
+    export type V2PaymentsOffSessionPaymentFailedEvent = Stripe_.V2.Core.Events.V2PaymentsOffSessionPaymentFailedEvent;
+    export type V2PaymentsOffSessionPaymentFailedEventNotification = Stripe_.V2.Core.Events.V2PaymentsOffSessionPaymentFailedEventNotification;
+    export type V2PaymentsOffSessionPaymentPausedEvent = Stripe_.V2.Core.Events.V2PaymentsOffSessionPaymentPausedEvent;
+    export type V2PaymentsOffSessionPaymentPausedEventNotification = Stripe_.V2.Core.Events.V2PaymentsOffSessionPaymentPausedEventNotification;
+    export type V2PaymentsOffSessionPaymentResumedEvent = Stripe_.V2.Core.Events.V2PaymentsOffSessionPaymentResumedEvent;
+    export type V2PaymentsOffSessionPaymentResumedEventNotification = Stripe_.V2.Core.Events.V2PaymentsOffSessionPaymentResumedEventNotification;
+    export type V2PaymentsOffSessionPaymentSucceededEvent = Stripe_.V2.Core.Events.V2PaymentsOffSessionPaymentSucceededEvent;
+    export type V2PaymentsOffSessionPaymentSucceededEventNotification = Stripe_.V2.Core.Events.V2PaymentsOffSessionPaymentSucceededEventNotification;
     export type V2SignalsAccountEvaluationCompleteEvent = Stripe_.V2.Core.Events.V2SignalsAccountEvaluationCompleteEvent;
     export type V2SignalsAccountEvaluationCompleteEventNotification = Stripe_.V2.Core.Events.V2SignalsAccountEvaluationCompleteEventNotification;
     export type V2SignalsAccountSignalFraudulentMerchantReadyEvent = Stripe_.V2.Core.Events.V2SignalsAccountSignalFraudulentMerchantReadyEvent;
@@ -23060,6 +24058,42 @@ declare namespace StripeConstructor {
     }
     export namespace V1InvoiceUpcomingEvent {
       export type Data = Stripe_.V2.Core.Events.V1InvoiceUpcomingEvent.Data;
+    }
+    export namespace V2BillingContractTermCreatedEvent {
+      export type Data = Stripe_.V2.Core.Events.V2BillingContractTermCreatedEvent.Data;
+    }
+    export namespace V2BillingContractTermDeletedEvent {
+      export type Data = Stripe_.V2.Core.Events.V2BillingContractTermDeletedEvent.Data;
+    }
+    export namespace V2BillingContractTermPricingOverrideEndedEvent {
+      export type Data = Stripe_.V2.Core.Events.V2BillingContractTermPricingOverrideEndedEvent.Data;
+    }
+    export namespace V2BillingContractTermPricingOverrideStartedEvent {
+      export type Data = Stripe_.V2.Core.Events.V2BillingContractTermPricingOverrideStartedEvent.Data;
+    }
+    export namespace V2BillingContractTermRecurringPriceEndedEvent {
+      export type Data = Stripe_.V2.Core.Events.V2BillingContractTermRecurringPriceEndedEvent.Data;
+    }
+    export namespace V2BillingContractTermRecurringPriceStartedEvent {
+      export type Data = Stripe_.V2.Core.Events.V2BillingContractTermRecurringPriceStartedEvent.Data;
+    }
+    export namespace V2BillingContractTermScheduledFeeServicePeriodEndedEvent {
+      export type Data = Stripe_.V2.Core.Events.V2BillingContractTermScheduledFeeServicePeriodEndedEvent.Data;
+    }
+    export namespace V2BillingContractTermScheduledFeeServicePeriodStartedEvent {
+      export type Data = Stripe_.V2.Core.Events.V2BillingContractTermScheduledFeeServicePeriodStartedEvent.Data;
+    }
+    export namespace V2BillingContractTermTimeCommitmentEndedEvent {
+      export type Data = Stripe_.V2.Core.Events.V2BillingContractTermTimeCommitmentEndedEvent.Data;
+    }
+    export namespace V2BillingContractTermTimeCommitmentRenewedEvent {
+      export type Data = Stripe_.V2.Core.Events.V2BillingContractTermTimeCommitmentRenewedEvent.Data;
+    }
+    export namespace V2BillingContractTermTimeCommitmentStartedEvent {
+      export type Data = Stripe_.V2.Core.Events.V2BillingContractTermTimeCommitmentStartedEvent.Data;
+    }
+    export namespace V2BillingContractTermUpdatedEvent {
+      export type Data = Stripe_.V2.Core.Events.V2BillingContractTermUpdatedEvent.Data;
     }
     export namespace V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEvent {
       export type Data = Stripe_.V2.Core.Events.V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEvent.Data;
@@ -23114,6 +24148,15 @@ declare namespace StripeConstructor {
     }
     export namespace V2OrchestratedCommerceAgreementTerminatedEvent {
       export type Data = Stripe_.V2.Core.Events.V2OrchestratedCommerceAgreementTerminatedEvent.Data;
+    }
+    export namespace V2PaymentsOffSessionPaymentAttemptFailedEvent {
+      export type Data = Stripe_.V2.Core.Events.V2PaymentsOffSessionPaymentAttemptFailedEvent.Data;
+    }
+    export namespace V2PaymentsOffSessionPaymentFailedEvent {
+      export type Data = Stripe_.V2.Core.Events.V2PaymentsOffSessionPaymentFailedEvent.Data;
+    }
+    export namespace V2PaymentsOffSessionPaymentSucceededEvent {
+      export type Data = Stripe_.V2.Core.Events.V2PaymentsOffSessionPaymentSucceededEvent.Data;
     }
   }
   export type AccountApplicationAuthorizedEvent = Stripe_.AccountApplicationAuthorizedEvent;
@@ -23381,9 +24424,14 @@ declare namespace StripeConstructor {
   export type TaxSettingsUpdatedEvent = Stripe_.TaxSettingsUpdatedEvent;
   export type TaxRateCreatedEvent = Stripe_.TaxRateCreatedEvent;
   export type TaxRateUpdatedEvent = Stripe_.TaxRateUpdatedEvent;
+  export type TerminalDeviceAssetVersionAppReviewApprovedEvent = Stripe_.TerminalDeviceAssetVersionAppReviewApprovedEvent;
+  export type TerminalDeviceAssetVersionAppReviewRejectedEvent = Stripe_.TerminalDeviceAssetVersionAppReviewRejectedEvent;
   export type TerminalReaderActionFailedEvent = Stripe_.TerminalReaderActionFailedEvent;
   export type TerminalReaderActionSucceededEvent = Stripe_.TerminalReaderActionSucceededEvent;
   export type TerminalReaderActionUpdatedEvent = Stripe_.TerminalReaderActionUpdatedEvent;
+  export type TerminalReaderDeploymentDeferredEvent = Stripe_.TerminalReaderDeploymentDeferredEvent;
+  export type TerminalReaderDeploymentFailedEvent = Stripe_.TerminalReaderDeploymentFailedEvent;
+  export type TerminalReaderDeploymentSucceededEvent = Stripe_.TerminalReaderDeploymentSucceededEvent;
   export type TestHelpersTestClockAdvancingEvent = Stripe_.TestHelpersTestClockAdvancingEvent;
   export type TestHelpersTestClockCreatedEvent = Stripe_.TestHelpersTestClockCreatedEvent;
   export type TestHelpersTestClockDeletedEvent = Stripe_.TestHelpersTestClockDeletedEvent;

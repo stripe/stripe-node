@@ -217,7 +217,7 @@ export interface PaymentMethod {
   link?: PaymentMethod.Link;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -307,6 +307,8 @@ export interface PaymentMethod {
   upi?: PaymentMethod.Upi;
 
   us_bank_account?: PaymentMethod.UsBankAccount;
+
+  vipps?: PaymentMethod.Vipps;
 
   wechat_pay?: PaymentMethod.WechatPay;
 
@@ -516,6 +518,11 @@ export namespace PaymentMethod {
      * The last four digits of the card.
      */
     last4: string;
+
+    /**
+     * If this card has a network token credential, this contains the details of the network token credential.
+     */
+    network_token?: Card.NetworkToken | null;
 
     /**
      * Contains information about card networks that can be used to process the payment.
@@ -1084,6 +1091,7 @@ export namespace PaymentMethod {
     | 'twint'
     | 'upi'
     | 'us_bank_account'
+    | 'vipps'
     | 'wechat_pay'
     | 'wero'
     | 'zip'
@@ -1148,6 +1156,8 @@ export namespace PaymentMethod {
     status_details: UsBankAccount.StatusDetails | null;
   }
 
+  export interface Vipps {}
+
   export interface WechatPay {}
 
   export interface Wero {}
@@ -1187,6 +1197,38 @@ export namespace PaymentMethod {
        * The ID of the SetupAttempt that generated this PaymentMethod, if any.
        */
       setup_attempt: string | SetupAttempt | null;
+    }
+
+    export interface NetworkToken {
+      /**
+       * Two-digit number representing the network token's expiration month.
+       */
+      exp_month: number | null;
+
+      /**
+       * Four-digit number representing the network token's expiration year.
+       */
+      exp_year: number | null;
+
+      /**
+       * Uniquely identifies this particular network token number.
+       */
+      fingerprint: string | null;
+
+      /**
+       * The last four digits of the network token.
+       */
+      last4: string | null;
+
+      /**
+       * The source integration type of the network token.
+       */
+      source: NetworkToken.Source | null;
+
+      /**
+       * The status of the network token.
+       */
+      status: NetworkToken.Status | null;
     }
 
     export interface Networks {
@@ -1477,6 +1519,18 @@ export namespace PaymentMethod {
           }
         }
       }
+    }
+
+    export namespace NetworkToken {
+      export type Source = 'stripe_managed' | 'user_provided' | OtherString;
+
+      export type Status =
+        | 'active'
+        | 'failed'
+        | 'inactive'
+        | 'provisioning'
+        | 'revoked'
+        | OtherString;
     }
 
     export namespace Wallet {
@@ -2294,6 +2348,11 @@ export interface PaymentMethodCreateParams {
   us_bank_account?: PaymentMethodCreateParams.UsBankAccount;
 
   /**
+   * If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+   */
+  vipps?: PaymentMethodCreateParams.Vipps;
+
+  /**
    * If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
    */
   wechat_pay?: PaymentMethodCreateParams.WechatPay;
@@ -2423,6 +2482,16 @@ export namespace PaymentMethodCreateParams {
      * Four-digit number representing the card's expiration year.
      */
     exp_year?: number;
+
+    /**
+     * The last 4 digits of the underlying card. Required if `number` is not provided, since Stripe can't derive the last 4 digits from a network token alone.
+     */
+    last4?: string;
+
+    /**
+     * Contains the network token credentials for this card. If provided without `number`, this card is network token-only. If provided alongside `number`, Stripe can use the underlying card number, including as a fallback.
+     */
+    network_token?: Card.NetworkToken;
 
     /**
      * Contains information about card networks used to process the payment.
@@ -2708,6 +2777,7 @@ export namespace PaymentMethodCreateParams {
     | 'twint'
     | 'upi'
     | 'us_bank_account'
+    | 'vipps'
     | 'wechat_pay'
     | 'wero'
     | 'zip'
@@ -2750,7 +2820,14 @@ export namespace PaymentMethodCreateParams {
      * Routing number of the bank account.
      */
     routing_number?: string;
+
+    /**
+     * The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+     */
+    token?: string;
   }
+
+  export interface Vipps {}
 
   export interface WechatPay {}
 
@@ -2759,6 +2836,28 @@ export namespace PaymentMethodCreateParams {
   export interface Zip {}
 
   export namespace Card {
+    export interface NetworkToken {
+      /**
+       * Two-digit number representing the card's expiration month.
+       */
+      exp_month?: number;
+
+      /**
+       * Four-digit number representing the card's expiration year.
+       */
+      exp_year?: number;
+
+      /**
+       * The card number, as a string without any separators.
+       */
+      number?: string;
+
+      /**
+       * Payment Account Reference
+       */
+      payment_account_reference?: string;
+    }
+
     export interface Networks {
       /**
        * The customer's preferred card network for co-branded cards. Supports `cartes_bancaires`, `mastercard`, or `visa`. Selection of a network that does not apply to the card will be stored as `invalid_preference` on the card.
@@ -3086,6 +3185,11 @@ export namespace PaymentMethodUpdateParams {
     exp_year?: number;
 
     /**
+     * Updates the network token's expiration. The network token number can't be updated; create a new PaymentMethod instead.
+     */
+    network_token?: Card.NetworkToken;
+
+    /**
      * Contains information about card networks used to process the payment.
      */
     networks?: Card.Networks;
@@ -3104,6 +3208,18 @@ export namespace PaymentMethodUpdateParams {
   }
 
   export namespace Card {
+    export interface NetworkToken {
+      /**
+       * Two-digit number representing the card's expiration month.
+       */
+      exp_month?: number;
+
+      /**
+       * Four-digit number representing the card's expiration year.
+       */
+      exp_year?: number;
+    }
+
     export interface Networks {
       /**
        * The customer's preferred card network for co-branded cards. Supports `cartes_bancaires`, `mastercard`, or `visa`. Selection of a network that does not apply to the card will be stored as `invalid_preference` on the card.
@@ -3221,6 +3337,7 @@ export namespace PaymentMethodListParams {
     | 'twint'
     | 'upi'
     | 'us_bank_account'
+    | 'vipps'
     | 'wechat_pay'
     | 'wero'
     | 'zip'

@@ -1,7 +1,7 @@
 // File generated from our OpenAPI spec
 
 import {StripeResource} from '../../../StripeResource.js';
-import {Reader} from './../../Terminal/Readers.js';
+import {Reader, DeletedReader} from './../../Terminal/Readers.js';
 import {OtherString} from '../../../shared.js';
 import {RequestOptions, Response} from '../../../lib.js';
 
@@ -13,7 +13,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params?: TestHelpers.Terminal.ReaderPresentPaymentMethodParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/test_helpers/terminal/readers/${encodeURIComponent(

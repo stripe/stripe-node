@@ -41,7 +41,7 @@ export class OutboundTransferResource extends StripeResource {
     ) as any;
   }
   /**
-   * Retrieves the details of an existing OutboundTransfer by passing the unique OutboundTransfer ID from either the OutboundPayment create or list response.
+   * Retrieves the details of an existing OutboundTransfer by passing the unique OutboundTransfer ID from either the OutboundTransfer create or list response.
    */
   retrieve(
     id: string,
@@ -132,11 +132,6 @@ export interface OutboundTransfer {
    * Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
    */
   metadata?: Metadata;
-
-  /**
-   * A link to the Stripe-hosted receipt for this OutboundTransfer. The receipt link remains active for 60 days from the OutboundTransfer creation date. After this period, the link will expire and the receipt url value will be null.
-   */
-  receipt_url?: string;
 
   /**
    * The description that appears on the receiving end for an OutboundTransfer (for example, bank statement for external bank transfer). It will default to `STRIPE` if not set on the account settings.
@@ -243,7 +238,7 @@ export namespace OutboundTransfer {
 
   export interface To {
     /**
-     * The monetary amount being credited to the destination.
+     * The monetary amount being credited to the payout method.
      */
     credited: V2Amount;
 
@@ -306,6 +301,7 @@ export namespace OutboundTransfer {
         | 'payout_method_declined'
         | 'payout_method_does_not_exist'
         | 'payout_method_expired'
+        | 'payout_method_invalid_account_number'
         | 'payout_method_unsupported'
         | 'payout_method_usage_frequency_limit_exceeded'
         | 'review_rejected'
@@ -319,6 +315,7 @@ export namespace OutboundTransfer {
 
     export namespace Returned {
       export type Reason =
+        | 'payout_method_account_type_incorrect'
         | 'payout_method_canceled_by_customer'
         | 'payout_method_closed'
         | 'payout_method_currency_unsupported'
@@ -368,6 +365,7 @@ export namespace OutboundTransfer {
           | 'fedwire'
           | 'fps'
           | 'sepa'
+          | 'sepa_instant'
           | 'swift'
           | OtherString;
 
@@ -386,7 +384,7 @@ export namespace V2 {
   export namespace MoneyManagement {
     export interface OutboundTransferCreateParams {
       /**
-       * The "presentment amount" for the OutboundPayment.
+       * The "presentment amount" for the OutboundTransfer.
        */
       amount: V2Amount;
 
@@ -406,7 +404,7 @@ export namespace V2 {
       delivery_options?: OutboundTransferCreateParams.DeliveryOptions;
 
       /**
-       * An arbitrary string attached to the OutboundTransfer. Often useful for displaying to users.
+       * An arbitrary string attached to the OutboundTransfer. Often useful for displaying to users. The description can not be longer than 100 characters and can only contain basic Latin characters and spaces. The following special characters are not allowed: <>\'"* .
        */
       description?: string;
 
@@ -416,7 +414,7 @@ export namespace V2 {
       metadata?: MetadataParam;
 
       /**
-       * The description that appears on the receiving end for an OutboundTransfer (for example, on a bank statement). Must be between 3 and 22 characters long for most destinations (500 for FinancialAccount destinations), and not contain profanity.
+       * The description that appears on the receiving end for an OutboundTransfer (for example, on a bank statement). Must be between 3 and 22 characters long for most payout methods (500 for FinancialAccount payout methods), and not contain profanity.
        */
       statement_descriptor?: string;
     }
@@ -437,11 +435,11 @@ export namespace V2 {
       export interface To {
         /**
          * Describes the currency to send to the recipient.
-         * If included, this currency must match a currency supported by the destination.
+         * If included, this currency must match a currency supported by the payout method.
          * Can be omitted in the following cases:
-         * - destination only supports one currency
-         * - destination supports multiple currencies and one of the currencies matches the FA currency
-         * - destination supports multiple currencies and one of the currencies matches the presentment currency
+         * - payout method only supports one currency
+         * - payout method supports multiple currencies and one of the currencies matches the FA currency
+         * - payout method supports multiple currencies and one of the currencies matches the presentment currency
          * Note - when both FA currency and presentment currency are supported, we pick the FA currency to minimize FX.
          */
         currency?: string;
@@ -502,6 +500,7 @@ export namespace V2 {
               | 'fedwire'
               | 'fps'
               | 'sepa'
+              | 'sepa_instant'
               | 'swift'
               | OtherString;
 

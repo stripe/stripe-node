@@ -702,7 +702,7 @@ export class InvoiceResource extends StripeResource {
   /**
    * Stripe will automatically send invoices to customers according to your [subscriptions settings](https://dashboard.stripe.com/account/billing/automatic). However, if you'd like to manually send an invoice to your customer out of the normal schedule, you can do so. When sending invoices that have already been paid, there will be no reference to the payment in the email.
    *
-   * Requests made in test-mode result in no emails being sent, despite sending an invoice.sent event.
+   * Requests made in a sandbox result in no emails being sent, despite sending an invoice.sent event.
    */
   sendInvoice(
     id: string,
@@ -1375,7 +1375,7 @@ export interface Invoice {
   lines: ApiList<InvoiceLineItem>;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -1848,6 +1848,11 @@ export namespace Invoice {
 
   export interface Parent {
     /**
+     * Details about the contract that generated this invoice
+     */
+    contract_details?: Parent.ContractDetails | null;
+
+    /**
      * Details about the quote that generated this invoice
      */
     quote_details: Parent.QuoteDetails | null;
@@ -2292,6 +2297,7 @@ export namespace Invoice {
       | 'bank_account_unusable'
       | 'bank_account_unverified'
       | 'bank_account_verification_failed'
+      | 'billing_cycle_anchor_invalid_timestamp'
       | 'billing_invalid_mandate'
       | 'bitcoin_upgrade_required'
       | 'capability_not_active'
@@ -2491,6 +2497,18 @@ export namespace Invoice {
   }
 
   export namespace Parent {
+    export interface ContractDetails {
+      /**
+       * The reason the contract generated this invoice.
+       */
+      billing_reason: ContractDetails.BillingReason;
+
+      /**
+       * The contract that generated this invoice
+       */
+      contract: string;
+    }
+
     export interface QuoteDetails {
       /**
        * The quote that generated this invoice
@@ -2521,7 +2539,20 @@ export namespace Invoice {
       subscription_proration_date?: number;
     }
 
-    export type Type = 'quote_details' | 'subscription_details' | OtherString;
+    export type Type =
+      | 'contract_details'
+      | 'quote_details'
+      | 'subscription_details'
+      | OtherString;
+
+    export namespace ContractDetails {
+      export type BillingReason =
+        | 'activate'
+        | 'cancel'
+        | 'cycle'
+        | 'update'
+        | OtherString;
+    }
 
     export namespace SubscriptionDetails {
       export interface PauseCollection {
@@ -5247,6 +5278,11 @@ export interface InvoiceListParams extends PaginationParams {
   collection_method?: InvoiceListParams.CollectionMethod;
 
   /**
+   * Only return invoices for the contract specified by this contract ID.
+   */
+  contract?: string;
+
+  /**
    * Only return invoices that were created during the given date interval.
    */
   created?: RangeQueryParam | number;
@@ -5573,7 +5609,7 @@ export namespace InvoiceAddLinesParams {
       export namespace ProductData {
         export interface TaxDetails {
           /**
-           * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+           * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
            */
           performance_location?: string;
 
@@ -5759,6 +5795,11 @@ export interface InvoiceCreatePreviewParams {
    * Settings for automatic tax lookup for this invoice preview.
    */
   automatic_tax?: InvoiceCreatePreviewParams.AutomaticTax;
+
+  /**
+   * The identifier of the contract for which you'd like to retrieve the upcoming invoice. Cannot be provided when `subscription`, `schedule`, `subscription_details`, `schedule_details`, or `billing_group` are provided.
+   */
+  contract?: string;
 
   /**
    * The currency to preview this invoice in. Defaults to that of `customer` if not specified.
@@ -6579,7 +6620,7 @@ export namespace InvoiceCreatePreviewParams {
       add_invoice_items?: Array<Phase.AddInvoiceItem>;
 
       /**
-       * A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+       * A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
        */
       application_fee_percent?: number;
 
@@ -6614,7 +6655,7 @@ export namespace InvoiceCreatePreviewParams {
       default_payment_method?: string;
 
       /**
-       * A list of [Tax Rate](https://docs.stripe.com/api/tax_rates) ids. These Tax Rates will set the Subscription's [`default_tax_rates`](https://docs.stripe.com/api/subscriptions/create#create_subscription-default_tax_rates), which means they will be the Invoice's [`default_tax_rates`](https://docs.stripe.com/api/invoices/create#create_invoice-default_tax_rates) for any Invoices issued by the Subscription during this Phase.
+       * A list of [Tax Rate](https://docs.stripe.com/api/tax_rates) ids. These Tax Rates will set the Subscription's [`default_tax_rates`](https://docs.stripe.com/api/subscriptions/create#create_subscription-default_tax_rates), which means they will be the Invoice's [`default_tax_rates`](https://docs.stripe.com/api/invoices/create#create-default_tax_rates) for any Invoices issued by the Subscription during this Phase.
        */
       default_tax_rates?: Emptyable<Array<string>>;
 
@@ -7620,7 +7661,7 @@ export namespace InvoiceCreatePreviewParams {
         account_tax_ids?: Emptyable<Array<string>>;
 
         /**
-         * Number of days within which a customer must pay invoices generated by this subscription schedule. This value will be `null` for subscription schedules where `billing=charge_automatically`.
+         * Number of days within which a customer must pay invoices generated by this subscription schedule. This value will be `null` for subscription schedules where `collection_method=charge_automatically`.
          */
         days_until_due?: number;
 
@@ -8196,7 +8237,7 @@ export namespace InvoiceCreatePreviewParams {
   export namespace SubscriptionDetails {
     export interface BillingCycleAnchor {
       /**
-       * A timestamp to use as the subscription's billing cycle anchor. Only valid when `type` is `timestamp`.
+       * A Unix timestamp to use as the subscription's billing cycle anchor in the preview. For a new subscription, the timestamp must be in the future. For an existing subscription, the timestamp must be within one price interval of the current time. If the existing subscription has multiple items, Stripe considers the smallest interval among the recurring prices in the preview. Only valid when `type` is `timestamp`.
        */
       timestamp?: number;
 
@@ -9020,7 +9061,7 @@ export namespace InvoiceUpdateLinesParams {
       export namespace ProductData {
         export interface TaxDetails {
           /**
-           * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+           * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
            */
           performance_location?: string;
 
@@ -9397,7 +9438,7 @@ export namespace InvoiceUpdateLineItemParams {
     export namespace ProductData {
       export interface TaxDetails {
         /**
-         * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+         * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
          */
         performance_location?: string;
 
