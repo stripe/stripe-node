@@ -318,7 +318,7 @@ export namespace Climate {
     product: string;
 
     /**
-     * Requested amount of carbon removal units. Either this or `metric_tons` must be specified.
+     * Requested amount of carbon removal to purchase, in the order currency's smallest unit (for example, 1000 for 10.00 USD), including fees. Stripe orders the largest quantity that fits within this amount, so the order's total can differ from it slightly because of currency rounding. Either this or `metric_tons` must be specified.
      */
     amount?: number;
 

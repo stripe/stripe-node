@@ -427,7 +427,7 @@ export interface PaymentIntent {
   latest_charge: string | Charge | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -756,7 +756,9 @@ export namespace PaymentIntent {
     | 'twint'
     | 'upi'
     | 'us_bank_account'
+    | 'vipps'
     | 'wechat_pay'
+    | 'wero'
     | 'zip'
     | OtherString;
 
@@ -1081,7 +1083,11 @@ export namespace PaymentIntent {
 
     us_bank_account?: PaymentMethodOptions.UsBankAccount;
 
+    vipps?: PaymentMethodOptions.Vipps;
+
     wechat_pay?: PaymentMethodOptions.WechatPay;
+
+    wero?: PaymentMethodOptions.Wero;
 
     zip?: PaymentMethodOptions.Zip;
   }
@@ -1271,6 +1277,7 @@ export namespace PaymentIntent {
       | 'bank_account_unusable'
       | 'bank_account_unverified'
       | 'bank_account_verification_failed'
+      | 'billing_cycle_anchor_invalid_timestamp'
       | 'billing_invalid_mandate'
       | 'bitcoin_upgrade_required'
       | 'capability_not_active'
@@ -1672,27 +1679,27 @@ export namespace PaymentIntent {
       /**
        * The raw data string used to generate QR code, it should be used together with QR code library.
        */
-      data?: string;
+      data: string;
 
       /**
        * The date (unix timestamp) when the PIX expires.
        */
-      expires_at?: number;
+      expires_at: number;
 
       /**
        * The URL to the hosted pix instructions page, which allows customers to view the pix QR code.
        */
-      hosted_instructions_url?: string;
+      hosted_instructions_url: string;
 
       /**
        * The image_url_png string used to render png QR code
        */
-      image_url_png?: string;
+      image_url_png: string;
 
       /**
        * The image_url_svg string used to render svg QR code
        */
-      image_url_svg?: string;
+      image_url_svg: string;
     }
 
     export interface PromptpayDisplayQrCode {
@@ -3156,7 +3163,7 @@ export namespace PaymentIntent {
       mandate_options: Card.MandateOptions | null;
 
       /**
-       * Selected network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can be only set confirm-time.
+       * Requested network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can only be set at confirm-time. Adhered on a best-effort basis and doesn't guarantee that the payment will process on the requested network.
        */
       network: Card.Network | null;
 
@@ -3918,6 +3925,24 @@ export namespace PaymentIntent {
       verification_method?: UsBankAccount.VerificationMethod;
     }
 
+    export interface Vipps {
+      /**
+       * Controls when the funds will be captured from the customer's account.
+       */
+      capture_method?: 'manual';
+
+      /**
+       * Indicates that you intend to make future payments with this PaymentIntent's payment method.
+       *
+       * If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+       *
+       * If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+       *
+       * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+       */
+      setup_future_usage?: 'none';
+    }
+
     export interface WechatPay {
       /**
        * The app ID registered with WeChat Pay. Only required when client is ios, android, or mini_program.
@@ -3939,6 +3964,19 @@ export namespace PaymentIntent {
        * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
        */
       setup_future_usage?: WechatPay.SetupFutureUsage;
+    }
+
+    export interface Wero {
+      /**
+       * Indicates that you intend to make future payments with this PaymentIntent's payment method.
+       *
+       * If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+       *
+       * If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+       *
+       * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+       */
+      setup_future_usage?: Wero.SetupFutureUsage;
     }
 
     export interface Zip {
@@ -4668,6 +4706,10 @@ export namespace PaymentIntent {
 
       export type SetupFutureUsage = 'none' | OtherString;
     }
+
+    export namespace Wero {
+      export type SetupFutureUsage = 'none' | OtherString;
+    }
   }
 
   export namespace Processing {
@@ -5131,7 +5173,9 @@ export namespace PaymentIntentCreateParams {
     | 'twint'
     | 'upi'
     | 'us_bank_account'
+    | 'vipps'
     | 'wechat_pay'
+    | 'wero'
     | 'zip'
     | OtherString;
 
@@ -5474,9 +5518,19 @@ export namespace PaymentIntentCreateParams {
     us_bank_account?: PaymentMethodData.UsBankAccount;
 
     /**
+     * If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+     */
+    vipps?: PaymentMethodData.Vipps;
+
+    /**
      * If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
      */
     wechat_pay?: PaymentMethodData.WechatPay;
+
+    /**
+     * If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+     */
+    wero?: PaymentMethodData.Wero;
 
     /**
      * If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
@@ -5766,9 +5820,19 @@ export namespace PaymentIntentCreateParams {
     us_bank_account?: Emptyable<PaymentMethodOptions.UsBankAccount>;
 
     /**
+     * If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
+     */
+    vipps?: Emptyable<PaymentMethodOptions.Vipps>;
+
+    /**
      * If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
      */
     wechat_pay?: Emptyable<PaymentMethodOptions.WechatPay>;
+
+    /**
+     * If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment method options.
+     */
+    wero?: Emptyable<PaymentMethodOptions.Wero>;
 
     /**
      * If this is a `zip` PaymentMethod, this sub-hash contains details about the Zip payment method options.
@@ -5777,6 +5841,11 @@ export namespace PaymentIntentCreateParams {
   }
 
   export interface RadarOptions {
+    /**
+     * Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+     */
+    is_free_trial?: boolean;
+
     /**
      * The referrer URL of the current checkout session. You can use this to supply session-level referrer data when a Radar Session isn't available or doesn't contain a referrer.
      */
@@ -6421,7 +6490,7 @@ export namespace PaymentIntentCreateParams {
           month: number;
 
           /**
-           * Year of birth (must be greater than 1900).
+           * Year of birth (1900 or later).
            */
           year: number;
         }
@@ -7255,7 +7324,9 @@ export namespace PaymentIntentCreateParams {
       | 'twint'
       | 'upi'
       | 'us_bank_account'
+      | 'vipps'
       | 'wechat_pay'
+      | 'wero'
       | 'zip'
       | OtherString;
 
@@ -7291,9 +7362,18 @@ export namespace PaymentIntentCreateParams {
        * Routing number of the bank account.
        */
       routing_number?: string;
+
+      /**
+       * The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+       */
+      token?: string;
     }
 
+    export interface Vipps {}
+
     export interface WechatPay {}
+
+    export interface Wero {}
 
     export interface Zip {}
 
@@ -8725,6 +8805,30 @@ export namespace PaymentIntentCreateParams {
       verification_method?: UsBankAccount.VerificationMethod;
     }
 
+    export interface Vipps {
+      /**
+       * Controls when the funds are captured from the customer's account.
+       *
+       * If provided, this parameter overrides the behavior of the top-level [capture_method](https://docs.stripe.com/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type.
+       *
+       * If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
+       */
+      capture_method?: Emptyable<'manual'>;
+
+      /**
+       * Indicates that you intend to make future payments with this PaymentIntent's payment method.
+       *
+       * If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+       *
+       * If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+       *
+       * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+       *
+       * If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+       */
+      setup_future_usage?: 'none';
+    }
+
     export interface WechatPay {
       /**
        * The app ID registered with WeChat Pay. Only required when client is ios, android, or mini_program.
@@ -8748,6 +8852,21 @@ export namespace PaymentIntentCreateParams {
        * If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
        */
       setup_future_usage?: WechatPay.SetupFutureUsage;
+    }
+
+    export interface Wero {
+      /**
+       * Indicates that you intend to make future payments with this PaymentIntent's payment method.
+       *
+       * If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+       *
+       * If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+       *
+       * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+       *
+       * If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+       */
+      setup_future_usage?: Wero.SetupFutureUsage;
     }
 
     export interface Zip {
@@ -9762,6 +9881,10 @@ export namespace PaymentIntentCreateParams {
 
       export type SetupFutureUsage = 'none' | OtherString;
     }
+
+    export namespace Wero {
+      export type SetupFutureUsage = 'none' | OtherString;
+    }
   }
 
   export namespace TransferData {
@@ -10135,7 +10258,9 @@ export namespace PaymentIntentUpdateParams {
     | 'twint'
     | 'upi'
     | 'us_bank_account'
+    | 'vipps'
     | 'wechat_pay'
+    | 'wero'
     | 'zip'
     | OtherString;
 
@@ -10469,9 +10594,19 @@ export namespace PaymentIntentUpdateParams {
     us_bank_account?: PaymentMethodData.UsBankAccount;
 
     /**
+     * If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+     */
+    vipps?: PaymentMethodData.Vipps;
+
+    /**
      * If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
      */
     wechat_pay?: PaymentMethodData.WechatPay;
+
+    /**
+     * If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+     */
+    wero?: PaymentMethodData.Wero;
 
     /**
      * If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
@@ -10761,9 +10896,19 @@ export namespace PaymentIntentUpdateParams {
     us_bank_account?: Emptyable<PaymentMethodOptions.UsBankAccount>;
 
     /**
+     * If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
+     */
+    vipps?: Emptyable<PaymentMethodOptions.Vipps>;
+
+    /**
      * If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
      */
     wechat_pay?: Emptyable<PaymentMethodOptions.WechatPay>;
+
+    /**
+     * If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment method options.
+     */
+    wero?: Emptyable<PaymentMethodOptions.Wero>;
 
     /**
      * If this is a `zip` PaymentMethod, this sub-hash contains details about the Zip payment method options.
@@ -11344,7 +11489,7 @@ export namespace PaymentIntentUpdateParams {
           month: number;
 
           /**
-           * Year of birth (must be greater than 1900).
+           * Year of birth (1900 or later).
            */
           year: number;
         }
@@ -12178,7 +12323,9 @@ export namespace PaymentIntentUpdateParams {
       | 'twint'
       | 'upi'
       | 'us_bank_account'
+      | 'vipps'
       | 'wechat_pay'
+      | 'wero'
       | 'zip'
       | OtherString;
 
@@ -12214,9 +12361,18 @@ export namespace PaymentIntentUpdateParams {
        * Routing number of the bank account.
        */
       routing_number?: string;
+
+      /**
+       * The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+       */
+      token?: string;
     }
 
+    export interface Vipps {}
+
     export interface WechatPay {}
+
+    export interface Wero {}
 
     export interface Zip {}
 
@@ -13648,6 +13804,30 @@ export namespace PaymentIntentUpdateParams {
       verification_method?: UsBankAccount.VerificationMethod;
     }
 
+    export interface Vipps {
+      /**
+       * Controls when the funds are captured from the customer's account.
+       *
+       * If provided, this parameter overrides the behavior of the top-level [capture_method](https://docs.stripe.com/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type.
+       *
+       * If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
+       */
+      capture_method?: Emptyable<'manual'>;
+
+      /**
+       * Indicates that you intend to make future payments with this PaymentIntent's payment method.
+       *
+       * If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+       *
+       * If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+       *
+       * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+       *
+       * If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+       */
+      setup_future_usage?: 'none';
+    }
+
     export interface WechatPay {
       /**
        * The app ID registered with WeChat Pay. Only required when client is ios, android, or mini_program.
@@ -13671,6 +13851,21 @@ export namespace PaymentIntentUpdateParams {
        * If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
        */
       setup_future_usage?: WechatPay.SetupFutureUsage;
+    }
+
+    export interface Wero {
+      /**
+       * Indicates that you intend to make future payments with this PaymentIntent's payment method.
+       *
+       * If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+       *
+       * If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+       *
+       * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+       *
+       * If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+       */
+      setup_future_usage?: Wero.SetupFutureUsage;
     }
 
     export interface Zip {
@@ -14683,6 +14878,10 @@ export namespace PaymentIntentUpdateParams {
     export namespace WechatPay {
       export type Client = 'android' | 'ios' | 'web' | OtherString;
 
+      export type SetupFutureUsage = 'none' | OtherString;
+    }
+
+    export namespace Wero {
       export type SetupFutureUsage = 'none' | OtherString;
     }
   }
@@ -15416,7 +15615,7 @@ export namespace PaymentIntentCaptureParams {
           month: number;
 
           /**
-           * Year of birth (must be greater than 1900).
+           * Year of birth (1900 or later).
            */
           year: number;
         }
@@ -16247,7 +16446,9 @@ export namespace PaymentIntentConfirmParams {
     | 'twint'
     | 'upi'
     | 'us_bank_account'
+    | 'vipps'
     | 'wechat_pay'
+    | 'wero'
     | 'zip'
     | OtherString;
 
@@ -16590,9 +16791,19 @@ export namespace PaymentIntentConfirmParams {
     us_bank_account?: PaymentMethodData.UsBankAccount;
 
     /**
+     * If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+     */
+    vipps?: PaymentMethodData.Vipps;
+
+    /**
      * If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
      */
     wechat_pay?: PaymentMethodData.WechatPay;
+
+    /**
+     * If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+     */
+    wero?: PaymentMethodData.Wero;
 
     /**
      * If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
@@ -16882,9 +17093,19 @@ export namespace PaymentIntentConfirmParams {
     us_bank_account?: Emptyable<PaymentMethodOptions.UsBankAccount>;
 
     /**
+     * If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
+     */
+    vipps?: Emptyable<PaymentMethodOptions.Vipps>;
+
+    /**
      * If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
      */
     wechat_pay?: Emptyable<PaymentMethodOptions.WechatPay>;
+
+    /**
+     * If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment method options.
+     */
+    wero?: Emptyable<PaymentMethodOptions.Wero>;
 
     /**
      * If this is a `zip` PaymentMethod, this sub-hash contains details about the Zip payment method options.
@@ -16893,6 +17114,11 @@ export namespace PaymentIntentConfirmParams {
   }
 
   export interface RadarOptions {
+    /**
+     * Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+     */
+    is_free_trial?: boolean;
+
     /**
      * The referrer URL of the current checkout session. You can use this to supply session-level referrer data when a Radar Session isn't available or doesn't contain a referrer.
      */
@@ -17497,7 +17723,7 @@ export namespace PaymentIntentConfirmParams {
           month: number;
 
           /**
-           * Year of birth (must be greater than 1900).
+           * Year of birth (1900 or later).
            */
           year: number;
         }
@@ -18331,7 +18557,9 @@ export namespace PaymentIntentConfirmParams {
       | 'twint'
       | 'upi'
       | 'us_bank_account'
+      | 'vipps'
       | 'wechat_pay'
+      | 'wero'
       | 'zip'
       | OtherString;
 
@@ -18367,9 +18595,18 @@ export namespace PaymentIntentConfirmParams {
        * Routing number of the bank account.
        */
       routing_number?: string;
+
+      /**
+       * The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+       */
+      token?: string;
     }
 
+    export interface Vipps {}
+
     export interface WechatPay {}
+
+    export interface Wero {}
 
     export interface Zip {}
 
@@ -19801,6 +20038,30 @@ export namespace PaymentIntentConfirmParams {
       verification_method?: UsBankAccount.VerificationMethod;
     }
 
+    export interface Vipps {
+      /**
+       * Controls when the funds are captured from the customer's account.
+       *
+       * If provided, this parameter overrides the behavior of the top-level [capture_method](https://docs.stripe.com/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type.
+       *
+       * If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
+       */
+      capture_method?: Emptyable<'manual'>;
+
+      /**
+       * Indicates that you intend to make future payments with this PaymentIntent's payment method.
+       *
+       * If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+       *
+       * If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+       *
+       * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+       *
+       * If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+       */
+      setup_future_usage?: 'none';
+    }
+
     export interface WechatPay {
       /**
        * The app ID registered with WeChat Pay. Only required when client is ios, android, or mini_program.
@@ -19824,6 +20085,21 @@ export namespace PaymentIntentConfirmParams {
        * If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
        */
       setup_future_usage?: WechatPay.SetupFutureUsage;
+    }
+
+    export interface Wero {
+      /**
+       * Indicates that you intend to make future payments with this PaymentIntent's payment method.
+       *
+       * If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+       *
+       * If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+       *
+       * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+       *
+       * If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+       */
+      setup_future_usage?: Wero.SetupFutureUsage;
     }
 
     export interface Zip {
@@ -20836,6 +21112,10 @@ export namespace PaymentIntentConfirmParams {
     export namespace WechatPay {
       export type Client = 'android' | 'ios' | 'web' | OtherString;
 
+      export type SetupFutureUsage = 'none' | OtherString;
+    }
+
+    export namespace Wero {
       export type SetupFutureUsage = 'none' | OtherString;
     }
   }

@@ -1,6 +1,7 @@
 // File generated from our OpenAPI spec
 
 import {StripeResource} from '../../StripeResource.js';
+import {DeviceDeployGroup} from './DeviceDeployGroups.js';
 import {Location} from './Locations.js';
 import {PaymentIntent} from './../PaymentIntents.js';
 import {PaymentMethod} from './../PaymentMethods.js';
@@ -8,6 +9,7 @@ import {SetupIntent} from './../SetupIntents.js';
 import {CustomerSource} from './../CustomerSources.js';
 import {Charge} from './../Charges.js';
 import {Refund} from './../Refunds.js';
+import {DeviceAssetVersion} from './DeviceAssetVersions.js';
 import {
   Emptyable,
   MetadataParam,
@@ -110,7 +112,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params: Terminal.ReaderCollectInputsParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/collect_inputs`,
@@ -125,7 +127,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params: Terminal.ReaderCollectPaymentMethodParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/collect_payment_method`,
@@ -140,7 +142,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params: Terminal.ReaderConfirmPaymentIntentParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/confirm_payment_intent`,
@@ -155,7 +157,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params: Terminal.ReaderProcessPaymentIntentParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/process_payment_intent`,
@@ -170,7 +172,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params: Terminal.ReaderProcessSetupIntentParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/process_setup_intent`,
@@ -185,7 +187,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params?: Terminal.ReaderRefundPaymentParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/refund_payment`,
@@ -200,7 +202,7 @@ export class ReaderResource extends StripeResource {
     id: string,
     params: Terminal.ReaderSetReaderDisplayParams,
     options?: RequestOptions
-  ): Promise<Response<Reader>> {
+  ): Promise<Response<Reader | DeletedReader>> {
     return this._makeRequest(
       'POST',
       `/v1/terminal/readers/${encodeURIComponent(id)}/set_reader_display`,
@@ -231,6 +233,16 @@ export interface Reader {
   deleted?: void;
 
   /**
+   * Details about the last deployment for this Reader.
+   */
+  deployment_details: Reader.DeploymentDetails | null;
+
+  /**
+   * The DeviceDeployGroup which this reader belongs to.
+   */
+  device_deploy_group: string | DeviceDeployGroup | null;
+
+  /**
    * The current software version of the reader.
    */
   device_sw_version: string | null;
@@ -251,12 +263,17 @@ export interface Reader {
   label: string;
 
   /**
+   * The last time this reader reported to Stripe backend. Measured in seconds since the Unix epoch.
+   */
+  last_reported_at: number | null;
+
+  /**
    * The last time this reader reported to Stripe backend. Timestamp is measured in milliseconds since the Unix epoch. Unlike most other Stripe timestamp fields which use seconds, this field uses milliseconds.
    */
   last_seen_at: number | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -274,6 +291,11 @@ export interface Reader {
    * Serial number of the reader.
    */
   serial_number: string;
+
+  /**
+   * A description of software versions on this reader.
+   */
+  software: Reader.Software | null;
 
   /**
    * The networking status of the reader. This value is `null` for mobile readers. We do not recommend using this field in flows that may block taking payments.
@@ -404,6 +426,18 @@ export namespace Reader {
     type: Action.Type;
   }
 
+  export interface DeploymentDetails {
+    /**
+     * The result of the update
+     */
+    completion_status: DeploymentDetails.CompletionStatus;
+
+    /**
+     * The DeployPlan this reader most recently checked for updates against
+     */
+    latest_deploy_plan: string;
+  }
+
   export type DeviceType =
     | 'bbpos_chipper2x'
     | 'bbpos_wisepad3'
@@ -432,6 +466,18 @@ export namespace Reader {
     | 'verifone_v660p'
     | 'verifone_v660p_devkit'
     | OtherString;
+
+  export interface Software {
+    /**
+     * list of installed android apks on this reader
+     */
+    device_asset_versions?: Array<string | DeviceAssetVersion>;
+
+    /**
+     * A description of software versions on this reader
+     */
+    version: string;
+  }
 
   export type Status = 'offline' | 'online' | OtherString;
 
@@ -736,6 +782,7 @@ export namespace Reader {
         | 'bank_account_unusable'
         | 'bank_account_unverified'
         | 'bank_account_verification_failed'
+        | 'billing_cycle_anchor_invalid_timestamp'
         | 'billing_invalid_mandate'
         | 'bitcoin_upgrade_required'
         | 'capability_not_active'
@@ -1285,6 +1332,19 @@ export namespace Reader {
       }
     }
   }
+
+  export namespace DeploymentDetails {
+    export type CompletionStatus =
+      | 'deferred_battery_insufficient'
+      | 'deferred_user'
+      | 'failed_download'
+      | 'failed_install'
+      | 'failed_unknown'
+      | 'pending'
+      | 'served'
+      | 'success'
+      | OtherString;
+  }
 }
 export namespace Terminal {
   export interface ReaderCreateParams {
@@ -1343,6 +1403,16 @@ export namespace Terminal {
 export namespace Terminal {
   export interface ReaderListParams extends PaginationParams {
     /**
+     * Filters readers by deployment details
+     */
+    deployment_details?: ReaderListParams.DeploymentDetails;
+
+    /**
+     * Filters readers by device deploy group
+     */
+    device_deploy_group?: string;
+
+    /**
      * Filters readers by device type
      */
     device_type?: ReaderListParams.DeviceType;
@@ -1369,6 +1439,13 @@ export namespace Terminal {
   }
 
   export namespace ReaderListParams {
+    export interface DeploymentDetails {
+      /**
+       * Filters readers by deployment completion status
+       */
+      completion_statuses: Array<DeploymentDetails.CompletionStatus>;
+    }
+
     export type DeviceType =
       | 'bbpos_chipper2x'
       | 'bbpos_wisepad3'
@@ -1399,6 +1476,19 @@ export namespace Terminal {
       | OtherString;
 
     export type Status = 'offline' | 'online' | OtherString;
+
+    export namespace DeploymentDetails {
+      export type CompletionStatus =
+        | 'deferred_battery_insufficient'
+        | 'deferred_user'
+        | 'failed_download'
+        | 'failed_install'
+        | 'failed_unknown'
+        | 'pending'
+        | 'served'
+        | 'success'
+        | OtherString;
+    }
   }
 }
 export namespace Terminal {

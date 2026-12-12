@@ -564,7 +564,7 @@ export interface PaymentLink {
   line_items?: ApiList<LineItem>;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -864,7 +864,9 @@ export namespace PaymentLink {
     | 'twint'
     | 'upi'
     | 'us_bank_account'
+    | 'vipps'
     | 'wechat_pay'
+    | 'wero'
     | 'zip'
     | OtherString;
 
@@ -2074,7 +2076,9 @@ export namespace PaymentLinkCreateParams {
     | 'twint'
     | 'upi'
     | 'us_bank_account'
+    | 'vipps'
     | 'wechat_pay'
+    | 'wero'
     | 'zip'
     | OtherString;
 
@@ -2531,7 +2535,7 @@ export namespace PaymentLinkCreateParams {
       export namespace ProductData {
         export interface TaxDetails {
           /**
-           * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+           * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
            */
           performance_location?: string;
 
@@ -3422,7 +3426,9 @@ export namespace PaymentLinkUpdateParams {
     | 'twint'
     | 'upi'
     | 'us_bank_account'
+    | 'vipps'
     | 'wechat_pay'
+    | 'wero'
     | 'zip'
     | OtherString;
 

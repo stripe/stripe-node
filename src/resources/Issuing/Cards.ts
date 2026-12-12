@@ -145,7 +145,7 @@ export interface Card {
   lifecycle_controls: Card.LifecycleControls | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -280,7 +280,7 @@ export namespace Card {
     phone_number: string | null;
 
     /**
-     * Whether a signature is required for card delivery. This feature is only supported for US users. Standard shipping service does not support signature on delivery. The default value for standard shipping service is false and for express and priority services is true.
+     * Whether a signature is required for card delivery. This feature is only supported for US users. Standard shipping service does not support signature on delivery. Defaults to `false` for `standard`, `express`, and `priority` shipping; set it to `true` to require a signature for `express` or `priority` shipments.
      */
     require_signature: boolean | null;
 
@@ -409,6 +409,7 @@ export namespace Card {
     }
 
     export type Carrier =
+      | 'australia_post'
       | 'correos'
       | 'dhl'
       | 'fedex'
@@ -2661,7 +2662,7 @@ export namespace Issuing {
     spending_controls?: CardUpdateParams.SpendingControls;
 
     /**
-     * Dictates whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. Defaults to `inactive`. If this card is being canceled because it was lost or stolen, this information should be provided as `cancellation_reason`.
+     * Dictates whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. If this card is being canceled because it was lost or stolen, this information should be provided as `cancellation_reason`.
      */
     status?: CardUpdateParams.Status;
   }

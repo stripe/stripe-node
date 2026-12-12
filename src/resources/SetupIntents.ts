@@ -240,7 +240,7 @@ export interface SetupIntent {
   latest_attempt: string | SetupAttempt | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -480,7 +480,9 @@ export namespace SetupIntent {
     | 'twint'
     | 'upi'
     | 'us_bank_account'
+    | 'vipps'
     | 'wechat_pay'
+    | 'wero'
     | 'zip'
     | OtherString;
 
@@ -716,6 +718,7 @@ export namespace SetupIntent {
       | 'bank_account_unusable'
       | 'bank_account_unverified'
       | 'bank_account_verification_failed'
+      | 'billing_cycle_anchor_invalid_timestamp'
       | 'billing_invalid_mandate'
       | 'bitcoin_upgrade_required'
       | 'capability_not_active'
@@ -1643,6 +1646,11 @@ export interface SetupIntentCreateParams {
   payment_method_options?: SetupIntentCreateParams.PaymentMethodOptions;
 
   /**
+   * Options to configure Radar.
+   */
+  radar_options?: SetupIntentCreateParams.RadarOptions;
+
+  /**
    * The URL to redirect your customer back to after they authenticate or cancel their payment on the payment method's app or site. To redirect to a mobile application, you can alternatively supply an application URI scheme. This parameter can only be used with [`confirm=true`](https://docs.stripe.com/api/setup_intents/create#create_setup_intent-confirm).
    */
   return_url?: string;
@@ -1835,7 +1843,9 @@ export namespace SetupIntentCreateParams {
     | 'twint'
     | 'upi'
     | 'us_bank_account'
+    | 'vipps'
     | 'wechat_pay'
+    | 'wero'
     | 'zip'
     | OtherString;
 
@@ -2145,9 +2155,19 @@ export namespace SetupIntentCreateParams {
     us_bank_account?: PaymentMethodData.UsBankAccount;
 
     /**
+     * If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+     */
+    vipps?: PaymentMethodData.Vipps;
+
+    /**
      * If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
      */
     wechat_pay?: PaymentMethodData.WechatPay;
+
+    /**
+     * If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+     */
+    wero?: PaymentMethodData.Wero;
 
     /**
      * If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
@@ -2230,6 +2250,13 @@ export namespace SetupIntentCreateParams {
      * If this is a `us_bank_account` SetupIntent, this sub-hash contains details about the US bank account payment method options.
      */
     us_bank_account?: PaymentMethodOptions.UsBankAccount;
+  }
+
+  export interface RadarOptions {
+    /**
+     * Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+     */
+    is_free_trial?: boolean;
   }
 
   export interface SingleUse {
@@ -2618,7 +2645,9 @@ export namespace SetupIntentCreateParams {
       | 'twint'
       | 'upi'
       | 'us_bank_account'
+      | 'vipps'
       | 'wechat_pay'
+      | 'wero'
       | 'zip'
       | OtherString;
 
@@ -2654,9 +2683,18 @@ export namespace SetupIntentCreateParams {
        * Routing number of the bank account.
        */
       routing_number?: string;
+
+      /**
+       * The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+       */
+      token?: string;
     }
 
+    export interface Vipps {}
+
     export interface WechatPay {}
+
+    export interface Wero {}
 
     export interface Zip {}
 
@@ -3917,7 +3955,9 @@ export namespace SetupIntentUpdateParams {
     | 'twint'
     | 'upi'
     | 'us_bank_account'
+    | 'vipps'
     | 'wechat_pay'
+    | 'wero'
     | 'zip'
     | OtherString;
 
@@ -4220,9 +4260,19 @@ export namespace SetupIntentUpdateParams {
     us_bank_account?: PaymentMethodData.UsBankAccount;
 
     /**
+     * If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+     */
+    vipps?: PaymentMethodData.Vipps;
+
+    /**
      * If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
      */
     wechat_pay?: PaymentMethodData.WechatPay;
+
+    /**
+     * If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+     */
+    wero?: PaymentMethodData.Wero;
 
     /**
      * If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
@@ -4633,7 +4683,9 @@ export namespace SetupIntentUpdateParams {
       | 'twint'
       | 'upi'
       | 'us_bank_account'
+      | 'vipps'
       | 'wechat_pay'
+      | 'wero'
       | 'zip'
       | OtherString;
 
@@ -4669,9 +4721,18 @@ export namespace SetupIntentUpdateParams {
        * Routing number of the bank account.
        */
       routing_number?: string;
+
+      /**
+       * The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+       */
+      token?: string;
     }
 
+    export interface Vipps {}
+
     export interface WechatPay {}
+
+    export interface Wero {}
 
     export interface Zip {}
 
@@ -5775,6 +5836,11 @@ export interface SetupIntentConfirmParams {
   payment_method_options?: SetupIntentConfirmParams.PaymentMethodOptions;
 
   /**
+   * Options to configure Radar.
+   */
+  radar_options?: SetupIntentConfirmParams.RadarOptions;
+
+  /**
    * The URL to redirect your customer back to after they authenticate on the payment method's app or site.
    * If you'd prefer to redirect to a mobile application, you can alternatively supply an application URI scheme.
    * This parameter is only used for cards and other redirect-based payment methods.
@@ -6193,9 +6259,19 @@ export namespace SetupIntentConfirmParams {
     us_bank_account?: PaymentMethodData.UsBankAccount;
 
     /**
+     * If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+     */
+    vipps?: PaymentMethodData.Vipps;
+
+    /**
      * If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
      */
     wechat_pay?: PaymentMethodData.WechatPay;
+
+    /**
+     * If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+     */
+    wero?: PaymentMethodData.Wero;
 
     /**
      * If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
@@ -6278,6 +6354,13 @@ export namespace SetupIntentConfirmParams {
      * If this is a `us_bank_account` SetupIntent, this sub-hash contains details about the US bank account payment method options.
      */
     us_bank_account?: PaymentMethodOptions.UsBankAccount;
+  }
+
+  export interface RadarOptions {
+    /**
+     * Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+     */
+    is_free_trial?: boolean;
   }
 
   export namespace MandateData {
@@ -6648,7 +6731,9 @@ export namespace SetupIntentConfirmParams {
       | 'twint'
       | 'upi'
       | 'us_bank_account'
+      | 'vipps'
       | 'wechat_pay'
+      | 'wero'
       | 'zip'
       | OtherString;
 
@@ -6684,9 +6769,18 @@ export namespace SetupIntentConfirmParams {
        * Routing number of the bank account.
        */
       routing_number?: string;
+
+      /**
+       * The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+       */
+      token?: string;
     }
 
+    export interface Vipps {}
+
     export interface WechatPay {}
+
+    export interface Wero {}
 
     export interface Zip {}
 

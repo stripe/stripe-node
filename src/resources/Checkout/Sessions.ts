@@ -340,7 +340,7 @@ export class SessionResource extends StripeResource {
   /**
    * Updates a Checkout Session object.
    *
-   * Related guide: [Dynamically update a Checkout Session](https://docs.stripe.com/payments/advanced/dynamic-updates)
+   * Related guide: [Dynamically update a Checkout Session](https://docs.stripe.com/payments/checkout/dynamic-updates)
    */
   update(
     id: string,
@@ -816,7 +816,7 @@ export interface Session {
   line_items?: ApiList<LineItem>;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -948,7 +948,8 @@ export interface Session {
   /**
    * Describes the type of transaction being performed by Checkout in order to customize
    * relevant text on the page, such as the submit button. `submit_type` can only be
-   * specified on Checkout Sessions in `payment` mode. If blank or `auto`, `pay` is used.
+   * specified on Checkout Sessions in `payment` or `subscription` mode. If blank or `auto`,
+   * `pay` is used for `payment` mode sessions and `subscribe` for `subscription` mode sessions.
    */
   submit_type: Session.SubmitType | null;
 
@@ -1252,6 +1253,7 @@ export namespace Session {
   }
 
   export type Locale =
+    | 'ar'
     | 'auto'
     | 'bg'
     | 'cs'
@@ -1267,6 +1269,7 @@ export namespace Session {
     | 'fil'
     | 'fr'
     | 'fr-CA'
+    | 'he'
     | 'hi-IN'
     | 'hr'
     | 'hu'
@@ -4106,7 +4109,8 @@ export namespace Checkout {
      * Describes the type of transaction being performed by Checkout in order
      * to customize relevant text on the page, such as the submit button.
      *  `submit_type` can only be specified on Checkout Sessions in
-     * `payment` or `subscription` mode. If blank or `auto`, `pay` is used.
+     * `payment` or `subscription` mode. If blank or `auto`, `pay` is used for
+     * `payment` mode sessions and `subscribe` for `subscription` mode sessions.
      * You can't set this parameter if `ui_mode` is `elements`.
      */
     submit_type?: SessionCreateParams.SubmitType;
@@ -4211,7 +4215,9 @@ export namespace Checkout {
       | 'twint'
       | 'upi'
       | 'us_bank_account'
+      | 'vipps'
       | 'wechat_pay'
+      | 'wero'
       | 'zip'
       | OtherString;
 
@@ -4445,7 +4451,9 @@ export namespace Checkout {
       | 'twint'
       | 'upi'
       | 'us_bank_account'
+      | 'vipps'
       | 'wechat_pay'
+      | 'wero'
       | 'zip'
       | OtherString;
 
@@ -4494,6 +4502,7 @@ export namespace Checkout {
     }
 
     export type Locale =
+      | 'ar'
       | 'auto'
       | 'bg'
       | 'cs'
@@ -4509,6 +4518,7 @@ export namespace Checkout {
       | 'fil'
       | 'fr'
       | 'fr-CA'
+      | 'he'
       | 'hi-IN'
       | 'hr'
       | 'hu'
@@ -5016,7 +5026,7 @@ export namespace Checkout {
 
     export interface SubscriptionData {
       /**
-       * A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. To use an application fee percent, the request must be made on behalf of another account, using the `Stripe-Account` header or an OAuth key. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+       * A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. To use an application fee percent, the checkout session must be made on behalf of another account, using the `Stripe-Account` header or an OAuth key, or have `subscription_data.transfer_data.destination` set. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
        */
       application_fee_percent?: number;
 
@@ -5570,7 +5580,7 @@ export namespace Checkout {
         export namespace ProductData {
           export interface TaxDetails {
             /**
-             * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+             * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
              */
             performance_location?: string;
 
@@ -5872,6 +5882,15 @@ export namespace Checkout {
          */
         mandate_options?: Blik.MandateOptions;
 
+        /**
+         * Indicates that you intend to make future payments with this PaymentIntent's payment method.
+         *
+         * If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+         *
+         * If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+         *
+         * When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+         */
         setup_future_usage?: Emptyable<Blik.SetupFutureUsage>;
       }
 
@@ -8045,7 +8064,7 @@ export namespace Checkout {
         export namespace ProductData {
           export interface TaxDetails {
             /**
-             * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+             * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
              */
             performance_location?: string;
 

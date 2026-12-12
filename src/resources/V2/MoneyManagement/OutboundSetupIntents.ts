@@ -168,6 +168,11 @@ export namespace V2 {
         bank_account?: PayoutMethodData.BankAccount;
 
         /**
+         * The type specific details of the card payout method.
+         */
+        card?: PayoutMethodData.Card;
+
+        /**
          * Open Enum. The type of payout method to be created.
          */
         type: PayoutMethodData.Type;
@@ -183,7 +188,7 @@ export namespace V2 {
           account_number: string;
 
           /**
-           * Closed Enum. The type of the bank account (checking or savings).
+           * Closed Enum. The type of the bank account. `futsu` and `toza` are Japan-specific types.
            */
           bank_account_type?: BankAccount.BankAccountType;
 
@@ -211,6 +216,28 @@ export namespace V2 {
            * The swift code of the bank account, if present.
            */
           swift_code?: string;
+        }
+
+        export interface Card {
+          /**
+           * The currency of the card.
+           */
+          currency: string;
+
+          /**
+           * The expiration month of the card.
+           */
+          exp_month: string;
+
+          /**
+           * The expiration year of the card.
+           */
+          exp_year: string;
+
+          /**
+           * The card number.
+           */
+          number: string;
         }
 
         export type Type = 'bank_account' | 'card' | OtherString;
@@ -255,6 +282,11 @@ export namespace V2 {
         bank_account?: PayoutMethodData.BankAccount;
 
         /**
+         * The type specific details of the card payout method.
+         */
+        card?: PayoutMethodData.Card;
+
+        /**
          * Open Enum. The type of payout method to be created/updated.
          */
         type: PayoutMethodData.Type;
@@ -268,7 +300,7 @@ export namespace V2 {
           account_number: string;
 
           /**
-           * Closed Enum. The type of the bank account (checking or savings).
+           * Closed Enum. The type of the bank account. `futsu` and `toza` are Japan-specific types.
            */
           bank_account_type?: BankAccount.BankAccountType;
 
@@ -296,6 +328,28 @@ export namespace V2 {
            * The swift code of the bank account, if present.
            */
           swift_code?: string;
+        }
+
+        export interface Card {
+          /**
+           * The currency of the card.
+           */
+          currency?: string;
+
+          /**
+           * The expiration month of the card.
+           */
+          exp_month?: string;
+
+          /**
+           * The expiration year of the card.
+           */
+          exp_year?: string;
+
+          /**
+           * The card number. This can only be passed when creating a new credential on an outbound setup intent in the requires_payout_method state.
+           */
+          number?: string;
         }
 
         export type Type = 'bank_account' | 'card' | OtherString;

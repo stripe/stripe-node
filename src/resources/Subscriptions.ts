@@ -1232,6 +1232,11 @@ export interface Subscription {
   cancellation_details: Subscription.CancellationDetails | null;
 
   /**
+   * Details about collection issues that require attention on this subscription.
+   */
+  collection_details?: Subscription.CollectionDetails | null;
+
+  /**
    * Either `charge_automatically`, or `send_invoice`. When charging automatically, Stripe will attempt to pay this subscription at the end of the cycle using the default source attached to the customer. When sending an invoice, Stripe will email your customer an invoice with payment instructions and mark the subscription as `active`.
    */
   collection_method: Subscription.CollectionMethod;
@@ -1304,7 +1309,7 @@ export interface Subscription {
   latest_invoice: string | Invoice | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -1521,6 +1526,13 @@ export namespace Subscription {
      * Why this subscription was canceled.
      */
     reason: CancellationDetails.Reason | null;
+  }
+
+  export interface CollectionDetails {
+    /**
+     * Information about a collection issue requiring attention, if any.
+     */
+    requires_attention: CollectionDetails.RequiresAttention | null;
   }
 
   export type CollectionMethod =
@@ -1798,6 +1810,36 @@ export namespace Subscription {
       | 'payment_disputed'
       | 'payment_failed'
       | OtherString;
+  }
+
+  export namespace CollectionDetails {
+    export interface RequiresAttention {
+      /**
+       * The invoice whose finalization failed and when it failed.
+       */
+      failed_invoice_finalization: RequiresAttention.FailedInvoiceFinalization;
+
+      /**
+       * Reason collection requires attention.
+       */
+      reason: RequiresAttention.Reason;
+    }
+
+    export namespace RequiresAttention {
+      export interface FailedInvoiceFinalization {
+        /**
+         * Unix timestamp in seconds when the invoice failed finalization.
+         */
+        failed_at: number;
+
+        /**
+         * ID of the invoice that failed finalization.
+         */
+        invoice: string | Invoice;
+      }
+
+      export type Reason = 'failed_invoice_finalization' | OtherString;
+    }
   }
 
   export namespace InvoiceSettings {
@@ -2419,7 +2461,7 @@ export interface SubscriptionCreateParams {
   add_invoice_items?: Array<SubscriptionCreateParams.AddInvoiceItem>;
 
   /**
-   * A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+   * A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
    */
   application_fee_percent?: Emptyable<number>;
 
@@ -3754,7 +3796,7 @@ export interface SubscriptionUpdateParams {
   add_invoice_items?: Array<SubscriptionUpdateParams.AddInvoiceItem>;
 
   /**
-   * A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+   * A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
    */
   application_fee_percent?: Emptyable<number>;
 

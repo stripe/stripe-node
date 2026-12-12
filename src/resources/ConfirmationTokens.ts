@@ -41,12 +41,12 @@ export interface ConfirmationToken {
   created: number;
 
   /**
-   * Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent.
+   * Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent. If unused, the ConfirmationToken expires 12 hours after creation.
    */
   expires_at: number | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -249,7 +249,11 @@ export namespace ConfirmationToken {
 
     us_bank_account?: PaymentMethodPreview.UsBankAccount;
 
+    vipps?: PaymentMethodPreview.Vipps;
+
     wechat_pay?: PaymentMethodPreview.WechatPay;
+
+    wero?: PaymentMethodPreview.Wero;
 
     zip?: PaymentMethodPreview.Zip;
   }
@@ -1036,7 +1040,9 @@ export namespace ConfirmationToken {
       | 'twint'
       | 'upi'
       | 'us_bank_account'
+      | 'vipps'
       | 'wechat_pay'
+      | 'wero'
       | 'zip'
       | OtherString;
 
@@ -1094,7 +1100,11 @@ export namespace ConfirmationToken {
       status_details: UsBankAccount.StatusDetails | null;
     }
 
+    export interface Vipps {}
+
     export interface WechatPay {}
+
+    export interface Wero {}
 
     export interface Zip {}
 

@@ -111,7 +111,7 @@ export interface Configuration {
   is_account_default: boolean | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -685,7 +685,7 @@ export namespace Configuration {
   export namespace Wifi {
     export interface EnterpriseEapPeap {
       /**
-       * A File ID representing a PEM file containing the server certificate
+       * A File ID representing a PEM file containing the server certificate. The certificate is not currently used to validate the identity of the server, but will be used in a future device update.
        */
       ca_certificate_file?: string;
 
@@ -1439,7 +1439,7 @@ export namespace Terminal {
     export namespace Wifi {
       export interface EnterpriseEapPeap {
         /**
-         * A File ID representing a PEM file containing the server certificate
+         * A File ID representing a PEM file containing the server certificate. The certificate is not currently used to validate the identity of the server, but will be used in a future device update.
          */
         ca_certificate_file?: string;
 
@@ -2202,7 +2202,7 @@ export namespace Terminal {
     export namespace Wifi {
       export interface EnterpriseEapPeap {
         /**
-         * A File ID representing a PEM file containing the server certificate
+         * A File ID representing a PEM file containing the server certificate. The certificate is not currently used to validate the identity of the server, but will be used in a future device update.
          */
         ca_certificate_file?: string;
 
