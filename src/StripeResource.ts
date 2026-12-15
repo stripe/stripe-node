@@ -16,6 +16,7 @@ import {coerceV2RequestData, coerceV2ResponseData} from './V2Coercion.js';
 import {makeAutoPaginationMethods} from './autoPagination.js';
 import {Stripe} from './stripe.core.js';
 import {RequestOptions} from './lib.js';
+import {SdkNamespace, withSdkAdoptionUsage} from './sdkAdoption.js';
 
 /**
  * Encapsulates request logic for a Stripe Resource
@@ -27,6 +28,7 @@ class StripeResource implements StripeResourceObject {
   _stripe!: Stripe;
   path!: UrlInterpolator;
   resourcePath = '';
+  _usageNamespace: SdkNamespace = 'unknown';
   basePath!: UrlInterpolator;
 
   // Function to override the default data processor. This allows full control
@@ -84,7 +86,7 @@ class StripeResource implements StripeResourceObject {
     const host = apiBase ? this._stripe.resolveBaseAddress(apiBase) : null;
     const streaming = processed.streaming || !!spec?.streaming;
     const headers = Object.assign(processed.headers, spec?.headers);
-    const usage = spec?.usage || [];
+    const usage = withSdkAdoptionUsage(spec?.usage, this._usageNamespace);
 
     try {
       if (spec?.validator) {

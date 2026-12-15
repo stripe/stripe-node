@@ -23,6 +23,7 @@ import {
   ApiMode,
 } from './Types.js';
 import {RawRequestOptions, RequestOptions} from './lib.js';
+import {withSdkAdoptionUsage} from './sdkAdoption.js';
 import {
   HttpClient,
   HttpClientResponseBodyError,
@@ -656,7 +657,7 @@ export class RequestSender {
             settings: processed.settings,
             streaming: processed.streaming,
           },
-          usage || ['raw_request'],
+          withSdkAdoptionUsage(usage || ['raw_request'], 'not_applicable'),
           (err: any, response: HttpClientResponseInterface): void => {
             if (err) {
               reject(err);

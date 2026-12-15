@@ -16,6 +16,7 @@ import {CryptoProvider} from './crypto/CryptoProvider.js';
 import {HttpClient, HttpClientResponse} from './net/HttpClient.js';
 import {PlatformFunctions} from './platform/PlatformFunctions.js';
 import * as resources from './resources.js';
+import {makeRootView, tagNamespace} from './sdkAdoption.js';
 import {
   createApiKeyAuthenticator,
   decodePayload,
@@ -1317,12 +1318,32 @@ export class Stripe {
     this.treasury = this.v1.treasury;
     // StripeInitInstanceVariables: The end of the section generated from our OpenAPI spec
 
+    this._installSdkAdoptionContext();
+
     // hardcoded properties and resources
     // account property is added for backward compatibility
     this.account = this.accounts;
     this.oauth = new OAuthResource(this);
+    this.oauth._usageNamespace = 'not_applicable';
 
     // this._prepResources();
+  }
+
+  /**
+   * Tags v1/v2 resources with their accessor namespace and replaces the
+   * root-level aliases with distinct stable views so a saved reference keeps
+   * reporting how it was reached.
+   */
+  _installSdkAdoptionContext(): void {
+    tagNamespace(this.v1 as any, 'explicit_v1');
+    tagNamespace(this.v2 as any, 'v2');
+    const self = this as any;
+    const v1 = this.v1 as any;
+    for (const key of Object.keys(v1)) {
+      if (self[key] === v1[key]) {
+        self[key] = makeRootView(v1[key]);
+      }
+    }
   }
 
   /**
