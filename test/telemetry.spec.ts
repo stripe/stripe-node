@@ -573,7 +573,6 @@ describe('Client Telemetry', () => {
           ).to.deep.equal([
             'llama',
             'bufo',
-            'sdk_adoption_v1',
             'sdk_entrypoint:stripe_client',
             'sdk_namespace:unknown',
           ]);
@@ -673,7 +672,6 @@ describe('Client Telemetry', () => {
 
   describe('SDK adoption labels', () => {
     const labels = (ns) => [
-      'sdk_adoption_v1',
       'sdk_entrypoint:stripe_client',
       `sdk_namespace:${ns}`,
     ];

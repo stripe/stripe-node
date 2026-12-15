@@ -1,7 +1,6 @@
 /**
  * Request-scoped SDK adoption labels, carried in `last_request_metrics.usage`.
  *
- * - `sdk_adoption_v1`: the request uses this classification contract.
  * - `sdk_entrypoint:<value>`: the SDK interface used. Node has no
  *   resource/static alternative, so every service call is `stripe_client`.
  * - `sdk_namespace:<value>`: which accessor the caller navigated through.
@@ -14,7 +13,6 @@ export type SdkNamespace =
   | 'unknown'
   | 'not_applicable';
 
-export const SDK_ADOPTION_MARKER = 'sdk_adoption_v1';
 const ENTRYPOINT_PREFIX = 'sdk_entrypoint:';
 const NAMESPACE_PREFIX = 'sdk_namespace:';
 
@@ -29,12 +27,10 @@ export function withSdkAdoptionUsage(
 ): Array<string> {
   const labels = (usage || []).filter(
     (label) =>
-      label !== SDK_ADOPTION_MARKER &&
       !label.startsWith(ENTRYPOINT_PREFIX) &&
       !label.startsWith(NAMESPACE_PREFIX)
   );
   labels.push(
-    SDK_ADOPTION_MARKER,
     `${ENTRYPOINT_PREFIX}stripe_client`,
     `${NAMESPACE_PREFIX}${namespace}`
   );
