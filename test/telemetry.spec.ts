@@ -142,6 +142,7 @@ describe('Client Telemetry', () => {
             'request_metric_id',
             'request_start_ms',
             'retry_count',
+            'usage',
             ...(scenario.error ? ['error'] : []),
             ...(scenario.requestId ? ['request_id'] : []),
           ]);
@@ -569,7 +570,13 @@ describe('Client Telemetry', () => {
           ).to.equal('req_1');
           expect(
             JSON.parse(telemetry).last_request_metrics.usage
-          ).to.deep.equal(['llama', 'bufo']);
+          ).to.deep.equal([
+            'llama',
+            'bufo',
+            'sdk_adoption_v1',
+            'sdk_entrypoint:stripe_client',
+            'sdk_namespace:unknown',
+          ]);
           expectSample(JSON.parse(telemetry).last_request_metrics, {
             http_status: 200,
           });
@@ -662,5 +669,126 @@ describe('Client Telemetry', () => {
     await Promise.all([stripe.balance.retrieve(), stripe.balance.retrieve()]);
     await Promise.all([stripe.balance.retrieve(), stripe.balance.retrieve()]);
     expect(numRequests).to.equal(4);
+  });
+
+  describe('SDK adoption labels', () => {
+    const labels = (ns) => [
+      'sdk_adoption_v1',
+      'sdk_entrypoint:stripe_client',
+      `sdk_namespace:${ns}`,
+    ];
+
+    // Each request carries the metrics of the previous one, so collect them by
+    // the request_id they describe rather than by transport order.
+    const startServer = async (respond = () => '{}') => {
+      const usageByRequestId = {};
+      let n = 0;
+      const {host, port} = await createTestServer((req, res) => {
+        n += 1;
+        const header = req.headers['x-stripe-client-telemetry'];
+        if (header) {
+          const m = JSON.parse(header).last_request_metrics;
+          usageByRequestId[m.request_id] = m.usage;
+        }
+        res.setHeader('Request-Id', `req_${n}`);
+        res.writeHead(200, {'Content-Type': 'application/json'});
+        res.end(respond(n, req));
+      });
+      const stripe = createClient({host, port, protocol: 'http'});
+      return {stripe, usageByRequestId};
+    };
+
+    afterEach(() => testServer && testServer.close());
+
+    it('classifies root, explicit v1, saved references, raw and v2 requests', async () => {
+      const {stripe, usageByRequestId} = await startServer((n) =>
+        n === 5 ? '{"data":[]}' : '{}'
+      );
+      const savedRoot = stripe.balance;
+
+      await stripe.balance.retrieve();
+      await stripe.v1.balance.retrieve();
+      await savedRoot.retrieve();
+      await stripe.rawRequest('GET', '/v1/custom');
+      await stripe.v2.core.accounts.list();
+      await stripe.balance.retrieve();
+
+      expect(usageByRequestId.req_1).to.deep.equal(labels('root'));
+      expect(usageByRequestId.req_2).to.deep.equal(labels('explicit_v1'));
+      expect(usageByRequestId.req_3).to.deep.equal(labels('root'));
+      expect(usageByRequestId.req_4).to.deep.equal([
+        'raw_request',
+        ...labels('not_applicable'),
+      ]);
+      expect(usageByRequestId.req_5).to.deep.equal(labels('v2'));
+    });
+
+    it('keeps stable, distinct root and v1 views, including nested namespaces', async () => {
+      const {stripe, usageByRequestId} = await startServer();
+
+      expect(stripe.customers).to.equal(stripe.customers);
+      expect(stripe.customers).to.not.equal(stripe.v1.customers);
+      expect(stripe.issuing.cards).to.equal(stripe.issuing.cards);
+      expect(stripe.issuing.cards).to.not.equal(stripe.v1.issuing.cards);
+      expect(stripe.account).to.equal(stripe.accounts);
+
+      await stripe.issuing.cards.list();
+      await stripe.v1.issuing.cards.list();
+      await stripe.balance.retrieve();
+
+      expect(usageByRequestId.req_1).to.deep.equal(labels('root'));
+      expect(usageByRequestId.req_2).to.deep.equal(labels('explicit_v1'));
+    });
+
+    it('labels oauth as not applicable', async () => {
+      const {stripe, usageByRequestId} = await startServer();
+      await stripe.oauth.deauthorize({client_id: 'ca_1', stripe_user_id: 'a'});
+      await stripe.balance.retrieve();
+      expect(usageByRequestId.req_1).to.deep.equal(labels('not_applicable'));
+    });
+
+    it('applies the originating classification to every page', async () => {
+      const {stripe, usageByRequestId} = await startServer((n) =>
+        n === 1
+          ? '{"object":"list","data":[{"id":"cus_1"}],"has_more":true,"url":"/v1/customers"}'
+          : '{"object":"list","data":[{"id":"cus_2"}],"has_more":false,"url":"/v1/customers"}'
+      );
+
+      await stripe.v1.customers.list().autoPagingToArray({limit: 10});
+      await stripe.balance.retrieve();
+
+      expect(usageByRequestId.req_1).to.deep.equal(labels('explicit_v1'));
+      expect(usageByRequestId.req_2).to.deep.equal(labels('explicit_v1'));
+    });
+
+    it('does not mutate shared usage between calls', async () => {
+      const {stripe} = await startServer();
+      const usage = ['llama'];
+      const resource = new StripeResource(stripe);
+      await resource._makeRequest('GET', '/v1/x', undefined, undefined, {
+        method: 'GET',
+        usage,
+      });
+      expect(usage).to.deep.equal(['llama']);
+    });
+
+    it('sends no telemetry or labels when telemetry is disabled', async () => {
+      let sawHeader = false;
+      const {host, port} = await createTestServer((req, res) => {
+        sawHeader = sawHeader || !!req.headers['x-stripe-client-telemetry'];
+        res.setHeader('Request-Id', 'req_1');
+        res.writeHead(200, {'Content-Type': 'application/json'});
+        res.end('{}');
+      });
+      const stripe = createClient({
+        host,
+        port,
+        protocol: 'http',
+        telemetry: false,
+      });
+      await stripe.balance.retrieve();
+      await stripe.balance.retrieve();
+      expect(sawHeader).to.equal(false);
+    });
   });
 });
