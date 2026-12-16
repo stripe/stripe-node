@@ -570,12 +570,7 @@ describe('Client Telemetry', () => {
           ).to.equal('req_1');
           expect(
             JSON.parse(telemetry).last_request_metrics.usage
-          ).to.deep.equal([
-            'llama',
-            'bufo',
-            'sdk_entrypoint:stripe_client',
-            'sdk_namespace:unknown',
-          ]);
+          ).to.deep.equal(['llama', 'bufo', 'sdk_namespace:unknown']);
           expectSample(JSON.parse(telemetry).last_request_metrics, {
             http_status: 200,
           });
@@ -671,10 +666,7 @@ describe('Client Telemetry', () => {
   });
 
   describe('SDK adoption labels', () => {
-    const labels = (ns) => [
-      'sdk_entrypoint:stripe_client',
-      `sdk_namespace:${ns}`,
-    ];
+    const labels = (ns) => [`sdk_namespace:${ns}`];
 
     // Each request carries the metrics of the previous one, so collect them by
     // the request_id they describe rather than by transport order.
