@@ -1335,7 +1335,7 @@ export class Stripe {
    * reporting how it was reached.
    */
   _installSdkAdoptionContext(): void {
-    tagNamespace(this.v1 as any, 'explicit_v1');
+    tagNamespace(this.v1 as any, 'v1');
     tagNamespace(this.v2 as any, 'v2');
     const self = this as any;
     const v1 = this.v1 as any;

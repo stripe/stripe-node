@@ -712,7 +712,7 @@ describe('Client Telemetry', () => {
       await stripe.balance.retrieve();
 
       expect(usageByRequestId.req_1).to.deep.equal(labels('root'));
-      expect(usageByRequestId.req_2).to.deep.equal(labels('explicit_v1'));
+      expect(usageByRequestId.req_2).to.deep.equal(labels('v1'));
       expect(usageByRequestId.req_3).to.deep.equal(labels('root'));
       expect(usageByRequestId.req_4).to.deep.equal([
         'raw_request',
@@ -735,7 +735,7 @@ describe('Client Telemetry', () => {
       await stripe.balance.retrieve();
 
       expect(usageByRequestId.req_1).to.deep.equal(labels('root'));
-      expect(usageByRequestId.req_2).to.deep.equal(labels('explicit_v1'));
+      expect(usageByRequestId.req_2).to.deep.equal(labels('v1'));
     });
 
     it('labels oauth as not applicable', async () => {
@@ -755,8 +755,8 @@ describe('Client Telemetry', () => {
       await stripe.v1.customers.list().autoPagingToArray({limit: 10});
       await stripe.balance.retrieve();
 
-      expect(usageByRequestId.req_1).to.deep.equal(labels('explicit_v1'));
-      expect(usageByRequestId.req_2).to.deep.equal(labels('explicit_v1'));
+      expect(usageByRequestId.req_1).to.deep.equal(labels('v1'));
+      expect(usageByRequestId.req_2).to.deep.equal(labels('v1'));
     });
 
     it('does not mutate shared usage between calls', async () => {

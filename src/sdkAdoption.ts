@@ -7,7 +7,7 @@
  */
 
 export type SdkNamespace =
-  | 'explicit_v1'
+  | 'v1'
   | 'root'
   | 'v2'
   | 'unknown'
@@ -59,9 +59,8 @@ export function tagNamespace(node: Node, namespace: SdkNamespace): void {
 }
 
 /**
- * Builds a distinct view of a resource or namespace tree that shares all
- * state and behavior with the original but reports `root` provenance. Views
- * are built once, so repeated access returns the same object.
+ * Explicitly marks v1 resources with root aliases, so they report `root` as the origin.
+ *  Views are built once, so repeated access returns the same object.
  */
 export function makeRootView<T extends Node>(node: T): T {
   if (isResource(node)) {
