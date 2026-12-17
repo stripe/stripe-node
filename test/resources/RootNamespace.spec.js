@@ -56,8 +56,10 @@ describe('Root namespace (deprecated, use stripe.v1)', function() {
     expect(session).not.to.be.null;
   });
 
-  it('exposes the same resources on the root and v1 namespaces', function() {
-    expect(stripe.customers).to.equal(stripe.v1.customers);
-    expect(stripe.checkout.sessions).to.equal(stripe.v1.checkout.sessions);
+  it('exposes distinct, stable root views over the v1 resources', function() {
+    expect(stripe.customers).not.to.equal(stripe.v1.customers);
+    expect(stripe.checkout.sessions).not.to.equal(stripe.v1.checkout.sessions);
+    expect(stripe.customers._stripe).to.equal(stripe.v1.customers._stripe);
+    expect(stripe.customers.create).to.equal(stripe.v1.customers.create);
   });
 });
