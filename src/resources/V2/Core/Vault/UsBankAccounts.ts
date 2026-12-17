@@ -55,7 +55,7 @@ export class UsBankAccountResource extends StripeResource {
     ) as any;
   }
   /**
-   * Update a USBankAccount object. This is limited to supplying a previously empty routing_number field.
+   * Update a USBankAccount object. This is limited to supplying a previously empty `routing_number` or `fedwire_routing_number` field.
    * @throws Stripe.BlockedByStripeError
    * @throws Stripe.InvalidPaymentMethodError
    * @throws Stripe.QuotaExceededError
@@ -243,7 +243,7 @@ export namespace UsBankAccount {
       expires: string;
 
       /**
-       * Microdeposit type can be amounts or descriptor_type.
+       * Microdeposit type can be `amounts` or `descriptor_code`.
        */
       microdeposit_type: MicrodepositVerificationDetails.MicrodepositType;
 

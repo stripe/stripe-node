@@ -123,7 +123,7 @@ export interface WebhookEndpoint {
   enabled_events: Array<string>;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -424,9 +424,14 @@ export namespace WebhookEndpointCreateParams {
     | 'tax.settings.updated'
     | 'tax_rate.created'
     | 'tax_rate.updated'
+    | 'terminal.device_asset_version.app_review_approved'
+    | 'terminal.device_asset_version.app_review_rejected'
     | 'terminal.reader.action_failed'
     | 'terminal.reader.action_succeeded'
     | 'terminal.reader.action_updated'
+    | 'terminal.reader.deployment_deferred'
+    | 'terminal.reader.deployment_failed'
+    | 'terminal.reader.deployment_succeeded'
     | 'test_helpers.test_clock.advancing'
     | 'test_helpers.test_clock.created'
     | 'test_helpers.test_clock.deleted'
@@ -608,7 +613,8 @@ export namespace WebhookEndpointCreateParams {
     | '2026-08-26.dahlia'
     | '2026-09-30.endive'
     | '2026-10-28.endive'
-    | '2026-11-18.endive';
+    | '2026-11-18.endive'
+    | '2026-12-16.endive';
 }
 export interface WebhookEndpointRetrieveParams {
   /**
@@ -872,9 +878,14 @@ export namespace WebhookEndpointUpdateParams {
     | 'tax.settings.updated'
     | 'tax_rate.created'
     | 'tax_rate.updated'
+    | 'terminal.device_asset_version.app_review_approved'
+    | 'terminal.device_asset_version.app_review_rejected'
     | 'terminal.reader.action_failed'
     | 'terminal.reader.action_succeeded'
     | 'terminal.reader.action_updated'
+    | 'terminal.reader.deployment_deferred'
+    | 'terminal.reader.deployment_failed'
+    | 'terminal.reader.deployment_succeeded'
     | 'test_helpers.test_clock.advancing'
     | 'test_helpers.test_clock.created'
     | 'test_helpers.test_clock.deleted'

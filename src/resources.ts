@@ -1,7 +1,10 @@
 // File generated from our OpenAPI spec
 
 import {resourceNamespace} from './ResourceNamespace.js';
+import {AccountActivityResource as V2SignalsAccountActivities} from './resources/V2/Signals/AccountActivities.js';
+import {AccountEvaluationResource as V2SignalsAccountEvaluations} from './resources/V2/Signals/AccountEvaluations.js';
 import {AccountLinkResource as V2CoreAccountLinks} from './resources/V2/Core/AccountLinks.js';
+import {AccountSignalResource as V2SignalsAccountSignals} from './resources/V2/Signals/AccountSignals.js';
 import {AccountTokenResource as V2CoreAccountTokens} from './resources/V2/Core/AccountTokens.js';
 import {AccountResource as FinancialConnectionsAccounts} from './resources/FinancialConnections/Accounts.js';
 import {AccountResource as V2CoreAccounts} from './resources/V2/Core/Accounts.js';
@@ -27,6 +30,10 @@ import {CreditGrantResource as BillingCreditGrants} from './resources/Billing/Cr
 import {CreditReversalResource as TreasuryCreditReversals} from './resources/Treasury/CreditReversals.js';
 import {CustomerResource as TestHelpersCustomers} from './resources/TestHelpers/Customers.js';
 import {DebitReversalResource as TreasuryDebitReversals} from './resources/Treasury/DebitReversals.js';
+import {DeployPlanResource as TerminalDeployPlans} from './resources/Terminal/DeployPlans.js';
+import {DeviceAssetVersionResource as TerminalDeviceAssetVersions} from './resources/Terminal/DeviceAssetVersions.js';
+import {DeviceAssetResource as TerminalDeviceAssets} from './resources/Terminal/DeviceAssets.js';
+import {DeviceDeployGroupResource as TerminalDeviceDeployGroups} from './resources/Terminal/DeviceDeployGroups.js';
 import {DisputeResource as IssuingDisputes} from './resources/Issuing/Disputes.js';
 import {EarlyFraudWarningResource as RadarEarlyFraudWarnings} from './resources/Radar/EarlyFraudWarnings.js';
 import {EventDestinationResource as V2CoreEventDestinations} from './resources/V2/Core/EventDestinations.js';
@@ -242,6 +249,10 @@ export const Tax = resourceNamespace('tax', {
 export const Terminal = resourceNamespace('terminal', {
   Configurations: TerminalConfigurations,
   ConnectionTokens: TerminalConnectionTokens,
+  DeployPlans: TerminalDeployPlans,
+  DeviceAssetVersions: TerminalDeviceAssetVersions,
+  DeviceAssets: TerminalDeviceAssets,
+  DeviceDeployGroups: TerminalDeviceDeployGroups,
   Locations: TerminalLocations,
   OnboardingLinks: TerminalOnboardingLinks,
   Readers: TerminalReaders,
@@ -324,6 +335,11 @@ export const V2 = resourceNamespace('v2', {
     TestHelpers: resourceNamespace('testHelpers', {
       FinancialAddresses: V2MoneyManagementTestHelpersFinancialAddresses,
     }),
+  }),
+  Signals: resourceNamespace('signals', {
+    AccountActivities: V2SignalsAccountActivities,
+    AccountEvaluations: V2SignalsAccountEvaluations,
+    AccountSignals: V2SignalsAccountSignals,
   }),
   TestHelpers: resourceNamespace('testHelpers', {
     MoneyManagement: V2TestHelpersMoneyManagement,

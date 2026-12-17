@@ -240,7 +240,7 @@ export interface SetupIntent {
   latest_attempt: string | SetupAttempt | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -292,7 +292,7 @@ export interface SetupIntent {
   single_use_mandate: string | Mandate | null;
 
   /**
-   * [Status](https://docs.stripe.com/payments/intents#intent-statuses) of this SetupIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `canceled`, or `succeeded`.
+   * [Status](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) of this SetupIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `canceled`, or `succeeded`.
    */
   status: SetupIntent.Status;
 
@@ -481,6 +481,7 @@ export namespace SetupIntent {
     | 'upi'
     | 'us_bank_account'
     | 'wechat_pay'
+    | 'wero'
     | 'zip'
     | OtherString;
 
@@ -573,7 +574,7 @@ export namespace SetupIntent {
      *
      * Create a SetupIntent when you're ready to collect your customer's payment credentials.
      * Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid.
-     * The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/intents#intent-statuses) as it guides
+     * The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) as it guides
      * you through the setup process.
      *
      * Successful SetupIntents result in payment credentials that are optimized for future payments.
@@ -716,6 +717,7 @@ export namespace SetupIntent {
       | 'bank_account_unusable'
       | 'bank_account_unverified'
       | 'bank_account_verification_failed'
+      | 'billing_cycle_anchor_invalid_timestamp'
       | 'billing_invalid_mandate'
       | 'bitcoin_upgrade_required'
       | 'capability_not_active'
@@ -1617,7 +1619,7 @@ export interface SetupIntentCreateParams {
   metadata?: MetadataParam;
 
   /**
-   * The Stripe account ID created for this SetupIntent.
+   * The Stripe account ID for which this SetupIntent is created.
    */
   on_behalf_of?: string;
 
@@ -1643,6 +1645,11 @@ export interface SetupIntentCreateParams {
   payment_method_options?: SetupIntentCreateParams.PaymentMethodOptions;
 
   /**
+   * Options to configure Radar.
+   */
+  radar_options?: SetupIntentCreateParams.RadarOptions;
+
+  /**
    * The URL to redirect your customer back to after they authenticate or cancel their payment on the payment method's app or site. To redirect to a mobile application, you can alternatively supply an application URI scheme. This parameter can only be used with [`confirm=true`](https://docs.stripe.com/api/setup_intents/create#create_setup_intent-confirm).
    */
   return_url?: string;
@@ -1650,7 +1657,7 @@ export interface SetupIntentCreateParams {
   /**
    * If you populate this hash, this SetupIntent generates a `single_use` mandate after successful completion.
    *
-   * Single-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `sepa_debit`, and `us_bank_account`.
+   * Single-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `nz_bank_account`, `sepa_debit`, and `us_bank_account`.
    */
   single_use?: SetupIntentCreateParams.SingleUse;
 
@@ -1836,6 +1843,7 @@ export namespace SetupIntentCreateParams {
     | 'upi'
     | 'us_bank_account'
     | 'wechat_pay'
+    | 'wero'
     | 'zip'
     | OtherString;
 
@@ -2150,6 +2158,11 @@ export namespace SetupIntentCreateParams {
     wechat_pay?: PaymentMethodData.WechatPay;
 
     /**
+     * If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+     */
+    wero?: PaymentMethodData.Wero;
+
+    /**
      * If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
      */
     zip?: PaymentMethodData.Zip;
@@ -2230,6 +2243,13 @@ export namespace SetupIntentCreateParams {
      * If this is a `us_bank_account` SetupIntent, this sub-hash contains details about the US bank account payment method options.
      */
     us_bank_account?: PaymentMethodOptions.UsBankAccount;
+  }
+
+  export interface RadarOptions {
+    /**
+     * Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+     */
+    is_free_trial?: boolean;
   }
 
   export interface SingleUse {
@@ -2619,6 +2639,7 @@ export namespace SetupIntentCreateParams {
       | 'upi'
       | 'us_bank_account'
       | 'wechat_pay'
+      | 'wero'
       | 'zip'
       | OtherString;
 
@@ -2654,9 +2675,16 @@ export namespace SetupIntentCreateParams {
        * Routing number of the bank account.
        */
       routing_number?: string;
+
+      /**
+       * The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+       */
+      token?: string;
     }
 
     export interface WechatPay {}
+
+    export interface Wero {}
 
     export interface Zip {}
 
@@ -3918,6 +3946,7 @@ export namespace SetupIntentUpdateParams {
     | 'upi'
     | 'us_bank_account'
     | 'wechat_pay'
+    | 'wero'
     | 'zip'
     | OtherString;
 
@@ -4223,6 +4252,11 @@ export namespace SetupIntentUpdateParams {
      * If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
      */
     wechat_pay?: PaymentMethodData.WechatPay;
+
+    /**
+     * If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+     */
+    wero?: PaymentMethodData.Wero;
 
     /**
      * If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
@@ -4634,6 +4668,7 @@ export namespace SetupIntentUpdateParams {
       | 'upi'
       | 'us_bank_account'
       | 'wechat_pay'
+      | 'wero'
       | 'zip'
       | OtherString;
 
@@ -4669,9 +4704,16 @@ export namespace SetupIntentUpdateParams {
        * Routing number of the bank account.
        */
       routing_number?: string;
+
+      /**
+       * The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+       */
+      token?: string;
     }
 
     export interface WechatPay {}
+
+    export interface Wero {}
 
     export interface Zip {}
 
@@ -5704,7 +5746,7 @@ export interface SetupIntentListParams extends PaginationParams {
   customer?: string;
 
   /**
-   * Only return SetupIntents for the account specified by this customer ID.
+   * Only return SetupIntents for the account representing the customer that this ID specifies.
    */
   customer_account?: string;
 
@@ -5773,6 +5815,11 @@ export interface SetupIntentConfirmParams {
    * Payment method-specific configuration for this SetupIntent.
    */
   payment_method_options?: SetupIntentConfirmParams.PaymentMethodOptions;
+
+  /**
+   * Options to configure Radar.
+   */
+  radar_options?: SetupIntentConfirmParams.RadarOptions;
 
   /**
    * The URL to redirect your customer back to after they authenticate on the payment method's app or site.
@@ -6198,6 +6245,11 @@ export namespace SetupIntentConfirmParams {
     wechat_pay?: PaymentMethodData.WechatPay;
 
     /**
+     * If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+     */
+    wero?: PaymentMethodData.Wero;
+
+    /**
      * If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
      */
     zip?: PaymentMethodData.Zip;
@@ -6278,6 +6330,13 @@ export namespace SetupIntentConfirmParams {
      * If this is a `us_bank_account` SetupIntent, this sub-hash contains details about the US bank account payment method options.
      */
     us_bank_account?: PaymentMethodOptions.UsBankAccount;
+  }
+
+  export interface RadarOptions {
+    /**
+     * Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+     */
+    is_free_trial?: boolean;
   }
 
   export namespace MandateData {
@@ -6649,6 +6708,7 @@ export namespace SetupIntentConfirmParams {
       | 'upi'
       | 'us_bank_account'
       | 'wechat_pay'
+      | 'wero'
       | 'zip'
       | OtherString;
 
@@ -6684,9 +6744,16 @@ export namespace SetupIntentConfirmParams {
        * Routing number of the bank account.
        */
       routing_number?: string;
+
+      /**
+       * The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+       */
+      token?: string;
     }
 
     export interface WechatPay {}
+
+    export interface Wero {}
 
     export interface Zip {}
 
