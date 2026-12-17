@@ -160,7 +160,7 @@ export interface InvoiceRenderingTemplate {
   created: number;
 
   /**
-   * The policy that controls how individual line items are rendered
+   * Deprecated: use rendering_settings.line_items.hidden_if_zero. The policy that controls how individual line items are rendered
    */
   line_item_policy?: InvoiceRenderingTemplate.LineItemPolicy | null;
 
@@ -187,7 +187,7 @@ export interface InvoiceRenderingTemplate {
   status: InvoiceRenderingTemplate.Status;
 
   /**
-   * The policies that control how line items are grouped into summary items
+   * Deprecated: use rendering_settings.line_items.summary_items. The policies that control how line items are grouped into summary items
    */
   summary_item_policies?: Array<
     InvoiceRenderingTemplate.SummaryItemPolicy
@@ -210,6 +210,11 @@ export namespace InvoiceRenderingTemplate {
 
   export interface RenderingSettings {
     invoice_pdf: RenderingSettings.InvoicePdf;
+
+    /**
+     * Rendering settings for invoice line items.
+     */
+    line_items?: RenderingSettings.LineItems | null;
   }
 
   export type Status = 'active' | 'archived' | OtherString;
@@ -237,6 +242,23 @@ export namespace InvoiceRenderingTemplate {
        * The ordered invoice PDF blocks.
        */
       blocks: Array<InvoicePdf.Block>;
+    }
+
+    export interface LineItems {
+      /**
+       * The ordered line item columns. Null uses the default columns.
+       */
+      columns: Array<LineItems.Column> | null;
+
+      /**
+       * The saved boolean CEL expression for hiding zero-amount lines. Null when unset.
+       */
+      hidden_if_zero: string | null;
+
+      /**
+       * The saved summary policies, applied in order. Null when unset.
+       */
+      summary_items: Array<LineItems.SummaryItem> | null;
     }
 
     export namespace InvoicePdf {
@@ -285,6 +307,69 @@ export namespace InvoiceRenderingTemplate {
           | OtherString;
       }
     }
+
+    export namespace LineItems {
+      export interface Column {
+        custom_plain_text_cel?: Column.CustomPlainTextCel;
+
+        /**
+         * The stable key of this column within the template.
+         */
+        key: string;
+
+        /**
+         * The merchant's column heading. Null uses the standard heading in the invoice's language.
+         */
+        label: string | null;
+
+        /**
+         * The type of column.
+         */
+        type: Column.Type;
+
+        /**
+         * The column visibility mode. Tax defaults to auto, following invoice tax-display rules. Merchants can override it with visible or hidden; other columns use visible or hidden.
+         */
+        visibility: Column.Visibility;
+      }
+
+      export interface SummaryItem {
+        /**
+         * Either `all` or `none`. For all summary items created from this policy, if `all`, every line item will be shown under the summary item header. If `none`, the line items will be hidden and only the summary item header will be shown.
+         */
+        display_items: string | null;
+
+        /**
+         * A CEL expression that takes in a line item and returns a boolean indicating whether the line item should be considered when grouping.
+         */
+        filter: string | null;
+
+        /**
+         * A CEL expression that takes in a line item and returns a string. Line items with the same string results are put in the same summary items. The string result will become the description of the summary item.
+         */
+        group_by: string | null;
+      }
+
+      export namespace Column {
+        export interface CustomPlainTextCel {
+          /**
+           * The merchant's CEL expression for this column.
+           */
+          cel_expression: string;
+        }
+
+        export type Type =
+          | 'amount'
+          | 'custom_plain_text_cel'
+          | 'description'
+          | 'quantity'
+          | 'tax'
+          | 'unit_price'
+          | OtherString;
+
+        export type Visibility = 'auto' | 'hidden' | 'visible' | OtherString;
+      }
+    }
   }
 }
 export interface InvoiceRenderingTemplateCreateParams {
@@ -294,7 +379,7 @@ export interface InvoiceRenderingTemplateCreateParams {
   expand?: Array<string>;
 
   /**
-   * Controls how individual line items are displayed on the invoice, visible to customers.
+   * Deprecated: use rendering_settings.line_items.hidden_if_zero. Controls how individual line items are displayed on the invoice, visible to customers.
    */
   line_item_policy?: InvoiceRenderingTemplateCreateParams.LineItemPolicy;
 
@@ -314,7 +399,7 @@ export interface InvoiceRenderingTemplateCreateParams {
   rendering_settings?: InvoiceRenderingTemplateCreateParams.RenderingSettings;
 
   /**
-   * Controls the grouping of line items into summary items which are displayed on the invoice, visible to customers. The policies are applied in order - only ungrouped line items from the previous policy are considered by the following policies.
+   * Deprecated: use rendering_settings.line_items.summary_items. Controls the grouping of line items into summary items which are displayed on the invoice, visible to customers. The policies are applied in order - only ungrouped line items from the previous policy are considered by the following policies.
    */
   summary_item_policies?: Array<
     InvoiceRenderingTemplateCreateParams.SummaryItemPolicy
@@ -333,6 +418,11 @@ export namespace InvoiceRenderingTemplateCreateParams {
      * Rendering settings for the invoice PDF.
      */
     invoice_pdf?: RenderingSettings.InvoicePdf;
+
+    /**
+     * Rendering settings for invoice line items.
+     */
+    line_items?: RenderingSettings.LineItems;
   }
 
   export interface SummaryItemPolicy {
@@ -358,6 +448,23 @@ export namespace InvoiceRenderingTemplateCreateParams {
        * Ordered invoice PDF blocks, at most 20. Include every default type exactly once; custom text blocks may repeat.
        */
       blocks?: Emptyable<Array<InvoicePdf.Block>>;
+    }
+
+    export interface LineItems {
+      /**
+       * An ordered list of up to ten columns, including description, quantity, unit_price, tax, and amount exactly once each. Omit for the default table. Empty strings and empty lists are rejected.
+       */
+      columns?: Array<LineItems.Column>;
+
+      /**
+       * A boolean CEL expression. Hide a line when its amount is zero and the expression is true. Maximum 1,024 characters.
+       */
+      hidden_if_zero?: string;
+
+      /**
+       * Summary policies applied in order to ungrouped lines. At most ten entries.
+       */
+      summary_items?: Array<LineItems.SummaryItem>;
     }
 
     export namespace InvoicePdf {
@@ -412,6 +519,76 @@ export namespace InvoiceRenderingTemplateCreateParams {
           | OtherString;
       }
     }
+
+    export namespace LineItems {
+      export interface Column {
+        /**
+         * Configuration for a custom column. Rejected for standard columns.
+         */
+        custom_plain_text_cel?: Column.CustomPlainTextCel;
+
+        /**
+         * A unique key within this template's columns. Generated when omitted. Maximum 100 ASCII letters, digits, underscores, or hyphens.
+         */
+        key?: string;
+
+        /**
+         * The column heading. Standard columns use the localized default heading when empty. Omission preserves an existing column's label. Custom columns require a nonempty label.
+         */
+        label?: string;
+
+        /**
+         * The standard column to display, or custom_plain_text_cel for a CEL column.
+         */
+        type: Column.Type;
+
+        /**
+         * Tax defaults to auto, following invoice tax-display rules, and can be overridden with visible or hidden. Other columns default to visible and support visible or hidden. Omission preserves an existing column's visibility.
+         */
+        visibility?: Column.Visibility;
+      }
+
+      export interface SummaryItem {
+        /**
+         * Controls how each summary group is rendered on the invoice. `all` displays the summary line item, its constituent line items, and a group subtotal. `none` displays only the summary line item. Defaults to `all`.
+         */
+        display_items?: SummaryItem.DisplayItems;
+
+        /**
+         * A CEL expression that takes a line item and returns a boolean indicating whether to include it in this grouping policy. If omitted, includes all ungrouped line items.
+         */
+        filter?: string;
+
+        /**
+         * A CEL expression that takes a line item and returns a string. Line items with the same result are grouped into a summary item, using that result as its group title.
+         */
+        group_by?: string;
+      }
+
+      export namespace Column {
+        export interface CustomPlainTextCel {
+          /**
+           * A CEL expression that takes an invoice line item and returns a string. Maximum 1,024 characters. Required for a new custom column.
+           */
+          cel_expression: string;
+        }
+
+        export type Type =
+          | 'amount'
+          | 'custom_plain_text_cel'
+          | 'description'
+          | 'quantity'
+          | 'tax'
+          | 'unit_price'
+          | OtherString;
+
+        export type Visibility = 'auto' | 'hidden' | 'visible' | OtherString;
+      }
+
+      export namespace SummaryItem {
+        export type DisplayItems = 'all' | 'none' | OtherString;
+      }
+    }
   }
 
   export namespace SummaryItemPolicy {
@@ -433,7 +610,7 @@ export interface InvoiceRenderingTemplateUpdateParams {
   expand?: Array<string>;
 
   /**
-   * Controls how individual line items are displayed on the invoice, visible to customers.
+   * Deprecated: use rendering_settings.line_items.hidden_if_zero. Controls how individual line items are displayed on the invoice, visible to customers.
    */
   line_item_policy?: Emptyable<
     InvoiceRenderingTemplateUpdateParams.LineItemPolicy
@@ -455,7 +632,7 @@ export interface InvoiceRenderingTemplateUpdateParams {
   rendering_settings?: InvoiceRenderingTemplateUpdateParams.RenderingSettings;
 
   /**
-   * Controls the grouping of line items into summary items which are displayed on the invoice, visible to customers. The policies are applied in order - only ungrouped line items from the previous policy are considered by the following policies.
+   * Deprecated: use rendering_settings.line_items.summary_items. Controls the grouping of line items into summary items which are displayed on the invoice, visible to customers. The policies are applied in order - only ungrouped line items from the previous policy are considered by the following policies.
    */
   summary_item_policies?: Emptyable<
     Array<InvoiceRenderingTemplateUpdateParams.SummaryItemPolicy>
@@ -474,6 +651,11 @@ export namespace InvoiceRenderingTemplateUpdateParams {
      * Rendering settings for the invoice PDF.
      */
     invoice_pdf?: RenderingSettings.InvoicePdf;
+
+    /**
+     * Rendering settings for invoice line items.
+     */
+    line_items?: Emptyable<RenderingSettings.LineItems>;
   }
 
   export interface SummaryItemPolicy {
@@ -499,6 +681,23 @@ export namespace InvoiceRenderingTemplateUpdateParams {
        * The complete replacement order of at most 20 invoice PDF blocks. Keys retain saved configuration when its hash is omitted. Omitted custom blocks are removed; include every default type exactly once. Omit blocks to preserve settings, or supply an empty string to reset to defaults.
        */
       blocks?: Emptyable<Array<InvoicePdf.Block>>;
+    }
+
+    export interface LineItems {
+      /**
+       * The complete ordered column list, up to ten columns including description, quantity, unit_price, tax, and amount exactly once each. Match existing columns by key; omitted custom columns are removed. Omit to preserve settings, or pass an empty string to restore the default table. Empty lists are rejected.
+       */
+      columns?: Emptyable<Array<LineItems.Column>>;
+
+      /**
+       * A boolean CEL expression. Hide a line when its amount is zero and the expression is true. Maximum 1,024 characters. Omit to preserve; send an empty string to clear.
+       */
+      hidden_if_zero?: string;
+
+      /**
+       * Summary policies applied in order to ungrouped lines. At most ten entries. Omit to preserve; send an empty string to remove all policies.
+       */
+      summary_items?: Emptyable<Array<LineItems.SummaryItem>>;
     }
 
     export namespace InvoicePdf {
@@ -551,6 +750,76 @@ export namespace InvoiceRenderingTemplateUpdateParams {
           | 'tax_footnotes'
           | 'title_and_logo'
           | OtherString;
+      }
+    }
+
+    export namespace LineItems {
+      export interface Column {
+        /**
+         * Configuration for a custom column. Rejected for standard columns.
+         */
+        custom_plain_text_cel?: Column.CustomPlainTextCel;
+
+        /**
+         * A unique key within this template's columns. Generated when omitted. Maximum 100 ASCII letters, digits, underscores, or hyphens.
+         */
+        key?: string;
+
+        /**
+         * The column heading. Standard columns use the localized default heading when empty. Omission preserves an existing column's label. Custom columns require a nonempty label.
+         */
+        label?: Emptyable<string>;
+
+        /**
+         * The column type. Required for a new key; immutable for an existing key. Omit to retain the existing type.
+         */
+        type?: Column.Type;
+
+        /**
+         * Tax defaults to auto, following invoice tax-display rules, and can be overridden with visible or hidden. Other columns default to visible and support visible or hidden. Omission preserves an existing column's visibility.
+         */
+        visibility?: Column.Visibility;
+      }
+
+      export interface SummaryItem {
+        /**
+         * Display underlying lines with all, or only the summary with none. Defaults to all. Send an empty string to clear.
+         */
+        display_items?: Emptyable<SummaryItem.DisplayItems>;
+
+        /**
+         * A boolean CEL expression selecting eligible lines. Send an empty string to clear. Maximum 1,024 characters.
+         */
+        filter?: string;
+
+        /**
+         * A string CEL expression defining group titles. Send an empty string to clear. Maximum 1,024 characters.
+         */
+        group_by?: string;
+      }
+
+      export namespace Column {
+        export interface CustomPlainTextCel {
+          /**
+           * A CEL expression that takes an invoice line item and returns a string. Maximum 1,024 characters. Required for a new custom column; omission preserves an existing column's expression.
+           */
+          cel_expression?: string;
+        }
+
+        export type Type =
+          | 'amount'
+          | 'custom_plain_text_cel'
+          | 'description'
+          | 'quantity'
+          | 'tax'
+          | 'unit_price'
+          | OtherString;
+
+        export type Visibility = 'auto' | 'hidden' | 'visible' | OtherString;
+      }
+
+      export namespace SummaryItem {
+        export type DisplayItems = 'all' | 'none' | OtherString;
       }
     }
   }

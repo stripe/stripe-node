@@ -582,6 +582,11 @@ export namespace PaymentMethod {
     last4: string;
 
     /**
+     * If this card has a network token credential, this contains the details of the network token credential.
+     */
+    network_token?: Card.NetworkToken | null;
+
+    /**
      * Contains information about card networks that can be used to process the payment.
      */
     networks: Card.Networks | null;
@@ -1336,6 +1341,38 @@ export namespace PaymentMethod {
       setup_attempt: string | SetupAttempt | null;
     }
 
+    export interface NetworkToken {
+      /**
+       * Two-digit number representing the network token's expiration month.
+       */
+      exp_month: number | null;
+
+      /**
+       * Four-digit number representing the network token's expiration year.
+       */
+      exp_year: number | null;
+
+      /**
+       * Uniquely identifies this particular network token number.
+       */
+      fingerprint: string | null;
+
+      /**
+       * The last four digits of the network token.
+       */
+      last4: string | null;
+
+      /**
+       * The source integration type of the network token.
+       */
+      source: NetworkToken.Source | null;
+
+      /**
+       * The status of the network token.
+       */
+      status: NetworkToken.Status | null;
+    }
+
     export interface Networks {
       /**
        * All networks available for selection via [payment_method_options.card.network](https://docs.stripe.com/api/payment_intents/confirm#confirm_payment_intent-payment_method_options-card-network).
@@ -1760,6 +1797,18 @@ export namespace PaymentMethod {
           }
         }
       }
+    }
+
+    export namespace NetworkToken {
+      export type Source = 'stripe_managed' | 'user_provided' | OtherString;
+
+      export type Status =
+        | 'active'
+        | 'failed'
+        | 'inactive'
+        | 'provisioning'
+        | 'revoked'
+        | OtherString;
     }
 
     export namespace Wallet {
@@ -2788,6 +2837,16 @@ export namespace PaymentMethodCreateParams {
     exp_year?: number;
 
     /**
+     * The last 4 digits of the underlying card. Required if `number` is not provided, since Stripe can't derive the last 4 digits from a network token alone.
+     */
+    last4?: string;
+
+    /**
+     * Credentials for an externally managed network token. If provided without `number`, this card is network token-only. If provided alongside `number`, Stripe can use the underlying card number, including as a fallback.
+     */
+    network_token?: Card.NetworkToken;
+
+    /**
      * Contains information about card networks used to process the payment.
      */
     networks?: Card.Networks;
@@ -3147,6 +3206,11 @@ export namespace PaymentMethodCreateParams {
      * Routing number of the bank account.
      */
     routing_number?: string;
+
+    /**
+     * The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+     */
+    token?: string;
   }
 
   export interface Vipps {}
@@ -3156,6 +3220,28 @@ export namespace PaymentMethodCreateParams {
   export interface Zip {}
 
   export namespace Card {
+    export interface NetworkToken {
+      /**
+       * Two-digit number representing the card's expiration month.
+       */
+      exp_month?: number;
+
+      /**
+       * Four-digit number representing the card's expiration year.
+       */
+      exp_year?: number;
+
+      /**
+       * The card number, as a string without any separators.
+       */
+      number?: string;
+
+      /**
+       * Payment Account Reference
+       */
+      payment_account_reference?: string;
+    }
+
     export interface Networks {
       /**
        * The customer's preferred card network for co-branded cards. Supports `cartes_bancaires`, `mastercard`, or `visa`. Selection of a network that does not apply to the card will be stored as `invalid_preference` on the card.
@@ -3488,6 +3574,11 @@ export namespace PaymentMethodUpdateParams {
     exp_year?: number;
 
     /**
+     * Updates the network token's expiration. The network token number can't be updated; create a new PaymentMethod instead.
+     */
+    network_token?: Card.NetworkToken;
+
+    /**
      * Contains information about card networks used to process the payment.
      */
     networks?: Card.Networks;
@@ -3518,6 +3609,18 @@ export namespace PaymentMethodUpdateParams {
   }
 
   export namespace Card {
+    export interface NetworkToken {
+      /**
+       * Two-digit number representing the card's expiration month.
+       */
+      exp_month?: number;
+
+      /**
+       * Four-digit number representing the card's expiration year.
+       */
+      exp_year?: number;
+    }
+
     export interface Networks {
       /**
        * The customer's preferred card network for co-branded cards. Supports `cartes_bancaires`, `mastercard`, or `visa`. Selection of a network that does not apply to the card will be stored as `invalid_preference` on the card.

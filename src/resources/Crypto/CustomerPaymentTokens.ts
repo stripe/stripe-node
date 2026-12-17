@@ -64,7 +64,7 @@ export namespace CustomerPaymentToken {
 
   export interface UsBankAccount {
     /**
-     * Account type: `checkings` or `savings`.
+     * Account type: `checking` or `savings`.
      */
     account_type: UsBankAccount.AccountType | null;
 

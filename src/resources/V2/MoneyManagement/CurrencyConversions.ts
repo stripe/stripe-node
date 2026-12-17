@@ -25,7 +25,6 @@ export class CurrencyConversionResource extends StripeResource {
   /**
    * Create a new Currency Conversion in a Financial Account or the payments balance.
    * @throws Stripe.FxQuoteExpiredError
-   * @throws Stripe.FeatureNotEnabledError
    */
   create(
     params: V2.MoneyManagement.CurrencyConversionCreateParams,
@@ -66,14 +65,19 @@ export interface CurrencyConversion {
   object: 'v2.money_management.currency_conversion';
 
   /**
-   * The time the Currency Conversion was created at.
+   * The type of balance used for the conversion.
    */
-  created: string;
+  balance_type: CurrencyConversion.BalanceType;
 
   /**
    * The exchange rate used, excluding applicable fees.
    */
-  exchange_rate: string;
+  base_rate: string;
+
+  /**
+   * The time the Currency Conversion was created at.
+   */
+  created: string;
 
   /**
    * The ID of the Financial Account the Currency Conversion was created in. If `null`, it was created in the payments balance.
@@ -96,6 +100,8 @@ export interface CurrencyConversion {
   to: CurrencyConversion.To;
 }
 export namespace CurrencyConversion {
+  export type BalanceType = 'financial_account' | 'payments';
+
   export interface From {
     /**
      * A specific amount.
@@ -124,12 +130,17 @@ export namespace V2 {
       to: CurrencyConversionCreateParams.To;
 
       /**
-       * The ID of the Financial Account in which the Currency Conversion should be created. If omitted, it will be created in the payments balance.
+       * The type of balance to use for the conversion. Defaults to `financial_account`.
+       */
+      balance_type?: CurrencyConversionCreateParams.BalanceType;
+
+      /**
+       * The ID of the Financial Account in which the Currency Conversion should be created. Required when `balance_type` is `financial_account` (the default). Must not be provided when `balance_type` is `payments`.
        */
       financial_account?: string;
 
       /**
-       * The ID of the [FX Quote](https://docs.stripe.com/api/fx_quotes) to use.
+       * The ID of the [FX Quote](https://docs.stripe.com/api/fx_quotes) to use to lock the exchange rate.
        */
       fx_quote?: string;
     }
@@ -158,6 +169,8 @@ export namespace V2 {
          */
         currency?: string;
       }
+
+      export type BalanceType = 'financial_account' | 'payments';
     }
   }
 }

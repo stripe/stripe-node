@@ -166,6 +166,20 @@ export interface EventDestination {
   enabled_events: Array<string>;
 
   /**
+   * Filters that decide whether an event is delivered to this destination, keyed by event type.
+   * An empty object means every enabled event is delivered.
+   */
+  event_filters: {
+    [key: string]: EventDestination.EventFilters;
+  };
+
+  /**
+   * The Stripe API version at which every expression in event_filters is compiled and evaluated.
+   * Null until the first filter is added, and retained after every filter is removed.
+   */
+  event_filters_api_version?: string;
+
+  /**
    * Whether to deliver as snapshot or thin events.
    */
   event_payload: EventDestination.EventPayload;
@@ -269,6 +283,18 @@ export namespace EventDestination {
     azure_subscription_id: string;
   }
 
+  export interface EventFilters {
+    /**
+     * The language of the filter expression.
+     */
+    language: 'typescript';
+
+    /**
+     * The TypeScript expression. Present when language is typescript.
+     */
+    typescript: EventFilters.Typescript;
+  }
+
   export type EventPayload = 'snapshot' | 'thin';
 
   export type Status = 'disabled' | 'enabled';
@@ -313,6 +339,15 @@ export namespace EventDestination {
       | 'never_activated'
       | 'unknown'
       | OtherString;
+  }
+
+  export namespace EventFilters {
+    export interface Typescript {
+      /**
+       * TypeScript expression evaluated against the thin event. Must return a boolean.
+       */
+      source: string;
+    }
   }
 
   export namespace StatusDetails {
@@ -371,6 +406,21 @@ export namespace V2 {
       description?: string;
 
       /**
+       * Filters keyed by event type. Omit this field or pass an empty object to deliver every
+       * enabled event. Null is invalid.
+       */
+      event_filters?: {
+        [key: string]: EventDestinationCreateParams.EventFilters;
+      };
+
+      /**
+       * Stripe API version used to compile every filter. Defaults to the request Stripe-Version when
+       * omitted. Only released GA versions from 2026-03-25.dahlia through the latest released GA
+       * version are accepted.
+       */
+      event_filters_api_version?: string;
+
+      /**
        * The account or organization scopes that can supply events. Use this with `enabled_events` to define the subscription.
        * `@self`: Receive events from the account that owns the event destination.
        * `@accounts`: Receive events emitted from other accounts you manage, including your v1 and v2 accounts.
@@ -393,6 +443,13 @@ export namespace V2 {
        * For snapshot events only, the Stripe API version used to render event objects; do not provide this for thin events.
        */
       snapshot_api_version?: string;
+
+      /**
+       * The initial status of the destination. Defaults to `enabled`. A destination created as
+       * `disabled` receives no delivery attempts until it is enabled. After creation, use the enable
+       * and disable actions to change the status.
+       */
+      status?: EventDestinationCreateParams.Status;
 
       /**
        * Delivery target for the webhook endpoint. Live mode requires HTTPS; sandbox mode also supports HTTP.
@@ -438,16 +495,39 @@ export namespace V2 {
         azure_subscription_id: string;
       }
 
+      export interface EventFilters {
+        /**
+         * The language of the filter expression.
+         */
+        language: 'typescript';
+
+        /**
+         * The TypeScript expression. Present when language is typescript.
+         */
+        typescript: EventFilters.Typescript;
+      }
+
       export type Include =
         | 'webhook_endpoint.signing_secret'
         | 'webhook_endpoint.url'
         | OtherString;
+
+      export type Status = 'disabled' | 'enabled';
 
       export interface WebhookEndpoint {
         /**
          * The URL where Stripe sends matching events. Live mode requires HTTPS; sandbox mode also supports HTTP.
          */
         url: string;
+      }
+
+      export namespace EventFilters {
+        export interface Typescript {
+          /**
+           * TypeScript expression evaluated against the thin event. Must return a boolean.
+           */
+          source: string;
+        }
       }
     }
   }
@@ -480,6 +560,21 @@ export namespace V2 {
       enabled_events?: Array<string>;
 
       /**
+       * Filters keyed by event type. Omit this field to leave stored filters unchanged. A null value
+       * removes the filter for that event type. Null for the whole field is invalid.
+       */
+      event_filters?: {
+        [key: string]: EventDestinationUpdateParams.EventFilters | null;
+      };
+
+      /**
+       * Stripe API version used to compile filters changed by this update. When omitted, the stored
+       * version is kept. The first filters added to a destination use the request Stripe-Version when
+       * this field is omitted.
+       */
+      event_filters_api_version?: string;
+
+      /**
        * Include the normally redacted `webhook_endpoint.url` in the response.
        */
       include?: Array<EventDestinationUpdateParams.Include>;
@@ -501,6 +596,18 @@ export namespace V2 {
     }
 
     export namespace EventDestinationUpdateParams {
+      export interface EventFilters {
+        /**
+         * The language of the filter expression.
+         */
+        language: 'typescript';
+
+        /**
+         * The TypeScript expression. Present when language is typescript.
+         */
+        typescript: EventFilters.Typescript;
+      }
+
       export type Include = 'webhook_endpoint.url' | OtherString;
 
       export interface WebhookEndpoint {
@@ -508,6 +615,15 @@ export namespace V2 {
          * The URL where Stripe sends matching events. Live mode requires HTTPS; sandbox mode also supports HTTP.
          */
         url: string;
+      }
+
+      export namespace EventFilters {
+        export interface Typescript {
+          /**
+           * TypeScript expression evaluated against the thin event. Must return a boolean.
+           */
+          source: string;
+        }
       }
     }
   }

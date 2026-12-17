@@ -101,11 +101,6 @@ export interface InboundTransfer {
   network_details?: InboundTransfer.NetworkDetails;
 
   /**
-   * A hosted transaction receipt URL that is provided when money movement is considered regulated under Stripe's money transmission licenses.
-   */
-  receipt_url?: string;
-
-  /**
    * The statement descriptor surfaced on the payer's bank statement. Echoes the submitted value.
    */
   statement_descriptor?: string;
@@ -238,6 +233,11 @@ export namespace InboundTransfer {
        * Open Enum. The return reason for the failed InboundTransfer.
        */
       failure_reason: BankDebitFailed.FailureReason;
+
+      /**
+       * The return code reported by the bank, such as `R01`.
+       */
+      return_code?: string;
     }
 
     export interface BankDebitProcessing {}
@@ -245,6 +245,11 @@ export namespace InboundTransfer {
     export interface BankDebitQueued {}
 
     export interface BankDebitReturned {
+      /**
+       * The return code reported by the bank, such as `R02`.
+       */
+      return_code?: string;
+
       /**
        * Open Enum. The return reason for the returned InboundTransfer.
        */

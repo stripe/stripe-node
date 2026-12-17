@@ -11,6 +11,7 @@ import {PaymentLink} from './../PaymentLinks.js';
 import {PaymentRecord} from './../PaymentRecords.js';
 import {SetupIntent} from './../SetupIntents.js';
 import {Account} from './../Accounts.js';
+import {PaymentMethod} from './../PaymentMethods.js';
 import {TaxId, DeletedTaxId} from './../TaxIds.js';
 import {Coupon} from './../Coupons.js';
 import {PromotionCode} from './../PromotionCodes.js';
@@ -1700,7 +1701,8 @@ export interface Session {
   /**
    * Describes the type of transaction being performed by Checkout in order to customize
    * relevant text on the page, such as the submit button. `submit_type` can only be
-   * specified on Checkout Sessions in `payment` mode. If blank or `auto`, `pay` is used.
+   * specified on Checkout Sessions in `payment` or `subscription` mode. If blank or `auto`,
+   * `pay` is used for `payment` mode sessions and `subscribe` for `subscription` mode sessions.
    */
   submit_type: Session.SubmitType | null;
 
@@ -1905,6 +1907,11 @@ export namespace Session {
      * Customer's individual name for this Checkout Session
      */
     individual_name: string | null;
+
+    /**
+     * The PaymentMethod used to complete this Checkout Session. This can be a newly collected or saved PaymentMethod. This field is null until the Session is complete.
+     */
+    payment_method?: string | PaymentMethod | null;
 
     /**
      * Customer's phone number for this Checkout Session
@@ -2140,6 +2147,7 @@ export namespace Session {
   }
 
   export type Locale =
+    | 'ar'
     | 'auto'
     | 'bg'
     | 'cs'
@@ -2155,6 +2163,7 @@ export namespace Session {
     | 'fil'
     | 'fr'
     | 'fr-CA'
+    | 'he'
     | 'hi-IN'
     | 'hr'
     | 'hu'
@@ -6431,7 +6440,8 @@ export namespace Checkout {
      * Describes the type of transaction being performed by Checkout in order
      * to customize relevant text on the page, such as the submit button.
      *  `submit_type` can only be specified on Checkout Sessions in
-     * `payment` or `subscription` mode. If blank or `auto`, `pay` is used.
+     * `payment` or `subscription` mode. If blank or `auto`, `pay` is used for
+     * `payment` mode sessions and `subscribe` for `subscription` mode sessions.
      * You can't set this parameter if `ui_mode` is `elements`.
      */
     submit_type?: SessionCreateParams.SubmitType;
@@ -6550,6 +6560,7 @@ export namespace Checkout {
       | 'twint'
       | 'upi'
       | 'us_bank_account'
+      | 'vipps'
       | 'wechat_pay'
       | 'zip'
       | OtherString;
@@ -6854,6 +6865,7 @@ export namespace Checkout {
       | 'twint'
       | 'upi'
       | 'us_bank_account'
+      | 'vipps'
       | 'wechat_pay'
       | 'zip'
       | OtherString;
@@ -6925,6 +6937,7 @@ export namespace Checkout {
     }
 
     export type Locale =
+      | 'ar'
       | 'auto'
       | 'bg'
       | 'cs'
@@ -6940,6 +6953,7 @@ export namespace Checkout {
       | 'fil'
       | 'fr'
       | 'fr-CA'
+      | 'he'
       | 'hi-IN'
       | 'hr'
       | 'hu'
@@ -7604,7 +7618,7 @@ export namespace Checkout {
 
     export interface SubscriptionData {
       /**
-       * A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. To use an application fee percent, the request must be made on behalf of another account, using the `Stripe-Account` header or an OAuth key. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+       * A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. To use an application fee percent, the checkout session must be made on behalf of another account, using the `Stripe-Account` header or an OAuth key, or have `subscription_data.transfer_data.destination` set. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
        */
       application_fee_percent?: number;
 
@@ -8549,7 +8563,7 @@ export namespace Checkout {
             product_data?: PriceData.ProductData;
 
             /**
-             * Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+             * Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
              */
             tax_behavior?: PriceData.TaxBehavior;
 
@@ -8611,7 +8625,7 @@ export namespace Checkout {
             export namespace ProductData {
               export interface TaxDetails {
                 /**
-                 * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+                 * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
                  */
                 performance_location?: string;
 
@@ -8786,7 +8800,7 @@ export namespace Checkout {
             recurring?: PriceData.Recurring;
 
             /**
-             * Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+             * Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
              */
             tax_behavior?: PriceData.TaxBehavior;
 
@@ -8860,7 +8874,7 @@ export namespace Checkout {
             export namespace ProductData {
               export interface TaxDetails {
                 /**
-                 * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+                 * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
                  */
                 performance_location?: string;
 
@@ -8957,7 +8971,7 @@ export namespace Checkout {
         recurring?: PriceData.Recurring;
 
         /**
-         * Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+         * Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
          */
         tax_behavior?: PriceData.TaxBehavior;
 
@@ -9031,7 +9045,7 @@ export namespace Checkout {
         export namespace ProductData {
           export interface TaxDetails {
             /**
-             * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+             * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
              */
             performance_location?: string;
 
@@ -11871,7 +11885,7 @@ export namespace Checkout {
         recurring?: PriceData.Recurring;
 
         /**
-         * Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+         * Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
          */
         tax_behavior?: PriceData.TaxBehavior;
 
@@ -11945,7 +11959,7 @@ export namespace Checkout {
         export namespace ProductData {
           export interface TaxDetails {
             /**
-             * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+             * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
              */
             performance_location?: string;
 
@@ -12272,7 +12286,7 @@ export namespace Checkout {
 
     export interface SubscriptionData {
       /**
-       * A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. To use an application fee percent, the request must be made on behalf of another account, using the `Stripe-Account` header or an OAuth key. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+       * A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. To use an application fee percent, the checkout session must be made on behalf of another account, using the `Stripe-Account` header or an OAuth key, or have `subscription_data.transfer_data.destination` set. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
        */
       application_fee_percent?: number;
     }

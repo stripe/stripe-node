@@ -27,6 +27,11 @@ export interface AccountLink {
   object: 'account_link';
 
   /**
+   * The collection options requested for this link. Present for `account_onboarding` and `account_update` links.
+   */
+  collection_options?: AccountLink.CollectionOptions | null;
+
+  /**
    * Time at which the object was created. Measured in seconds since the Unix epoch.
    */
   created: number;
@@ -40,6 +45,14 @@ export interface AccountLink {
    * The URL for the account link.
    */
   url: string;
+}
+export namespace AccountLink {
+  export interface CollectionOptions {
+    /**
+     * Whether the platform asked Connect Onboarding to collect external account information from the connected account. Defaults to `true` when not specified.
+     */
+    external_account_collection: boolean;
+  }
 }
 export interface AccountLinkCreateParams {
   /**

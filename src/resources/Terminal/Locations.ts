@@ -113,6 +113,16 @@ export interface Location {
   deleted?: void;
 
   /**
+   * A hash with key as device_type, value as ID of a device deploy group.
+   */
+  device_deploy_group_details?: Location.DeviceDeployGroupDetails;
+
+  /**
+   * An array of device deploy groups.
+   */
+  device_deploy_groups?: Array<string>;
+
+  /**
    * The display name of the location.
    */
   display_name: string;
@@ -232,6 +242,10 @@ export namespace Location {
      */
     town: string | null;
   }
+
+  export type DeviceDeployGroupDetails = {
+    [key: string]: unknown;
+  };
 }
 export namespace Terminal {
   export interface LocationCreateParams {
@@ -351,6 +365,11 @@ export namespace Terminal {
     configuration_overrides?: Emptyable<string>;
 
     /**
+     * An array of device deploy groups.
+     */
+    device_deploy_groups?: Emptyable<Array<string>>;
+
+    /**
      * A name for the location.
      */
     display_name?: Emptyable<string>;
@@ -383,6 +402,11 @@ export namespace Terminal {
 }
 export namespace Terminal {
   export interface LocationListParams extends PaginationParams {
+    /**
+     * If present, filter locations by DeviceDeployGroup ID.
+     */
+    device_deploy_group?: string;
+
     /**
      * Specifies which fields in the response should be expanded.
      */

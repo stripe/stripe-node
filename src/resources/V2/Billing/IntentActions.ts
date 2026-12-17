@@ -168,14 +168,14 @@ export namespace IntentAction {
     pricing_plan_subscription_details?: Subscribe.PricingPlanSubscriptionDetails;
 
     /**
+     * Details for subscribing to a subscription.
+     */
+    subscription_details?: Subscribe.SubscriptionDetails;
+
+    /**
      * Type of the action details.
      */
     type: Subscribe.Type;
-
-    /**
-     * Details for subscribing to a V1 subscription.
-     */
-    v1_subscription_details?: Subscribe.V1SubscriptionDetails;
   }
 
   export type Type =
@@ -411,7 +411,7 @@ export namespace IntentAction {
 
     export type Type =
       | 'pricing_plan_subscription_details'
-      | 'v1_subscription_details';
+      | 'subscription_details';
 
     export namespace CancellationDetails {
       export type Feedback =
@@ -529,7 +529,7 @@ export namespace IntentAction {
 
     export type Type =
       | 'pricing_plan_subscription_details'
-      | 'v1_subscription_details';
+      | 'subscription_details';
 
     export namespace EffectiveAt {
       export type Type =
@@ -700,11 +700,7 @@ export namespace IntentAction {
       pricing_plan_version: string;
     }
 
-    export type Type =
-      | 'pricing_plan_subscription_details'
-      | 'v1_subscription_details';
-
-    export interface V1SubscriptionDetails {
+    export interface SubscriptionDetails {
       /**
        * The subscription's description, meant to be displayable to the customer.
        * Use this field to optionally store an explanation of the subscription for rendering in Stripe surfaces and certain local payment methods UIs.
@@ -714,13 +710,23 @@ export namespace IntentAction {
       /**
        * A list of up to 20 subscription items, each with an attached price.
        */
-      items: Array<V1SubscriptionDetails.Item>;
+      items: Array<SubscriptionDetails.Item>;
 
       /**
        * Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
        */
       metadata?: Metadata;
+
+      /**
+       * The ID of the created Subscription. This is only present once the
+       * Billing Intent is committed and the Subscription is created.
+       */
+      subscription?: string;
     }
+
+    export type Type =
+      | 'pricing_plan_subscription_details'
+      | 'subscription_details';
 
     export namespace EffectiveAt {
       export type Type =
@@ -807,7 +813,7 @@ export namespace IntentAction {
       }
     }
 
-    export namespace V1SubscriptionDetails {
+    export namespace SubscriptionDetails {
       export interface Item {
         /**
          * Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.

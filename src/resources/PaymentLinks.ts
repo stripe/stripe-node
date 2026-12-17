@@ -901,6 +901,7 @@ export namespace PaymentLink {
     | 'twint'
     | 'upi'
     | 'us_bank_account'
+    | 'vipps'
     | 'wechat_pay'
     | 'zip'
     | OtherString;
@@ -2180,6 +2181,7 @@ export namespace PaymentLinkCreateParams {
     | 'twint'
     | 'upi'
     | 'us_bank_account'
+    | 'vipps'
     | 'wechat_pay'
     | 'zip'
     | OtherString;
@@ -2576,7 +2578,7 @@ export namespace PaymentLinkCreateParams {
       recurring?: PriceData.Recurring;
 
       /**
-       * Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+       * Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
        */
       tax_behavior?: PriceData.TaxBehavior;
 
@@ -2650,7 +2652,7 @@ export namespace PaymentLinkCreateParams {
       export namespace ProductData {
         export interface TaxDetails {
           /**
-           * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+           * A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
            */
           performance_location?: string;
 
@@ -3561,6 +3563,7 @@ export namespace PaymentLinkUpdateParams {
     | 'twint'
     | 'upi'
     | 'us_bank_account'
+    | 'vipps'
     | 'wechat_pay'
     | 'zip'
     | OtherString;

@@ -46,19 +46,18 @@ export class FormResource extends StripeResource {
    *
    * Invalid values use invalid_field_for_form_type and include violations. Each violation
    * has a public dotted field path and a reason of missing_value or invalid_value.
-   * Reviewed-field violations include a corrective message; corrective messages for other
-   * Form types are omitted. For an array member, target identifies the member's field path.
-   * For a scalar value, target is explicitly null.
+   * Violations include a corrective message. For an array member, target identifies the
+   * member's field path. For a scalar value or unsupported property, target is explicitly null.
    *
-   * For example, a reviewed-fields submission with an out-of-date timestamp and an omitted
-   * requested member returns both violations:
+   * An out-of-date timestamp with an unsupported appeal.explanation property returns
+   * both violations:
    *
    * json
    * {
    *  "error": {
    *  "type": "invalid_request_error",
    *  "code": "invalid_field_for_form_type",
-   *  "message": "Submitted fields are invalid for Form type reviewed_fields. See violations for details and corrective actions for these fields: 'reviewed_fields.attestation.attested_at', 'reviewed_fields.attestation.fields'.",
+   *  "message": "Submitted fields are invalid for Form type reviewed_fields. See violations for details and corrective actions for these fields: 'reviewed_fields.attestation.attested_at', 'appeal.explanation'.",
    *  "violations": [
    *  {
    *  "field": "reviewed_fields.attestation.attested_at",
@@ -67,10 +66,10 @@ export class FormResource extends StripeResource {
    *  "target": null
    *  },
    *  {
-   *  "field": "reviewed_fields.attestation.fields",
-   *  "reason": "missing_value",
-   *  "message": "'defaults.profile.product_description' is required by subject.fields_to_review but is missing from reviewed_fields.attestation.fields. Review this information, then include its path in the attestation.",
-   *  "target": "defaults.profile.product_description"
+   *  "field": "appeal.explanation",
+   *  "reason": "invalid_value",
+   *  "message": "The property 'appeal.explanation' is not supported for Form type 'reviewed_fields'. Remove this property from your submission.",
+   *  "target": null
    *  }
    *  ]
    *  }

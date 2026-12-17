@@ -187,7 +187,7 @@ export interface RedactionJob {
 export namespace RedactionJob {
   export interface Objects {
     /**
-     * Charge object identifiers usually starting with `ch_`
+     * Charge object identifiers usually starting with `ch_` or `py_`
      */
     charges: Array<string> | null;
 
