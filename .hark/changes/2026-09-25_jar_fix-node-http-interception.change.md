@@ -1,5 +1,6 @@
 ---
 title: Fix `NodeHttpClient` compatibility with HTTP request interceptors
+pr_url: https://github.com/stripe/stripe-node/pull/2867
 semver_level: patch
 released_in_version: 23.0.0
 ---
