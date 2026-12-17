@@ -240,6 +240,80 @@ export class AccountResource extends StripeResource {
       }
     ) as any;
   }
+  /**
+   * Rejects an Account and prevents it from operating across its configurations.
+   * @throws Stripe.RateLimitError
+   */
+  reject(
+    id: string,
+    params: V2.Core.AccountRejectParams,
+    options?: RequestOptions
+  ): Promise<Response<Account>> {
+    return this._makeRequest(
+      'POST',
+      `/v2/core/accounts/${encodeURIComponent(id)}/reject`,
+      params,
+      options,
+      {
+        responseSchema: {
+          kind: 'object',
+          fields: {
+            identity: {
+              kind: 'object',
+              fields: {
+                individual: {
+                  kind: 'object',
+                  fields: {
+                    relationship: {
+                      kind: 'object',
+                      fields: {percent_ownership: {kind: 'decimal_string'}},
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      }
+    ) as any;
+  }
+  /**
+   * Reverses a platform rejection on an Account. Restrictions applied by Stripe or other risk controls remain in place.
+   * @throws Stripe.RateLimitError
+   */
+  unreject(
+    id: string,
+    params?: V2.Core.AccountUnrejectParams,
+    options?: RequestOptions
+  ): Promise<Response<Account>> {
+    return this._makeRequest(
+      'POST',
+      `/v2/core/accounts/${encodeURIComponent(id)}/unreject`,
+      params,
+      options,
+      {
+        responseSchema: {
+          kind: 'object',
+          fields: {
+            identity: {
+              kind: 'object',
+              fields: {
+                individual: {
+                  kind: 'object',
+                  fields: {
+                    relationship: {
+                      kind: 'object',
+                      fields: {percent_ownership: {kind: 'decimal_string'}},
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      }
+    ) as any;
+  }
 }
 export interface Account {
   /**
@@ -316,6 +390,11 @@ export interface Account {
    * Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
    */
   metadata?: Metadata;
+
+  /**
+   * Information about the rejection of the Account. Null if the platform has not rejected the Account.
+   */
+  rejection?: Account.Rejection;
 
   /**
    * Information about the active requirements for the Account, including what information needs to be collected, and by when.
@@ -434,6 +513,13 @@ export namespace Account {
      * Information about the individual represented by the Account. This property is `null` unless `entity_type` is set to `individual`.
      */
     individual?: Identity.Individual;
+  }
+
+  export interface Rejection {
+    /**
+     * Details about the platform's rejection of the Account. Null if the platform hasn't rejected the Account.
+     */
+    platform_rejection?: Rejection.PlatformRejection;
   }
 
   export interface Requirements {
@@ -661,7 +747,7 @@ export namespace Account {
       export namespace Billing {
         export interface Invoice {
           /**
-           * The list of up to 4 default custom fields to be displayed on invoices for this customer. When updating, pass an empty string to remove previously-defined fields.
+           * The list of up to 4 default custom fields to be displayed on invoices for this customer. When updating, pass an empty array to remove previously-defined fields.
            */
           custom_fields: Array<Invoice.CustomField>;
 
@@ -1113,6 +1199,11 @@ export namespace Account {
          * Allow the merchant to process US bank transfer payments.
          */
         us_bank_transfer_payments?: Capabilities.UsBankTransferPayments;
+
+        /**
+         * Allow the merchant to process Wero payments.
+         */
+        wero_payments?: Capabilities.WeroPayments;
 
         /**
          * Allow the merchant to process Zip payments.
@@ -1851,6 +1942,18 @@ export namespace Account {
            * Additional details about the capability's status. This value is empty when `status` is `active`.
            */
           status_details: Array<UsBankTransferPayments.StatusDetail>;
+        }
+
+        export interface WeroPayments {
+          /**
+           * The status of the Capability.
+           */
+          status: WeroPayments.Status;
+
+          /**
+           * Additional details about the capability's status. This value is empty when `status` is `active`.
+           */
+          status_details: Array<WeroPayments.StatusDetail>;
         }
 
         export interface ZipPayments {
@@ -4264,6 +4367,51 @@ export namespace Account {
           }
         }
 
+        export namespace WeroPayments {
+          export type Status =
+            | 'active'
+            | 'pending'
+            | 'rejected'
+            | 'restricted'
+            | 'unsupported';
+
+          export interface StatusDetail {
+            /**
+             * Machine-readable code explaining the reason for the Capability to be in its current status.
+             */
+            code: StatusDetail.Code;
+
+            /**
+             * Machine-readable code explaining how to make the Capability active.
+             */
+            resolution: StatusDetail.Resolution;
+          }
+
+          export namespace StatusDetail {
+            export type Code =
+              | 'determining_status'
+              | 'rejected_fraud'
+              | 'rejected_incomplete_verification'
+              | 'rejected_listed'
+              | 'rejected_other'
+              | 'rejected_platform_fraud'
+              | 'rejected_platform_other'
+              | 'rejected_platform_terms_of_service'
+              | 'rejected_terms_of_service'
+              | 'requirements_past_due'
+              | 'requirements_pending_verification'
+              | 'restricted_other'
+              | 'unsupported_business'
+              | 'unsupported_country'
+              | 'unsupported_entity_type';
+
+            export type Resolution =
+              | 'contact_stripe'
+              | 'no_resolution'
+              | 'provide_info';
+          }
+        }
+
         export namespace ZipPayments {
           export type Status =
             | 'active'
@@ -5744,6 +5892,11 @@ export namespace Account {
           sepa?: BankAccounts.Sepa;
 
           /**
+           * Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.
+           */
+          sepa_instant?: BankAccounts.SepaInstant;
+
+          /**
            * Enables this Account to receive OutboundPayments to linked bank accounts over SWIFT.
            */
           swift?: BankAccounts.Swift;
@@ -5856,6 +6009,18 @@ export namespace Account {
              * Additional details about the capability's status. This value is empty when `status` is `active`.
              */
             status_details: Array<Sepa.StatusDetail>;
+          }
+
+          export interface SepaInstant {
+            /**
+             * The status of the Capability.
+             */
+            status: SepaInstant.Status;
+
+            /**
+             * Additional details about the capability's status. This value is empty when `status` is `active`.
+             */
+            status_details: Array<SepaInstant.StatusDetail>;
           }
 
           export interface Swift {
@@ -6096,6 +6261,51 @@ export namespace Account {
           }
 
           export namespace Sepa {
+            export type Status =
+              | 'active'
+              | 'pending'
+              | 'rejected'
+              | 'restricted'
+              | 'unsupported';
+
+            export interface StatusDetail {
+              /**
+               * Machine-readable code explaining the reason for the Capability to be in its current status.
+               */
+              code: StatusDetail.Code;
+
+              /**
+               * Machine-readable code explaining how to make the Capability active.
+               */
+              resolution: StatusDetail.Resolution;
+            }
+
+            export namespace StatusDetail {
+              export type Code =
+                | 'determining_status'
+                | 'rejected_fraud'
+                | 'rejected_incomplete_verification'
+                | 'rejected_listed'
+                | 'rejected_other'
+                | 'rejected_platform_fraud'
+                | 'rejected_platform_other'
+                | 'rejected_platform_terms_of_service'
+                | 'rejected_terms_of_service'
+                | 'requirements_past_due'
+                | 'requirements_pending_verification'
+                | 'restricted_other'
+                | 'unsupported_business'
+                | 'unsupported_country'
+                | 'unsupported_entity_type';
+
+              export type Resolution =
+                | 'contact_stripe'
+                | 'no_resolution'
+                | 'provide_info';
+            }
+          }
+
+          export namespace SepaInstant {
             export type Status =
               | 'active'
               | 'pending'
@@ -6502,6 +6712,11 @@ export namespace Account {
 
     export interface Responsibilities {
       /**
+       * The application that controls this account, relative to the caller. Null when no application controls the account.
+       */
+      application_controller?: Responsibilities.ApplicationController;
+
+      /**
        * Controls who pays Stripe fees for direct charges and other pricing-control-eligible Stripe products. For new integrations, setting `losses_collector=application` requires `fees_collector=application`; legacy Custom and Express accounts can also use `application_custom` or `application_express`. For destination charges and separate charges and transfers, Stripe bills the platform regardless of this setting. Learn more about [fee behavior on connected accounts](https://docs.stripe.com/connect/direct-charges-fee-payer-behavior), including application fees and pricing considerations.
        */
       fees_collector?: Responsibilities.FeesCollector;
@@ -6518,6 +6733,8 @@ export namespace Account {
     }
 
     export namespace Responsibilities {
+      export type ApplicationController = 'other' | 'self';
+
       export type FeesCollector =
         | 'application'
         | 'application_custom'
@@ -6582,7 +6799,7 @@ export namespace Account {
 
     export interface Summary {
       /**
-       * The soonest date and time a requirement on the Account will become `past due`. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: `2022-09-18T13:22:18.123Z`.
+       * The soonest deadline across the Account's requirements: `status` is the strictest current status of all requirements, and `time` is the soonest time a requirement can impact the Account.
        */
       minimum_deadline?: Summary.MinimumDeadline;
     }
@@ -6652,7 +6869,7 @@ export namespace Account {
             inquiry?: string;
 
             /**
-             * If `resource` is the type, the resource token.
+             * If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
              */
             resource?: string;
 
@@ -6784,7 +7001,7 @@ export namespace Account {
           inquiry?: string;
 
           /**
-           * If `resource` is the type, the resource token.
+           * If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
            */
           resource?: string;
 
@@ -6841,7 +7058,7 @@ export namespace Account {
         inquiry?: string;
 
         /**
-         * If `resource` is the type, the resource token.
+         * If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
          */
         resource?: string;
 
@@ -6998,6 +7215,7 @@ export namespace Account {
             | 'bank_accounts.local'
             | 'bank_accounts.rtp'
             | 'bank_accounts.sepa'
+            | 'bank_accounts.sepa_instant'
             | 'bank_accounts.swift'
             | 'bank_accounts.wire'
             | 'billie_payments'
@@ -7024,7 +7242,7 @@ export namespace Account {
             | 'holds_currencies.gbp'
             | 'holds_currencies.usd'
             | 'ideal_payments'
-            | 'inbound_transfers.financial_accounts'
+            | 'inbound_transfers.bank_accounts'
             | 'jcb_payments'
             | 'jp_bank_transfer_payments'
             | 'kakao_pay_payments'
@@ -7063,6 +7281,7 @@ export namespace Account {
             | 'swish_payments'
             | 'twint_payments'
             | 'us_bank_transfer_payments'
+            | 'wero_payments'
             | 'zip_payments'
             | OtherString;
 
@@ -7382,17 +7601,17 @@ export namespace Account {
 
       export interface PersonsProvided {
         /**
-         * Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+         * Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
          */
         directors?: boolean;
 
         /**
-         * Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+         * Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
          */
         executives?: boolean;
 
         /**
-         * Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+         * Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
          */
         owners?: boolean;
 
@@ -8571,6 +8790,7 @@ export namespace Account {
           | 'pl_pesel'
           | 'pt_nif'
           | 'ro_cnp'
+          | 'rs_jmbg'
           | 'sa_tin'
           | 'se_pin'
           | 'sg_fin'
@@ -8692,6 +8912,28 @@ export namespace Account {
     }
   }
 
+  export namespace Rejection {
+    export interface PlatformRejection {
+      /**
+       * The reason the platform rejected the Account.
+       */
+      reason: PlatformRejection.Reason;
+    }
+
+    export namespace PlatformRejection {
+      export type Reason =
+        | 'credit'
+        | 'fraud'
+        | 'fraud_no_intent_to_fulfill'
+        | 'fraud_other'
+        | 'fraud_payment_method_casher'
+        | 'fraud_payment_method_tester'
+        | 'other'
+        | 'terms_of_service'
+        | OtherString;
+    }
+  }
+
   export namespace Requirements {
     export interface Alternative {
       /**
@@ -8744,7 +8986,7 @@ export namespace Account {
 
     export interface Summary {
       /**
-       * The soonest date and time a requirement on the Account will become `past due`. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: `2022-09-18T13:22:18.123Z`.
+       * The soonest deadline across the Account's requirements: `status` is the strictest current status of all requirements, and `time` is the soonest time a requirement can impact the Account.
        */
       minimum_deadline?: Summary.MinimumDeadline;
     }
@@ -8814,7 +9056,7 @@ export namespace Account {
             inquiry?: string;
 
             /**
-             * If `resource` is the type, the resource token.
+             * If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
              */
             resource?: string;
 
@@ -8946,7 +9188,7 @@ export namespace Account {
           inquiry?: string;
 
           /**
-           * If `resource` is the type, the resource token.
+           * If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
            */
           resource?: string;
 
@@ -9003,7 +9245,7 @@ export namespace Account {
         inquiry?: string;
 
         /**
-         * If `resource` is the type, the resource token.
+         * If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
          */
         resource?: string;
 
@@ -9160,6 +9402,7 @@ export namespace Account {
             | 'bank_accounts.local'
             | 'bank_accounts.rtp'
             | 'bank_accounts.sepa'
+            | 'bank_accounts.sepa_instant'
             | 'bank_accounts.swift'
             | 'bank_accounts.wire'
             | 'billie_payments'
@@ -9186,7 +9429,7 @@ export namespace Account {
             | 'holds_currencies.gbp'
             | 'holds_currencies.usd'
             | 'ideal_payments'
-            | 'inbound_transfers.financial_accounts'
+            | 'inbound_transfers.bank_accounts'
             | 'jcb_payments'
             | 'jp_bank_transfer_payments'
             | 'kakao_pay_payments'
@@ -9225,6 +9468,7 @@ export namespace Account {
             | 'swish_payments'
             | 'twint_payments'
             | 'us_bank_transfer_payments'
+            | 'wero_payments'
             | 'zip_payments'
             | OtherString;
 
@@ -9991,6 +10235,11 @@ export namespace V2 {
             us_bank_transfer_payments?: Capabilities.UsBankTransferPayments;
 
             /**
+             * Allow the merchant to process Wero payments.
+             */
+            wero_payments?: Capabilities.WeroPayments;
+
+            /**
              * Allow the merchant to process Zip payments.
              */
             zip_payments?: Capabilities.ZipPayments;
@@ -10456,6 +10705,13 @@ export namespace V2 {
             }
 
             export interface UsBankTransferPayments {
+              /**
+               * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+               */
+              requested: boolean;
+            }
+
+            export interface WeroPayments {
               /**
                * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                */
@@ -10997,6 +11253,11 @@ export namespace V2 {
               sepa?: BankAccounts.Sepa;
 
               /**
+               * Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.
+               */
+              sepa_instant?: BankAccounts.SepaInstant;
+
+              /**
                * Enables this Account to receive OutboundPayments to linked bank accounts over SWIFT.
                */
               swift?: BankAccounts.Swift;
@@ -11060,6 +11321,13 @@ export namespace V2 {
               }
 
               export interface Sepa {
+                /**
+                 * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                 */
+                requested: boolean;
+              }
+
+              export interface SepaInstant {
                 /**
                  * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                  */
@@ -11440,17 +11708,17 @@ export namespace V2 {
 
           export interface PersonsProvided {
             /**
-             * Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+             * Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
              */
             directors?: boolean;
 
             /**
-             * Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+             * Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
              */
             executives?: boolean;
 
             /**
-             * Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+             * Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
              */
             owners?: boolean;
 
@@ -12598,6 +12866,7 @@ export namespace V2 {
               | 'pl_pesel'
               | 'pt_nif'
               | 'ro_cnp'
+              | 'rs_jmbg'
               | 'sa_tin'
               | 'se_pin'
               | 'sg_fin'
@@ -13485,6 +13754,11 @@ export namespace V2 {
             us_bank_transfer_payments?: Capabilities.UsBankTransferPayments;
 
             /**
+             * Allow the merchant to process Wero payments.
+             */
+            wero_payments?: Capabilities.WeroPayments;
+
+            /**
              * Allow the merchant to process Zip payments.
              */
             zip_payments?: Capabilities.ZipPayments;
@@ -13950,6 +14224,13 @@ export namespace V2 {
             }
 
             export interface UsBankTransferPayments {
+              /**
+               * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+               */
+              requested?: boolean;
+            }
+
+            export interface WeroPayments {
               /**
                * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                */
@@ -14491,6 +14772,11 @@ export namespace V2 {
               sepa?: BankAccounts.Sepa;
 
               /**
+               * Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.
+               */
+              sepa_instant?: BankAccounts.SepaInstant;
+
+              /**
                * Enables this Account to receive OutboundPayments to linked bank accounts over SWIFT.
                */
               swift?: BankAccounts.Swift;
@@ -14554,6 +14840,13 @@ export namespace V2 {
               }
 
               export interface Sepa {
+                /**
+                 * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+                 */
+                requested?: boolean;
+              }
+
+              export interface SepaInstant {
                 /**
                  * To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
                  */
@@ -14867,7 +15160,10 @@ export namespace V2 {
           nationalities?: Array<string>;
 
           /**
-           * The individual's phone number.
+           * The individual's phone number. You can include a country calling code prefixed with `+`,
+           * for example `+12025550123`, or omit it, for example `2025550123`. Spaces, hyphens, periods,
+           * and parentheses are optional and accepted. Numbers beginning with `+` are checked against
+           * the numbering rules for their country calling code, including valid prefixes and number lengths.
            */
           phone?: string;
 
@@ -14934,17 +15230,17 @@ export namespace V2 {
 
           export interface PersonsProvided {
             /**
-             * Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+             * Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
              */
             directors?: boolean;
 
             /**
-             * Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+             * Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
              */
             executives?: boolean;
 
             /**
-             * Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+             * Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
              */
             owners?: boolean;
 
@@ -16114,6 +16410,7 @@ export namespace V2 {
               | 'pl_pesel'
               | 'pt_nif'
               | 'ro_cnp'
+              | 'rs_jmbg'
               | 'sa_tin'
               | 'se_pin'
               | 'sg_fin'
@@ -16280,6 +16577,72 @@ export namespace V2 {
         | 'merchant'
         | 'recipient'
         | 'money_manager';
+    }
+  }
+}
+export namespace V2 {
+  export namespace Core {
+    export interface AccountRejectParams {
+      /**
+       * The reason for rejecting the Account. Repeated requests replace the previously recorded reason.
+       */
+      reason: AccountRejectParams.Reason;
+
+      /**
+       * Additional fields to include in the response.
+       */
+      include?: Array<AccountRejectParams.Include>;
+
+      /**
+       * Operations that remain unaffected by the rejection. Repeated requests replace the previous set; omitting this field clears any preserved operations.
+       */
+      preserve_operations?: Array<AccountRejectParams.PreserveOperation>;
+    }
+
+    export namespace AccountRejectParams {
+      export type Reason =
+        | 'credit'
+        | 'fraud_no_intent_to_fulfill'
+        | 'fraud_other'
+        | 'fraud_payment_method_casher'
+        | 'fraud_payment_method_tester'
+        | 'other'
+        | 'terms_of_service'
+        | OtherString;
+
+      export type Include =
+        | 'configuration.customer'
+        | 'configuration.merchant'
+        | 'configuration.recipient'
+        | 'configuration.money_manager'
+        | 'defaults'
+        | 'future_requirements'
+        | 'identity'
+        | 'requirements';
+
+      export type PreserveOperation = 'payouts' | OtherString;
+    }
+  }
+}
+export namespace V2 {
+  export namespace Core {
+    export interface AccountUnrejectParams {
+      /**
+       * Additional fields to include in the response.
+       */
+      include?: Array<AccountUnrejectParams.Include>;
+    }
+
+    export namespace AccountUnrejectParams {
+      export type Include =
+        | 'configuration.customer'
+        | 'configuration.merchant'
+        | 'configuration.recipient'
+        | 'configuration.money_manager'
+        | 'defaults'
+        | 'future_requirements'
+        | 'identity'
+        | 'requirements';
     }
   }
 }

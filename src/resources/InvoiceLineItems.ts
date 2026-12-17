@@ -54,7 +54,7 @@ export interface InvoiceLineItem {
   invoice: string | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -69,7 +69,7 @@ export interface InvoiceLineItem {
   margins?: Array<string | Margin> | null;
 
   /**
-   * Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Note that for line items with `type=subscription`, `metadata` reflects the current metadata from the subscription associated with the line item, unless the invoice line was directly updated with different metadata after creation.
+   * Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Note that for line items whose `parent.type` is `subscription_item_details` and that weren't generated from an invoice item (`parent.subscription_item_details.invoice_item` is null), `metadata` reflects the current metadata from the subscription associated with the line item, unless the invoice line was directly updated with different metadata after creation.
    */
   metadata: Metadata;
 
@@ -143,6 +143,11 @@ export namespace InvoiceLineItem {
   }
 
   export interface Parent {
+    /**
+     * Details about the contract that generated this line item
+     */
+    contract_details?: Parent.ContractDetails | null;
+
     /**
      * Details about the invoice item that generated this line item
      */
@@ -260,6 +265,23 @@ export namespace InvoiceLineItem {
   }
 
   export namespace Parent {
+    export interface ContractDetails {
+      /**
+       * The contract that generated this line item
+       */
+      contract: string;
+
+      /**
+       * The invoice item that generated this line item
+       */
+      invoice_item: string;
+
+      /**
+       * The saved source term followed by applied override terms, or null when references were not recorded.
+       */
+      terms: Array<ContractDetails.Term> | null;
+    }
+
     export interface InvoiceItemDetails {
       /**
        * The invoice item that generated this line item
@@ -310,9 +332,28 @@ export namespace InvoiceLineItem {
     }
 
     export type Type =
+      | 'contract_details'
       | 'invoice_item_details'
       | 'subscription_item_details'
       | OtherString;
+
+    export namespace ContractDetails {
+      export interface Term {
+        /**
+         * Whether the term supplies the source price or an applied override.
+         */
+        role: Term.Role;
+
+        /**
+         * The contract term applied to this item.
+         */
+        term: string;
+      }
+
+      export namespace Term {
+        export type Role = 'override' | 'source' | OtherString;
+      }
+    }
 
     export namespace InvoiceItemDetails {
       export interface ProrationDetails {

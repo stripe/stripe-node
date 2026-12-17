@@ -119,6 +119,11 @@ export interface FinancialAccount {
   display_name?: string;
 
   /**
+   * Settings that control behavior for money movement flows.
+   */
+  flow_settings?: FinancialAccount.FlowSettings;
+
+  /**
    * Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
    */
   livemode: boolean;
@@ -180,6 +185,13 @@ export namespace FinancialAccount {
     };
   }
 
+  export interface FlowSettings {
+    /**
+     * Settings for received debit flows.
+     */
+    received_debits?: FlowSettings.ReceivedDebits;
+  }
+
   export interface Other {
     /**
      * The FinancialAccount's actual type, represented as a string.
@@ -210,6 +222,40 @@ export namespace FinancialAccount {
   }
 
   export type Type = 'other' | 'storage';
+
+  export namespace FlowSettings {
+    export interface ReceivedDebits {
+      /**
+       * Settings for ACH received debits.
+       */
+      ach?: ReceivedDebits.Ach;
+    }
+
+    export namespace ReceivedDebits {
+      export interface Ach {
+        /**
+         * Whether ACH received debits are enabled. Defaults to true.
+         */
+        enabled: boolean;
+
+        /**
+         * Whether ACH debits need a matching active SpendingMandate.
+         * If `required`, every non-micro deposit ACH debit without an active SpendingMandate is rejected.
+         * If `optional`, ACH debits are allowed with or without one. Defaults to `optional`.
+         */
+        mandate_behavior: Ach.MandateBehavior;
+
+        /**
+         * Account-level per-debit limit. Set to null to clear the limit.
+         */
+        transaction_limit?: V2Amount;
+      }
+
+      export namespace Ach {
+        export type MandateBehavior = 'optional' | 'required';
+      }
+    }
+  }
 
   export namespace StatusDetails {
     export interface Closed {
@@ -321,10 +367,58 @@ export namespace V2 {
       display_name?: string;
 
       /**
+       * Sparse flow setting updates. Omitting a field leaves its current value unchanged.
+       */
+      flow_settings?: FinancialAccountUpdateParams.FlowSettings;
+
+      /**
        * Set of key-value pairs that you can attach to the FinancialAccount. Individual keys can be unset by posting
        * null to them.
        */
       metadata?: MetadataParam;
+    }
+
+    export namespace FinancialAccountUpdateParams {
+      export interface FlowSettings {
+        /**
+         * Settings for received debit flows.
+         */
+        received_debits?: FlowSettings.ReceivedDebits;
+      }
+
+      export namespace FlowSettings {
+        export interface ReceivedDebits {
+          /**
+           * Settings for ACH received debits.
+           */
+          ach?: ReceivedDebits.Ach;
+        }
+
+        export namespace ReceivedDebits {
+          export interface Ach {
+            /**
+             * Whether ACH received debits are enabled. Omit to preserve the current setting, which defaults to true.
+             */
+            enabled?: boolean;
+
+            /**
+             * Whether ACH debits need a matching active SpendingMandate.
+             * If `required`, every non-micro deposit ACH debit without an active SpendingMandate is rejected.
+             * If `optional`, ACH debits are allowed with or without one.
+             */
+            mandate_behavior?: Ach.MandateBehavior;
+
+            /**
+             * Account-level per-debit limit. Set to null to clear the limit.
+             */
+            transaction_limit?: V2Amount;
+          }
+
+          export namespace Ach {
+            export type MandateBehavior = 'optional' | 'required';
+          }
+        }
+      }
     }
   }
 }

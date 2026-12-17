@@ -9,6 +9,7 @@ import {
   FetchHttpClientInterface,
 } from '../net/HttpClient.js';
 import {SubtleCryptoProvider} from '../crypto/SubtleCryptoProvider.js';
+import {detectRuntime} from '../utils.js';
 import {
   MultipartRequestData,
   RequestData,
@@ -72,10 +73,18 @@ export class PlatformFunctions {
   }
 
   /**
-   * Returns the runtime version string, or null if unavailable.
+   * Returns the Node-compatible version string (e.g. from `process.version`), or null if unavailable.
+   * Deno and Bun report a Node version here, not their own.
    */
   getRuntimeVersion(): string | null {
     return null;
+  }
+
+  /**
+   * Returns the actual JS runtime and its version, or null if unknown.
+   */
+  getRuntime(): {name: string; version: string | null} | null {
+    return detectRuntime();
   }
 
   /**

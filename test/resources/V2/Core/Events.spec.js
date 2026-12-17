@@ -97,9 +97,11 @@ describe('V2 Core Events Resource', () => {
     // instance, so createMockClient-style instance-level mocking can't see
     // the second request.
     it('Can call fetchRelatedObject', (done) => {
+      const authorizations = [];
       testUtils.getTestServerStripe(
         {},
         (req, res) => {
+          authorizations.push(req.headers.authorization);
           if (req.url === '/v2/core/events/ll_123') {
             res.write(v2EventPayloadWithRelatedObject);
             res.end();
@@ -123,11 +125,126 @@ describe('V2 Core Events Resource', () => {
             expect(event.fetchRelatedObject).ok;
             const obj = await event.fetchRelatedObject();
             expect(obj.id).to.equal('obj_123');
+            expect(authorizations).to.deep.equal([
+              `Bearer ${testUtils.FAKE_API_KEY}`,
+              `Bearer ${testUtils.FAKE_API_KEY}`,
+            ]);
 
             closeServer();
             done();
           } catch (err) {
             return done(err);
+          }
+        }
+      );
+    });
+  });
+
+  describe('related object authentication', () => {
+    for (const useAuthenticator of [false, true]) {
+      it(
+        'keeps the credential used to retrieve the event with ' +
+          (useAuthenticator ? 'a custom authenticator' : 'an API key'),
+        (done) => {
+          const seen = [];
+          testUtils.getTestServerStripe(
+            {},
+            (req, res) => {
+              seen.push(req.headers);
+              const isEvent = req.url === '/v2/core/events/ll_123';
+              res.end(
+                isEvent ? v2EventPayloadWithRelatedObject : '{"id":"obj_123"}'
+              );
+              return {shouldStayOpen: true};
+            },
+            async (err, client, closeServer) => {
+              if (err) {
+                return done(err);
+              }
+              try {
+                const options = useAuthenticator
+                  ? {
+                      authenticator: (request) => {
+                        request.headers.Authorization = 'Bearer sk_test_event';
+                        return Promise.resolve();
+                      },
+                    }
+                  : {apiKey: 'sk_test_event'};
+                options.stripeAccount = 'acct_request';
+                const eventPromise = client.v2.core.events.retrieve(
+                  'll_123',
+                  {},
+                  options
+                );
+                delete options.authenticator;
+                options.apiKey = 'sk_test_later';
+                const event = await eventPromise;
+                await event.fetchRelatedObject();
+
+                expect(
+                  seen.map((headers) => headers.authorization)
+                ).to.deep.equal([
+                  'Bearer sk_test_event',
+                  'Bearer sk_test_event',
+                ]);
+                expect(seen[0]['stripe-account']).to.equal('acct_request');
+                expect(seen[1]['stripe-account']).to.be.undefined;
+                expect(seen[1]['stripe-context']).to.equal('context');
+                done();
+              } catch (error) {
+                done(error);
+              } finally {
+                closeServer();
+              }
+            }
+          );
+        }
+      );
+    }
+
+    it('keeps the credential used for each list page', (done) => {
+      const seen = [];
+      testUtils.getTestServerStripe(
+        {},
+        (req, res) => {
+          seen.push([req.url, req.headers.authorization]);
+          const firstPage = req.url === '/v2/core/events';
+          if (firstPage || req.url === '/v2/core/events?page=next') {
+            res.end(
+              JSON.stringify({
+                data: [JSON.parse(v2EventPayloadWithRelatedObject)],
+                next_page_url: firstPage ? '/v2/core/events?page=next' : null,
+              })
+            );
+          } else {
+            res.end('{"id":"obj_123"}');
+          }
+          return {shouldStayOpen: true};
+        },
+        async (err, client, closeServer) => {
+          if (err) {
+            return done(err);
+          }
+          try {
+            const options = {apiKey: 'sk_test_first'};
+            let pages = 0;
+            for await (const event of client.v2.core.events.list({}, options)) {
+              pages += 1;
+              options.apiKey = pages === 1 ? 'sk_test_next' : 'sk_test_later';
+              await event.fetchRelatedObject();
+            }
+
+            expect(seen).to.deep.equal([
+              ['/v2/core/events', 'Bearer sk_test_first'],
+              ['/v1/things/obj_123', 'Bearer sk_test_first'],
+              ['/v2/core/events?page=next', 'Bearer sk_test_next'],
+              ['/v1/things/obj_123', 'Bearer sk_test_next'],
+            ]);
+            done();
+          } catch (error) {
+            done(error);
+          } finally {
+            closeServer();
           }
         }
       );

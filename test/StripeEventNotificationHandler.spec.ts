@@ -1,6 +1,7 @@
 /* eslint-disable require-await */
 
 import {expect} from 'chai';
+import {inspect} from 'util';
 import {
   getSpyableStripe,
   getTestServerStripe,
@@ -69,6 +70,22 @@ describe('StripeEventNotificationHandler', () => {
       DUMMY_WEBHOOK_SECRET,
       fallbackCallback
     );
+  });
+
+  it('keeps the webhook secret out of inspection', () => {
+    expect(inspect(eventHandler)).to.not.contain(DUMMY_WEBHOOK_SECRET);
+    expect(
+      inspect(eventHandler, {showHidden: true, depth: null})
+    ).to.not.contain(DUMMY_WEBHOOK_SECRET);
+  });
+
+  it('keeps the webhook secret out of JSON output', () => {
+    // The client contains circular references.
+    const json = JSON.stringify(eventHandler, (key, value) =>
+      key === 'client' ? undefined : value
+    );
+
+    expect(json).to.not.contain(DUMMY_WEBHOOK_SECRET);
   });
 
   describe('handler registration and routing', () => {
@@ -729,6 +746,25 @@ describe('StripeEventNotificationHandler', () => {
       }
 
       expect(errorThrown).to.be.true;
+    });
+
+    it('should dispatch the verified notification if the payload buffer changes after the call', async () => {
+      const signed = v1BillingMeterNoMeterFoundPayload;
+      const unsigned = signed.replace('evt_456', 'evt_789');
+      let receivedId;
+      const handler = stripe.notificationHandler(
+        DUMMY_WEBHOOK_SECRET,
+        async (notif: any) => {
+          receivedId = notif.id;
+        }
+      );
+      const payload = Buffer.from(signed);
+
+      const handled = handler.handle(payload, generateHeader(signed));
+      payload.write(unsigned);
+      await handled;
+
+      expect(receivedId).to.equal('evt_456');
     });
 
     it('should reject blank webhook secrets', () => {

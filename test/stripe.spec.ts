@@ -12,11 +12,13 @@ import {NodePlatformFunctions} from '../src/platform/NodePlatformFunctions.js';
 import {Stripe as StripeCore} from '../src/stripe.core.js';
 import {
   FAKE_API_KEY,
+  OverwritingCryptoProvider,
   getRandomString,
   getStripeMockClient,
   getTestServerStripe,
 } from './testUtils.js';
 import crypto = require('crypto');
+import util = require('util');
 import {StripeContext} from '../src/StripeContext.js';
 import {FetchHttpClient} from '../src/net/FetchHttpClient.js';
 
@@ -121,8 +123,24 @@ describe('Stripe Module', function() {
   });
 
   describe('setApiKey', () => {
-    it('uses Bearer auth', () => {
-      expect(stripe._authenticator._apiKey).to.equal(`${FAKE_API_KEY}`);
+    it('uses Bearer auth', async () => {
+      const request = {headers: {}};
+      await stripe._authenticator(request);
+      expect(request.headers).to.deep.equal({
+        Authorization: `Bearer ${FAKE_API_KEY}`,
+      });
+    });
+
+    it('does not expose the API key when inspected', () => {
+      const apiKey = 'sk_test_inspected_client_key';
+      const newStripe = Stripe(apiKey);
+
+      expect(
+        util.inspect(newStripe, {showHidden: true, depth: null})
+      ).to.not.contain(apiKey);
+      expect(
+        util.inspect(newStripe._authenticator, {showHidden: true, depth: null})
+      ).to.not.contain(apiKey);
     });
 
     it('should throw if no api key or authenticator provided', () => {
@@ -172,6 +190,11 @@ describe('Stripe Module', function() {
       });
 
       expect(userAgent).to.have.property('lang_version', process.version);
+      expect(userAgent).to.have.property('runtime', 'node');
+      expect(userAgent).to.have.property(
+        'runtime_version',
+        process.versions.node
+      );
       // platform is populated from getPlatformInfo() and URI-encoded
       expect(userAgent).to.have.property('platform');
       expect(decodeURIComponent(userAgent.platform)).to.contain(
@@ -413,6 +436,41 @@ describe('Stripe Module', function() {
       expect(StripeCore.USER_AGENT).to.not.have.property('lang_version');
     });
 
+    it('sets runtime and runtime_version from platform runtime', () => {
+      const mockPlatform = new NodePlatformFunctions();
+      mockPlatform.getRuntimeVersion = () => 'v26.3.0';
+      mockPlatform.getRuntime = () => ({name: 'bun', version: '1.4.2'});
+
+      StripeCore.initialize(mockPlatform);
+
+      expect(StripeCore.USER_AGENT).to.have.property('lang_version', 'v26.3.0');
+      expect(StripeCore.USER_AGENT).to.have.property('runtime', 'bun');
+      expect(StripeCore.USER_AGENT).to.have.property(
+        'runtime_version',
+        '1.4.2'
+      );
+    });
+
+    it('omits runtime_version when the runtime has no version', () => {
+      const mockPlatform = new NodePlatformFunctions();
+      mockPlatform.getRuntime = () => ({name: 'workerd', version: null});
+
+      StripeCore.initialize(mockPlatform);
+
+      expect(StripeCore.USER_AGENT).to.have.property('runtime', 'workerd');
+      expect(StripeCore.USER_AGENT).to.not.have.property('runtime_version');
+    });
+
+    it('omits runtime fields when the platform reports no runtime', () => {
+      const mockPlatform = new NodePlatformFunctions();
+      mockPlatform.getRuntime = () => null;
+
+      StripeCore.initialize(mockPlatform);
+
+      expect(StripeCore.USER_AGENT).to.not.have.property('runtime');
+      expect(StripeCore.USER_AGENT).to.not.have.property('runtime_version');
+    });
+
     it('emits claude-code-hint to stderr when CLAUDECODE is set', () => {
       const mockPlatform = new NodePlatformFunctions();
       mockPlatform.getEnv = () => ({CLAUDECODE: '1'});
@@ -615,7 +673,7 @@ describe('Stripe Module', function() {
   });
 
   describe('lastResponse', () => {
-    it('Will expose HTTP response object', async () => {
+    it('Will expose the response headers', async () => {
       const customer = await stripe.customers.create(CUSTOMER_DETAILS);
       const headers = customer.lastResponse.headers;
       expect(headers).to.contain.keys('request-id');
@@ -859,6 +917,79 @@ describe('Stripe Module', function() {
 
       expect(() => {
         stripe.parseEventNotification(payload, 'bad sigheader', secret);
+      }).to.throw(StripeSignatureVerificationError);
+    });
+
+    describe('tolerance', () => {
+      const payload = JSON.stringify({
+        object: 'v2.core.event',
+        type: 'account.created',
+        data: 'hello',
+        related_object: {id: '123', url: 'hello_again'},
+      });
+      const oldHeader = (): string =>
+        stripe.webhooks.generateTestHeaderString({
+          payload,
+          secret,
+          timestamp: Math.floor(Date.now() / 1000) - 1000,
+        });
+
+      it('rejects a timestamp older than the default tolerance when tolerance is omitted', () => {
+        expect(() => {
+          stripe.parseEventNotification(payload, oldHeader(), secret);
+        }).to.throw(StripeSignatureVerificationError);
+      });
+
+      it('rejects a timestamp older than the default tolerance when tolerance is undefined', () => {
+        expect(() => {
+          stripe.parseEventNotification(
+            payload,
+            oldHeader(),
+            secret,
+            undefined
+          );
+        }).to.throw(StripeSignatureVerificationError);
+      });
+
+      it('skips the timestamp check when tolerance is 0', () => {
+        const event = stripe.parseEventNotification(
+          payload,
+          oldHeader(),
+          secret,
+          0
+        );
+
+        expect(event.type).to.equal('account.created');
+      });
+    });
+
+    it('returns the verified event if the payload buffer changes during verification', () => {
+      const signed = JSON.stringify({
+        id: 'evt_signed',
+        object: 'v2.core.event',
+      });
+      const unsigned = JSON.stringify({
+        id: 'evt_unsign',
+        object: 'v2.core.event',
+      });
+      const header = stripe.webhooks.generateTestHeaderString({
+        payload: signed,
+        secret,
+      });
+      const payload = Buffer.from(signed);
+
+      const event = stripe.parseEventNotification(
+        payload,
+        header,
+        secret,
+        undefined,
+        new OverwritingCryptoProvider(payload, unsigned)
+      );
+
+      expect(payload.toString()).to.equal(unsigned);
+      expect(event.id).to.equal('evt_signed');
+      expect(() => {
+        stripe.parseEventNotification(Buffer.from(unsigned), header, secret);
       }).to.throw(StripeSignatureVerificationError);
     });
 
@@ -1488,6 +1619,121 @@ describe('Stripe Module', function() {
       } catch (e) {
         expect(e).to.be.instanceOf(StripeSignatureVerificationError);
       }
+    });
+
+    describe('tolerance', () => {
+      const payload = JSON.stringify({
+        object: 'v2.core.event',
+        type: 'account.created',
+        data: 'hello',
+        related_object: {id: '123', url: 'hello_again'},
+      });
+      const oldHeader = (): Promise<string> =>
+        stripe.webhooks.generateTestHeaderStringAsync({
+          payload,
+          secret,
+          timestamp: Math.floor(Date.now() / 1000) - 1000,
+        });
+
+      it('rejects a timestamp older than the default tolerance when tolerance is omitted', async () => {
+        const header = await oldHeader();
+
+        try {
+          await stripe.parseEventNotificationAsync(payload, header, secret);
+          expect.fail('Expected an error to be thrown');
+        } catch (e) {
+          expect(e).to.be.instanceOf(StripeSignatureVerificationError);
+        }
+      });
+
+      it('rejects a timestamp older than the default tolerance when tolerance is undefined', async () => {
+        const header = await oldHeader();
+
+        try {
+          await stripe.parseEventNotificationAsync(
+            payload,
+            header,
+            secret,
+            undefined
+          );
+          expect.fail('Expected an error to be thrown');
+        } catch (e) {
+          expect(e).to.be.instanceOf(StripeSignatureVerificationError);
+        }
+      });
+
+      it('skips the timestamp check when tolerance is 0', async () => {
+        const header = await oldHeader();
+        const event = await stripe.parseEventNotificationAsync(
+          payload,
+          header,
+          secret,
+          0
+        );
+
+        expect(event.type).to.equal('account.created');
+      });
+    });
+
+    describe('when the payload buffer changes', () => {
+      const signed = JSON.stringify({
+        id: 'evt_signed',
+        object: 'v2.core.event',
+      });
+      const unsigned = JSON.stringify({
+        id: 'evt_unsign',
+        object: 'v2.core.event',
+      });
+      let header;
+
+      beforeEach(async () => {
+        header = await stripe.webhooks.generateTestHeaderStringAsync({
+          payload: signed,
+          secret,
+        });
+      });
+
+      it('returns the verified event if it changes during verification', async () => {
+        const payload = Buffer.from(signed);
+
+        const event = await stripe.parseEventNotificationAsync(
+          payload,
+          header,
+          secret,
+          undefined,
+          new OverwritingCryptoProvider(payload, unsigned)
+        );
+
+        expect(payload.toString()).to.equal(unsigned);
+        expect(event.id).to.equal('evt_signed');
+      });
+
+      it('returns the verified event if it changes after the call', async () => {
+        const payload = Buffer.from(signed);
+
+        const eventPromise = stripe.parseEventNotificationAsync(
+          payload,
+          header,
+          secret
+        );
+        payload.write(unsigned);
+        const event = await eventPromise;
+
+        expect(event.id).to.equal('evt_signed');
+      });
+
+      it('rejects the replacement payload when it is passed directly', async () => {
+        try {
+          await stripe.parseEventNotificationAsync(
+            Buffer.from(unsigned),
+            header,
+            secret
+          );
+          expect.fail('Expected an error to be thrown');
+        } catch (e) {
+          expect(e).to.be.instanceOf(StripeSignatureVerificationError);
+        }
+      });
     });
 
     it('throws an error when a v1 webhook payload is passed', async () => {

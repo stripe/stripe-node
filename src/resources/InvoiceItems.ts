@@ -205,7 +205,7 @@ export interface InvoiceItem {
   object: 'invoiceitem';
 
   /**
-   * Amount (in the `currency` specified) of the invoice item. This should always be equal to `unit_amount * quantity`.
+   * Amount (in the `currency` specified) of the invoice item.
    */
   amount: number;
 
@@ -265,7 +265,7 @@ export interface InvoiceItem {
   invoicing_rules?: Array<InvoiceItem.InvoicingRule>;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -351,6 +351,11 @@ export namespace InvoiceItem {
 
   export interface Parent {
     /**
+     * Details about the contract that generated this invoice item
+     */
+    contract_details?: Parent.ContractDetails | null;
+
+    /**
      * Details about the subscription that generated this invoice item
      */
     subscription_details: Parent.SubscriptionDetails | null;
@@ -358,7 +363,7 @@ export namespace InvoiceItem {
     /**
      * The type of parent that generated this invoice item
      */
-    type: 'subscription_details';
+    type: Parent.Type;
   }
 
   export interface Period {
@@ -404,6 +409,18 @@ export namespace InvoiceItem {
   }
 
   export namespace Parent {
+    export interface ContractDetails {
+      /**
+       * The contract that generated this invoice item
+       */
+      contract: string;
+
+      /**
+       * The saved source term followed by applied override terms, or null when references were not recorded.
+       */
+      terms: Array<ContractDetails.Term> | null;
+    }
+
     export interface SubscriptionDetails {
       /**
        * The subscription that generated this invoice item
@@ -414,6 +431,29 @@ export namespace InvoiceItem {
        * The subscription item that generated this invoice item
        */
       subscription_item?: string;
+    }
+
+    export type Type =
+      | 'contract_details'
+      | 'subscription_details'
+      | OtherString;
+
+    export namespace ContractDetails {
+      export interface Term {
+        /**
+         * Whether the term supplies the source price or an applied override.
+         */
+        role: Term.Role;
+
+        /**
+         * The contract term applied to this item.
+         */
+        term: string;
+      }
+
+      export namespace Term {
+        export type Role = 'override' | 'source' | OtherString;
+      }
     }
   }
 
@@ -562,7 +602,7 @@ export interface InvoiceItemCreateParams {
   subscription?: string;
 
   /**
-   * Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+   * Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
    */
   tax_behavior?: InvoiceItemCreateParams.TaxBehavior;
 
@@ -628,7 +668,7 @@ export namespace InvoiceItemCreateParams {
     product: string;
 
     /**
-     * Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+     * Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
      */
     tax_behavior?: PriceData.TaxBehavior;
 
@@ -776,7 +816,7 @@ export interface InvoiceItemUpdateParams {
   quantity_decimal?: Decimal;
 
   /**
-   * Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+   * Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
    */
   tax_behavior?: InvoiceItemUpdateParams.TaxBehavior;
 
@@ -842,7 +882,7 @@ export namespace InvoiceItemUpdateParams {
     product: string;
 
     /**
-     * Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+     * Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
      */
     tax_behavior?: PriceData.TaxBehavior;
 

@@ -224,7 +224,7 @@ export namespace PayoutMethod {
 
   export interface BankAccount {
     /**
-     * The type of bank account (checking or savings).
+     * The type of bank account. `futsu` and `toza` are Japan-specific types.
      */
     bank_account_type: BankAccount.BankAccountType;
 
