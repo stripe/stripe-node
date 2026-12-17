@@ -66,7 +66,7 @@ export namespace Association {
   export namespace TaxTransactionAttempt {
     export interface Committed {
       /**
-       * The [Tax Transaction](https://docs.stripe.com/api/tax/transaction/object)
+       * The [Tax Transaction](https://docs.stripe.com/api/tax/transactions/object)
        */
       transaction: string;
     }

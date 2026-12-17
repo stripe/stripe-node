@@ -90,6 +90,8 @@ export const generateV2Error = (
       return new FeatureNotEnabledError(rawStripeError);
     case 'financial_account_not_open':
       return new FinancialAccountNotOpenError(rawStripeError);
+    case 'fx_quote_expired':
+      return new FxQuoteExpiredError(rawStripeError);
     case 'fx_quote_needs_refresh':
       return new FxQuoteNeedsRefreshError(rawStripeError);
     case 'insufficient_funds':
@@ -444,10 +446,13 @@ export class BlockedByStripeError extends StripeError {
 }
 export class CannotProceedError extends StripeError {
   reason: string;
+  test_clock: string;
   constructor(rawStripeError: StripeRawError) {
     super(rawStripeError, 'CannotProceedError');
     // @ts-ignore
     this.reason = this.raw.reason;
+    // @ts-ignore
+    this.test_clock = this.raw.test_clock;
   }
 }
 export class CapabilityNotEnabledError extends StripeError {
@@ -468,6 +473,11 @@ export class FeatureNotEnabledError extends StripeError {
 export class FinancialAccountNotOpenError extends StripeError {
   constructor(rawStripeError: StripeRawError = {}) {
     super(rawStripeError, 'FinancialAccountNotOpenError');
+  }
+}
+export class FxQuoteExpiredError extends StripeError {
+  constructor(rawStripeError: StripeRawError = {}) {
+    super(rawStripeError, 'FxQuoteExpiredError');
   }
 }
 export class FxQuoteNeedsRefreshError extends StripeError {

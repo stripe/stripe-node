@@ -260,7 +260,7 @@ export interface QuotePreviewInvoice {
   lines: ApiList<InvoiceLineItem>;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -347,7 +347,7 @@ export interface QuotePreviewInvoice {
   statement_descriptor: string | null;
 
   /**
-   * The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`. [Learn more](https://docs.stripe.com/billing/invoices/workflow#workflow-overview)
+   * The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`. [Learn more](https://docs.stripe.com/invoicing/overview#invoice-statuses)
    */
   status: QuotePreviewInvoice.Status | null;
 
@@ -705,7 +705,7 @@ export namespace QuotePreviewInvoice {
      *
      * Create a SetupIntent when you're ready to collect your customer's payment credentials.
      * Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid.
-     * The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/intents#intent-statuses) as it guides
+     * The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) as it guides
      * you through the setup process.
      *
      * Successful SetupIntents result in payment credentials that are optimized for future payments.
@@ -732,6 +732,11 @@ export namespace QuotePreviewInvoice {
   }
 
   export interface Parent {
+    /**
+     * Details about the contract that generated this invoice
+     */
+    contract_details?: Parent.ContractDetails | null;
+
     /**
      * Details about the quote that generated this invoice
      */
@@ -1181,6 +1186,7 @@ export namespace QuotePreviewInvoice {
       | 'bank_account_unusable'
       | 'bank_account_unverified'
       | 'bank_account_verification_failed'
+      | 'billing_cycle_anchor_invalid_timestamp'
       | 'billing_invalid_mandate'
       | 'bitcoin_upgrade_required'
       | 'capability_not_active'
@@ -1380,6 +1386,18 @@ export namespace QuotePreviewInvoice {
   }
 
   export namespace Parent {
+    export interface ContractDetails {
+      /**
+       * The reason the contract generated this invoice.
+       */
+      billing_reason: ContractDetails.BillingReason;
+
+      /**
+       * The contract that generated this invoice
+       */
+      contract: string;
+    }
+
     export interface QuoteDetails {
       /**
        * The quote that generated this invoice
@@ -1410,7 +1428,20 @@ export namespace QuotePreviewInvoice {
       subscription_proration_date?: number;
     }
 
-    export type Type = 'quote_details' | 'subscription_details' | OtherString;
+    export type Type =
+      | 'contract_details'
+      | 'quote_details'
+      | 'subscription_details'
+      | OtherString;
+
+    export namespace ContractDetails {
+      export type BillingReason =
+        | 'activate'
+        | 'cancel'
+        | 'cycle'
+        | 'update'
+        | OtherString;
+    }
 
     export namespace SubscriptionDetails {
       export interface PauseCollection {
@@ -1556,6 +1587,7 @@ export namespace QuotePreviewInvoice {
       | 'twint'
       | 'upi'
       | 'us_bank_account'
+      | 'vipps'
       | 'wechat_pay'
       | OtherString;
 

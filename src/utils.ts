@@ -395,18 +395,41 @@ export function detectAIAgent(env: Record<string, string | undefined>): string {
   return '';
 }
 
+/**
+ * Identifies the JS runtime from its globals, using WinterTC runtime keys
+ * (https://runtime-keys.proposal.wintertc.org/).
+ *
+ * Because Node-compatible runtimes try to present as Node (e.g. by populating `process.versions`), we can't determine if it's true Node or not.
+ * As a result, we only return `null` if it's a totally non-Node runtime (like a browser). A result of `name: 'node'` may be a false positive.
+ */
+export function detectRuntime(
+  globalObj: any = globalThis
+): {name: string; version: string | null} | null {
+  if (globalObj.Bun) {
+    return {name: 'bun', version: globalObj.Bun.version ?? null};
+  }
+  if (globalObj.Deno) {
+    return {name: 'deno', version: globalObj.Deno.version?.deno ?? null};
+  }
+  if (typeof globalObj.EdgeRuntime === 'string') {
+    return {name: 'edge-light', version: null};
+  }
+  if (globalObj.navigator?.userAgent === 'Cloudflare-Workers') {
+    return {name: 'workerd', version: null};
+  }
+  if (globalObj.process?.versions?.node) {
+    return {name: 'node', version: globalObj.process.versions.node};
+  }
+  return null;
+}
+
 export function createApiKeyAuthenticator(
   apiKey: string
 ): RequestAuthenticator {
-  const authenticator = (request: StripeRequest): Promise<void> => {
+  return (request: StripeRequest): Promise<void> => {
     request.headers.Authorization = 'Bearer ' + apiKey;
     return Promise.resolve();
   };
-
-  // For testing
-  authenticator._apiKey = apiKey;
-
-  return authenticator;
 }
 
 /**
@@ -459,6 +482,11 @@ export function jsonStringifyRequestData(data: RequestData | string): string {
  *
  * NodeHttpClient passes {host, path} to `http.request` individually, so it doesn't need the same checks
  * but the public `httpClient` needs the same security guarantees.
+ *
+ * We also reject "." and ".." segments, which an ID of "." or ".." would
+ * otherwise produce: FetchHttpClient's WHATWG URL, a proxy, or the server can
+ * remove them and send the request to a different endpoint. Encoded forms count
+ * too ("%2E", and "%2F" as a separator), since some of those decode first.
  */
 export function validatePath(path: string): void {
   if (
@@ -469,6 +497,21 @@ export function validatePath(path: string): void {
     throw new Error(
       `Request path must be a string beginning with a single "/", got: ${JSON.stringify(
         path
+      )}`
+    );
+  }
+
+  const pathOnly = path.split(/[?#]/, 1)[0];
+  const hasDotSegment = pathOnly.split(/\/|%2f/i).some((segment) => {
+    const decoded = segment.toLowerCase().replace(/%2e/g, '.');
+    return decoded === '.' || decoded === '..';
+  });
+  if (hasDotSegment) {
+    // The message leaves out the query string, which carries a request's GET
+    // parameters, such as a client_secret.
+    throw new Error(
+      `Request path may not contain a "." or ".." segment, got: ${JSON.stringify(
+        pathOnly
       )}`
     );
   }
@@ -502,16 +545,24 @@ export function parseHeadersForFetch(
 }
 
 /**
+ * Decodes a webhook payload (string or Uint8Array) into a string.
+ *
+ * Webhook helpers decode once and use the result for both signature
+ * verification and parsing, so a caller-owned Uint8Array is only read once.
+ */
+export function decodePayload(payload: string | Uint8Array): string {
+  return payload instanceof Uint8Array
+    ? new TextDecoder('utf8').decode(payload)
+    : payload;
+}
+
+/**
  * Parses a webhook payload (string or Uint8Array) into a plain object.
  */
 export function parsePayload(
   payload: string | Uint8Array
 ): Record<string, unknown> {
-  const raw =
-    payload instanceof Uint8Array
-      ? new TextDecoder('utf8').decode(payload)
-      : payload;
-  return JSON.parse(raw) as Record<string, unknown>;
+  return JSON.parse(decodePayload(payload)) as Record<string, unknown>;
 }
 
 export function isBlankWebhookSecret(secret: string): boolean {

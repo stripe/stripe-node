@@ -7,6 +7,7 @@ import {Charge} from './Charges.js';
 import {Customer, DeletedCustomer} from './Customers.js';
 import {PaymentIntent} from './PaymentIntents.js';
 import {PaymentMethod} from './PaymentMethods.js';
+import {PaymentRecord} from './PaymentRecords.js';
 import {TransferReversal} from './TransferReversals.js';
 import {
   Emptyable,
@@ -188,6 +189,11 @@ export interface Refund {
    * ID of the payment method associated with this refund.
    */
   payment_method: string | PaymentMethod | null;
+
+  /**
+   * ID of the PaymentRecord associated with the payment that has been refunded.
+   */
+  payment_record?: string | PaymentRecord | null;
 
   /**
    * Provides the reason for why the refund is pending. Possible values are: `processing`, `insufficient_funds`, or `charge_pending`.
@@ -714,6 +720,11 @@ export interface RefundCreateParams {
   payment_intent?: string;
 
   /**
+   * The identifier of the PaymentRecord to refund.
+   */
+  payment_record?: string;
+
+  /**
    * String indicating the reason for the refund. If set, possible values are `duplicate`, `fraudulent`, and `requested_by_customer`. If you believe the charge to be fraudulent, specifying `fraudulent` as the reason will add the associated card and email to your [block lists](https://docs.stripe.com/radar/lists), and will also help us improve our fraud detection algorithms.
    */
   reason?: RefundCreateParams.Reason;
@@ -774,6 +785,11 @@ export interface RefundListParams extends PaginationParams {
    * Only return refunds for the PaymentIntent specified by this ID.
    */
   payment_intent?: string;
+
+  /**
+   * Only return refunds for the PaymentRecord specified by this ID.
+   */
+  payment_record?: string;
 }
 export interface RefundCancelParams {
   /**

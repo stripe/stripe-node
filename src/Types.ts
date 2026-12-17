@@ -81,6 +81,7 @@ export type RawErrorType =
   | 'controlled_by_alternate_resource'
   | 'feature_not_enabled'
   | 'financial_account_not_open'
+  | 'fx_quote_expired'
   | 'fx_quote_needs_refresh'
   | 'insufficient_funds'
   | 'invalid_payment_method'
@@ -260,7 +261,10 @@ export type MakeRequestSpec = {
   usage?: Array<string>;
   requestSchema?: V2RuntimeSchema;
   responseSchema?: V2RuntimeSchema;
-  transformResponseData?: (response: HttpClientResponseInterface) => any;
+  transformResponseData?: (
+    response: HttpClientResponseInterface,
+    authenticator: RequestAuthenticator | null
+  ) => any;
 };
 export type StripeResourceObject = {
   _stripe: Stripe;

@@ -21,7 +21,7 @@ export class IssuedTokenResource extends StripeResource {
     ) as any;
   }
   /**
-   * Creates a new SharedPaymentIssuedToken object
+   * Creates a SharedPaymentIssuedToken.
    */
   create(
     params: SharedPayment.IssuedTokenCreateParams,
@@ -77,7 +77,7 @@ export interface IssuedToken {
   deactivated_reason: IssuedToken.DeactivatedReason | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -348,7 +348,11 @@ export namespace SharedPayment {
     payment_method: string;
 
     /**
+     * {% if $features.spt_issuer_scoped_creation_lifecycle %}
+     * The recipient of the SharedPaymentIssuedToken. Omit this parameter or set `seller_details.network_business_profile` to your account's own business profile to create a token that you resolve yourself.
+     * {% else /%}
      * Seller details of the SharedPaymentIssuedToken, including network_id and external_id.
+     * {% /if %}
      */
     seller_details: IssuedTokenCreateParams.SellerDetails;
 

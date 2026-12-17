@@ -48,7 +48,7 @@ export interface AccountSession {
   expires_at: number;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 }
@@ -447,7 +447,7 @@ export namespace AccountSession {
         external_account_collection: boolean;
 
         /**
-         * Whether to allow creation of instant payouts. The default value is `enabled` when Stripe is responsible for negative account balances, and `use_dashboard_rules` otherwise.
+         * Whether to allow creation of instant payouts. Defaults to `true` when `controller.losses.payments` is set to `stripe` for the account, otherwise `false`.
          */
         instant_payouts: boolean;
 
@@ -553,7 +553,7 @@ export namespace AccountSession {
         external_account_collection: boolean;
 
         /**
-         * Whether to allow creation of instant payouts. The default value is `enabled` when Stripe is responsible for negative account balances, and `use_dashboard_rules` otherwise.
+         * Whether to allow creation of instant payouts. Defaults to `true` when `controller.losses.payments` is set to `stripe` for the account, otherwise `false`.
          */
         instant_payouts: boolean;
       }
@@ -743,7 +743,7 @@ export namespace AccountSession {
         external_account_collection: boolean;
 
         /**
-         * Whether to allow creation of instant payouts. The default value is `enabled` when Stripe is responsible for negative account balances, and `use_dashboard_rules` otherwise.
+         * Whether to allow creation of instant payouts. Defaults to `true` when `controller.losses.payments` is set to `stripe` for the account, otherwise `false`.
          */
         instant_payouts: boolean;
 
@@ -826,7 +826,7 @@ export namespace AccountSessionCreateParams {
     app_viewport?: Components.AppViewport;
 
     /**
-     * Configuration for the [balance report](https://docs.stripe.com/connect/supported-embedded-components/financial-reports#balance-report) embedded component.
+     * Configuration for the [balance report](https://docs.stripe.com/connect/supported-embedded-components/balance-report/) embedded component.
      */
     balance_report?: Components.BalanceReport;
 
@@ -906,7 +906,7 @@ export namespace AccountSessionCreateParams {
     payment_details?: Components.PaymentDetails;
 
     /**
-     * Configuration for the [payment disputes](https://docs.stripe.com/connect/supported-embedded-components/payment-disputes/) embedded component.
+     * Configuration for the [payment disputes](https://docs.stripe.com/connect/supported-embedded-components/disputes-for-a-payment/) embedded component.
      */
     payment_disputes?: Components.PaymentDisputes;
 
@@ -926,7 +926,7 @@ export namespace AccountSessionCreateParams {
     payout_details?: Components.PayoutDetails;
 
     /**
-     * Configuration for the [payout reconciliation report](https://docs.stripe.com/connect/supported-embedded-components/financial-reports#payout-reconciliation-report) embedded component.
+     * Configuration for the [payout reconciliation report](https://docs.stripe.com/connect/supported-embedded-components/payout-reconciliation-report/) embedded component.
      */
     payout_reconciliation_report?: Components.PayoutReconciliationReport;
 
