@@ -1,5 +1,6 @@
 ---
 title: Fix `parseEventNotification` and `parseEventNotificationAsync` ignoring a `tolerance` of `0`
+pr_url: https://github.com/stripe/stripe-node/pull/2937
 semver_level: patch
 released_in_version: 23.3.0
 ---

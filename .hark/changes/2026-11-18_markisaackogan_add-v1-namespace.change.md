@@ -1,5 +1,6 @@
 ---
 title: Add a v1 namespace for API services
+pr_url: https://github.com/stripe/stripe-node/pull/2931
 semver_level: minor
 released_in_version: 23.3.0
 ---
