@@ -369,7 +369,7 @@ export namespace CreditGrant {
       currency: string;
 
       /**
-       * A positive integer representing the amount.
+       * A non-negative integer representing the amount.
        */
       value: number;
     }

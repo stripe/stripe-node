@@ -288,11 +288,6 @@ export interface SetupIntent {
   payment_method_types: Array<string>;
 
   /**
-   * Options to configure Radar.
-   */
-  radar_options?: SetupIntent.RadarOptions | null;
-
-  /**
    * Redaction status of this SetupIntent. If the SetupIntent isn't redacted, this field is null.
    */
   redaction?: SetupIntent.Redaction | null;
@@ -305,7 +300,7 @@ export interface SetupIntent {
   single_use_mandate: string | Mandate | null;
 
   /**
-   * [Status](https://docs.stripe.com/payments/intents#intent-statuses) of this SetupIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `canceled`, or `succeeded`.
+   * [Status](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) of this SetupIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `canceled`, or `succeeded`.
    */
   status: SetupIntent.Status;
 
@@ -619,7 +614,7 @@ export namespace SetupIntent {
      *
      * Create a SetupIntent when you're ready to collect your customer's payment credentials.
      * Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid.
-     * The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/intents#intent-statuses) as it guides
+     * The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) as it guides
      * you through the setup process.
      *
      * Successful SetupIntents result in payment credentials that are optimized for future payments.
@@ -660,6 +655,10 @@ export namespace SetupIntent {
     pix_display_qr_code?: NextAction.PixDisplayQrCode;
 
     redirect_to_url?: NextAction.RedirectToUrl;
+
+    swish_await_authorization?: NextAction.SwishAwaitAuthorization;
+
+    swish_handle_redirect_or_display_qr_code?: NextAction.SwishHandleRedirectOrDisplayQrCode;
 
     /**
      * Type of the next action to perform. Refer to the other child attributes under `next_action` for available values. Examples include: `redirect_to_url`, `use_stripe_sdk`, `alipay_handle_redirect`, `oxxo_display_details`, or `verify_with_microdeposits`.
@@ -722,18 +721,8 @@ export namespace SetupIntent {
     upi?: PaymentMethodOptions.Upi;
 
     us_bank_account?: PaymentMethodOptions.UsBankAccount;
-  }
 
-  export interface RadarOptions {
-    /**
-     * The value you provided for whether this transaction starts a free trial. This field is omitted if you haven't explicitly set it.
-     */
-    is_free_trial_transaction?: boolean;
-
-    /**
-     * A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
-     */
-    session?: string;
+    vipps?: PaymentMethodOptions.Vipps;
   }
 
   export interface Redaction {
@@ -794,6 +783,7 @@ export namespace SetupIntent {
       | 'bank_account_unusable'
       | 'bank_account_unverified'
       | 'bank_account_verification_failed'
+      | 'billing_cycle_anchor_invalid_timestamp'
       | 'billing_invalid_mandate'
       | 'bitcoin_upgrade_required'
       | 'capability_not_active'
@@ -1048,6 +1038,22 @@ export namespace SetupIntent {
       url: string | null;
     }
 
+    export interface SwishAwaitAuthorization {}
+
+    export interface SwishHandleRedirectOrDisplayQrCode {
+      /**
+       * The URL to the hosted Swish instructions page, which allows customers to view the QR code.
+       */
+      hosted_instructions_url: string;
+
+      /**
+       * The url for mobile redirect based auth (for internal use only and not typically available in standard API requests).
+       */
+      mobile_auth_url: string;
+
+      qr_code: SwishHandleRedirectOrDisplayQrCode.QrCode;
+    }
+
     export interface UpiHandleRedirectOrDisplayQrCode {
       /**
        * The URL to the hosted UPI instructions page, which allows customers to view the QR code.
@@ -1089,6 +1095,30 @@ export namespace SetupIntent {
       export interface QrCode {
         /**
          * The date (unix timestamp) when the QR code expires.
+         */
+        expires_at: number;
+
+        /**
+         * The image_url_png string used to render QR code
+         */
+        image_url_png: string;
+
+        /**
+         * The image_url_svg string used to render QR code
+         */
+        image_url_svg: string;
+      }
+    }
+
+    export namespace SwishHandleRedirectOrDisplayQrCode {
+      export interface QrCode {
+        /**
+         * The raw data string used to generate QR code, it should be used together with QR code library.
+         */
+        data: string;
+
+        /**
+         * The timestamp at which the QR code expires.
          */
         expires_at: number;
 
@@ -1252,6 +1282,10 @@ export namespace SetupIntent {
        * Bank account verification method. The default value is `automatic`.
        */
       verification_method?: UsBankAccount.VerificationMethod;
+    }
+
+    export interface Vipps {
+      mandate_options?: Vipps.MandateOptions;
     }
 
     export namespace AcssDebit {
@@ -1680,6 +1714,25 @@ export namespace SetupIntent {
         }
       }
     }
+
+    export namespace Vipps {
+      export interface MandateOptions {
+        /**
+         * Three-letter ISO currency code for the agreement, in lowercase.
+         */
+        currency?: string;
+
+        /**
+         * HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+         */
+        management_url?: string;
+
+        /**
+         * Product name displayed when the customer approves the agreement.
+         */
+        product_name?: string;
+      }
+    }
   }
 
   export namespace Redaction {
@@ -1794,7 +1847,7 @@ export interface SetupIntentCreateParams {
   metadata?: MetadataParam;
 
   /**
-   * The Stripe account ID created for this SetupIntent.
+   * The Stripe account ID for which this SetupIntent is created.
    */
   on_behalf_of?: string;
 
@@ -1837,7 +1890,7 @@ export interface SetupIntentCreateParams {
   /**
    * If you populate this hash, this SetupIntent generates a `single_use` mandate after successful completion.
    *
-   * Single-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `sepa_debit`, and `us_bank_account`.
+   * Single-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `nz_bank_account`, `sepa_debit`, and `us_bank_account`.
    */
   single_use?: SetupIntentCreateParams.SingleUse;
 
@@ -2544,18 +2597,23 @@ export namespace SetupIntentCreateParams {
      * If this is a `us_bank_account` SetupIntent, this sub-hash contains details about the US bank account payment method options.
      */
     us_bank_account?: PaymentMethodOptions.UsBankAccount;
+
+    /**
+     * Details of the Vipps agreement to create.
+     */
+    vipps?: PaymentMethodOptions.Vipps;
   }
 
   export interface RadarOptions {
     /**
      * Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
      */
-    is_free_trial_transaction?: boolean;
+    is_free_trial?: boolean;
 
     /**
-     * A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
+     * Deprecated. Use `is_free_trial` instead, which takes precedence when both are provided.
      */
-    session?: string;
+    is_free_trial_transaction?: boolean;
   }
 
   export interface SetupDetails {
@@ -3069,6 +3127,11 @@ export namespace SetupIntentCreateParams {
        * Routing number of the bank account.
        */
       routing_number?: string;
+
+      /**
+       * The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+       */
+      token?: string;
     }
 
     export interface Vipps {}
@@ -3380,6 +3443,11 @@ export namespace SetupIntentCreateParams {
       network?: Card.Network;
 
       /**
+       * Network Token specific transaction options.
+       */
+      network_token?: Card.NetworkToken;
+
+      /**
        * We strongly recommend that you rely on our SCA Engine to automatically prompt your customers for authentication based on risk level and [other requirements](https://docs.stripe.com/strong-customer-authentication). However, if you wish to request 3D Secure based on logic from your own fraud engine, provide this option. If not provided, this value defaults to `automatic`. Read our guide on [manually requesting 3D Secure](https://docs.stripe.com/payments/3d-secure/authentication-flow#manual-three-ds) for more information on how this configuration interacts with Radar and our SCA Engine.
        */
       request_three_d_secure?: Card.RequestThreeDSecure;
@@ -3499,6 +3567,13 @@ export namespace SetupIntentCreateParams {
        * Bank account verification method. The default value is `automatic`.
        */
       verification_method?: UsBankAccount.VerificationMethod;
+    }
+
+    export interface Vipps {
+      /**
+       * Details of the Vipps agreement to create.
+       */
+      mandate_options?: Vipps.MandateOptions;
     }
 
     export namespace AcssDebit {
@@ -3652,6 +3727,31 @@ export namespace SetupIntentCreateParams {
         | 'visa'
         | OtherString;
 
+      export interface NetworkToken {
+        /**
+         * The cryptogram, also known as the "token authentication verification value" (TAVV).
+         * This value is base64-encoded and is retrieved from your Token Service
+         * Provider.
+         */
+        cryptogram: string;
+
+        /**
+         * The dynamic CVC (dCVC) for an externally provisioned American Express or
+         * Discover network token. This is a 3 to 6 digit one-time value retrieved from
+         * your Token Service Provider, and is the credential those networks use in
+         * place of a cryptogram. It is not the card's CVC.
+         */
+        dynamic_cvc?: string;
+
+        /**
+         * The Electronic Commerce Indicator (ECI) is returned by your Token Service
+         * Provider along with a cryptogram for some networks. Please note that if
+         * used alongside 3-D Secure, this ECI should still be the ECI returned by
+         * your Token Service Provider.
+         */
+        electronic_commerce_indicator?: NetworkToken.ElectronicCommerceIndicator;
+      }
+
       export type RequestThreeDSecure =
         | 'any'
         | 'automatic'
@@ -3718,6 +3818,16 @@ export namespace SetupIntentCreateParams {
           | 'sporadic'
           | 'week'
           | 'year'
+          | OtherString;
+      }
+
+      export namespace NetworkToken {
+        export type ElectronicCommerceIndicator =
+          | '02'
+          | '05'
+          | '06'
+          | '07'
+          | '20'
           | OtherString;
       }
 
@@ -4194,6 +4304,25 @@ export namespace SetupIntentCreateParams {
 
       export namespace Networks {
         export type Requested = 'ach' | 'us_domestic_wire' | OtherString;
+      }
+    }
+
+    export namespace Vipps {
+      export interface MandateOptions {
+        /**
+         * Three-letter ISO currency code for the agreement, in lowercase.
+         */
+        currency?: string;
+
+        /**
+         * HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+         */
+        management_url?: string;
+
+        /**
+         * Product name displayed when the customer approves the agreement.
+         */
+        product_name?: string;
       }
     }
   }
@@ -4995,6 +5124,11 @@ export namespace SetupIntentUpdateParams {
      * If this is a `us_bank_account` SetupIntent, this sub-hash contains details about the US bank account payment method options.
      */
     us_bank_account?: PaymentMethodOptions.UsBankAccount;
+
+    /**
+     * Details of the Vipps agreement to create.
+     */
+    vipps?: PaymentMethodOptions.Vipps;
   }
 
   export interface SetupDetails {
@@ -5448,6 +5582,11 @@ export namespace SetupIntentUpdateParams {
        * Routing number of the bank account.
        */
       routing_number?: string;
+
+      /**
+       * The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+       */
+      token?: string;
     }
 
     export interface Vipps {}
@@ -5759,6 +5898,11 @@ export namespace SetupIntentUpdateParams {
       network?: Card.Network;
 
       /**
+       * Network Token specific transaction options.
+       */
+      network_token?: Card.NetworkToken;
+
+      /**
        * We strongly recommend that you rely on our SCA Engine to automatically prompt your customers for authentication based on risk level and [other requirements](https://docs.stripe.com/strong-customer-authentication). However, if you wish to request 3D Secure based on logic from your own fraud engine, provide this option. If not provided, this value defaults to `automatic`. Read our guide on [manually requesting 3D Secure](https://docs.stripe.com/payments/3d-secure/authentication-flow#manual-three-ds) for more information on how this configuration interacts with Radar and our SCA Engine.
        */
       request_three_d_secure?: Card.RequestThreeDSecure;
@@ -5878,6 +6022,13 @@ export namespace SetupIntentUpdateParams {
        * Bank account verification method. The default value is `automatic`.
        */
       verification_method?: UsBankAccount.VerificationMethod;
+    }
+
+    export interface Vipps {
+      /**
+       * Details of the Vipps agreement to create.
+       */
+      mandate_options?: Vipps.MandateOptions;
     }
 
     export namespace AcssDebit {
@@ -6031,6 +6182,31 @@ export namespace SetupIntentUpdateParams {
         | 'visa'
         | OtherString;
 
+      export interface NetworkToken {
+        /**
+         * The cryptogram, also known as the "token authentication verification value" (TAVV).
+         * This value is base64-encoded and is retrieved from your Token Service
+         * Provider.
+         */
+        cryptogram: string;
+
+        /**
+         * The dynamic CVC (dCVC) for an externally provisioned American Express or
+         * Discover network token. This is a 3 to 6 digit one-time value retrieved from
+         * your Token Service Provider, and is the credential those networks use in
+         * place of a cryptogram. It is not the card's CVC.
+         */
+        dynamic_cvc?: string;
+
+        /**
+         * The Electronic Commerce Indicator (ECI) is returned by your Token Service
+         * Provider along with a cryptogram for some networks. Please note that if
+         * used alongside 3-D Secure, this ECI should still be the ECI returned by
+         * your Token Service Provider.
+         */
+        electronic_commerce_indicator?: NetworkToken.ElectronicCommerceIndicator;
+      }
+
       export type RequestThreeDSecure =
         | 'any'
         | 'automatic'
@@ -6097,6 +6273,16 @@ export namespace SetupIntentUpdateParams {
           | 'sporadic'
           | 'week'
           | 'year'
+          | OtherString;
+      }
+
+      export namespace NetworkToken {
+        export type ElectronicCommerceIndicator =
+          | '02'
+          | '05'
+          | '06'
+          | '07'
+          | '20'
           | OtherString;
       }
 
@@ -6575,6 +6761,25 @@ export namespace SetupIntentUpdateParams {
         export type Requested = 'ach' | 'us_domestic_wire' | OtherString;
       }
     }
+
+    export namespace Vipps {
+      export interface MandateOptions {
+        /**
+         * Three-letter ISO currency code for the agreement, in lowercase.
+         */
+        currency?: string;
+
+        /**
+         * HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+         */
+        management_url?: string;
+
+        /**
+         * Product name displayed when the customer approves the agreement.
+         */
+        product_name?: string;
+      }
+    }
   }
 
   export namespace SetupDetails {
@@ -6626,7 +6831,7 @@ export interface SetupIntentListParams extends PaginationParams {
   customer?: string;
 
   /**
-   * Only return SetupIntents for the account specified by this customer ID.
+   * Only return SetupIntents for the account representing the customer that this ID specifies.
    */
   customer_account?: string;
 
@@ -7319,18 +7524,23 @@ export namespace SetupIntentConfirmParams {
      * If this is a `us_bank_account` SetupIntent, this sub-hash contains details about the US bank account payment method options.
      */
     us_bank_account?: PaymentMethodOptions.UsBankAccount;
+
+    /**
+     * Details of the Vipps agreement to create.
+     */
+    vipps?: PaymentMethodOptions.Vipps;
   }
 
   export interface RadarOptions {
     /**
      * Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
      */
-    is_free_trial_transaction?: boolean;
+    is_free_trial?: boolean;
 
     /**
-     * A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
+     * Deprecated. Use `is_free_trial` instead, which takes precedence when both are provided.
      */
-    session?: string;
+    is_free_trial_transaction?: boolean;
   }
 
   export interface SetupDetails {
@@ -7826,6 +8036,11 @@ export namespace SetupIntentConfirmParams {
        * Routing number of the bank account.
        */
       routing_number?: string;
+
+      /**
+       * The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+       */
+      token?: string;
     }
 
     export interface Vipps {}
@@ -8137,6 +8352,11 @@ export namespace SetupIntentConfirmParams {
       network?: Card.Network;
 
       /**
+       * Network Token specific transaction options.
+       */
+      network_token?: Card.NetworkToken;
+
+      /**
        * We strongly recommend that you rely on our SCA Engine to automatically prompt your customers for authentication based on risk level and [other requirements](https://docs.stripe.com/strong-customer-authentication). However, if you wish to request 3D Secure based on logic from your own fraud engine, provide this option. If not provided, this value defaults to `automatic`. Read our guide on [manually requesting 3D Secure](https://docs.stripe.com/payments/3d-secure/authentication-flow#manual-three-ds) for more information on how this configuration interacts with Radar and our SCA Engine.
        */
       request_three_d_secure?: Card.RequestThreeDSecure;
@@ -8256,6 +8476,13 @@ export namespace SetupIntentConfirmParams {
        * Bank account verification method. The default value is `automatic`.
        */
       verification_method?: UsBankAccount.VerificationMethod;
+    }
+
+    export interface Vipps {
+      /**
+       * Details of the Vipps agreement to create.
+       */
+      mandate_options?: Vipps.MandateOptions;
     }
 
     export namespace AcssDebit {
@@ -8409,6 +8636,31 @@ export namespace SetupIntentConfirmParams {
         | 'visa'
         | OtherString;
 
+      export interface NetworkToken {
+        /**
+         * The cryptogram, also known as the "token authentication verification value" (TAVV).
+         * This value is base64-encoded and is retrieved from your Token Service
+         * Provider.
+         */
+        cryptogram: string;
+
+        /**
+         * The dynamic CVC (dCVC) for an externally provisioned American Express or
+         * Discover network token. This is a 3 to 6 digit one-time value retrieved from
+         * your Token Service Provider, and is the credential those networks use in
+         * place of a cryptogram. It is not the card's CVC.
+         */
+        dynamic_cvc?: string;
+
+        /**
+         * The Electronic Commerce Indicator (ECI) is returned by your Token Service
+         * Provider along with a cryptogram for some networks. Please note that if
+         * used alongside 3-D Secure, this ECI should still be the ECI returned by
+         * your Token Service Provider.
+         */
+        electronic_commerce_indicator?: NetworkToken.ElectronicCommerceIndicator;
+      }
+
       export type RequestThreeDSecure =
         | 'any'
         | 'automatic'
@@ -8475,6 +8727,16 @@ export namespace SetupIntentConfirmParams {
           | 'sporadic'
           | 'week'
           | 'year'
+          | OtherString;
+      }
+
+      export namespace NetworkToken {
+        export type ElectronicCommerceIndicator =
+          | '02'
+          | '05'
+          | '06'
+          | '07'
+          | '20'
           | OtherString;
       }
 
@@ -8951,6 +9213,25 @@ export namespace SetupIntentConfirmParams {
 
       export namespace Networks {
         export type Requested = 'ach' | 'us_domestic_wire' | OtherString;
+      }
+    }
+
+    export namespace Vipps {
+      export interface MandateOptions {
+        /**
+         * Three-letter ISO currency code for the agreement, in lowercase.
+         */
+        currency?: string;
+
+        /**
+         * HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+         */
+        management_url?: string;
+
+        /**
+         * Product name displayed when the customer approves the agreement.
+         */
+        product_name?: string;
       }
     }
   }

@@ -43,6 +43,39 @@ export class OutboundSetupIntentResource extends StripeResource {
     ) as any;
   }
   /**
+   * Create an OutboundSetupIntent object.
+   * @throws Stripe.BlockedByStripeError
+   * @throws Stripe.QuotaExceededError
+   */
+  createFromFinancialConnections(
+    params?: V2.MoneyManagement.OutboundSetupIntentCreateFromFinancialConnectionsParams,
+    options?: RequestOptions
+  ): Promise<Response<OutboundSetupIntent>> {
+    return this._makeRequest(
+      'POST',
+      '/v2/money_management/outbound_setup_intents/create_from_financial_connections',
+      params,
+      options
+    ) as any;
+  }
+  /**
+   * Create an OutboundSetupIntent object from a bank account token.
+   * @throws Stripe.BlockedByStripeError
+   * @throws Stripe.InvalidPayoutMethodError
+   * @throws Stripe.QuotaExceededError
+   */
+  createFromToken(
+    params: V2.MoneyManagement.OutboundSetupIntentCreateFromTokenParams,
+    options?: RequestOptions
+  ): Promise<Response<OutboundSetupIntent>> {
+    return this._makeRequest(
+      'POST',
+      '/v2/money_management/outbound_setup_intents/create_from_token',
+      params,
+      options
+    ) as any;
+  }
+  /**
    * Retrieve an OutboundSetupIntent object.
    */
   retrieve(
@@ -279,7 +312,7 @@ export namespace V2 {
           account_number: string;
 
           /**
-           * Closed Enum. The type of the bank account (checking or savings).
+           * Closed Enum. The type of the bank account. `futsu` and `toza` are Japan-specific types.
            */
           bank_account_type?: BankAccount.BankAccountType;
 
@@ -490,7 +523,7 @@ export namespace V2 {
           account_number: string;
 
           /**
-           * Closed Enum. The type of the bank account (checking or savings).
+           * Closed Enum. The type of the bank account. `futsu` and `toza` are Japan-specific types.
            */
           bank_account_type?: BankAccount.BankAccountType;
 
@@ -576,5 +609,45 @@ export namespace V2 {
 export namespace V2 {
   export namespace MoneyManagement {
     export interface OutboundSetupIntentCancelParams {}
+  }
+}
+export namespace V2 {
+  export namespace MoneyManagement {
+    export interface OutboundSetupIntentCreateFromFinancialConnectionsParams {
+      /**
+       * Used to create a US Bank Account directly from a Financial Connections Account.
+       */
+      financial_connections_account?: string;
+
+      /**
+       * Specify which type of outbound money movement this credential should be set up for (payment | transfer).
+       * If not provided, defaults to payment.
+       */
+      usage_intent?: OutboundSetupIntentCreateFromFinancialConnectionsParams.UsageIntent;
+    }
+
+    export namespace OutboundSetupIntentCreateFromFinancialConnectionsParams {
+      export type UsageIntent = 'payment' | 'transfer';
+    }
+  }
+}
+export namespace V2 {
+  export namespace MoneyManagement {
+    export interface OutboundSetupIntentCreateFromTokenParams {
+      /**
+       * Used to reference the token the user wants to create an OSI off of.
+       */
+      token: string;
+
+      /**
+       * Specify which type of outbound money movement this credential should be set up for (payment | transfer).
+       * If not provided, defaults to payment.
+       */
+      usage_intent?: OutboundSetupIntentCreateFromTokenParams.UsageIntent;
+    }
+
+    export namespace OutboundSetupIntentCreateFromTokenParams {
+      export type UsageIntent = 'payment' | 'transfer';
+    }
   }
 }

@@ -108,11 +108,6 @@ export interface ReceivedDebit {
   livemode: boolean;
 
   /**
-   * A link to the Stripe-hosted receipt for this ReceivedDebit.
-   */
-  receipt_url?: string;
-
-  /**
    * The time at which the scheduled ReceivedDebit is expected to settle.
    * Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: `2022-09-18T13:22:18.123Z`.
    * Only present when status is `scheduled`.

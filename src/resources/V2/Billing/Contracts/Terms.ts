@@ -14,7 +14,8 @@ export class TermResource extends StripeResource {
     this.quantityChanges = new QuantityChangeResource(stripe);
   }
   /**
-   * List the terms on a contract, optionally filtered by type.
+   * Returns the terms of a contract. To list only one kind of term, set `type`. For example, set `type` to
+   * `pricing_override` to list only the pricing override terms.
    */
   listContractTerms(
     contractId: string,
@@ -95,7 +96,7 @@ export class TermResource extends StripeResource {
     ) as any;
   }
   /**
-   * Retrieve a term on a contract.
+   * Retrieves a term of a contract by its ID.
    */
   retrieveContractTerm(
     contractId: string,
@@ -175,12 +176,12 @@ export namespace V2 {
     export namespace Contracts {
       export interface TermListContractTermsParams {
         /**
-         * Maximum results per page.
+         * The maximum number of terms to return on one page.
          */
         limit?: number;
 
         /**
-         * Filter terms by type.
+         * Only return terms of this type, for example `pricing_override`.
          */
         type?: TermListContractTermsParams.Type;
       }

@@ -145,7 +145,7 @@ export namespace DebitReversal {
 
   export interface StatusTransitions {
     /**
-     * Timestamp describing when the DebitReversal changed status to `completed`.
+     * Timestamp describing when the DebitReversal reached its final status.
      */
     completed_at: number | null;
   }

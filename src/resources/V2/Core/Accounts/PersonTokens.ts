@@ -595,6 +595,7 @@ export namespace V2 {
             | 'pt_nif'
             | 'py_ruc'
             | 'ro_cnp'
+            | 'rs_jmbg'
             | 'sa_tin'
             | 'se_pin'
             | 'sg_fin'

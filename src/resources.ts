@@ -55,7 +55,11 @@ import {CustomerResource as CryptoCustomers} from './resources/Crypto/Customers.
 import {CustomerResource as TestHelpersCustomers} from './resources/TestHelpers/Customers.js';
 import {DebitDisputeResource as V2MoneyManagementDebitDisputes} from './resources/V2/MoneyManagement/DebitDisputes.js';
 import {DebitReversalResource as TreasuryDebitReversals} from './resources/Treasury/DebitReversals.js';
+import {DeployPlanResource as TerminalDeployPlans} from './resources/Terminal/DeployPlans.js';
 import {DepositAddressResource as CryptoDepositAddresses} from './resources/Crypto/DepositAddresses.js';
+import {DeviceAssetVersionResource as TerminalDeviceAssetVersions} from './resources/Terminal/DeviceAssetVersions.js';
+import {DeviceAssetResource as TerminalDeviceAssets} from './resources/Terminal/DeviceAssets.js';
+import {DeviceDeployGroupResource as TerminalDeviceDeployGroups} from './resources/Terminal/DeviceDeployGroups.js';
 import {DisputeAdjustmentResource as V2MoneyManagementDisputeAdjustments} from './resources/V2/MoneyManagement/DisputeAdjustments.js';
 import {DisputeSettlementDetailResource as IssuingDisputeSettlementDetails} from './resources/Issuing/DisputeSettlementDetails.js';
 import {DisputeResource as IssuingDisputes} from './resources/Issuing/Disputes.js';
@@ -67,6 +71,7 @@ import {EligibilityResource as V2ProvisioningEligibility} from './resources/V2/P
 import {EvaluationOutcomeResource as V2RiskEvaluationOutcomes} from './resources/V2/Risk/EvaluationOutcomes.js';
 import {EventDestinationResource as V2CoreEventDestinations} from './resources/V2/Core/EventDestinations.js';
 import {EventResource as V2CoreEvents} from './resources/V2/Core/Events.js';
+import {ExtensionResource as V2ExtendExtensions} from './resources/V2/Extend/Extensions.js';
 import {FeatureResource as EntitlementsFeatures} from './resources/Entitlements/Features.js';
 import {FeeBatchResource as V2CoreFeeBatches} from './resources/V2/Core/FeeBatches.js';
 import {FeeEntryResource as V2CoreFeeEntries} from './resources/V2/Core/FeeEntries.js';
@@ -419,6 +424,10 @@ export const Tax = resourceNamespace('tax', {
 export const Terminal = resourceNamespace('terminal', {
   Configurations: TerminalConfigurations,
   ConnectionTokens: TerminalConnectionTokens,
+  DeployPlans: TerminalDeployPlans,
+  DeviceAssetVersions: TerminalDeviceAssetVersions,
+  DeviceAssets: TerminalDeviceAssets,
+  DeviceDeployGroups: TerminalDeviceDeployGroups,
   Locations: TerminalLocations,
   OnboardingLinks: TerminalOnboardingLinks,
   ReaderCollectedData: TerminalReaderCollectedData,
@@ -533,6 +542,7 @@ export const V2 = resourceNamespace('v2', {
     }),
   }),
   Extend: resourceNamespace('extend', {
+    Extensions: V2ExtendExtensions,
     ObjectDefinitions: V2ExtendObjectDefinitions,
     WorkflowRuns: V2ExtendWorkflowRuns,
     Workflows: V2ExtendWorkflows,

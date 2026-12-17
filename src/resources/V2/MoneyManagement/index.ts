@@ -321,6 +321,8 @@ export declare namespace MoneyManagement {
   export {OutboundPaymentQuote, OutboundPaymentQuoteResource};
   export import OutboundSetupIntentListParams = V2Namespace15.MoneyManagement.OutboundSetupIntentListParams;
   export import OutboundSetupIntentCreateParams = V2Namespace15.MoneyManagement.OutboundSetupIntentCreateParams;
+  export import OutboundSetupIntentCreateFromFinancialConnectionsParams = V2Namespace15.MoneyManagement.OutboundSetupIntentCreateFromFinancialConnectionsParams;
+  export import OutboundSetupIntentCreateFromTokenParams = V2Namespace15.MoneyManagement.OutboundSetupIntentCreateFromTokenParams;
   export import OutboundSetupIntentRetrieveParams = V2Namespace15.MoneyManagement.OutboundSetupIntentRetrieveParams;
   export import OutboundSetupIntentUpdateParams = V2Namespace15.MoneyManagement.OutboundSetupIntentUpdateParams;
   export import OutboundSetupIntentCancelParams = V2Namespace15.MoneyManagement.OutboundSetupIntentCancelParams;

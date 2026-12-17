@@ -184,7 +184,7 @@ export namespace AccountActivity {
     customer?: string;
 
     /**
-     * Inline account data to evaluate without creating a v2 account.
+     * Inline account data for the activity.
      */
     data?: AccountDetails.Data;
   }
@@ -325,11 +325,6 @@ export namespace AccountActivity {
        * Default account settings.
        */
       defaults?: Data.Defaults;
-
-      /**
-       * Identity data.
-       */
-      identity?: Data.Identity;
     }
 
     export namespace Data {
@@ -338,13 +333,6 @@ export namespace AccountActivity {
          * Account profile data.
          */
         profile: Defaults.Profile;
-      }
-
-      export interface Identity {
-        /**
-         * Business details for identity data.
-         */
-        business_details: Identity.BusinessDetails;
       }
 
       export namespace Defaults {
@@ -363,15 +351,6 @@ export namespace AccountActivity {
            * Description of the account's product or service.
            */
           product_description?: string;
-        }
-      }
-
-      export namespace Identity {
-        export interface BusinessDetails {
-          /**
-           * Registered business name.
-           */
-          registered_name?: string;
         }
       }
     }
@@ -669,7 +648,7 @@ export namespace V2 {
         customer?: string;
 
         /**
-         * Inline account data to evaluate without creating a v2 account.
+         * Inline account data for the activity.
          */
         data?: AccountDetails.Data;
       }
@@ -793,11 +772,6 @@ export namespace V2 {
            * Default account settings.
            */
           defaults?: Data.Defaults;
-
-          /**
-           * Identity data.
-           */
-          identity?: Data.Identity;
         }
 
         export namespace Data {
@@ -806,13 +780,6 @@ export namespace V2 {
              * Account profile data.
              */
             profile: Defaults.Profile;
-          }
-
-          export interface Identity {
-            /**
-             * Business details for identity data.
-             */
-            business_details: Identity.BusinessDetails;
           }
 
           export namespace Defaults {
@@ -831,15 +798,6 @@ export namespace V2 {
                * Description of the account's product or service.
                */
               product_description?: string;
-            }
-          }
-
-          export namespace Identity {
-            export interface BusinessDetails {
-              /**
-               * Registered business name.
-               */
-              registered_name?: string;
             }
           }
         }

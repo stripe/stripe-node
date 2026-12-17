@@ -186,7 +186,11 @@ export namespace FxQuote {
       destination: string;
     }
 
-    export type Type = 'payment' | 'transfer' | OtherString;
+    export type Type =
+      | 'currency_conversion'
+      | 'payment'
+      | 'transfer'
+      | OtherString;
   }
 }
 export interface FxQuoteCreateParams {
@@ -266,7 +270,11 @@ export namespace FxQuoteCreateParams {
       destination: string;
     }
 
-    export type Type = 'payment' | 'transfer' | OtherString;
+    export type Type =
+      | 'currency_conversion'
+      | 'payment'
+      | 'transfer'
+      | OtherString;
   }
 }
 export interface FxQuoteRetrieveParams {

@@ -279,6 +279,11 @@ export interface PaymentRecord {
   dispute_details?: PaymentRecord.DisputeDetails | null;
 
   /**
+   * Information about why the latest payment attempt failed.
+   */
+  failure_details?: PaymentRecord.FailureDetails | null;
+
+  /**
    * ID of the latest Payment Attempt Record attached to this Payment Record.
    */
   latest_payment_attempt_record: string | null;
@@ -436,6 +441,38 @@ export namespace PaymentRecord {
     withdrawn: {
       [key: string]: DisputeDetails.Withdrawn;
     };
+  }
+
+  export interface FailureDetails {
+    /**
+     * For some errors that could be handled programmatically, a short string indicating the [error code](https://docs.stripe.com/error-codes) reported.
+     */
+    code: string | null;
+
+    /**
+     * The normalized Stripe [decline code](https://docs.stripe.com/declines/codes) for the failure, if available. Adds detail to `code`, which is the main reason for the failure. Mostly present for card declines.
+     */
+    decline_code?: string;
+
+    /**
+     * A human-readable message providing more details about the error. For card errors, these messages can be shown to your users.
+     */
+    message: string | null;
+
+    /**
+     * The raw decline code reported by the processor.
+     */
+    processor_decline_code?: string;
+
+    /**
+     * The raw message reported by the processor.
+     */
+    processor_message?: string;
+
+    /**
+     * The type of failure that occurred
+     */
+    type?: FailureDetails.Type | null;
   }
 
   export interface PaymentMethodDetails {
@@ -622,6 +659,8 @@ export namespace PaymentRecord {
 
     us_bank_account?: PaymentMethodDetails.UsBankAccount;
 
+    vipps?: PaymentMethodDetails.Vipps;
+
     wechat?: PaymentMethodDetails.Wechat;
 
     wechat_pay?: PaymentMethodDetails.WechatPay;
@@ -706,6 +745,15 @@ export namespace PaymentRecord {
        */
       value: number;
     }
+  }
+
+  export namespace FailureDetails {
+    export type Type =
+      | 'authentication_failed'
+      | 'authorization_failed'
+      | 'authorization_partially_failed'
+      | 'capture_failed'
+      | OtherString;
   }
 
   export namespace PaymentMethodDetails {
@@ -1026,7 +1074,7 @@ export namespace PaymentRecord {
       authorization_code: string | null;
 
       /**
-       * Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.
+       * Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.
        */
       brand: Card.Brand | null;
 
@@ -1093,6 +1141,11 @@ export namespace PaymentRecord {
       last4: string | null;
 
       /**
+       * The merchant category code (MCC) for this payment attempt, as a four-digit string. For example, `5812`.
+       */
+      mcc?: string | null;
+
+      /**
        * True if this payment was marked as MOTO and out of scope for SCA.
        */
       moto?: boolean | null;
@@ -1123,7 +1176,7 @@ export namespace PaymentRecord {
       network_transaction_id: string | null;
 
       /**
-       * The transaction type that was passed for an off-session, Merchant-Initiated transaction, one of `recurring` or `unscheduled`.
+       * The transaction type that was passed for an off-session, Merchant-Initiated transaction, one of `recurring`, `unscheduled`, or `installment`.
        */
       stored_credential_usage: Card.StoredCredentialUsage | null;
 
@@ -2260,6 +2313,18 @@ export namespace PaymentRecord {
        * The routing number for the bank account.
        */
       routing_number: string | null;
+    }
+
+    export interface Vipps {
+      /**
+       * Internal card details
+       */
+      card: Vipps.Card | null;
+
+      /**
+       * The order reference that will be displayed to customers in the Vipps application
+       */
+      reference: string | null;
     }
 
     export interface Wechat {}
@@ -3538,6 +3603,35 @@ export namespace PaymentRecord {
 
       export type AccountType = 'checking' | 'savings' | OtherString;
     }
+
+    export namespace Vipps {
+      export interface Card {
+        /**
+         * Brand of the card used in the transaction
+         */
+        brand: string | null;
+
+        /**
+         * Two-letter ISO code representing the country of the card
+         */
+        country: string | null;
+
+        /**
+         * Two digit number representing the card's expiration month
+         */
+        exp_month: number | null;
+
+        /**
+         * Two digit number representing the card's expiration year
+         */
+        exp_year: number | null;
+
+        /**
+         * The last 4 digits of the card
+         */
+        last4: string | null;
+      }
+    }
   }
 
   export namespace ProcessorDetails {
@@ -4067,6 +4161,26 @@ export namespace PaymentRecordReportPaymentParams {
       checks?: Card.Checks;
 
       /**
+       * The merchant category code (MCC) for this payment attempt, as a four-digit string. For example, `5812`.
+       */
+      mcc?: string;
+
+      /**
+       * Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
+       */
+      network?: Card.Network;
+
+      /**
+       * Advice code from the card network for the failed payment.
+       */
+      network_advice_code?: string;
+
+      /**
+       * Decline code from the card network for the failed payment.
+       */
+      network_decline_code?: string;
+
+      /**
        * Populated if this transaction used 3D Secure authentication.
        */
       three_d_secure?: Card.ThreeDSecure;
@@ -4110,6 +4224,21 @@ export namespace PaymentRecordReportPaymentParams {
          */
         cvc_check?: Checks.CvcCheck;
       }
+
+      export type Network =
+        | 'amex'
+        | 'cartes_bancaires'
+        | 'diners'
+        | 'discover'
+        | 'eftpos_au'
+        | 'interac'
+        | 'jcb'
+        | 'link'
+        | 'mastercard'
+        | 'unionpay'
+        | 'unknown'
+        | 'visa'
+        | OtherString;
 
       export interface ThreeDSecure {
         /**
@@ -4232,6 +4361,11 @@ export interface PaymentRecordReportPaymentAttemptParams {
   canceled?: PaymentRecordReportPaymentAttemptParams.Canceled;
 
   /**
+   * Indicates whether the customer was present in your checkout flow during this payment.
+   */
+  customer_presence?: PaymentRecordReportPaymentAttemptParams.CustomerPresence;
+
+  /**
    * An arbitrary string attached to the object. Often useful for displaying to users.
    */
   description?: string;
@@ -4288,6 +4422,8 @@ export namespace PaymentRecordReportPaymentAttemptParams {
      */
     reason?: Canceled.Reason;
   }
+
+  export type CustomerPresence = 'off_session' | 'on_session' | OtherString;
 
   export interface Failed {
     /**
@@ -4476,6 +4612,26 @@ export namespace PaymentRecordReportPaymentAttemptParams {
       checks?: Card.Checks;
 
       /**
+       * The merchant category code (MCC) for this payment attempt, as a four-digit string. For example, `5812`.
+       */
+      mcc?: string;
+
+      /**
+       * Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
+       */
+      network?: Card.Network;
+
+      /**
+       * Advice code from the card network for the failed payment.
+       */
+      network_advice_code?: string;
+
+      /**
+       * Decline code from the card network for the failed payment.
+       */
+      network_decline_code?: string;
+
+      /**
        * Populated if this transaction used 3D Secure authentication.
        */
       three_d_secure?: Card.ThreeDSecure;
@@ -4519,6 +4675,21 @@ export namespace PaymentRecordReportPaymentAttemptParams {
          */
         cvc_check?: Checks.CvcCheck;
       }
+
+      export type Network =
+        | 'amex'
+        | 'cartes_bancaires'
+        | 'diners'
+        | 'discover'
+        | 'eftpos_au'
+        | 'interac'
+        | 'jcb'
+        | 'link'
+        | 'mastercard'
+        | 'unionpay'
+        | 'unknown'
+        | 'visa'
+        | OtherString;
 
       export interface ThreeDSecure {
         /**
@@ -5159,7 +5330,7 @@ export interface PaymentRecordReportRefundParams {
   processor_details: PaymentRecordReportRefundParams.ProcessorDetails;
 
   /**
-   * A positive integer in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) representing how much of this payment to refund. Can refund only up to the remaining, unrefunded amount of the payment.
+   * The amount to refund, as an object with `currency` and a positive integer `value` in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal). Can refund only up to the remaining, unrefunded amount of the payment.
    */
   amount?: PaymentRecordReportRefundParams.Amount;
 

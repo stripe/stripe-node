@@ -49,6 +49,11 @@ export namespace V2 {
          * The failure reason to attach to the failed InboundTransfer.
          */
         failure_reason?: InboundTransferFailParams.FailureReason;
+
+        /**
+         * The ACH return code to simulate, such as `R01`. Supported only for ACH InboundTransfers. When `failure_reason` is omitted, it's derived from this code.
+         */
+        return_code?: string;
       }
 
       export namespace InboundTransferFailParams {

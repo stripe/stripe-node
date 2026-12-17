@@ -68,6 +68,11 @@ export namespace Balance {
      */
     currency: string;
 
+    /**
+     * Funds eligible for [currency conversion](https://docs.stripe.com/api/v2/money-management/currency-conversions?api-version=preview).
+     */
+    for_currency_conversion?: Available.ForCurrencyConversion | null;
+
     source_types?: Available.SourceTypes;
   }
 
@@ -174,6 +179,18 @@ export namespace Balance {
   }
 
   export namespace Available {
+    export interface ForCurrencyConversion {
+      /**
+       * Balance amount eligible for conversion.
+       */
+      amount: number;
+
+      /**
+       * Supported destination currencies.
+       */
+      to_currencies: Array<string>;
+    }
+
     export interface SourceTypes {
       /**
        * Amount coming from [legacy US ACH payments](https://docs.stripe.com/ach-deprecated).

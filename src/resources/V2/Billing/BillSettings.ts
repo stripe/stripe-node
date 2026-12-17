@@ -151,13 +151,13 @@ export namespace BillSetting {
   export namespace Calculation {
     export interface Tax {
       /**
-       * Determines if tax is calculated automatically based on a PTC or manually based on rules defined by the business. Defaults to "manual".
+       * Determines how tax is calculated. Create and update requests accept "automatic" or "manual" and default to "manual".
        */
       type: Tax.Type;
     }
 
     export namespace Tax {
-      export type Type = 'automatic' | 'manual' | OtherString;
+      export type Type = 'automatic' | 'manual' | 'off' | OtherString;
     }
   }
 
@@ -229,13 +229,13 @@ export namespace V2 {
       export namespace Calculation {
         export interface Tax {
           /**
-           * Determines if tax is calculated automatically based on a PTC or manually based on rules defined by the business. Defaults to "manual".
+           * Determines how tax is calculated. Create and update requests accept "automatic" or "manual" and default to "manual".
            */
           type: Tax.Type;
         }
 
         export namespace Tax {
-          export type Type = 'automatic' | 'manual' | OtherString;
+          export type Type = 'automatic' | 'manual' | 'off' | OtherString;
         }
       }
 
@@ -321,13 +321,13 @@ export namespace V2 {
       export namespace Calculation {
         export interface Tax {
           /**
-           * Determines if tax is calculated automatically based on a PTC or manually based on rules defined by the business. Defaults to "manual".
+           * Determines how tax is calculated. Create and update requests accept "automatic" or "manual" and default to "manual".
            */
           type: Tax.Type;
         }
 
         export namespace Tax {
-          export type Type = 'automatic' | 'manual' | OtherString;
+          export type Type = 'automatic' | 'manual' | 'off' | OtherString;
         }
       }
 

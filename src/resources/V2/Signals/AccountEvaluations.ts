@@ -48,7 +48,7 @@ export class AccountEvaluationResource extends StripeResource {
     ) as any;
   }
   /**
-   * Retrieves an AccountEvaluation by its ID when its created timestamp is no more than 90 days old.
+   * Retrieves an AccountEvaluation by its ID for up to 180 days after creation. Evaluations more than 180 days old are inaccessible.
    */
   retrieve(
     id: string,
@@ -295,9 +295,9 @@ export namespace AccountEvaluation {
 
     export interface FraudulentWebsite {
       /**
-       * Human-readable details about the fraudulent website evaluation, when available.
+       * Additional information about the fraudulent website evaluation, when available.
        */
-      details?: string;
+      additional_details?: FraudulentWebsite.AdditionalDetails;
 
       /**
        * Timestamp at which the signal was evaluated.
@@ -413,6 +413,13 @@ export namespace AccountEvaluation {
     }
 
     export namespace FraudulentWebsite {
+      export interface AdditionalDetails {
+        /**
+         * Human-readable explanation of the fraudulent website evaluation.
+         */
+        explanation: string;
+      }
+
       export type RiskLevel =
         | 'elevated'
         | 'highest'
@@ -554,8 +561,7 @@ export namespace V2 {
           registration_attempt?: Data.RegistrationAttempt;
 
           /**
-           * The type of activity. Supports registration_attempt, login_attempt, mfa_addition, mfa_removal,
-           * credential_change, account_takeover_report, account_takeover_confirmation, or account_takeover_mitigation.
+           * The type of activity reported inline.
            */
           type: Data.Type;
         }
@@ -611,20 +617,14 @@ export namespace V2 {
           }
 
           export type Type =
-            | 'account_restricted'
-            | 'account_reviewed'
-            | 'account_suspended'
             | 'account_takeover_confirmation'
             | 'account_takeover_mitigation'
             | 'account_takeover_report'
             | 'credential_change'
-            | 'custom_marketing_action'
             | 'login_attempt'
-            | 'login_decision'
             | 'mfa_addition'
             | 'mfa_removal'
             | 'registration_attempt'
-            | 'registration_decision'
             | OtherString;
 
           export namespace AccountTakeoverConfirmation {

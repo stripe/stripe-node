@@ -6,7 +6,9 @@ import {RequestOptions, V2ListPromise, Response} from '../../../../../lib.js';
 
 export class QuantityChangeResource extends StripeResource {
   /**
-   * List quantity changes for a licensed recurring-price term.
+   * Returns the quantity history of a `recurring_price` term that uses a licensed (per-seat) price.
+   * Each entry shows a quantity and the time it takes effect, ordered by `effective_at`. For example, a term that
+   * started with 50 seats and later grew to 60 seats has two entries.
    */
   listContractTermQuantityChanges(
     contractId: string,
@@ -45,7 +47,7 @@ export namespace V2 {
       export namespace Terms {
         export interface QuantityChangeListContractTermQuantityChangesParams {
           /**
-           * Maximum results per page.
+           * The maximum number of quantity changes to return on one page.
            */
           limit?: number;
         }

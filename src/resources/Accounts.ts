@@ -1092,6 +1092,11 @@ export namespace Account {
     us_bank_transfer_payments?: Capabilities.UsBankTransferPayments;
 
     /**
+     * The status of the Vipps capability of the account, or whether the account can directly process Vipps payments.
+     */
+    vipps_payments?: Capabilities.VippsPayments;
+
+    /**
      * The status of the Wero capability of the account, or whether the account can directly process Wero payments.
      */
     wero_payments?: Capabilities.WeroPayments;
@@ -1828,6 +1833,8 @@ export namespace Account {
       | 'inactive'
       | 'pending'
       | OtherString;
+
+    export type VippsPayments = 'active' | 'inactive' | 'pending' | OtherString;
 
     export type WeroPayments = 'active' | 'inactive' | 'pending' | OtherString;
 
@@ -3407,6 +3414,11 @@ export namespace AccountCreateParams {
     us_bank_transfer_payments?: Capabilities.UsBankTransferPayments;
 
     /**
+     * The vipps_payments capability.
+     */
+    vipps_payments?: Capabilities.VippsPayments;
+
+    /**
      * The wero_payments capability.
      */
     wero_payments?: Capabilities.WeroPayments;
@@ -3573,7 +3585,7 @@ export namespace AccountCreateParams {
     losses?: Controller.Losses;
 
     /**
-     * A value indicating responsibility for collecting updated information when requirements on the account are due or change. Defaults to `stripe`.
+     * Who collects updated information when the account's requirements are due or change. Defaults to `stripe`. Setting this to `application` can require you to acknowledge responsibility for collecting requirements in your [Platform profile](https://dashboard.stripe.com/settings/connect/platform-profile) before you create the account.
      */
     requirement_collection?: Controller.RequirementCollection;
 
@@ -3623,6 +3635,11 @@ export namespace AccountCreateParams {
      * One or more documents that demonstrate proof of business presence.
      */
     proof_of_business_presence?: Documents.ProofOfBusinessPresence;
+
+    /**
+     * One or more documents showing the company's proof of registration with the national business registry.
+     */
+    proof_of_registration?: Documents.ProofOfRegistration;
 
     /**
      * One or more documents that demonstrate proof of ultimate beneficial ownership.
@@ -4521,6 +4538,13 @@ export namespace AccountCreateParams {
       requested?: boolean;
     }
 
+    export interface VippsPayments {
+      /**
+       * Passing true requests the capability for the account, if it is not already requested. A requested capability may not immediately become active. Any requirements to activate the capability are returned in the `requirements` arrays.
+       */
+      requested?: boolean;
+    }
+
     export interface WeroPayments {
       /**
        * Passing true requests the capability for the account, if it is not already requested. A requested capability may not immediately become active. Any requirements to activate the capability are returned in the `requirements` arrays.
@@ -4798,6 +4822,18 @@ export namespace AccountCreateParams {
       files?: Array<string>;
     }
 
+    export interface ProofOfRegistration {
+      /**
+       * One or more document ids returned by a [file upload](https://docs.stripe.com/api#create_file) with a `purpose` value of `account_requirement`.
+       */
+      files?: Array<string>;
+
+      /**
+       * Information regarding the person signing the document if applicable.
+       */
+      signer?: ProofOfRegistration.Signer;
+    }
+
     export interface ProofOfUltimateBeneficialOwnership {
       /**
        * One or more document ids returned by a [file upload](https://docs.stripe.com/api#create_file) with a `purpose` value of `account_requirement`.
@@ -4808,6 +4844,15 @@ export namespace AccountCreateParams {
        * Information regarding the person signing the document if applicable.
        */
       signer?: ProofOfUltimateBeneficialOwnership.Signer;
+    }
+
+    export namespace ProofOfRegistration {
+      export interface Signer {
+        /**
+         * The token of the person signing the document, if applicable.
+         */
+        person?: string;
+      }
     }
 
     export namespace ProofOfUltimateBeneficialOwnership {
@@ -5071,7 +5116,7 @@ export namespace AccountCreateParams {
       debit_negative_balances?: boolean;
 
       /**
-       * Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](https://docs.stripe.com/connect/bank-transfers#payout-information) documentation.
+       * Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](https://docs.stripe.com/connect/manage-payout-schedule).
        */
       schedule?: Payouts.Schedule;
 
@@ -5187,7 +5232,7 @@ export namespace AccountCreateParams {
         interval?: Schedule.Interval;
 
         /**
-         * The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly`.
+         * The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly` and `monthly_payout_days` is not set.
          */
         monthly_anchor?: number;
 
@@ -5197,12 +5242,12 @@ export namespace AccountCreateParams {
         monthly_payout_days?: Array<number>;
 
         /**
-         * The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly`.
+         * The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly` and `weekly_payout_days` is not set.
          */
         weekly_anchor?: Schedule.WeeklyAnchor;
 
         /**
-         * The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly`.
+         * The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly` and `weekly_anchor` is not set.
          */
         weekly_payout_days?: Array<Schedule.WeeklyPayoutDay>;
       }
@@ -5897,6 +5942,11 @@ export namespace AccountUpdateParams {
      * The us_bank_transfer_payments capability.
      */
     us_bank_transfer_payments?: Capabilities.UsBankTransferPayments;
+
+    /**
+     * The vipps_payments capability.
+     */
+    vipps_payments?: Capabilities.VippsPayments;
 
     /**
      * The wero_payments capability.
@@ -7025,6 +7075,13 @@ export namespace AccountUpdateParams {
       requested?: boolean;
     }
 
+    export interface VippsPayments {
+      /**
+       * Passing true requests the capability for the account, if it is not already requested. A requested capability may not immediately become active. Any requirements to activate the capability are returned in the `requirements` arrays.
+       */
+      requested?: boolean;
+    }
+
     export interface WeroPayments {
       /**
        * Passing true requests the capability for the account, if it is not already requested. A requested capability may not immediately become active. Any requirements to activate the capability are returned in the `requirements` arrays.
@@ -7541,7 +7598,7 @@ export namespace AccountUpdateParams {
       debit_negative_balances?: boolean;
 
       /**
-       * Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](https://docs.stripe.com/connect/bank-transfers#payout-information) documentation.
+       * Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](https://docs.stripe.com/connect/manage-payout-schedule).
        */
       schedule?: Payouts.Schedule;
 
@@ -7657,7 +7714,7 @@ export namespace AccountUpdateParams {
         interval?: Schedule.Interval;
 
         /**
-         * The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly`.
+         * The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly` and `monthly_payout_days` is not set.
          */
         monthly_anchor?: number;
 
@@ -7667,12 +7724,12 @@ export namespace AccountUpdateParams {
         monthly_payout_days?: Array<number>;
 
         /**
-         * The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly`.
+         * The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly` and `weekly_payout_days` is not set.
          */
         weekly_anchor?: Schedule.WeeklyAnchor;
 
         /**
-         * The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly`.
+         * The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly` and `weekly_anchor` is not set.
          */
         weekly_payout_days?: Array<Schedule.WeeklyPayoutDay>;
       }
