@@ -207,7 +207,7 @@ export interface PaymentMethod {
   link?: PaymentMethod.Link;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -281,6 +281,8 @@ export interface PaymentMethod {
   us_bank_account?: PaymentMethod.UsBankAccount;
 
   wechat_pay?: PaymentMethod.WechatPay;
+
+  wero?: PaymentMethod.Wero;
 
   zip?: PaymentMethod.Zip;
 }
@@ -999,6 +1001,7 @@ export namespace PaymentMethod {
     | 'upi'
     | 'us_bank_account'
     | 'wechat_pay'
+    | 'wero'
     | 'zip'
     | OtherString;
 
@@ -1057,6 +1060,8 @@ export namespace PaymentMethod {
   }
 
   export interface WechatPay {}
+
+  export interface Wero {}
 
   export interface Zip {}
 
@@ -2141,6 +2146,11 @@ export interface PaymentMethodCreateParams {
   wechat_pay?: PaymentMethodCreateParams.WechatPay;
 
   /**
+   * If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+   */
+  wero?: PaymentMethodCreateParams.Wero;
+
+  /**
    * If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
    */
   zip?: PaymentMethodCreateParams.Zip;
@@ -2513,6 +2523,7 @@ export namespace PaymentMethodCreateParams {
     | 'upi'
     | 'us_bank_account'
     | 'wechat_pay'
+    | 'wero'
     | 'zip'
     | OtherString;
 
@@ -2548,9 +2559,16 @@ export namespace PaymentMethodCreateParams {
      * Routing number of the bank account.
      */
     routing_number?: string;
+
+    /**
+     * The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+     */
+    token?: string;
   }
 
   export interface WechatPay {}
+
+  export interface Wero {}
 
   export interface Zip {}
 
@@ -2966,6 +2984,7 @@ export namespace PaymentMethodListParams {
     | 'upi'
     | 'us_bank_account'
     | 'wechat_pay'
+    | 'wero'
     | 'zip'
     | OtherString;
 }

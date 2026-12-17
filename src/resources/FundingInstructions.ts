@@ -20,7 +20,7 @@ export interface FundingInstructions {
   funding_type: 'bank_transfer';
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 }
@@ -85,7 +85,13 @@ export namespace FundingInstructions {
       zengin?: FinancialAddress.Zengin;
     }
 
-    export type Type = 'eu_bank_transfer' | 'jp_bank_transfer' | OtherString;
+    export type Type =
+      | 'eu_bank_transfer'
+      | 'gb_bank_transfer'
+      | 'jp_bank_transfer'
+      | 'mx_bank_transfer'
+      | 'us_bank_transfer'
+      | OtherString;
 
     export namespace FinancialAddress {
       export interface Aba {

@@ -43,7 +43,7 @@ export interface CreditBalanceSummary {
   customer_account: string | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 }
@@ -87,7 +87,7 @@ export namespace CreditBalanceSummary {
         currency: string;
 
         /**
-         * A positive integer representing the amount.
+         * A non-negative integer representing the amount.
          */
         value: number;
       }
@@ -101,7 +101,7 @@ export namespace CreditBalanceSummary {
         currency: string;
 
         /**
-         * A positive integer representing the amount.
+         * A non-negative integer representing the amount.
          */
         value: number;
       }

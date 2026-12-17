@@ -150,7 +150,7 @@ export interface OutboundPayment {
   hosted_regulatory_receipt_url: string | null;
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
@@ -576,6 +576,11 @@ export namespace Treasury {
          * Routing number of the bank account.
          */
         routing_number?: string;
+
+        /**
+         * The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+         */
+        token?: string;
       }
 
       export namespace UsBankAccount {

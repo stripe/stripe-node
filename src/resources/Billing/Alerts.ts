@@ -63,7 +63,7 @@ export class AlertResource extends StripeResource {
     ) as any;
   }
   /**
-   * Archives this alert, removing it from the list view and APIs. This is non-reversible.
+   * Archives this alert, removing it from the list view and list results. You can still retrieve an archived alert, but you can't reactivate it. This is non-reversible.
    */
   archive(
     id: string,
@@ -110,7 +110,7 @@ export interface Alert {
   alert_type: 'usage_threshold';
 
   /**
-   * If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+   * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
 
