@@ -569,6 +569,7 @@ export namespace PayoutIntent {
         | 'account_not_configured_as_recipient'
         | 'fx_rate_drift_exceeded_after_review'
         | 'insufficient_funds'
+        | 'network_not_supported_for_payout_method'
         | 'payout_method_account_type_incorrect'
         | 'payout_method_amount_limit_exceeded'
         | 'payout_method_canceled_by_customer'

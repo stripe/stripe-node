@@ -64,6 +64,7 @@ export class AccountResource extends StripeResource {
   /**
    * Create an Account that represents a company, individual, or other entity that your business interacts with. Accounts contain identifying information about the entity, and configurations that store the features an account has access to. An account can be configured as any or all of the following configurations: Customer, Merchant and/or Recipient.
    * @throws Stripe.RateLimitError
+   * @throws Stripe.InactiveApiOperationConfirmationRequiredError
    */
   create(
     params?: V2.Core.AccountCreateParams,
@@ -150,6 +151,7 @@ export class AccountResource extends StripeResource {
   /**
    * Updates the details of an Account.
    * @throws Stripe.RateLimitError
+   * @throws Stripe.InactiveApiOperationConfirmationRequiredError
    */
   update(
     id: string,
@@ -416,7 +418,7 @@ export namespace Account {
     merchant?: Configuration.Merchant;
 
     /**
-     * The Recipient Configuration allows the Account to receive funds. Utilize this configuration if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
+     * The Recipient Configuration allows the Account to receive funds from you.
      */
     recipient?: Configuration.Recipient;
   }
@@ -4664,7 +4666,7 @@ export namespace Account {
           payouts?: StripeBalance.Payouts;
 
           /**
-           * Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance).
+           * Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance). Use this capability if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
            */
           stripe_transfers?: StripeBalance.StripeTransfers;
         }
@@ -5570,6 +5572,7 @@ export namespace Account {
             export type Code =
               | 'invalid_address_city_state_postal_code'
               | 'invalid_address_cmra_address'
+              | 'invalid_address_crypto_regulated_state'
               | 'invalid_address_highway_contract_box'
               | 'invalid_address_private_mailbox'
               | 'invalid_address_registered_agent_address'
@@ -5611,6 +5614,7 @@ export namespace Account {
               | 'invalid_value_other'
               | 'unresolvable_ip_address'
               | 'unresolvable_postal_code'
+              | 'verification_data_not_found'
               | 'verification_directors_mismatch'
               | 'verification_document_address_mismatch'
               | 'verification_document_address_missing'
@@ -5658,6 +5662,7 @@ export namespace Account {
               | 'verification_missing_directors'
               | 'verification_missing_executives'
               | 'verification_missing_owners'
+              | 'verification_relationships_not_found'
               | 'verification_requires_additional_memorandum_of_associations'
               | 'verification_requires_additional_proof_of_registration'
               | 'verification_selfie_document_missing_photo'
@@ -5766,6 +5771,7 @@ export namespace Account {
         export type Code =
           | 'invalid_address_city_state_postal_code'
           | 'invalid_address_cmra_address'
+          | 'invalid_address_crypto_regulated_state'
           | 'invalid_address_highway_contract_box'
           | 'invalid_address_private_mailbox'
           | 'invalid_address_registered_agent_address'
@@ -5807,6 +5813,7 @@ export namespace Account {
           | 'invalid_value_other'
           | 'unresolvable_ip_address'
           | 'unresolvable_postal_code'
+          | 'verification_data_not_found'
           | 'verification_directors_mismatch'
           | 'verification_document_address_mismatch'
           | 'verification_document_address_missing'
@@ -5854,6 +5861,7 @@ export namespace Account {
           | 'verification_missing_directors'
           | 'verification_missing_executives'
           | 'verification_missing_owners'
+          | 'verification_relationships_not_found'
           | 'verification_requires_additional_memorandum_of_associations'
           | 'verification_requires_additional_proof_of_registration'
           | 'verification_selfie_document_missing_photo'
@@ -5903,7 +5911,6 @@ export namespace Account {
             | 'bank_accounts.sepa'
             | 'bank_accounts.sepa_instant'
             | 'bank_accounts.swift'
-            | 'bank_accounts.wire'
             | 'billie_payments'
             | 'blik_payments'
             | 'blik_recurring_payments'
@@ -6154,7 +6161,7 @@ export namespace Account {
       documents?: Individual.Documents;
 
       /**
-       * The individual's email address. You can only set this field when the Account is configured as a `merchant` or `recipient`. Use `contact_email` as the primary contact email for this Account.
+       * The individual's email address. Use `contact_email` as the primary contact email for this Account.
        */
       email?: string;
 
@@ -6490,6 +6497,11 @@ export namespace Account {
          * Open Enum. The ID number type of a business entity.
          */
         type: IdNumber.Type;
+
+        /**
+         * The value of the ID number. Returned only when the API key is authorized to read it; otherwise null.
+         */
+        value?: string;
       }
 
       export interface MonthlyEstimatedRevenue {
@@ -6529,6 +6541,11 @@ export namespace Account {
       }
 
       export interface ScriptNames {
+        /**
+         * Chinese name. The registered name can't exceed 32 characters.
+         */
+        chinese?: ScriptNames.Chinese;
+
         /**
          * Kana name.
          */
@@ -6776,6 +6793,7 @@ export namespace Account {
         export type Type =
           | 'ae_crn'
           | 'ae_vat'
+          | 'ag_tin'
           | 'ao_nif'
           | 'ar_cuit'
           | 'at_fn'
@@ -6784,25 +6802,32 @@ export namespace Account {
           | 'au_abn'
           | 'au_acn'
           | 'au_in'
+          | 'au_wpn'
           | 'az_tin'
+          | 'ba_pib'
           | 'bd_etin'
           | 'be_cbe'
           | 'be_vat'
           | 'bg_uic'
           | 'bg_vat'
+          | 'bj_ifu'
           | 'br_cnpj'
           | 'ca_cn'
           | 'ca_crarr'
           | 'ca_gst_hst'
           | 'ca_neq'
+          | 'ca_qst'
           | 'ca_rid'
           | 'ch_chid'
           | 'ch_uid'
+          | 'cl_rut'
+          | 'cn_uscc'
           | 'cr_cpj'
           | 'cr_nite'
           | 'cy_he'
           | 'cy_tic'
           | 'cy_vat'
+          | 'cz_dic'
           | 'cz_ico'
           | 'cz_vat'
           | 'de_hrn'
@@ -6811,10 +6836,12 @@ export namespace Account {
           | 'dk_cvr'
           | 'dk_vat'
           | 'do_rcn'
+          | 'dz_nif'
           | 'ee_rk'
           | 'ee_vat'
           | 'es_cif'
           | 'es_vat'
+          | 'et_tin'
           | 'fi_vat'
           | 'fi_yt'
           | 'fr_rna'
@@ -6822,7 +6849,9 @@ export namespace Account {
           | 'fr_vat'
           | 'gb_crn'
           | 'gb_vat'
+          | 'ge_tin'
           | 'gi_crn'
+          | 'gi_vat'
           | 'gr_afm'
           | 'gr_gemi'
           | 'gr_vat'
@@ -6835,14 +6864,25 @@ export namespace Account {
           | 'hu_cjs'
           | 'hu_tin'
           | 'hu_vat'
+          | 'id_npwp'
           | 'ie_crn'
           | 'ie_trn'
           | 'ie_vat'
+          | 'il_tin'
+          | 'il_vat'
+          | 'in_gst'
+          | 'in_pan'
+          | 'is_kt'
           | 'it_rea'
           | 'it_vat'
           | 'jp_cn'
+          | 'kh_tin'
+          | 'kr_brn'
           | 'kz_bin'
+          | 'la_tin'
+          | 'lc_tin'
           | 'li_uid'
+          | 'li_vat'
           | 'lt_ccrn'
           | 'lt_vat'
           | 'lu_nif'
@@ -6850,30 +6890,38 @@ export namespace Account {
           | 'lu_vat'
           | 'lv_urn'
           | 'lv_vat'
+          | 'md_cf'
+          | 'mg_nif'
+          | 'mk_edb'
           | 'mt_crn'
           | 'mt_tin'
           | 'mt_vat'
+          | 'mu_vat'
           | 'mx_rfc'
           | 'my_brn'
           | 'my_coid'
           | 'my_itn'
           | 'my_sst'
           | 'mz_nuit'
+          | 'ne_tin'
           | 'nl_kvk'
           | 'nl_rsin'
           | 'nl_vat'
           | 'no_orgnr'
           | 'nz_bn'
           | 'nz_ird'
+          | 'om_tin'
           | 'pe_ruc'
           | 'pk_ntn'
           | 'pl_nip'
           | 'pl_regon'
           | 'pl_vat'
           | 'pt_vat'
+          | 'qa_tin'
           | 'ro_cui'
           | 'ro_orc'
           | 'ro_vat'
+          | 'rw_tin'
           | 'sa_crn'
           | 'sa_tin'
           | 'se_orgnr'
@@ -6885,10 +6933,15 @@ export namespace Account {
           | 'sk_dic'
           | 'sk_ico'
           | 'sk_vat'
+          | 'sm_coe'
           | 'th_crn'
           | 'th_prn'
           | 'th_tin'
+          | 'tr_tin'
+          | 'tt_bir'
+          | 'tt_vat'
           | 'us_ein'
+          | 'vn_tin'
           | OtherString;
       }
 
@@ -6969,6 +7022,13 @@ export namespace Account {
       }
 
       export namespace ScriptNames {
+        export interface Chinese {
+          /**
+           * Registered name of the business.
+           */
+          registered_name?: string;
+        }
+
         export interface Kana {
           /**
            * Registered name of the business.
@@ -7143,6 +7203,11 @@ export namespace Account {
          * The ID number type of an individual.
          */
         type: IdNumber.Type;
+
+        /**
+         * The value of the ID number. Returned only when the API key is authorized to read it; otherwise null.
+         */
+        value?: string;
       }
 
       export type LegalGender = 'female' | 'male' | OtherString;
@@ -7204,6 +7269,11 @@ export namespace Account {
       }
 
       export interface ScriptNames {
+        /**
+         * Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+         */
+        chinese?: ScriptNames.Chinese;
+
         /**
          * Persons name in kana script.
          */
@@ -7347,83 +7417,215 @@ export namespace Account {
       export namespace IdNumber {
         export type Type =
           | 'ae_eid'
+          | 'ae_pp'
+          | 'al_pp'
+          | 'am_pp'
           | 'ao_nif'
           | 'ar_cuil'
           | 'ar_dni'
+          | 'ar_pp'
+          | 'at_pp'
           | 'at_stn'
+          | 'au_pp'
+          | 'az_pin'
+          | 'az_pp'
           | 'az_tin'
           | 'bd_brc'
           | 'bd_etin'
           | 'bd_nid'
+          | 'bd_pp'
           | 'be_nrn'
+          | 'be_pp'
+          | 'bg_pp'
           | 'bg_ucn'
+          | 'bh_pp'
+          | 'bj_pp'
           | 'bn_nric'
+          | 'bo_pp'
           | 'br_cpf'
+          | 'br_pp'
+          | 'br_rg'
+          | 'bs_pp'
+          | 'bs_tin'
+          | 'by_pp'
+          | 'ca_pp'
           | 'ca_sin'
           | 'ch_oasi'
+          | 'ch_pp'
+          | 'ci_pp'
+          | 'cl_pp'
           | 'cl_rut'
+          | 'cm_pp'
           | 'cn_pp'
+          | 'cn_ric'
+          | 'cn_tp'
           | 'co_nuip'
+          | 'co_pp'
           | 'cr_ci'
           | 'cr_cpf'
           | 'cr_dimex'
           | 'cr_nite'
+          | 'cr_pp'
+          | 'cy_pp'
           | 'cy_tic'
+          | 'cz_dic'
+          | 'cz_pp'
           | 'cz_rc'
+          | 'de_pp'
           | 'de_stn'
           | 'dk_cpr'
+          | 'dk_pp'
           | 'do_cie'
+          | 'do_pp'
           | 'do_rcn'
+          | 'dz_pp'
           | 'ec_ci'
+          | 'ec_pp'
           | 'ee_ik'
+          | 'ee_pp'
+          | 'eg_pp'
           | 'es_nif'
+          | 'es_pp'
+          | 'et_tin'
           | 'fi_hetu'
+          | 'fi_pp'
           | 'fr_nir'
+          | 'fr_pp'
+          | 'fr_spi'
+          | 'ga_nif'
           | 'gb_nino'
+          | 'gb_pp'
+          | 'ge_pp'
+          | 'gh_pp'
           | 'gr_afm'
+          | 'gr_pp'
+          | 'gt_cui'
           | 'gt_nit'
+          | 'gt_pp'
           | 'hk_id'
+          | 'hk_pp'
+          | 'hn_dni'
+          | 'hn_pp'
           | 'hr_oib'
+          | 'hr_pp'
+          | 'ht_pp'
           | 'hu_ad'
+          | 'hu_pp'
           | 'id_nik'
+          | 'id_pp'
+          | 'ie_pp'
           | 'ie_ppsn'
+          | 'il_pp'
+          | 'in_pan'
+          | 'in_pp'
+          | 'iq_pp'
           | 'is_kt'
+          | 'is_pp'
           | 'it_cf'
+          | 'it_pp'
+          | 'je_pp'
+          | 'jm_pp'
+          | 'jo_pp'
           | 'jp_inc'
+          | 'jp_pp'
           | 'ke_pin'
+          | 'ke_pp'
+          | 'kr_pp'
+          | 'kw_pp'
           | 'kz_iin'
+          | 'kz_pp'
+          | 'lb_pp'
           | 'li_peid'
+          | 'li_pp'
+          | 'lk_pp'
           | 'lt_ak'
+          | 'lt_pp'
           | 'lu_nif'
+          | 'lu_pp'
           | 'lv_pk'
+          | 'lv_pp'
+          | 'ma_pp'
+          | 'md_cf'
+          | 'md_pp'
+          | 'mg_nif'
+          | 'mk_pin'
+          | 'mk_pp'
+          | 'mm_pp'
+          | 'mn_pp'
+          | 'mt_pp'
+          | 'mu_pp'
+          | 'mx_curp'
+          | 'mx_pp'
           | 'mx_rfc'
           | 'my_nric'
+          | 'my_pp'
           | 'mz_nuit'
           | 'ng_nin'
+          | 'ng_pp'
           | 'nl_bsn'
+          | 'nl_pp'
           | 'no_nin'
+          | 'no_pp'
+          | 'np_pp'
           | 'nz_ird'
+          | 'nz_pp'
+          | 'pa_pp'
           | 'pe_dni'
+          | 'pe_pp'
+          | 'ph_pp'
           | 'pk_cnic'
+          | 'pk_pp'
           | 'pk_snic'
           | 'pl_pesel'
+          | 'pl_pp'
+          | 'pr_pp'
+          | 'ps_pp'
           | 'pt_nif'
+          | 'pt_pp'
+          | 'py_ci'
+          | 'py_pp'
           | 'ro_cnp'
+          | 'ro_pp'
           | 'rs_jmbg'
+          | 'rs_pp'
+          | 'ru_pp'
+          | 'rw_tin'
+          | 'sa_pp'
+          | 'sa_ptin'
           | 'sa_tin'
           | 'se_pin'
+          | 'se_pp'
           | 'sg_fin'
           | 'sg_nric'
+          | 'sg_pp'
+          | 'si_pp'
+          | 'si_ptin'
           | 'sk_dic'
+          | 'sk_pp'
+          | 'sv_pp'
           | 'th_lc'
           | 'th_pin'
+          | 'th_pp'
+          | 'tn_pp'
+          | 'tr_pp'
           | 'tr_tin'
+          | 'tt_bir'
+          | 'tw_pp'
+          | 'ua_pp'
+          | 'ug_pp'
           | 'us_itin'
           | 'us_itin_last_4'
+          | 'us_pp'
           | 'us_ssn'
           | 'us_ssn_last_4'
           | 'uy_dni'
+          | 'uy_pp'
+          | 'uz_pp'
+          | 'uz_tin'
+          | 've_pp'
+          | 'vn_pp'
           | 'za_id'
+          | 'za_pp'
           | OtherString;
       }
 
@@ -7504,6 +7706,18 @@ export namespace Account {
       }
 
       export namespace ScriptNames {
+        export interface Chinese {
+          /**
+           * The person's first or given name.
+           */
+          given_name?: string;
+
+          /**
+           * The person's last or family name.
+           */
+          surname?: string;
+        }
+
         export interface Kana {
           /**
            * The person's first or given name.
@@ -7690,6 +7904,7 @@ export namespace Account {
             export type Code =
               | 'invalid_address_city_state_postal_code'
               | 'invalid_address_cmra_address'
+              | 'invalid_address_crypto_regulated_state'
               | 'invalid_address_highway_contract_box'
               | 'invalid_address_private_mailbox'
               | 'invalid_address_registered_agent_address'
@@ -7731,6 +7946,7 @@ export namespace Account {
               | 'invalid_value_other'
               | 'unresolvable_ip_address'
               | 'unresolvable_postal_code'
+              | 'verification_data_not_found'
               | 'verification_directors_mismatch'
               | 'verification_document_address_mismatch'
               | 'verification_document_address_missing'
@@ -7778,6 +7994,7 @@ export namespace Account {
               | 'verification_missing_directors'
               | 'verification_missing_executives'
               | 'verification_missing_owners'
+              | 'verification_relationships_not_found'
               | 'verification_requires_additional_memorandum_of_associations'
               | 'verification_requires_additional_proof_of_registration'
               | 'verification_selfie_document_missing_photo'
@@ -7886,6 +8103,7 @@ export namespace Account {
         export type Code =
           | 'invalid_address_city_state_postal_code'
           | 'invalid_address_cmra_address'
+          | 'invalid_address_crypto_regulated_state'
           | 'invalid_address_highway_contract_box'
           | 'invalid_address_private_mailbox'
           | 'invalid_address_registered_agent_address'
@@ -7927,6 +8145,7 @@ export namespace Account {
           | 'invalid_value_other'
           | 'unresolvable_ip_address'
           | 'unresolvable_postal_code'
+          | 'verification_data_not_found'
           | 'verification_directors_mismatch'
           | 'verification_document_address_mismatch'
           | 'verification_document_address_missing'
@@ -7974,6 +8193,7 @@ export namespace Account {
           | 'verification_missing_directors'
           | 'verification_missing_executives'
           | 'verification_missing_owners'
+          | 'verification_relationships_not_found'
           | 'verification_requires_additional_memorandum_of_associations'
           | 'verification_requires_additional_proof_of_registration'
           | 'verification_selfie_document_missing_photo'
@@ -8023,7 +8243,6 @@ export namespace Account {
             | 'bank_accounts.sepa'
             | 'bank_accounts.sepa_instant'
             | 'bank_accounts.swift'
-            | 'bank_accounts.wire'
             | 'billie_payments'
             | 'blik_payments'
             | 'blik_recurring_payments'
@@ -8197,7 +8416,7 @@ export namespace V2 {
         merchant?: Configuration.Merchant;
 
         /**
-         * The Recipient Configuration allows the Account to receive funds. Utilize this configuration if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
+         * The Recipient Configuration allows the Account to receive funds from you.
          */
         recipient?: Configuration.Recipient;
       }
@@ -9417,7 +9636,7 @@ export namespace V2 {
               /**
                * Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
                */
-              country: string;
+              country?: string;
 
               /**
                * Address line 1 (e.g., street, PO Box, or company name).
@@ -9517,7 +9736,7 @@ export namespace V2 {
 
             export interface StripeBalance {
               /**
-               * Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance).
+               * Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance). Use this capability if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
                */
               stripe_transfers?: StripeBalance.StripeTransfers;
             }
@@ -9765,7 +9984,7 @@ export namespace V2 {
           annual_revenue?: BusinessDetails.AnnualRevenue;
 
           /**
-           * A document verifying the business.
+           * Documents that may be submitted to satisfy various informational requests.
            */
           documents?: BusinessDetails.Documents;
 
@@ -9849,7 +10068,7 @@ export namespace V2 {
           documents?: Individual.Documents;
 
           /**
-           * The individual's email address. You can only set this field when the Account is configured as a `merchant` or `recipient`. Use `contact_email` as the primary contact email for this Account.
+           * The individual's email address. Use `contact_email` as the primary contact email for this Account.
            */
           email?: string;
 
@@ -10068,7 +10287,7 @@ export namespace V2 {
             /**
              * Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
              */
-            country: string;
+            country?: string;
 
             /**
              * Address line 1 (e.g., street, PO Box, or company name).
@@ -10098,7 +10317,7 @@ export namespace V2 {
 
           export interface AnnualRevenue {
             /**
-             * A non-negative integer representing the amount in the smallest currency unit.
+             * The amount, as a non-negative integer `value` in the smallest currency unit and its `currency`.
              */
             amount?: V2Amount;
 
@@ -10179,7 +10398,7 @@ export namespace V2 {
 
           export interface MonthlyEstimatedRevenue {
             /**
-             * A non-negative integer representing the amount in the smallest currency unit.
+             * The amount, as a non-negative integer `value` in the smallest currency unit and its `currency`.
              */
             amount?: V2Amount;
           }
@@ -10214,6 +10433,11 @@ export namespace V2 {
           }
 
           export interface ScriptNames {
+            /**
+             * Chinese name. The registered name can't exceed 32 characters.
+             */
+            chinese?: ScriptNames.Chinese;
+
             /**
              * Kana name.
              */
@@ -10463,6 +10687,7 @@ export namespace V2 {
             export type Type =
               | 'ae_crn'
               | 'ae_vat'
+              | 'ag_tin'
               | 'ao_nif'
               | 'ar_cuit'
               | 'at_fn'
@@ -10471,25 +10696,32 @@ export namespace V2 {
               | 'au_abn'
               | 'au_acn'
               | 'au_in'
+              | 'au_wpn'
               | 'az_tin'
+              | 'ba_pib'
               | 'bd_etin'
               | 'be_cbe'
               | 'be_vat'
               | 'bg_uic'
               | 'bg_vat'
+              | 'bj_ifu'
               | 'br_cnpj'
               | 'ca_cn'
               | 'ca_crarr'
               | 'ca_gst_hst'
               | 'ca_neq'
+              | 'ca_qst'
               | 'ca_rid'
               | 'ch_chid'
               | 'ch_uid'
+              | 'cl_rut'
+              | 'cn_uscc'
               | 'cr_cpj'
               | 'cr_nite'
               | 'cy_he'
               | 'cy_tic'
               | 'cy_vat'
+              | 'cz_dic'
               | 'cz_ico'
               | 'cz_vat'
               | 'de_hrn'
@@ -10498,10 +10730,12 @@ export namespace V2 {
               | 'dk_cvr'
               | 'dk_vat'
               | 'do_rcn'
+              | 'dz_nif'
               | 'ee_rk'
               | 'ee_vat'
               | 'es_cif'
               | 'es_vat'
+              | 'et_tin'
               | 'fi_vat'
               | 'fi_yt'
               | 'fr_rna'
@@ -10509,7 +10743,9 @@ export namespace V2 {
               | 'fr_vat'
               | 'gb_crn'
               | 'gb_vat'
+              | 'ge_tin'
               | 'gi_crn'
+              | 'gi_vat'
               | 'gr_afm'
               | 'gr_gemi'
               | 'gr_vat'
@@ -10522,14 +10758,25 @@ export namespace V2 {
               | 'hu_cjs'
               | 'hu_tin'
               | 'hu_vat'
+              | 'id_npwp'
               | 'ie_crn'
               | 'ie_trn'
               | 'ie_vat'
+              | 'il_tin'
+              | 'il_vat'
+              | 'in_gst'
+              | 'in_pan'
+              | 'is_kt'
               | 'it_rea'
               | 'it_vat'
               | 'jp_cn'
+              | 'kh_tin'
+              | 'kr_brn'
               | 'kz_bin'
+              | 'la_tin'
+              | 'lc_tin'
               | 'li_uid'
+              | 'li_vat'
               | 'lt_ccrn'
               | 'lt_vat'
               | 'lu_nif'
@@ -10537,30 +10784,38 @@ export namespace V2 {
               | 'lu_vat'
               | 'lv_urn'
               | 'lv_vat'
+              | 'md_cf'
+              | 'mg_nif'
+              | 'mk_edb'
               | 'mt_crn'
               | 'mt_tin'
               | 'mt_vat'
+              | 'mu_vat'
               | 'mx_rfc'
               | 'my_brn'
               | 'my_coid'
               | 'my_itn'
               | 'my_sst'
               | 'mz_nuit'
+              | 'ne_tin'
               | 'nl_kvk'
               | 'nl_rsin'
               | 'nl_vat'
               | 'no_orgnr'
               | 'nz_bn'
               | 'nz_ird'
+              | 'om_tin'
               | 'pe_ruc'
               | 'pk_ntn'
               | 'pl_nip'
               | 'pl_regon'
               | 'pl_vat'
               | 'pt_vat'
+              | 'qa_tin'
               | 'ro_cui'
               | 'ro_orc'
               | 'ro_vat'
+              | 'rw_tin'
               | 'sa_crn'
               | 'sa_tin'
               | 'se_orgnr'
@@ -10572,10 +10827,15 @@ export namespace V2 {
               | 'sk_dic'
               | 'sk_ico'
               | 'sk_vat'
+              | 'sm_coe'
               | 'th_crn'
               | 'th_prn'
               | 'th_tin'
+              | 'tr_tin'
+              | 'tt_bir'
+              | 'tt_vat'
               | 'us_ein'
+              | 'vn_tin'
               | OtherString;
           }
 
@@ -10589,7 +10849,7 @@ export namespace V2 {
               /**
                * Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
                */
-              country: string;
+              country?: string;
 
               /**
                * Address line 1 (e.g., street, PO Box, or company name).
@@ -10626,7 +10886,7 @@ export namespace V2 {
               /**
                * Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
                */
-              country: string;
+              country?: string;
 
               /**
                * Address line 1 (e.g., street, PO Box, or company name).
@@ -10656,6 +10916,13 @@ export namespace V2 {
           }
 
           export namespace ScriptNames {
+            export interface Chinese {
+              /**
+               * Registered name of the business.
+               */
+              registered_name?: string;
+            }
+
             export interface Kana {
               /**
                * Registered name of the business.
@@ -10682,7 +10949,7 @@ export namespace V2 {
             /**
              * Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
              */
-            country: string;
+            country?: string;
 
             /**
              * Address line 1 (e.g., street, PO Box, or company name).
@@ -10746,7 +11013,7 @@ export namespace V2 {
             /**
              * Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
              */
-            country: string;
+            country?: string;
 
             /**
              * Address line 1 (e.g., street, PO Box, or company name).
@@ -10875,6 +11142,11 @@ export namespace V2 {
 
           export interface ScriptNames {
             /**
+             * Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+             */
+            chinese?: ScriptNames.Chinese;
+
+            /**
              * Persons name in kana script.
              */
             kana?: ScriptNames.Kana;
@@ -10998,83 +11270,215 @@ export namespace V2 {
           export namespace IdNumber {
             export type Type =
               | 'ae_eid'
+              | 'ae_pp'
+              | 'al_pp'
+              | 'am_pp'
               | 'ao_nif'
               | 'ar_cuil'
               | 'ar_dni'
+              | 'ar_pp'
+              | 'at_pp'
               | 'at_stn'
+              | 'au_pp'
+              | 'az_pin'
+              | 'az_pp'
               | 'az_tin'
               | 'bd_brc'
               | 'bd_etin'
               | 'bd_nid'
+              | 'bd_pp'
               | 'be_nrn'
+              | 'be_pp'
+              | 'bg_pp'
               | 'bg_ucn'
+              | 'bh_pp'
+              | 'bj_pp'
               | 'bn_nric'
+              | 'bo_pp'
               | 'br_cpf'
+              | 'br_pp'
+              | 'br_rg'
+              | 'bs_pp'
+              | 'bs_tin'
+              | 'by_pp'
+              | 'ca_pp'
               | 'ca_sin'
               | 'ch_oasi'
+              | 'ch_pp'
+              | 'ci_pp'
+              | 'cl_pp'
               | 'cl_rut'
+              | 'cm_pp'
               | 'cn_pp'
+              | 'cn_ric'
+              | 'cn_tp'
               | 'co_nuip'
+              | 'co_pp'
               | 'cr_ci'
               | 'cr_cpf'
               | 'cr_dimex'
               | 'cr_nite'
+              | 'cr_pp'
+              | 'cy_pp'
               | 'cy_tic'
+              | 'cz_dic'
+              | 'cz_pp'
               | 'cz_rc'
+              | 'de_pp'
               | 'de_stn'
               | 'dk_cpr'
+              | 'dk_pp'
               | 'do_cie'
+              | 'do_pp'
               | 'do_rcn'
+              | 'dz_pp'
               | 'ec_ci'
+              | 'ec_pp'
               | 'ee_ik'
+              | 'ee_pp'
+              | 'eg_pp'
               | 'es_nif'
+              | 'es_pp'
+              | 'et_tin'
               | 'fi_hetu'
+              | 'fi_pp'
               | 'fr_nir'
+              | 'fr_pp'
+              | 'fr_spi'
+              | 'ga_nif'
               | 'gb_nino'
+              | 'gb_pp'
+              | 'ge_pp'
+              | 'gh_pp'
               | 'gr_afm'
+              | 'gr_pp'
+              | 'gt_cui'
               | 'gt_nit'
+              | 'gt_pp'
               | 'hk_id'
+              | 'hk_pp'
+              | 'hn_dni'
+              | 'hn_pp'
               | 'hr_oib'
+              | 'hr_pp'
+              | 'ht_pp'
               | 'hu_ad'
+              | 'hu_pp'
               | 'id_nik'
+              | 'id_pp'
+              | 'ie_pp'
               | 'ie_ppsn'
+              | 'il_pp'
+              | 'in_pan'
+              | 'in_pp'
+              | 'iq_pp'
               | 'is_kt'
+              | 'is_pp'
               | 'it_cf'
+              | 'it_pp'
+              | 'je_pp'
+              | 'jm_pp'
+              | 'jo_pp'
               | 'jp_inc'
+              | 'jp_pp'
               | 'ke_pin'
+              | 'ke_pp'
+              | 'kr_pp'
+              | 'kw_pp'
               | 'kz_iin'
+              | 'kz_pp'
+              | 'lb_pp'
               | 'li_peid'
+              | 'li_pp'
+              | 'lk_pp'
               | 'lt_ak'
+              | 'lt_pp'
               | 'lu_nif'
+              | 'lu_pp'
               | 'lv_pk'
+              | 'lv_pp'
+              | 'ma_pp'
+              | 'md_cf'
+              | 'md_pp'
+              | 'mg_nif'
+              | 'mk_pin'
+              | 'mk_pp'
+              | 'mm_pp'
+              | 'mn_pp'
+              | 'mt_pp'
+              | 'mu_pp'
+              | 'mx_curp'
+              | 'mx_pp'
               | 'mx_rfc'
               | 'my_nric'
+              | 'my_pp'
               | 'mz_nuit'
               | 'ng_nin'
+              | 'ng_pp'
               | 'nl_bsn'
+              | 'nl_pp'
               | 'no_nin'
+              | 'no_pp'
+              | 'np_pp'
               | 'nz_ird'
+              | 'nz_pp'
+              | 'pa_pp'
               | 'pe_dni'
+              | 'pe_pp'
+              | 'ph_pp'
               | 'pk_cnic'
+              | 'pk_pp'
               | 'pk_snic'
               | 'pl_pesel'
+              | 'pl_pp'
+              | 'pr_pp'
+              | 'ps_pp'
               | 'pt_nif'
+              | 'pt_pp'
+              | 'py_ci'
+              | 'py_pp'
               | 'ro_cnp'
+              | 'ro_pp'
               | 'rs_jmbg'
+              | 'rs_pp'
+              | 'ru_pp'
+              | 'rw_tin'
+              | 'sa_pp'
+              | 'sa_ptin'
               | 'sa_tin'
               | 'se_pin'
+              | 'se_pp'
               | 'sg_fin'
               | 'sg_nric'
+              | 'sg_pp'
+              | 'si_pp'
+              | 'si_ptin'
               | 'sk_dic'
+              | 'sk_pp'
+              | 'sv_pp'
               | 'th_lc'
               | 'th_pin'
+              | 'th_pp'
+              | 'tn_pp'
+              | 'tr_pp'
               | 'tr_tin'
+              | 'tt_bir'
+              | 'tw_pp'
+              | 'ua_pp'
+              | 'ug_pp'
               | 'us_itin'
               | 'us_itin_last_4'
+              | 'us_pp'
               | 'us_ssn'
               | 'us_ssn_last_4'
               | 'uy_dni'
+              | 'uy_pp'
+              | 'uz_pp'
+              | 'uz_tin'
+              | 've_pp'
+              | 'vn_pp'
               | 'za_id'
+              | 'za_pp'
               | OtherString;
           }
 
@@ -11088,7 +11492,7 @@ export namespace V2 {
               /**
                * Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
                */
-              country: string;
+              country?: string;
 
               /**
                * Address line 1 (e.g., street, PO Box, or company name).
@@ -11125,7 +11529,7 @@ export namespace V2 {
               /**
                * Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
                */
-              country: string;
+              country?: string;
 
               /**
                * Address line 1 (e.g., street, PO Box, or company name).
@@ -11155,6 +11559,18 @@ export namespace V2 {
           }
 
           export namespace ScriptNames {
+            export interface Chinese {
+              /**
+               * The person's first or given name.
+               */
+              given_name?: string;
+
+              /**
+               * The person's last or family name.
+               */
+              surname?: string;
+            }
+
             export interface Kana {
               /**
                * The person's first or given name.
@@ -11272,7 +11688,7 @@ export namespace V2 {
         merchant?: Configuration.Merchant;
 
         /**
-         * The Recipient Configuration allows the Account to receive funds. Utilize this configuration if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
+         * The Recipient Configuration allows the Account to receive funds from you.
          */
         recipient?: Configuration.Recipient;
       }
@@ -12626,7 +13042,7 @@ export namespace V2 {
 
             export interface StripeBalance {
               /**
-               * Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance).
+               * Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance). Use this capability if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
                */
               stripe_transfers?: StripeBalance.StripeTransfers;
             }
@@ -12874,7 +13290,7 @@ export namespace V2 {
           annual_revenue?: BusinessDetails.AnnualRevenue;
 
           /**
-           * A document verifying the business.
+           * Documents that may be submitted to satisfy various informational requests.
            */
           documents?: BusinessDetails.Documents;
 
@@ -12958,7 +13374,7 @@ export namespace V2 {
           documents?: Individual.Documents;
 
           /**
-           * The individual's email address. You can only set this field when the Account is configured as a `merchant` or `recipient`. Use `contact_email` as the primary contact email for this Account.
+           * The individual's email address. Use `contact_email` as the primary contact email for this Account.
            */
           email?: string;
 
@@ -13107,6 +13523,11 @@ export namespace V2 {
             crypto_money_manager?: TermsOfService.CryptoMoneyManager;
 
             /**
+             * Details on the Account's acceptance of ZeroHash recipient-specific terms of service.
+             */
+            crypto_transfers_zerohash_recipient?: TermsOfService.CryptoTransfersZerohashRecipient;
+
+            /**
              * Details on the Account's acceptance of Treasury-specific terms of service.
              */
             money_manager?: TermsOfService.MoneyManager;
@@ -13137,6 +13558,23 @@ export namespace V2 {
             }
 
             export interface CryptoMoneyManager {
+              /**
+               * The time when the Account's representative accepted the terms of service. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
+               */
+              date?: string;
+
+              /**
+               * The IP address from which the Account's representative accepted the terms of service.
+               */
+              ip?: string;
+
+              /**
+               * The user agent of the browser from which the Account's representative accepted the terms of service.
+               */
+              user_agent?: string;
+            }
+
+            export interface CryptoTransfersZerohashRecipient {
               /**
                * The time when the Account's representative accepted the terms of service. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
                */
@@ -13254,7 +13692,7 @@ export namespace V2 {
 
           export interface AnnualRevenue {
             /**
-             * A non-negative integer representing the amount in the smallest currency unit.
+             * The amount, as a non-negative integer `value` in the smallest currency unit and its `currency`.
              */
             amount?: V2Amount;
 
@@ -13306,7 +13744,7 @@ export namespace V2 {
             proof_of_address?: Documents.ProofOfAddress;
 
             /**
-             * One or more documents that demonstrate proof of ultimate beneficial ownership.
+             * One or more documents showing the company's proof of registration with the national business registry.
              */
             proof_of_registration?: Documents.ProofOfRegistration;
 
@@ -13335,7 +13773,7 @@ export namespace V2 {
 
           export interface MonthlyEstimatedRevenue {
             /**
-             * A non-negative integer representing the amount in the smallest currency unit.
+             * The amount, as a non-negative integer `value` in the smallest currency unit and its `currency`.
              */
             amount?: V2Amount;
           }
@@ -13370,6 +13808,11 @@ export namespace V2 {
           }
 
           export interface ScriptNames {
+            /**
+             * Chinese name. The registered name can't exceed 32 characters.
+             */
+            chinese?: ScriptNames.Chinese;
+
             /**
              * Kana name.
              */
@@ -13619,6 +14062,7 @@ export namespace V2 {
             export type Type =
               | 'ae_crn'
               | 'ae_vat'
+              | 'ag_tin'
               | 'ao_nif'
               | 'ar_cuit'
               | 'at_fn'
@@ -13627,25 +14071,32 @@ export namespace V2 {
               | 'au_abn'
               | 'au_acn'
               | 'au_in'
+              | 'au_wpn'
               | 'az_tin'
+              | 'ba_pib'
               | 'bd_etin'
               | 'be_cbe'
               | 'be_vat'
               | 'bg_uic'
               | 'bg_vat'
+              | 'bj_ifu'
               | 'br_cnpj'
               | 'ca_cn'
               | 'ca_crarr'
               | 'ca_gst_hst'
               | 'ca_neq'
+              | 'ca_qst'
               | 'ca_rid'
               | 'ch_chid'
               | 'ch_uid'
+              | 'cl_rut'
+              | 'cn_uscc'
               | 'cr_cpj'
               | 'cr_nite'
               | 'cy_he'
               | 'cy_tic'
               | 'cy_vat'
+              | 'cz_dic'
               | 'cz_ico'
               | 'cz_vat'
               | 'de_hrn'
@@ -13654,10 +14105,12 @@ export namespace V2 {
               | 'dk_cvr'
               | 'dk_vat'
               | 'do_rcn'
+              | 'dz_nif'
               | 'ee_rk'
               | 'ee_vat'
               | 'es_cif'
               | 'es_vat'
+              | 'et_tin'
               | 'fi_vat'
               | 'fi_yt'
               | 'fr_rna'
@@ -13665,7 +14118,9 @@ export namespace V2 {
               | 'fr_vat'
               | 'gb_crn'
               | 'gb_vat'
+              | 'ge_tin'
               | 'gi_crn'
+              | 'gi_vat'
               | 'gr_afm'
               | 'gr_gemi'
               | 'gr_vat'
@@ -13678,14 +14133,25 @@ export namespace V2 {
               | 'hu_cjs'
               | 'hu_tin'
               | 'hu_vat'
+              | 'id_npwp'
               | 'ie_crn'
               | 'ie_trn'
               | 'ie_vat'
+              | 'il_tin'
+              | 'il_vat'
+              | 'in_gst'
+              | 'in_pan'
+              | 'is_kt'
               | 'it_rea'
               | 'it_vat'
               | 'jp_cn'
+              | 'kh_tin'
+              | 'kr_brn'
               | 'kz_bin'
+              | 'la_tin'
+              | 'lc_tin'
               | 'li_uid'
+              | 'li_vat'
               | 'lt_ccrn'
               | 'lt_vat'
               | 'lu_nif'
@@ -13693,30 +14159,38 @@ export namespace V2 {
               | 'lu_vat'
               | 'lv_urn'
               | 'lv_vat'
+              | 'md_cf'
+              | 'mg_nif'
+              | 'mk_edb'
               | 'mt_crn'
               | 'mt_tin'
               | 'mt_vat'
+              | 'mu_vat'
               | 'mx_rfc'
               | 'my_brn'
               | 'my_coid'
               | 'my_itn'
               | 'my_sst'
               | 'mz_nuit'
+              | 'ne_tin'
               | 'nl_kvk'
               | 'nl_rsin'
               | 'nl_vat'
               | 'no_orgnr'
               | 'nz_bn'
               | 'nz_ird'
+              | 'om_tin'
               | 'pe_ruc'
               | 'pk_ntn'
               | 'pl_nip'
               | 'pl_regon'
               | 'pl_vat'
               | 'pt_vat'
+              | 'qa_tin'
               | 'ro_cui'
               | 'ro_orc'
               | 'ro_vat'
+              | 'rw_tin'
               | 'sa_crn'
               | 'sa_tin'
               | 'se_orgnr'
@@ -13728,10 +14202,15 @@ export namespace V2 {
               | 'sk_dic'
               | 'sk_ico'
               | 'sk_vat'
+              | 'sm_coe'
               | 'th_crn'
               | 'th_prn'
               | 'th_tin'
+              | 'tr_tin'
+              | 'tt_bir'
+              | 'tt_vat'
               | 'us_ein'
+              | 'vn_tin'
               | OtherString;
           }
 
@@ -13812,6 +14291,13 @@ export namespace V2 {
           }
 
           export namespace ScriptNames {
+            export interface Chinese {
+              /**
+               * Registered name of the business.
+               */
+              registered_name?: string;
+            }
+
             export interface Kana {
               /**
                * Registered name of the business.
@@ -14031,6 +14517,11 @@ export namespace V2 {
 
           export interface ScriptNames {
             /**
+             * Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+             */
+            chinese?: ScriptNames.Chinese;
+
+            /**
              * Persons name in kana script.
              */
             kana?: ScriptNames.Kana;
@@ -14154,83 +14645,215 @@ export namespace V2 {
           export namespace IdNumber {
             export type Type =
               | 'ae_eid'
+              | 'ae_pp'
+              | 'al_pp'
+              | 'am_pp'
               | 'ao_nif'
               | 'ar_cuil'
               | 'ar_dni'
+              | 'ar_pp'
+              | 'at_pp'
               | 'at_stn'
+              | 'au_pp'
+              | 'az_pin'
+              | 'az_pp'
               | 'az_tin'
               | 'bd_brc'
               | 'bd_etin'
               | 'bd_nid'
+              | 'bd_pp'
               | 'be_nrn'
+              | 'be_pp'
+              | 'bg_pp'
               | 'bg_ucn'
+              | 'bh_pp'
+              | 'bj_pp'
               | 'bn_nric'
+              | 'bo_pp'
               | 'br_cpf'
+              | 'br_pp'
+              | 'br_rg'
+              | 'bs_pp'
+              | 'bs_tin'
+              | 'by_pp'
+              | 'ca_pp'
               | 'ca_sin'
               | 'ch_oasi'
+              | 'ch_pp'
+              | 'ci_pp'
+              | 'cl_pp'
               | 'cl_rut'
+              | 'cm_pp'
               | 'cn_pp'
+              | 'cn_ric'
+              | 'cn_tp'
               | 'co_nuip'
+              | 'co_pp'
               | 'cr_ci'
               | 'cr_cpf'
               | 'cr_dimex'
               | 'cr_nite'
+              | 'cr_pp'
+              | 'cy_pp'
               | 'cy_tic'
+              | 'cz_dic'
+              | 'cz_pp'
               | 'cz_rc'
+              | 'de_pp'
               | 'de_stn'
               | 'dk_cpr'
+              | 'dk_pp'
               | 'do_cie'
+              | 'do_pp'
               | 'do_rcn'
+              | 'dz_pp'
               | 'ec_ci'
+              | 'ec_pp'
               | 'ee_ik'
+              | 'ee_pp'
+              | 'eg_pp'
               | 'es_nif'
+              | 'es_pp'
+              | 'et_tin'
               | 'fi_hetu'
+              | 'fi_pp'
               | 'fr_nir'
+              | 'fr_pp'
+              | 'fr_spi'
+              | 'ga_nif'
               | 'gb_nino'
+              | 'gb_pp'
+              | 'ge_pp'
+              | 'gh_pp'
               | 'gr_afm'
+              | 'gr_pp'
+              | 'gt_cui'
               | 'gt_nit'
+              | 'gt_pp'
               | 'hk_id'
+              | 'hk_pp'
+              | 'hn_dni'
+              | 'hn_pp'
               | 'hr_oib'
+              | 'hr_pp'
+              | 'ht_pp'
               | 'hu_ad'
+              | 'hu_pp'
               | 'id_nik'
+              | 'id_pp'
+              | 'ie_pp'
               | 'ie_ppsn'
+              | 'il_pp'
+              | 'in_pan'
+              | 'in_pp'
+              | 'iq_pp'
               | 'is_kt'
+              | 'is_pp'
               | 'it_cf'
+              | 'it_pp'
+              | 'je_pp'
+              | 'jm_pp'
+              | 'jo_pp'
               | 'jp_inc'
+              | 'jp_pp'
               | 'ke_pin'
+              | 'ke_pp'
+              | 'kr_pp'
+              | 'kw_pp'
               | 'kz_iin'
+              | 'kz_pp'
+              | 'lb_pp'
               | 'li_peid'
+              | 'li_pp'
+              | 'lk_pp'
               | 'lt_ak'
+              | 'lt_pp'
               | 'lu_nif'
+              | 'lu_pp'
               | 'lv_pk'
+              | 'lv_pp'
+              | 'ma_pp'
+              | 'md_cf'
+              | 'md_pp'
+              | 'mg_nif'
+              | 'mk_pin'
+              | 'mk_pp'
+              | 'mm_pp'
+              | 'mn_pp'
+              | 'mt_pp'
+              | 'mu_pp'
+              | 'mx_curp'
+              | 'mx_pp'
               | 'mx_rfc'
               | 'my_nric'
+              | 'my_pp'
               | 'mz_nuit'
               | 'ng_nin'
+              | 'ng_pp'
               | 'nl_bsn'
+              | 'nl_pp'
               | 'no_nin'
+              | 'no_pp'
+              | 'np_pp'
               | 'nz_ird'
+              | 'nz_pp'
+              | 'pa_pp'
               | 'pe_dni'
+              | 'pe_pp'
+              | 'ph_pp'
               | 'pk_cnic'
+              | 'pk_pp'
               | 'pk_snic'
               | 'pl_pesel'
+              | 'pl_pp'
+              | 'pr_pp'
+              | 'ps_pp'
               | 'pt_nif'
+              | 'pt_pp'
+              | 'py_ci'
+              | 'py_pp'
               | 'ro_cnp'
+              | 'ro_pp'
               | 'rs_jmbg'
+              | 'rs_pp'
+              | 'ru_pp'
+              | 'rw_tin'
+              | 'sa_pp'
+              | 'sa_ptin'
               | 'sa_tin'
               | 'se_pin'
+              | 'se_pp'
               | 'sg_fin'
               | 'sg_nric'
+              | 'sg_pp'
+              | 'si_pp'
+              | 'si_ptin'
               | 'sk_dic'
+              | 'sk_pp'
+              | 'sv_pp'
               | 'th_lc'
               | 'th_pin'
+              | 'th_pp'
+              | 'tn_pp'
+              | 'tr_pp'
               | 'tr_tin'
+              | 'tt_bir'
+              | 'tw_pp'
+              | 'ua_pp'
+              | 'ug_pp'
               | 'us_itin'
               | 'us_itin_last_4'
+              | 'us_pp'
               | 'us_ssn'
               | 'us_ssn_last_4'
               | 'uy_dni'
+              | 'uy_pp'
+              | 'uz_pp'
+              | 'uz_tin'
+              | 've_pp'
+              | 'vn_pp'
               | 'za_id'
+              | 'za_pp'
               | OtherString;
           }
 
@@ -14311,6 +14934,18 @@ export namespace V2 {
           }
 
           export namespace ScriptNames {
+            export interface Chinese {
+              /**
+               * The person's first or given name.
+               */
+              given_name?: string;
+
+              /**
+               * The person's last or family name.
+               */
+              surname?: string;
+            }
+
             export interface Kana {
               /**
                * The person's first or given name.
@@ -14354,7 +14989,7 @@ export namespace V2 {
       closed?: boolean;
 
       /**
-       * The maximum number of items returned by the list request.
+       * The maximum number of items per page, from `1` to `20` inclusive. Defaults to `20`.
        */
       limit?: number;
     }

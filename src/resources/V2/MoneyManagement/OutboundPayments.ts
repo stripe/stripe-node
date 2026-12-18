@@ -109,7 +109,7 @@ export interface OutboundPayment {
   description?: string;
 
   /**
-   * The date when funds are expected to arrive in the payout method. This field is not set if the payout method is in a `failed`, `canceled`, or `returned` state.
+   * The date when funds are expected to arrive in the payout method. This field is not set if the OutboundPayment is in a `failed` or `returned` state.
    * Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
    */
   expected_arrival_date?: string;
@@ -337,6 +337,7 @@ export namespace OutboundPayment {
 
     export namespace Returned {
       export type Reason =
+        | 'payout_method_account_type_incorrect'
         | 'payout_method_canceled_by_customer'
         | 'payout_method_closed'
         | 'payout_method_currency_unsupported'
@@ -453,7 +454,7 @@ export namespace V2 {
       to: OutboundPaymentCreateParams.To;
 
       /**
-       * An arbitrary string attached to the OutboundPayment. Often useful for displaying to users.
+       * An arbitrary string attached to the OutboundPayment. Often useful for displaying to users. The description can not be longer than 100 characters and can only contain basic Latin characters and spaces. The following special characters are not allowed: <>\'"* .
        */
       description?: string;
 

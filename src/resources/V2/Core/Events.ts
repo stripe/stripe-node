@@ -235,6 +235,7 @@ export namespace V2 {
   }
 }
 import {Core} from './index.js';
+import {Apps as V1Apps} from './../../Apps/index.js';
 import {Billing as V1Billing} from './../../Billing/index.js';
 import {BillingPortal as V1BillingPortal} from './../../BillingPortal/index.js';
 import {Checkout as V1Checkout} from './../../Checkout/index.js';
@@ -311,6 +312,9 @@ export type Event =
   | V1ApplicationFeeCreatedEvent
   | V1ApplicationFeeRefundUpdatedEvent
   | V1ApplicationFeeRefundedEvent
+  | V1AppsInstallCreatedEvent
+  | V1AppsInstallDeletedEvent
+  | V1AppsInstallUpdatedEvent
   | V1BalanceAvailableEvent
   | V1BalanceSettingsUpdatedEvent
   | V1BillingAlertTriggeredEvent
@@ -504,7 +508,6 @@ export type Event =
   | V1IssuingAuthorizationClosedEvent
   | V1IssuingAuthorizationCreatedEvent
   | V1IssuingAuthorizationExpiredEvent
-  | V1IssuingAuthorizationRequestEvent
   | V1IssuingAuthorizationReversedEvent
   | V1IssuingAuthorizationUpdatedEvent
   | V1IssuingCardActivatedEvent
@@ -791,6 +794,9 @@ export type EventNotification =
   | V1ApplicationFeeCreatedEventNotification
   | V1ApplicationFeeRefundUpdatedEventNotification
   | V1ApplicationFeeRefundedEventNotification
+  | V1AppsInstallCreatedEventNotification
+  | V1AppsInstallDeletedEventNotification
+  | V1AppsInstallUpdatedEventNotification
   | V1BalanceAvailableEventNotification
   | V1BalanceSettingsUpdatedEventNotification
   | V1BillingAlertTriggeredEventNotification
@@ -984,7 +990,6 @@ export type EventNotification =
   | V1IssuingAuthorizationClosedEventNotification
   | V1IssuingAuthorizationCreatedEventNotification
   | V1IssuingAuthorizationExpiredEventNotification
-  | V1IssuingAuthorizationRequestEventNotification
   | V1IssuingAuthorizationReversedEventNotification
   | V1IssuingAuthorizationUpdatedEventNotification
   | V1IssuingCardActivatedEventNotification
@@ -1608,6 +1613,66 @@ export interface V1ApplicationFeeRefundedEventNotification
 }
 
 /**
+ * Occurs whenever a user installs a Stripe app. Sent to the app developer, embedding platform, and installing merchant.
+ */
+export interface V1AppsInstallCreatedEvent extends EventBase {
+  type: 'v1.apps.install.created';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<V1Apps.Install>;
+}
+export interface V1AppsInstallCreatedEventNotification
+  extends EventNotificationBase {
+  type: 'v1.apps.install.created';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<V1Apps.Install>;
+  fetchEvent(): Promise<V1AppsInstallCreatedEvent>;
+}
+
+/**
+ * Occurs whenever a user uninstalls a Stripe app. Sent to the app developer, embedding platform, and installing merchant.
+ */
+export interface V1AppsInstallDeletedEvent extends EventBase {
+  type: 'v1.apps.install.deleted';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<V1Apps.Install>;
+}
+export interface V1AppsInstallDeletedEventNotification
+  extends EventNotificationBase {
+  type: 'v1.apps.install.deleted';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<V1Apps.Install>;
+  fetchEvent(): Promise<V1AppsInstallDeletedEvent>;
+}
+
+/**
+ * Occurs whenever a user updates a Stripe app. Sent to the app developer, embedding platform, and installing merchant.
+ */
+export interface V1AppsInstallUpdatedEvent extends EventBase {
+  type: 'v1.apps.install.updated';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<V1Apps.Install>;
+}
+export interface V1AppsInstallUpdatedEventNotification
+  extends EventNotificationBase {
+  type: 'v1.apps.install.updated';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<V1Apps.Install>;
+  fetchEvent(): Promise<V1AppsInstallUpdatedEvent>;
+}
+
+/**
  * Occurs whenever your Stripe balance has been updated (e.g., when a charge is available to be paid out). By default, Stripe automatically transfers funds in your balance to your bank account on a daily basis. This event is not fired for negative transactions.
  */
 export interface V1BalanceAvailableEvent extends EventBase {
@@ -1833,7 +1898,7 @@ export interface V1BillingMeterErrorReportTriggeredEventNotification
 export namespace V1BillingMeterErrorReportTriggeredEvent {
   export interface Data {
     /**
-     * Extra field included in the event's `data` when fetched from /v2/events.
+     * Extra field included in the event's `data` when fetched from /v2/core/events.
      */
     developer_message_summary: string;
 
@@ -1893,6 +1958,7 @@ export namespace V1BillingMeterErrorReportTriggeredEvent {
           | 'meter_event_no_customer_defined'
           | 'meter_event_value_too_many_digits'
           | 'missing_dimension_payload_keys'
+          | 'missing_tenant_payload_keys'
           | 'no_meter'
           | 'timestamp_in_future'
           | 'timestamp_too_far_in_past'
@@ -1940,7 +2006,7 @@ export interface V1BillingMeterNoMeterFoundEventNotification
 export namespace V1BillingMeterNoMeterFoundEvent {
   export interface Data {
     /**
-     * Extra field included in the event's `data` when fetched from /v2/events.
+     * Extra field included in the event's `data` when fetched from /v2/core/events.
      */
     developer_message_summary: string;
 
@@ -2000,6 +2066,7 @@ export namespace V1BillingMeterNoMeterFoundEvent {
           | 'meter_event_no_customer_defined'
           | 'meter_event_value_too_many_digits'
           | 'missing_dimension_payload_keys'
+          | 'missing_tenant_payload_keys'
           | 'no_meter'
           | 'timestamp_in_future'
           | 'timestamp_too_far_in_past'
@@ -4339,10 +4406,18 @@ export interface V1EntitlementsActiveEntitlementSummaryEntitlementRemovedEventNo
 export interface V1EntitlementsActiveEntitlementSummaryUpdatedEvent
   extends EventBase {
   type: 'v1.entitlements.active_entitlement_summary.updated';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<V1Customer>;
 }
 export interface V1EntitlementsActiveEntitlementSummaryUpdatedEventNotification
   extends EventNotificationBase {
   type: 'v1.entitlements.active_entitlement_summary.updated';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<V1Customer>;
   fetchEvent(): Promise<V1EntitlementsActiveEntitlementSummaryUpdatedEvent>;
 }
 
@@ -5623,7 +5698,7 @@ export interface V1IssuingAuthorizationClosedEventNotification
 }
 
 /**
- * Occurs whenever an authorization is created.
+ * Occurs whenever an authorization is created. For verification authorizations, this event is only accessible via private preview.
  */
 export interface V1IssuingAuthorizationCreatedEvent extends EventBase {
   type: 'v1.issuing_authorization.created';
@@ -5663,26 +5738,6 @@ export interface V1IssuingAuthorizationExpiredEventNotification
 }
 
 /**
- * Represents a synchronous request for authorization, see [Using your integration to handle authorization requests](https://docs.stripe.com/issuing/purchases/authorizations#authorization-handling).
- */
-export interface V1IssuingAuthorizationRequestEvent extends EventBase {
-  type: 'v1.issuing_authorization.request';
-  // Object containing the reference to API resource relevant to the event.
-  related_object: V2.Core.Events.RelatedObject;
-  // Retrieves the object associated with the event.
-  fetchRelatedObject(): Promise<V1Issuing.Authorization>;
-}
-export interface V1IssuingAuthorizationRequestEventNotification
-  extends EventNotificationBase {
-  type: 'v1.issuing_authorization.request';
-  // Object containing the reference to API resource relevant to the event.
-  related_object: V2.Core.Events.RelatedObject;
-  // Retrieves the object associated with the event.
-  fetchRelatedObject(): Promise<V1Issuing.Authorization>;
-  fetchEvent(): Promise<V1IssuingAuthorizationRequestEvent>;
-}
-
-/**
  * Occurs whenever an authorization is reversed.
  */
 export interface V1IssuingAuthorizationReversedEvent extends EventBase {
@@ -5703,7 +5758,7 @@ export interface V1IssuingAuthorizationReversedEventNotification
 }
 
 /**
- * Occurs whenever an authorization is updated.
+ * Occurs whenever an authorization is updated. For verification authorizations, this event is only accessible via private preview.
  */
 export interface V1IssuingAuthorizationUpdatedEvent extends EventBase {
   type: 'v1.issuing_authorization.updated';
@@ -9777,6 +9832,7 @@ export namespace V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpda
       | 'afterpay_clearpay_payments'
       | 'alma_payments'
       | 'amazon_pay_payments'
+      | 'automatic_indirect_tax'
       | 'au_becs_debit_payments'
       | 'bacs_debit_payments'
       | 'bancontact_payments'
@@ -9897,7 +9953,6 @@ export namespace V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpd
       | 'bank_accounts.sepa'
       | 'bank_accounts.sepa_instant'
       | 'bank_accounts.swift'
-      | 'bank_accounts.wire'
       | 'cards'
       | 'stripe_balance.payouts'
       | 'stripe_balance.stripe_transfers'
@@ -10397,7 +10452,7 @@ export interface V2MoneyManagementInboundTransferAvailableEventNotification
 export namespace V2MoneyManagementInboundTransferAvailableEvent {
   export interface Data {
     /**
-     * The transaction ID of the received credit.
+     * The ID of the Transaction that credited the InboundTransfer's funds to the FinancialAccount.
      */
     transaction_id: string;
   }
@@ -11126,6 +11181,9 @@ export declare namespace Events {
     V1ApplicationFeeCreatedEvent,
     V1ApplicationFeeRefundUpdatedEvent,
     V1ApplicationFeeRefundedEvent,
+    V1AppsInstallCreatedEvent,
+    V1AppsInstallDeletedEvent,
+    V1AppsInstallUpdatedEvent,
     V1BalanceAvailableEvent,
     V1BalanceSettingsUpdatedEvent,
     V1BillingAlertTriggeredEvent,
@@ -11319,7 +11377,6 @@ export declare namespace Events {
     V1IssuingAuthorizationClosedEvent,
     V1IssuingAuthorizationCreatedEvent,
     V1IssuingAuthorizationExpiredEvent,
-    V1IssuingAuthorizationRequestEvent,
     V1IssuingAuthorizationReversedEvent,
     V1IssuingAuthorizationUpdatedEvent,
     V1IssuingCardActivatedEvent,
@@ -11604,6 +11661,9 @@ export declare namespace Events {
     V1ApplicationFeeCreatedEventNotification,
     V1ApplicationFeeRefundUpdatedEventNotification,
     V1ApplicationFeeRefundedEventNotification,
+    V1AppsInstallCreatedEventNotification,
+    V1AppsInstallDeletedEventNotification,
+    V1AppsInstallUpdatedEventNotification,
     V1BalanceAvailableEventNotification,
     V1BalanceSettingsUpdatedEventNotification,
     V1BillingAlertTriggeredEventNotification,
@@ -11797,7 +11857,6 @@ export declare namespace Events {
     V1IssuingAuthorizationClosedEventNotification,
     V1IssuingAuthorizationCreatedEventNotification,
     V1IssuingAuthorizationExpiredEventNotification,
-    V1IssuingAuthorizationRequestEventNotification,
     V1IssuingAuthorizationReversedEventNotification,
     V1IssuingAuthorizationUpdatedEventNotification,
     V1IssuingCardActivatedEventNotification,
