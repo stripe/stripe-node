@@ -483,7 +483,7 @@ Please review the [changelog for 22.0.1](https://github.com/stripe/stripe-node/b
 Please review the [changelog for 22.0.0](https://github.com/stripe/stripe-node/blob/master/CHANGELOG.md#2200---2026-04-02) for more information about changes in this release.
 
 ## <a id="21-1-0-beta-2"></a>21.1.0-beta.2 - 2026-03-26
-* [#2627](https://github.com/stripe/stripe-node/pull/2627) Fix export for Stripe.Decimal in CJS and ESM. Resolves [#2625](https://github.com/stripe/stripe-node/issues/2625) <!-- .hark/changes/2026-03-26_prathmesh_fix-export-stripe.change.md -->
+* [#2627](https://github.com/stripe/stripe-node/pull/2627) Fix export for Stripe.Decimal in CJS and ESM. <!-- .hark/changes/2026-03-26_prathmesh_fix-export-stripe.change.md -->
 
 ## <a id="21-1-0-beta-1"></a>21.1.0-beta.1 - 2026-03-25
 This release changes the pinned API version to `2026-03-25.preview`.
@@ -708,7 +708,9 @@ This release changes the pinned API version to `2025-10-29.preview`.
   * Add support for `crypto_storer` on `V2.Core.AccountUpdateParams.identity.attestations.terms_of_service`
 
 ## <a id="19-2-0-beta-1"></a>19.2.0-beta.1 - 2025-10-03
-* Contains bug fixes and improvements from [v19.1.0](https://github.com/stripe/stripe-node/blob/master/CHANGELOG.md#1910---2025-10-03). <!-- .hark/changes/2025-10-03_unknown_contains-bug-fixes.change.md -->
+* Contains bug fixes and improvements from v19.1.0. <!-- .hark/changes/2025-10-03_unknown_contains-bug-fixes.change.md -->
+
+  See [v19.1.0](https://github.com/stripe/stripe-node/blob/master/CHANGELOG.md#1910---2025-10-03).
 
 ## <a id="19-1-0-beta-1"></a>19.1.0-beta.1 - 2025-09-30
 This release changes the pinned API version to `2025-09-30.preview`.
