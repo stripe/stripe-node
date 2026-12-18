@@ -227,7 +227,7 @@ export namespace FinancialAccountFeatures {
   export namespace FinancialAddresses {
     export interface Aba {
       /**
-       * Requested bank partner for this Financial Account
+       * Bank partner requested for this FinancialAccount's ABA FinancialAddress.
        */
       bank?: Aba.Bank;
 
