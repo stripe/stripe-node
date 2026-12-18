@@ -191,6 +191,7 @@ export namespace V2 {
           | 'pricing_override'
           | 'recurring_price'
           | 'scheduled_fee'
+          | 'time_commitment'
           | OtherString;
       }
     }

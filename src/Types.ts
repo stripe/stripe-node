@@ -83,6 +83,7 @@ export type RawErrorType =
   | 'financial_account_not_open'
   | 'fx_quote_expired'
   | 'fx_quote_needs_refresh'
+  | 'inactive_api_operation_confirmation_required'
   | 'insufficient_funds'
   | 'invalid_payment_method'
   | 'invalid_payout_method'
