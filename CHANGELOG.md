@@ -1954,7 +1954,7 @@ This release contains additional breaking changes. See the [GA changelog](https:
   * Add support for event notifications `V2PaymentsOffSessionPaymentPausedEvent` and `V2PaymentsOffSessionPaymentResumedEvent` with related object `V2.Payments.OffSessionPayment`
 
 ## <a id="21-1-0-alpha-2"></a>21.1.0-alpha.2 - 2026-03-26
-* [#2628](https://github.com/stripe/stripe-node/pull/2628) Fix export for Stripe.Decimal in CJS and ESM. Resolves [#2625](https://github.com/stripe/stripe-node/issues/2625) <!-- .hark/changes/2026-03-26_prathmesh_fix-export-stripe.change.md -->
+* [#2628](https://github.com/stripe/stripe-node/pull/2628) Fix export for Stripe.Decimal in CJS and ESM. <!-- .hark/changes/2026-03-26_prathmesh_fix-export-stripe.change.md -->
 
 ## <a id="21-1-0-alpha-1"></a>21.1.0-alpha.1 - 2026-03-25
 This release changes the pinned API version to `2026-03-25.preview`.
@@ -2662,7 +2662,9 @@ This release changes the pinned API version to `2025-10-29.preview`.
   * Remove support for thin events `V1CustomerDiscountCreatedEvent`, `V1CustomerDiscountDeletedEvent`, and `V1CustomerDiscountUpdatedEvent` with related object `Discount`
 
 ## <a id="19-2-0-alpha-1"></a>19.2.0-alpha.1 - 2025-10-03
-* Contains bug fixes and improvements from [v19.1.0](https://github.com/stripe/stripe-node/blob/master/CHANGELOG.md#1910---2025-10-03). <!-- .hark/changes/2025-10-03_unknown_contains-bug-fixes.change.md -->
+* Contains bug fixes and improvements from v19.1.0. <!-- .hark/changes/2025-10-03_unknown_contains-bug-fixes.change.md -->
+
+  See [v19.1.0](https://github.com/stripe/stripe-node/blob/master/CHANGELOG.md#1910---2025-10-03).
 
 ## <a id="19-1-0-alpha-1"></a>19.1.0-alpha.1 - 2025-10-01
 This release changes the pinned API version to `2025-09-30.preview`.
