@@ -540,7 +540,10 @@ This release changes the pinned API version to `2026-08-26.dahlia`.
 ## <a id="22-4-0"></a>22.4.0 - 2026-07-29
 This release changes the pinned API version to `2026-07-29.dahlia`.
 
-* [#2786](https://github.com/stripe/stripe-node/pull/2786) Enum type annotations for non-exhaustive ("open") enums now include a shared `OtherString` type in their unions. Many Stripe enums are open, meaning new values may appear even on older API versions. This change ensures these fields have the correct type for both the values known at SDK release time and other values that may be added later. Refer to the [API Reference](https://docs.stripe.com) for the latest set of allowed values. <!-- .hark/changes/2026-07-16_jar_enum-type-annotations.change.md -->
+* [#2786](https://github.com/stripe/stripe-node/pull/2786) Enum type annotations for non-exhaustive ("open") enums now include a shared `OtherString` type in their unions. <!-- .hark/changes/2026-07-16_jar_enum-type-annotations.change.md -->
+  - Many Stripe enums are open, meaning new values may appear even on older API versions.
+  - This change ensures these fields have the correct type for both the values known at SDK release time and other values that may be added later.
+  - Refer to the [API Reference](https://docs.stripe.com) for the latest set of allowed values.
 * [#2790](https://github.com/stripe/stripe-node/pull/2790) Bump brace-expansion from 1.1.11 to 1.1.16 <!-- .hark/changes/2026-07-21_kidus_bump-brace-expansion.change.md -->
 * [#2795](https://github.com/stripe/stripe-node/pull/2795) Update generated code <!-- .hark/changes/2026-07-29_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `FinancialConnections.Authorization`
@@ -646,9 +649,9 @@ This release changes the pinned API version to `2026-06-24.dahlia`.
 * [#2761](https://github.com/stripe/stripe-node/pull/2761) Encode URI path params in `accounts.retrieve` <!-- .hark/changes/2026-06-22_xavdid_encode-uri-path.change.md -->
 
 ## <a id="22-2-2"></a>22.2.2 - 2026-06-18
-* [#2753](https://github.com/stripe/stripe-node/pull/2753) handle shadowed namespaces (reported in [#2691](https://github.com/stripe/stripe-node/issues/2691)) <!-- .hark/changes/2026-06-17_xavdid_handle-shadowed-namespaces.change.md -->
-* [#2758](https://github.com/stripe/stripe-node/pull/2758) Fix `Stripe.ErrorType.StripeError` incorrectly being usable as a runtime class (reported in [#2661](https://github.com/stripe/stripe-node/issues/2661)) <!-- .hark/changes/2026-06-18_xavdid_fix-stripe-errortype.change.md -->
-* [#2725](https://github.com/stripe/stripe-node/pull/2725) Fixes CJS type exports for stripe package (reported in [#2683](https://github.com/stripe/stripe-node/issues/2683)) <!-- .hark/changes/2026-06-18_xavdid_fixes-cjs-type.change.md -->
+* [#2753](https://github.com/stripe/stripe-node/pull/2753) handle shadowed namespaces <!-- .hark/changes/2026-06-17_xavdid_handle-shadowed-namespaces.change.md -->
+* [#2758](https://github.com/stripe/stripe-node/pull/2758) Fix `Stripe.ErrorType.StripeError` incorrectly being usable as a runtime class <!-- .hark/changes/2026-06-18_xavdid_fix-stripe-errortype.change.md -->
+* [#2725](https://github.com/stripe/stripe-node/pull/2725) Fixes CJS type exports for stripe package <!-- .hark/changes/2026-06-18_xavdid_fixes-cjs-type.change.md -->
 
 ## <a id="22-2-1"></a>22.2.1 - 2026-06-12
 * [#2734](https://github.com/stripe/stripe-node/pull/2734) Fix parseHttpHeaderAsNumber to return undefined instead of NaN <!-- .hark/changes/2026-06-01_jar_fix-parsehttphea-return.change.md -->
@@ -873,7 +876,7 @@ This release uses the same pinned API version to `2026-03-25.dahlia` as the last
   If those look familiar, head over to the [migration guide](https://github.com/stripe/stripe-node/wiki/Migration-guide-for-v22) to update your code.
 
 ## <a id="21-0-1"></a>21.0.1 - 2026-03-26
-* [#2626](https://github.com/stripe/stripe-node/pull/2626) Fix export for Stripe.Decimal in CJS and ESM. Resolves [#2625](https://github.com/stripe/stripe-node/issues/2625) <!-- .hark/changes/2026-03-26_prathmesh_fix-export-stripe.change.md -->
+* [#2626](https://github.com/stripe/stripe-node/pull/2626) Fix export for Stripe.Decimal in CJS and ESM. <!-- .hark/changes/2026-03-26_prathmesh_fix-export-stripe.change.md -->
 
 ## <a id="21-0-0"></a>21.0.0 - 2026-03-25
 This release changes the pinned API version to `2026-03-25.dahlia`.
@@ -888,7 +891,7 @@ Please review details for the breaking changes and alternatives in the [Stripe A
 * ⚠️ [#2609](https://github.com/stripe/stripe-node/pull/2609) Drop support for Node 16 <!-- .hark/changes/2026-03-18_xavdid_drop-support-node.change.md -->
 * [#2612](https://github.com/stripe/stripe-node/pull/2612) add manual amount type <!-- .hark/changes/2026-03-19_xavdid_add-manual-amount.change.md -->
 * ⚠️ [#2604](https://github.com/stripe/stripe-node/pull/2604) Add new OAuth Error classes <!-- .hark/changes/2026-03-19_xavdid_add-new-oauth.change.md -->
-* ⚠️ [#2618](https://github.com/stripe/stripe-node/pull/2618) [#2616](https://github.com/stripe/stripe-node/pull/2616) Throw an error when using the wrong webhook parsing method <!-- .hark/changes/2026-03-23_stripe-openapi_2616-throw-error.change.md -->
+* ⚠️ [#2618](https://github.com/stripe/stripe-node/pull/2618) Throw an error when using the wrong webhook parsing method <!-- .hark/changes/2026-03-23_stripe-openapi_2616-throw-error.change.md -->
 * ⚠️ [#2617](https://github.com/stripe/stripe-node/pull/2617) Add decimal_string support with vendored Decimal type <!-- .hark/changes/2026-03-24_jar_add-decimalstrin-support.change.md -->
   - All `decimal_string` fields changed type from `string` to `Stripe.Decimal` in both request params and response objects. Code that reads or writes these fields as `string` will need to use `Stripe.Decimal` instead (construct via `Decimal.from("1.23")`, serialize via `.toString()`). Affected fields across v1 and v2 APIs:
     - **Checkout.Session**: `currency_conversion.fx_rate`
@@ -903,7 +906,7 @@ Please review details for the breaking changes and alternatives in the [Stripe A
     - Request params on **Invoice**, **Product**, **Quote**, **Subscription**, **SubscriptionItem**, **SubscriptionSchedule**, **PaymentLink**: `unit_amount_decimal`, `flat_amount_decimal`, `quantity_decimal` (where applicable)
 
 ### ⚠️ Breaking changes due to changes in the Stripe API
-* ⚠️ Generated changes from [#2611](https://github.com/stripe/stripe-node/pull/2611), [#2620](https://github.com/stripe/stripe-node/pull/2620), [#2618](https://github.com/stripe/stripe-node/pull/2618) <!-- .hark/changes/2026-03-25_unknown_generated-changes-2611.change.md -->
+* ⚠️ Generated changes from #2611, #2620, #2618 <!-- .hark/changes/2026-03-25_unknown_generated-changes-2611.change.md -->
   * Add support for `upi_payments` on `Account.capabilities`, `AccountCreateParams.capabilities`, and `AccountUpdateParams.capabilities`
   * Add support for `upi` on `Charge.payment_method_details`, `Checkout.Session.payment_method_options`, `Checkout.SessionCreateParams.payment_method_options`, `ConfirmationToken.payment_method_preview`, `ConfirmationTokenCreateParams.testHelpers.payment_method_data`, `Mandate.payment_method_details`, `PaymentAttemptRecord.payment_method_details`, `PaymentIntent.payment_method_options`, `PaymentIntentConfirmParams.payment_method_data`, `PaymentIntentConfirmParams.payment_method_options`, `PaymentIntentCreateParams.payment_method_data`, `PaymentIntentCreateParams.payment_method_options`, `PaymentIntentUpdateParams.payment_method_data`, `PaymentIntentUpdateParams.payment_method_options`, `PaymentMethodConfigurationCreateParams`, `PaymentMethodConfigurationUpdateParams`, `PaymentMethodConfiguration`, `PaymentMethodCreateParams`, `PaymentMethod`, `PaymentRecord.payment_method_details`, `SetupAttempt.payment_method_details`, `SetupIntent.payment_method_options`, `SetupIntentConfirmParams.payment_method_data`, `SetupIntentConfirmParams.payment_method_options`, `SetupIntentCreateParams.payment_method_data`, `SetupIntentCreateParams.payment_method_options`, `SetupIntentUpdateParams.payment_method_data`, and `SetupIntentUpdateParams.payment_method_options`
   * Add support for new value `tempo` on enums `Charge.payment_method_details.crypto.network`, `PaymentAttemptRecord.payment_method_details.crypto.network`, and `PaymentRecord.payment_method_details.crypto.network`
@@ -1012,7 +1015,7 @@ This release changes the pinned API version to `2026-01-28.clover`.
 
 ## <a id="20-1-2"></a>20.1.2 - 2026-01-07
 * [#2539](https://github.com/stripe/stripe-node/pull/2539) Delete API_VERSION file as it is no longer needed <!-- .hark/changes/2026-01-06_ramya_delete-apiversion-file.change.md -->
-* [#2542](https://github.com/stripe/stripe-node/pull/2542) Fix content length calculations for multipart file uploads. This fixes the bug reported in [2538](https://github.com/stripe/stripe-node/issues/2538) around file uploads. <!-- .hark/changes/2026-01-07_jar_fix-content-length.change.md -->
+* [#2542](https://github.com/stripe/stripe-node/pull/2542) Fix content length calculations for multipart file uploads. <!-- .hark/changes/2026-01-07_jar_fix-content-length.change.md -->
 
 ## <a id="20-1-1"></a>20.1.1 - 2026-01-06
 * [#2535](https://github.com/stripe/stripe-node/pull/2535) Update qs dependency to latest version <!-- .hark/changes/2026-01-06_ramya_update-qs-dependency.change.md -->
@@ -1183,7 +1186,7 @@ This release contains breaking changes (prefixed with ⚠️ below)
   - Publish our new [language version support policy](https://docs.stripe.com/sdks/versioning?lang=node#stripe-sdk-language-version-support-policy) and add a link to the README.
   - ⚠️ Drop support for Node versions < 16
   - Node 16 support is deprecated and will be removed in the next scheduled major release (March 2026)
-* ⚠️ [#2402](https://github.com/stripe/stripe-node/pull/2402) , [#2413](https://github.com/stripe/stripe-node/pull/2413), [#2430](https://github.com/stripe/stripe-node/pull/2430), [#2428](https://github.com/stripe/stripe-node/pull/2428) Update generated code based on incoming API changes in the `2025-09-30.clover` API version. <!-- .hark/changes/2025-09-23_stripe-openapi_2413-2430-2428.change.md -->
+* ⚠️ [#2402](https://github.com/stripe/stripe-node/pull/2402) Update generated code based on incoming API changes in the `2025-09-30.clover` API version. <!-- .hark/changes/2025-09-23_stripe-openapi_2413-2430-2428.change.md -->
   * ⚠️ Remove support for `balance_report` and `payout_reconciliation_report` on `AccountSession.components` and `AccountSessionCreateParams.components`
   * ⚠️ Remove support for values `saturday` and `sunday` from enums `Account.settings.payouts.schedule.weekly_payout_days`, `AccountCreateParams.settings.payouts.schedule.weekly_payout_days`, and `AccountUpdateParams.settings.payouts.schedule.weekly_payout_days`
     * Add support for new values `external_request` and `unsupported_business_type` on enums `Account.future_requirements.errors[].code`, `Account.requirements.errors[].code`, `BankAccount.future_requirements.errors[].code`, `BankAccount.requirements.errors[].code`, `Capability.future_requirements.errors[].code`, `Capability.requirements.errors[].code`, `Person.future_requirements.errors[].code`, and `Person.requirements.errors[].code`
@@ -1858,39 +1861,41 @@ This release changes the pinned API version to `2024-09-30.acacia`.
 This release changes the pinned API version to `2024-06-20`.
 
 * [#2118](https://github.com/stripe/stripe-node/pull/2118) Use worker module in Bun <!-- .hark/changes/2024-06-24_prathmesh_use-worker-module.change.md -->
-* [#2113](https://github.com/stripe/stripe-node/pull/2113) Please read the [API Changelog](https://docs.stripe.com/changelog/2024-06-20) and carefully review the API changes before upgrading. <!-- .hark/changes/2024-06-24_stripe-openapi_please-read-api.change.md -->
+* [#2113](https://github.com/stripe/stripe-node/pull/2113) Please read the API Changelog and carefully review the API changes before upgrading. <!-- .hark/changes/2024-06-24_stripe-openapi_please-read-api.change.md -->
 
   ### ⚠️ Breaking changes
 
-    * Remove the unused resource `PlatformTaxFee`
-    * Rename `volume_decimal` to `quantity_decimal` on
-      *  `Issuing.AuthorizationCaptureParams.testHelpers.purchase_details.fuel`,
-      *  `Issuing.Transaction.purchase_details.fuel`,
-      *  `Issuing.TransactionCreateForceCaptureParams.testHelpers.purchase_details.fuel`, and
-      *  `Issuing.TransactionCreateUnlinkedRefundParams.testHelpers.purchase_details.fuel`
-    * `Capabilities.Requirements.disabled_reason` and `Capabilities.Requirements.disabled_reason` are now enums with the below values
-      * `other`
-      * `paused.inactivity`
-      * `pending.onboarding`
-      * `pending.review`
-      * `platform_disabled`
-      * `platform_paused`
-      * `rejected.inactivity`
-      * `rejected.other`
-      * `rejected.unsupported_business`
-      * `requirements.fields_needed`
+  - Remove the unused resource `PlatformTaxFee`
+  - Rename `volume_decimal` to `quantity_decimal` on
+    - `Issuing.AuthorizationCaptureParams.testHelpers.purchase_details.fuel`,
+    - `Issuing.Transaction.purchase_details.fuel`,
+    - `Issuing.TransactionCreateForceCaptureParams.testHelpers.purchase_details.fuel`, and
+    - `Issuing.TransactionCreateUnlinkedRefundParams.testHelpers.purchase_details.fuel`
+  - `Capabilities.Requirements.disabled_reason` and `Capabilities.Requirements.disabled_reason` are now enums with the below values
+    - `other`
+    - `paused.inactivity`
+    - `pending.onboarding`
+    - `pending.review`
+    - `platform_disabled`
+    - `platform_paused`
+    - `rejected.inactivity`
+    - `rejected.other`
+    - `rejected.unsupported_business`
+    - `requirements.fields_needed`
 
   ### Additions
 
-    * Add support for new values `charging_minute`, `imperial_gallon`, `kilogram`, `kilowatt_hour`, and `pound` on enums `Issuing.AuthorizationCaptureParams.testHelpers.purchase_details.fuel.unit`, `Issuing.TransactionCreateForceCaptureParams.testHelpers.purchase_details.fuel.unit`, and `Issuing.TransactionCreateUnlinkedRefundParams.testHelpers.purchase_details.fuel.unit`
-    * Add support for new values `card_canceled`, `card_expired`, `cardholder_blocked`, `insecure_authorization_method`, and `pin_blocked` on enum `Issuing.Authorization.request_history[].reason`
-  * Add support for `finalize_amount` test helper method on resource `Issuing.Authorization`
-  * Add support for new value `ch_uid` on enums `Checkout.Session.customer_details.tax_ids[].type`, `Invoice.customer_tax_ids[].type`, `Tax.Calculation.customer_details.tax_ids[].type`, `Tax.Transaction.customer_details.tax_ids[].type`, and `TaxId.type`
-  * Add support for new value `ch_uid` on enums `CustomerCreateParams.tax_id_data[].type`, `InvoiceCreatePreviewParams.customer_details.tax_ids[].type`, `InvoiceUpcomingLinesParams.customer_details.tax_ids[].type`, `InvoiceUpcomingParams.customer_details.tax_ids[].type`, `Tax.CalculationCreateParams.customer_details.tax_ids[].type`, and `TaxIdCreateParams.type`
-  * Add support for `fleet` on `Issuing.AuthorizationCaptureParams.testHelpers.purchase_details`, `Issuing.AuthorizationCreateParams.testHelpers`, `Issuing.Authorization`, `Issuing.Transaction.purchase_details`, `Issuing.TransactionCreateForceCaptureParams.testHelpers.purchase_details`, and `Issuing.TransactionCreateUnlinkedRefundParams.testHelpers.purchase_details`
-  * Add support for `fuel` on `Issuing.AuthorizationCreateParams.testHelpers` and `Issuing.Authorization`
-  * Add support for `industry_product_code` and `quantity_decimal` on `Issuing.AuthorizationCaptureParams.testHelpers.purchase_details.fuel`, `Issuing.Transaction.purchase_details.fuel`, `Issuing.TransactionCreateForceCaptureParams.testHelpers.purchase_details.fuel`, and `Issuing.TransactionCreateUnlinkedRefundParams.testHelpers.purchase_details.fuel`
-  * Add support for new value `2024-06-20` on enum `WebhookEndpointCreateParams.api_version`
+  - Add support for new values `charging_minute`, `imperial_gallon`, `kilogram`, `kilowatt_hour`, and `pound` on enums `Issuing.AuthorizationCaptureParams.testHelpers.purchase_details.fuel.unit`, `Issuing.TransactionCreateForceCaptureParams.testHelpers.purchase_details.fuel.unit`, and `Issuing.TransactionCreateUnlinkedRefundParams.testHelpers.purchase_details.fuel.unit`
+  - Add support for new values `card_canceled`, `card_expired`, `cardholder_blocked`, `insecure_authorization_method`, and `pin_blocked` on enum `Issuing.Authorization.request_history[].reason`
+  - Add support for `finalize_amount` test helper method on resource `Issuing.Authorization`
+  - Add support for new value `ch_uid` on enums `Checkout.Session.customer_details.tax_ids[].type`, `Invoice.customer_tax_ids[].type`, `Tax.Calculation.customer_details.tax_ids[].type`, `Tax.Transaction.customer_details.tax_ids[].type`, and `TaxId.type`
+  - Add support for new value `ch_uid` on enums `CustomerCreateParams.tax_id_data[].type`, `InvoiceCreatePreviewParams.customer_details.tax_ids[].type`, `InvoiceUpcomingLinesParams.customer_details.tax_ids[].type`, `InvoiceUpcomingParams.customer_details.tax_ids[].type`, `Tax.CalculationCreateParams.customer_details.tax_ids[].type`, and `TaxIdCreateParams.type`
+  - Add support for `fleet` on `Issuing.AuthorizationCaptureParams.testHelpers.purchase_details`, `Issuing.AuthorizationCreateParams.testHelpers`, `Issuing.Authorization`, `Issuing.Transaction.purchase_details`, `Issuing.TransactionCreateForceCaptureParams.testHelpers.purchase_details`, and `Issuing.TransactionCreateUnlinkedRefundParams.testHelpers.purchase_details`
+  - Add support for `fuel` on `Issuing.AuthorizationCreateParams.testHelpers` and `Issuing.Authorization`
+  - Add support for `industry_product_code` and `quantity_decimal` on `Issuing.AuthorizationCaptureParams.testHelpers.purchase_details.fuel`, `Issuing.Transaction.purchase_details.fuel`, `Issuing.TransactionCreateForceCaptureParams.testHelpers.purchase_details.fuel`, and `Issuing.TransactionCreateUnlinkedRefundParams.testHelpers.purchase_details.fuel`
+  - Add support for new value `2024-06-20` on enum `WebhookEndpointCreateParams.api_version`
+
+  See [API Changelog](https://docs.stripe.com/changelog/2024-06-20).
 
 ## <a id="15-12-0"></a>15.12.0 - 2024-06-17
 * [#2111](https://github.com/stripe/stripe-node/pull/2111) Where params are union of types, merge the types instead of having numbered suffixes in type names <!-- .hark/changes/2024-06-14_ramya_where-params-union.change.md -->
@@ -2430,7 +2435,6 @@ This release changes the pinned API version to `2024-04-10`.
 ## <a id="14-0-0"></a>14.0.0 - 2023-10-16
 This release changes the pinned API version to `2023-10-16`.
 
-* Please read the [API Changelog](https://docs.stripe.com/changelog/2023-10-16) and carefully review the API changes before upgrading `stripe` package. <!-- .hark/changes/2023-10-16_unknown_please-read-api.change.md -->
 * [#1932](https://github.com/stripe/stripe-node/pull/1932) Update generated code <!-- .hark/changes/2023-10-16_stripe-openapi_update-generated-code.change.md -->
   * Add support for `legal_guardian` on `AccountPersonsParams.relationship` and `TokenCreateParams.person.relationship`
   * Add support for new values `invalid_address_highway_contract_box`, `invalid_address_private_mailbox`, `invalid_business_profile_name_denylisted`, `invalid_business_profile_name`, `invalid_company_name_denylisted`, `invalid_dob_age_over_maximum`, `invalid_product_description_length`, `invalid_product_description_url_match`, `invalid_statement_descriptor_business_mismatch`, `invalid_statement_descriptor_denylisted`, `invalid_statement_descriptor_length`, `invalid_statement_descriptor_prefix_denylisted`, `invalid_statement_descriptor_prefix_mismatch`, `invalid_tax_id_format`, `invalid_tax_id`, `invalid_url_denylisted`, `invalid_url_format`, `invalid_url_length`, `invalid_url_web_presence_detected`, `invalid_url_website_business_information_mismatch`, `invalid_url_website_empty`, `invalid_url_website_inaccessible_geoblocked`, `invalid_url_website_inaccessible_password_protected`, `invalid_url_website_inaccessible`, `invalid_url_website_incomplete_cancellation_policy`, `invalid_url_website_incomplete_customer_service_details`, `invalid_url_website_incomplete_legal_restrictions`, `invalid_url_website_incomplete_refund_policy`, `invalid_url_website_incomplete_return_policy`, `invalid_url_website_incomplete_terms_and_conditions`, `invalid_url_website_incomplete_under_construction`, `invalid_url_website_incomplete`, and `invalid_url_website_other` on enums `Account.future_requirements.errors[].code`, `Account.requirements.errors[].code`, `BankAccount.future_requirements.errors[].code`, and `BankAccount.requirements.errors[].code`
@@ -2541,9 +2545,9 @@ This release changes the pinned API version to `2023-08-16`.
 
 * ⚠️ [#1803](https://github.com/stripe/stripe-node/pull/1803) Change the default behavior to perform 1 reattempt on retryable request failures (previously the default was 0). <!-- .hark/changes/2023-06-02_richardm_change-default-behavior.change.md -->
 * [#1808](https://github.com/stripe/stripe-node/pull/1808) Allow request-level options to disable retries. <!-- .hark/changes/2023-08-16_anniel_allow-request-level.change.md -->
-* More information is available in the [stripe-node v13 migration guide](https://github.com/stripe/stripe-node/wiki/Migration-guide-for-v13) <!-- .hark/changes/2023-08-16_unknown_more-information-available.change.md -->
-* Please read the [API Changelog](https://docs.stripe.com/changelog/2023-08-16) and carefully review the API changes before upgrading `stripe-node`. <!-- .hark/changes/2023-08-16_unknown_please-read-api.change.md -->
-* ⚠️ Remove deprecated `del` method on `Subscriptions`. Please use the `cancel` method instead, which was introduced in [v9.14.0](https://github.com/stripe/stripe-node/blob/master/CHANGELOG.md#9140---2022-07-18): <!-- .hark/changes/2023-08-16_unknown_remove-deprecated-del.change.md -->
+* ⚠️ Remove deprecated `del` method on `Subscriptions`. <!-- .hark/changes/2023-08-16_unknown_remove-deprecated-del.change.md -->
+
+  Please use the `cancel` method instead, which was introduced in [v9.14.0](https://github.com/stripe/stripe-node/blob/master/CHANGELOG.md#9140---2022-07-18):
 * ⚠️ [#1872](https://github.com/stripe/stripe-node/pull/1872) Update generated code <!-- .hark/changes/2023-08-16_stripe-openapi_update-generated-code.change.md -->
   * ⚠️Add support for new values `verification_directors_mismatch`, `verification_document_directors_mismatch`, `verification_extraneous_directors`, and `verification_missing_directors` on enums `Account.future_requirements.errors[].code`, `Account.requirements.errors[].code`, `BankAccount.future_requirements.errors[].code`, and `BankAccount.requirements.errors[].code`
   * ⚠️Remove support for values `custom_account_update` and `custom_account_verification` from enum `AccountLinkCreateParams.type`
@@ -2594,7 +2598,9 @@ This release changes the pinned API version to `2023-08-16`.
   * Add support for `monthly_estimated_revenue` on `Account.business_profile`, `AccountCreateParams.business_profile`, and `AccountUpdateParams.business_profile`
 
 ## <a id="12-15-0"></a>12.15.0 - 2023-07-27
-* This version included a breaking change [#1859](https://github.com/stripe/stripe-node/pull/1859) that we should not have released. It has been deprecated on npmjs.org. Please do not use this version. <!-- .hark/changes/2023-07-27_unknown_version-included-breaking.change.md -->
+* This version included a breaking change #1859 that we should not have released. <!-- .hark/changes/2023-07-27_unknown_version-included-breaking.change.md -->
+
+  It has been deprecated on npmjs.org. Please do not use this version.
 
 ## <a id="12-14-0"></a>12.14.0 - 2023-07-20
 * [#1848](https://github.com/stripe/stripe-node/pull/1848) Changelog: `CheckoutSessionCreateParams` -> `Checkout.SessionCreateParams` <!-- .hark/changes/2023-07-17_richardm_changelog-checkoutsess-checkout.change.md -->
@@ -3145,10 +3151,14 @@ This release includes breaking changes resulting from:
 
 "⚠️" symbol highlights breaking changes.
 
-* Cleaning up the SDK to remove deprecated/unused APIs and rename classes/methods/properties to sync with product APIs. Read more detailed description at https://github.com/stripe/stripe-node/wiki/Migration-guide-for-v10. <!-- .hark/changes/2022-08-02_unknown_cleaning-up-sdk.change.md -->
-* Moving to use the new API version "2022-08-01". To learn more about these changes to Stripe products, see https://docs.stripe.com/changelog/2022-08-01 <!-- .hark/changes/2022-08-02_unknown_moving-use-new.change.md -->
 * [#1493](https://github.com/stripe/stripe-node/pull/1493) Next major release changes <!-- .hark/changes/2022-08-01_kamil_next-major-release.change.md -->
 * [#1497](https://github.com/stripe/stripe-node/pull/1497) API Updates <!-- .hark/changes/2022-08-02_pakrym_api-updates.change.md -->
+* Cleaning up the SDK to remove deprecated/unused APIs and rename classes/methods/properties to sync with product APIs. <!-- .hark/changes/2022-08-02_unknown_cleaning-up-sdk.change.md -->
+
+  Read more detailed description at https://github.com/stripe/stripe-node/wiki/Migration-guide-for-v10.
+* Moving to use the new API version "2022-08-01". <!-- .hark/changes/2022-08-02_unknown_moving-use-new.change.md -->
+
+  To learn more about these changes to Stripe products, see https://docs.stripe.com/changelog/2022-08-01
 
 ### Added
 * Add support for new value `invalid_tos_acceptance` on enums `Account.future_requirements.errors[].code`, `Account.requirements.errors[].code`, `Capability.future_requirements.errors[].code`, `Capability.requirements.errors[].code`, `Person.future_requirements.errors[].code`, and `Person.requirements.errors[].code` <!-- .hark/changes/2022-08-02_unknown_add-support-new.change.md -->
@@ -3173,9 +3183,11 @@ This release includes breaking changes resulting from:
 * ⚠️ Remove `order.payment_failed`, `transfer.failed`, and `transfer.paid`. The events were deprecated. <!-- .hark/changes/2022-08-02_unknown_remove-order-paymentfaile.change.md -->
 * ⚠️ Remove `Recipient` resource and`recipient` property from `Card` resource. <!-- .hark/changes/2022-08-02_unknown_remove-recipient-resource.change.md -->
 * ⚠️ Remove `redirect_url` from `LoginLinks` definition. The property is no longer supported. <!-- .hark/changes/2022-08-02_unknown_remove-redirecturl-loginlinks.change.md -->
-* ⚠️ Remove `retrieveDetails` method from `Issuing.Card` resource. The method was unsupported. Read more at https://stripe.com/docs/issuing/cards/virtual. <!-- .hark/changes/2022-08-02_unknown_remove-retrievedeta-method.change.md -->
 * ⚠️ Remove `Stripe.DeletedAlipayAccount` and `Stripe.DeletedBitcoinReceiver` from possible values of `source` property in `PaymentIntent`. <!-- .hark/changes/2022-08-02_unknown_remove-stripe-deletedalipa.change.md -->
 * ⚠️ Remove `treasury.received_credit.reversed` webhook event constant. Please use `treasury.received_credit.returned` instead. <!-- .hark/changes/2022-08-02_unknown_remove-treasury-receivedcred.change.md -->
+* ⚠️ Remove `retrieveDetails` method from `Issuing.Card` resource. <!-- .hark/changes/2022-08-02_unknown_remove-retrievedeta-method.change.md -->
+
+  The method was unsupported. Read more at https://stripe.com/docs/issuing/cards/virtual.
 
 ### ⚠️ Renamed
 * ⚠️ Rename `InvoiceLineItemListUpcomingParams` to `InvoiceListUpcomingLinesParams`. <!-- .hark/changes/2022-08-02_unknown_rename-invoicelinei-invoicelistu.change.md -->
@@ -3355,16 +3367,16 @@ This release includes breaking changes resulting from:
 Major version release - The [migration guide](https://github.com/stripe/stripe-node/wiki/Migration-Guide-for-v9) contains a detailed list of backwards-incompatible changes with upgrade instructions.
 (⚠️ = breaking changes):
 
-* ⚠️ [#1415](https://github.com/stripe/stripe-node/pull/1415) [#1417](https://github.com/stripe/stripe-node/pull/1417) API Updates <!-- .hark/changes/2022-05-09_richardm_1417-api-updates.change.md -->
-  * ⚠️ Replace the legacy `Order` API with the new `Order` API.
-    * Resource modified: `Order`.
-    * New methods: `cancel`, `list_line_items`, `reopen`, and `submit`
-    * Removed methods: `pay` and `return_order`
-    * Removed resources: `OrderItem` and `OrderReturn`
-    * Removed references from other resources: `Charge.order`
-  * Add support for `amount_discount`, `amount_tax`, and `product` on `LineItem`
-  * Change type of `Charge.shipping.name`, `Checkout.Session.shipping.name`, `Customer.shipping.name`, `Invoice.customer_shipping.name`, `PaymentIntent.shipping.name`, `ShippingDetails.name`, and `Source.source_order.shipping.name` from `nullable(string)` to `string`
 * ⚠️ [#1336](https://github.com/stripe/stripe-node/pull/1336) feat(http-client): retry closed connection errors <!-- .hark/changes/2022-05-09_richardm_feat-http-client.change.md -->
+* ⚠️ [#1415](https://github.com/stripe/stripe-node/pull/1415) API Updates <!-- .hark/changes/2022-05-09_richardm_1417-api-updates.change.md -->
+  - ⚠️ Replace the legacy `Order` API with the new `Order` API.
+    - Resource modified: `Order`.
+    - New methods: `cancel`, `list_line_items`, `reopen`, and `submit`
+    - Removed methods: `pay` and `return_order`
+    - Removed resources: `OrderItem` and `OrderReturn`
+    - Removed references from other resources: `Charge.order`
+  - Add support for `amount_discount`, `amount_tax`, and `product` on `LineItem`
+  - Change type of `Charge.shipping.name`, `Checkout.Session.shipping.name`, `Customer.shipping.name`, `Invoice.customer_shipping.name`, `PaymentIntent.shipping.name`, `ShippingDetails.name`, and `Source.source_order.shipping.name` from `nullable(string)` to `string`
 
 ## <a id="8-222-0"></a>8.222.0 - 2022-05-05
 * [#1414](https://github.com/stripe/stripe-node/pull/1414) API Updates <!-- .hark/changes/2022-05-05_dcr_api-updates.change.md -->
@@ -3523,7 +3535,7 @@ Major version release - The [migration guide](https://github.com/stripe/stripe-n
   * Add support for `proration_details` on `InvoiceLineItem`
 
 ## <a id="8-206-0"></a>8.206.0 - 2022-03-01
-* [#1361](https://github.com/stripe/stripe-node/pull/1361) [#1362](https://github.com/stripe/stripe-node/pull/1362) API Updates <!-- .hark/changes/2022-03-01_richardm_1362-api-updates.change.md -->
+* [#1361](https://github.com/stripe/stripe-node/pull/1361) API Updates <!-- .hark/changes/2022-03-01_richardm_1362-api-updates.change.md -->
   * Add support for new resource `TestHelpers.TestClock`
   * Add support for `test_clock` on `CustomerCreateParams`, `Customer`, `Invoice`, `InvoiceItem`, `QuoteCreateParams`, `Quote`, `Subscription`, and `SubscriptionSchedule`
   * Add support for `pending_invoice_items_behavior` on `InvoiceCreateParams`
@@ -3749,9 +3761,9 @@ Major version release - The [migration guide](https://github.com/stripe/stripe-n
   * Add support for `alternatives` on `Account.requirements`, `Capability.requirements`, and `Person.requirements`
 
 ## <a id="8-173-0"></a>8.173.0 - 2021-09-01
-* [#1230](https://github.com/stripe/stripe-node/pull/1230) [#1228](https://github.com/stripe/stripe-node/pull/1228) API Updates <!-- .hark/changes/2021-09-01_richardm_1228-api-updates.change.md -->
-  * Add support for `after_expiration`, `consent_collection`, and `expires_at` on `Checkout.SessionCreateParams` and `Checkout.Session`
-  * Add support for `consent` and `recovered_from` on `Checkout.Session`
+* [#1230](https://github.com/stripe/stripe-node/pull/1230) API Updates <!-- .hark/changes/2021-09-01_richardm_1228-api-updates.change.md -->
+  - Add support for `after_expiration`, `consent_collection`, and `expires_at` on `Checkout.SessionCreateParams` and `Checkout.Session`
+  - Add support for `consent` and `recovered_from` on `Checkout.Session`
 
 ## <a id="8-172-0"></a>8.172.0 - 2021-08-31
 * [#1198](https://github.com/stripe/stripe-node/pull/1198) Add support for  paginting SearchResult objects. <!-- .hark/changes/2021-08-30_richardm_add-support-paginting.change.md -->
@@ -3808,7 +3820,7 @@ Major version release - The [migration guide](https://github.com/stripe/stripe-n
   * Add support for `ideal` on `PaymentIntentCreateParams.payment_method_options`, `PaymentIntentUpdateParams.payment_method_options`, `PaymentIntentConfirmParams.payment_method_options`, and `PaymentIntent.payment_method_options`
 
 ## <a id="8-163-0"></a>8.163.0 - 2021-07-15
-* [#1102](https://github.com/stripe/stripe-node/pull/1102) , [#1191](https://github.com/stripe/stripe-node/pull/1191) Add support for `stripeAccount` when initializing the client <!-- .hark/changes/2021-07-15_richardm_1191-add-support.change.md -->
+* [#1102](https://github.com/stripe/stripe-node/pull/1102) Add support for `stripeAccount` when initializing the client <!-- .hark/changes/2021-07-15_richardm_1191-add-support.change.md -->
 
 ## <a id="8-162-0"></a>8.162.0 - 2021-07-14
 * [#1192](https://github.com/stripe/stripe-node/pull/1192) Update links to Stripe.js docs <!-- .hark/changes/2021-07-13_remi_update-links-stripe.change.md -->
