@@ -17,6 +17,7 @@ import {CryptoProvider} from './crypto/CryptoProvider.js';
 import {HttpClient, HttpClientResponse} from './net/HttpClient.js';
 import {PlatformFunctions} from './platform/PlatformFunctions.js';
 import * as resources from './resources.js';
+import {tagNamespace} from './sdkAdoption.js';
 import {
   createApiKeyAuthenticator,
   decodePayload,
@@ -1327,6 +1328,7 @@ export class Stripe {
     // account property is added for backward compatibility
     this.account = this.accounts;
     this.oauth = new OAuthResource(this);
+    this.oauth._usageNamespace = 'not_applicable';
 
     // this._prepResources();
   }
