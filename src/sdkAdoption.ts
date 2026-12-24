@@ -38,9 +38,21 @@ export function tagNamespace(node: Node, namespace: SdkNamespace): void {
   for (const key of Object.keys(node)) {
     const child = node[key];
     if (isResource(child)) {
-      child._usageNamespace = namespace;
+      tagResource(child, namespace);
     } else if (isNamespace(child, key)) {
       tagNamespace(child, namespace);
+    }
+  }
+}
+
+// Resources can nest sub-resources (e.g. `v2.core.accounts.persons`). Only
+// descend into children that are themselves resources: a resource also holds
+// back-references to the client (`_stripe`), which must never be traversed.
+function tagResource(resource: Node, namespace: SdkNamespace): void {
+  resource._usageNamespace = namespace;
+  for (const child of Object.values(resource)) {
+    if (isResource(child)) {
+      tagResource(child, namespace);
     }
   }
 }

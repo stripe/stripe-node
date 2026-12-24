@@ -730,6 +730,15 @@ describe('Client Telemetry', () => {
       expect(usageByRequestId.req_2).to.deep.equal(labels('v1'));
     });
 
+    it('tags resources nested under other resources', async () => {
+      const {stripe} = await startServer();
+
+      expect(stripe.v2.core.accounts.persons._usageNamespace).to.equal('v2');
+      expect(stripe.v2.core.accounts.personTokens._usageNamespace).to.equal(
+        'v2'
+      );
+    });
+
     it('labels oauth as not applicable', async () => {
       const {stripe, usageByRequestId} = await startServer();
       await stripe.oauth.deauthorize({client_id: 'ca_1', stripe_user_id: 'a'});
