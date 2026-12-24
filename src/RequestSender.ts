@@ -855,10 +855,12 @@ export class RequestSender {
             );
         })
         .catch((e: any) => {
-          throw new StripeError({
-            message: 'Unable to authenticate the request',
-            exception: e,
-          });
+           return callback(
+            new StripeError({
+                  message: 'Unable to authenticate the request',
+                  exception: e,
+                })
+          );
         });
     };
 
