@@ -1268,6 +1268,27 @@ describe('RequestSender', () => {
           });
       });
 
+      it('rejects with a StripeError when the authenticator fails', (done) => {
+        realStripe.charges
+          .create(options.data, {
+            authenticator: () => Promise.reject(new Error('auth blew up')),
+          })
+          .then(() => {
+            done(new Error('Expected an error'));
+          })
+          .catch((err) => {
+            try {
+              expect(err).to.be.instanceOf(StripeError);
+              expect(err.message).to.equal(
+                'Unable to authenticate the request'
+              );
+              done();
+            } catch (assertionError) {
+              done(assertionError);
+            }
+          });
+      });
+
       it('throws an error on connection timeout', (done) => {
         return getTestServerStripe(
           {timeout: 10, maxNetworkRetries: 0},
