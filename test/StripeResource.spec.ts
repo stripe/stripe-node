@@ -197,7 +197,7 @@ describe('StripeResource', () => {
           .then(() => {
             expect(
               stripe._requestSender._stripe.LAST_REQUEST.usage
-            ).to.deep.equal(['llama', 'bufo']);
+            ).to.deep.equal(['llama', 'bufo', 'sdk_namespace:unknown']);
           });
       });
     });

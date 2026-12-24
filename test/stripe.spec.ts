@@ -1075,7 +1075,7 @@ describe('Stripe Module', function() {
             expect(telemetryHeader).to.exist;
             expect(
               JSON.parse(telemetryHeader).last_request_metrics.usage
-            ).to.deep.equal(['fetch_event']);
+            ).to.deep.equal(['fetch_event', 'sdk_namespace:not_applicable']);
 
             closeServer();
             done();
@@ -1303,7 +1303,10 @@ describe('Stripe Module', function() {
             await event.fetchRelatedObject();
             expect(
               JSON.parse(telemetryHeader).last_request_metrics.usage
-            ).to.deep.equal(['fetch_related_object']);
+            ).to.deep.equal([
+              'fetch_related_object',
+              'sdk_namespace:not_applicable',
+            ]);
 
             closeServer();
             done();
@@ -1815,7 +1818,7 @@ describe('Stripe Module', function() {
             expect(telemetryHeader).to.exist;
             expect(
               JSON.parse(telemetryHeader).last_request_metrics.usage
-            ).to.deep.equal(['fetch_event']);
+            ).to.deep.equal(['fetch_event', 'sdk_namespace:not_applicable']);
 
             closeServer();
             done();
@@ -2043,7 +2046,10 @@ describe('Stripe Module', function() {
             await event.fetchRelatedObject();
             expect(
               JSON.parse(telemetryHeader).last_request_metrics.usage
-            ).to.deep.equal(['fetch_related_object']);
+            ).to.deep.equal([
+              'fetch_related_object',
+              'sdk_namespace:not_applicable',
+            ]);
 
             closeServer();
             done();
@@ -2404,7 +2410,7 @@ describe('Stripe Module', function() {
             );
             expect(
               JSON.parse(telemetryHeader).last_request_metrics.usage
-            ).to.deep.equal(['raw_request']);
+            ).to.deep.equal(['raw_request', 'sdk_namespace:not_applicable']);
             closeServer();
             done();
           } catch (err) {
