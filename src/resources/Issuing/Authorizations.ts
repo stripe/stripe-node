@@ -2591,7 +2591,7 @@ export namespace Authorization {
     }
 
     export namespace SecondaryCredential {
-      export type Funding = 'credit' | OtherString;
+      export type Funding = 'credit' | 'debit' | 'prepaid' | OtherString;
     }
   }
 

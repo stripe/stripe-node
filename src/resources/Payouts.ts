@@ -236,7 +236,7 @@ export interface Payout {
   trace_id: Payout.TraceId | null;
 
   /**
-   * Can be `bank_account` or `card`.
+   * Can be `bank_account`, `card`, or `payout_method`.
    */
   type: Payout.Type;
 }

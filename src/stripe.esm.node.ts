@@ -807,6 +807,8 @@ import {FundingInstructions} from './resources/FundingInstructions.js';
 import {LineItem} from './resources/LineItems.js';
 import {PaymentMethodBalance} from './resources/PaymentMethodBalances.js';
 import {PricingExperimentAssignment} from './resources/PricingExperimentAssignments.js';
+import {PricingGroup} from './resources/PricingGroups.js';
+import {PricingGroupMembership} from './resources/PricingGroupMemberships.js';
 import {Profile} from './resources/Profiles.js';
 import {QuoteLine} from './resources/QuoteLines.js';
 import {ReserveTransaction} from './resources/ReserveTransactions.js';
@@ -1079,6 +1081,10 @@ import {
   PriceCreatedEvent,
   PriceDeletedEvent,
   PriceUpdatedEvent,
+  PricingGroupCreatedEvent,
+  PricingGroupDeletedEvent,
+  PricingGroupUpdatedEvent,
+  PricingGroupMembershipUpdatedEvent,
   PrivacyRedactionJobCanceledEvent,
   PrivacyRedactionJobCreatedEvent,
   PrivacyRedactionJobReadyEvent,
@@ -2990,6 +2996,8 @@ export declare namespace Stripe {
   export {LineItem};
   export {PaymentMethodBalance};
   export {PricingExperimentAssignment};
+  export {PricingGroup};
+  export {PricingGroupMembership};
   export {Profile};
   export {QuoteLine};
   export {ReserveTransaction};
@@ -3251,6 +3259,10 @@ export declare namespace Stripe {
     PriceCreatedEvent,
     PriceDeletedEvent,
     PriceUpdatedEvent,
+    PricingGroupCreatedEvent,
+    PricingGroupDeletedEvent,
+    PricingGroupUpdatedEvent,
+    PricingGroupMembershipUpdatedEvent,
     PrivacyRedactionJobCanceledEvent,
     PrivacyRedactionJobCreatedEvent,
     PrivacyRedactionJobReadyEvent,

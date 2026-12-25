@@ -198,7 +198,25 @@ export namespace FeeEntry {
 
     export interface Network {
       /**
-       * Human-readable product name, e.g. "Card payments - Stripe fee".
+       * The card brand for this network cost, e.g. `visa`, `mastercard`, `amex`,
+       * `cartes_bancaires` or `unknown`. The list of values is non-exhaustive. Null for network
+       * fees that aren't tied to a card brand.
+       */
+      card_brand?: string;
+
+      /**
+       * The human-readable network plan name, matching the Cost+ IC+ report. This is a display
+       * string, not a stable identifier.
+       */
+      cost_plan_name?: string;
+
+      /**
+       * The category of network cost. Currently populated only for IC+ network costs.
+       */
+      cost_type?: Network.CostType;
+
+      /**
+       * Human-readable product name, e.g. "Card payments - Network fee".
        */
       feature_name?: string;
     }
@@ -223,6 +241,15 @@ export namespace FeeEntry {
       | 'shared_payment_token_issuer'
       | 'stripe'
       | OtherString;
+
+    export namespace Network {
+      export type CostType =
+        | 'card_scheme'
+        | 'discount'
+        | 'interchange'
+        | 'non_transactional_card_scheme'
+        | OtherString;
+    }
   }
 
   export namespace Tax {

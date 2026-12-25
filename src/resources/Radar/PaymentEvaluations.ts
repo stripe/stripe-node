@@ -299,12 +299,12 @@ export namespace PaymentEvaluation {
     /**
      * The likelihood that a bot, agent, or automated process is responsible for this `PaymentEvaluation`.
      */
-    bot?: Signals.Bot | null;
+    bot: Signals.Bot | null;
 
     /**
      * The likelihood that this `PaymentEvaluation` is part of a card testing attack.
      */
-    card_testing?: Signals.CardTesting | null;
+    card_testing: Signals.CardTesting | null;
 
     /**
      * The likelihood that this `PaymentEvaluation` results in an early fraud warning.
@@ -1181,7 +1181,7 @@ export namespace Radar {
       /**
        * ID for the Radar Session to associate with the payment evaluation. A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
        */
-      radar_session: string;
+      radar_session?: string;
     }
 
     export type RequestedSignal =
@@ -1268,7 +1268,7 @@ export namespace Radar {
         /**
          * ID of the payment method used in this payment evaluation.
          */
-        payment_method: string;
+        payment_method?: string;
 
         /**
          * Inline PayPal details.

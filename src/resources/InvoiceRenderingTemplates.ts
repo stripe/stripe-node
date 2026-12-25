@@ -263,6 +263,8 @@ export namespace InvoiceRenderingTemplate {
 
     export namespace InvoicePdf {
       export interface Block {
+        custom_html_cel?: Block.CustomHtmlCel;
+
         custom_plain_text?: Block.CustomPlainText;
 
         custom_plain_text_cel?: Block.CustomPlainTextCel;
@@ -279,6 +281,23 @@ export namespace InvoiceRenderingTemplate {
       }
 
       export namespace Block {
+        export interface CustomHtmlCel {
+          /**
+           * The inline CEL expression for this block. Present only when `type` is `code_snippet`.
+           */
+          code_snippet?: string;
+
+          /**
+           * ID of the File that contains the CEL expression for this block. Present only when `type` is `file`.
+           */
+          file?: string;
+
+          /**
+           * Where the CEL expression for this block comes from.
+           */
+          type: CustomHtmlCel.Type;
+        }
+
         export interface CustomPlainText {
           /**
            * Literal text to render, preserving whitespace and newlines.
@@ -294,6 +313,7 @@ export namespace InvoiceRenderingTemplate {
         }
 
         export type Type =
+          | 'custom_html_cel'
           | 'custom_plain_text'
           | 'custom_plain_text_cel'
           | 'footer_content'
@@ -301,10 +321,15 @@ export namespace InvoiceRenderingTemplate {
           | 'line_items'
           | 'parties'
           | 'payment_remittance_instructions'
+          | 'qr_code'
           | 'status_and_memo'
           | 'tax_footnotes'
           | 'title_and_logo'
           | OtherString;
+
+        export namespace CustomHtmlCel {
+          export type Type = 'code_snippet' | 'file' | OtherString;
+        }
       }
     }
 
@@ -470,6 +495,11 @@ export namespace InvoiceRenderingTemplateCreateParams {
     export namespace InvoicePdf {
       export interface Block {
         /**
+         * Configuration for a repeatable block whose HTML comes from a CEL expression. Omit this hash on a keyed update to retain the saved expression; supply it to replace the expression.
+         */
+        custom_html_cel?: Block.CustomHtmlCel;
+
+        /**
          * Configuration for a repeatable literal text block. Omit this hash on a keyed update to retain saved text; supply it to replace the text.
          */
         custom_plain_text?: Block.CustomPlainText;
@@ -491,6 +521,23 @@ export namespace InvoiceRenderingTemplateCreateParams {
       }
 
       export namespace Block {
+        export interface CustomHtmlCel {
+          /**
+           * A CEL expression that returns an HTML string, at most 5,000 characters. Required when `type` is `code_snippet`; rejected otherwise.
+           */
+          code_snippet?: string;
+
+          /**
+           * ID of a File containing one CEL expression that returns an HTML string, as UTF-8 text. Required when `type` is `file`; rejected otherwise.
+           */
+          file?: string;
+
+          /**
+           * How the CEL expression is supplied.
+           */
+          type: CustomHtmlCel.Type;
+        }
+
         export interface CustomPlainText {
           /**
            * Literal text to render, preserving whitespace and newlines. Required, at most 10,000 characters; an empty string renders no text.
@@ -506,6 +553,7 @@ export namespace InvoiceRenderingTemplateCreateParams {
         }
 
         export type Type =
+          | 'custom_html_cel'
           | 'custom_plain_text'
           | 'custom_plain_text_cel'
           | 'footer_content'
@@ -513,10 +561,15 @@ export namespace InvoiceRenderingTemplateCreateParams {
           | 'line_items'
           | 'parties'
           | 'payment_remittance_instructions'
+          | 'qr_code'
           | 'status_and_memo'
           | 'tax_footnotes'
           | 'title_and_logo'
           | OtherString;
+
+        export namespace CustomHtmlCel {
+          export type Type = 'code_snippet' | 'file' | OtherString;
+        }
       }
     }
 
@@ -703,6 +756,11 @@ export namespace InvoiceRenderingTemplateUpdateParams {
     export namespace InvoicePdf {
       export interface Block {
         /**
+         * Configuration for a repeatable block whose HTML comes from a CEL expression. Omit this hash on a keyed update to retain the saved expression; supply it to replace the expression.
+         */
+        custom_html_cel?: Block.CustomHtmlCel;
+
+        /**
          * Configuration for a repeatable literal text block. Omit this hash on a keyed update to retain saved text; supply it to replace the text.
          */
         custom_plain_text?: Block.CustomPlainText;
@@ -724,6 +782,23 @@ export namespace InvoiceRenderingTemplateUpdateParams {
       }
 
       export namespace Block {
+        export interface CustomHtmlCel {
+          /**
+           * A CEL expression that returns an HTML string, at most 5,000 characters. Required when `type` is `code_snippet`; rejected otherwise.
+           */
+          code_snippet?: string;
+
+          /**
+           * ID of a File containing one CEL expression that returns an HTML string, as UTF-8 text. Required when `type` is `file`; rejected otherwise.
+           */
+          file?: string;
+
+          /**
+           * How the CEL expression is supplied.
+           */
+          type: CustomHtmlCel.Type;
+        }
+
         export interface CustomPlainText {
           /**
            * Literal text to render, preserving whitespace and newlines. Required, at most 10,000 characters; an empty string renders no text.
@@ -739,6 +814,7 @@ export namespace InvoiceRenderingTemplateUpdateParams {
         }
 
         export type Type =
+          | 'custom_html_cel'
           | 'custom_plain_text'
           | 'custom_plain_text_cel'
           | 'footer_content'
@@ -746,10 +822,15 @@ export namespace InvoiceRenderingTemplateUpdateParams {
           | 'line_items'
           | 'parties'
           | 'payment_remittance_instructions'
+          | 'qr_code'
           | 'status_and_memo'
           | 'tax_footnotes'
           | 'title_and_logo'
           | OtherString;
+
+        export namespace CustomHtmlCel {
+          export type Type = 'code_snippet' | 'file' | OtherString;
+        }
       }
     }
 

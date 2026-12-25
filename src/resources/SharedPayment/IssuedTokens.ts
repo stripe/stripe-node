@@ -24,7 +24,7 @@ export class IssuedTokenResource extends StripeResource {
    * Creates a SharedPaymentIssuedToken.
    */
   create(
-    params: SharedPayment.IssuedTokenCreateParams,
+    params?: SharedPayment.IssuedTokenCreateParams,
     options?: RequestOptions
   ): Promise<Response<IssuedToken>> {
     return this._makeRequest(
@@ -153,6 +153,16 @@ export namespace IssuedToken {
 
   export interface NextAction {
     /**
+     * The selected verification method when `next_action.type` is `confirm_otp`.
+     */
+    confirm_otp?: NextAction.ConfirmOtp | null;
+
+    /**
+     * Available verification methods when `next_action.type` is `initiate_otp`.
+     */
+    initiate_otp?: NextAction.InitiateOtp | null;
+
+    /**
      * Contains details for handling the next action by redirecting the customer. Present when `next_action.type` is `redirect_to_url`.
      */
     redirect_to_url: NextAction.RedirectToUrl | null;
@@ -245,6 +255,20 @@ export namespace IssuedToken {
   }
 
   export namespace NextAction {
+    export interface ConfirmOtp {
+      /**
+       * The selected authentication method ID.
+       */
+      auth_method_id: string;
+    }
+
+    export interface InitiateOtp {
+      /**
+       * The available issuer-provided methods for receiving a verification code.
+       */
+      auth_methods: Array<InitiateOtp.AuthMethod>;
+    }
+
     export interface RedirectToUrl {
       /**
        * If the customer does not exit their browser while authenticating, they will be redirected to this specified URL after completion.
@@ -257,13 +281,41 @@ export namespace IssuedToken {
       url: string;
     }
 
-    export type Type = 'redirect_to_url' | 'use_stripe_sdk' | OtherString;
+    export type Type =
+      | 'confirm_otp'
+      | 'initiate_otp'
+      | 'redirect_to_url'
+      | 'use_stripe_sdk'
+      | OtherString;
 
     export interface UseStripeSdk {
       /**
        * A base64-encoded string used by Stripe.js and the iOS and Android client SDKs to handle the next action. Its content is subject to change.
        */
       value: string;
+    }
+
+    export namespace InitiateOtp {
+      export interface AuthMethod {
+        /**
+         * The opaque partner authentication method ID.
+         */
+        id: string;
+
+        /**
+         * The masked phone number or email address supplied by the issuer.
+         */
+        masked_destination: string | null;
+
+        /**
+         * The verification code delivery channel.
+         */
+        type: AuthMethod.Type;
+      }
+
+      export namespace AuthMethod {
+        export type Type = 'email' | 'sms' | OtherString;
+      }
     }
   }
 
@@ -401,11 +453,6 @@ export namespace IssuedToken {
 export namespace SharedPayment {
   export interface IssuedTokenCreateParams {
     /**
-     * Limits on how this SharedPaymentToken can be used.
-     */
-    usage_limits: IssuedTokenCreateParams.UsageLimits;
-
-    /**
      * Specifies which fields in the response should be expanded.
      */
     expand?: Array<string>;
@@ -452,39 +499,21 @@ export namespace SharedPayment {
     };
 
     /**
+     * {% if $features.spt_issuer_scoped_creation_lifecycle %}
+     * Limits on how this SharedPaymentToken can be used. Tokens created without usage limits expire after 10 minutes. You can't resolve these tokens.
+     * {% else /%}
+     * Limits on how this SharedPaymentToken can be used.
+     * {% /if %}
+     */
+    usage_limits?: IssuedTokenCreateParams.UsageLimits;
+
+    /**
      * Set to true when using Stripe.js, iOS, or Android client-side SDKs to handle next actions.
      */
     use_stripe_sdk?: boolean;
   }
 
   export namespace IssuedTokenCreateParams {
-    export interface UsageLimits {
-      /**
-       * Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
-       */
-      currency: string;
-
-      /**
-       * Time at which this SharedPaymentToken expires and can no longer be used to confirm a PaymentIntent.
-       */
-      expires_at?: number;
-
-      /**
-       * Max amount that can be captured using this SharedPaymentToken
-       */
-      max_amount: number;
-
-      /**
-       * The recurring schedule for the shared payment token's amount usage restrictions.
-       */
-      recurring?: UsageLimits.Recurring;
-
-      /**
-       * The recurring interval at which the shared payment token's amount usage restrictions reset.
-       */
-      recurring_interval?: UsageLimits.RecurringInterval;
-    }
-
     export interface ReferralFeeDetails {
       /**
        * The Customer to be invoiced for fees assessed.
@@ -512,6 +541,33 @@ export namespace SharedPayment {
        * A string that identifies the network that this SharedToken is being created for.
        */
       network_business_profile?: string;
+    }
+
+    export interface UsageLimits {
+      /**
+       * Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
+       */
+      currency: string;
+
+      /**
+       * Time at which this SharedPaymentToken expires and can no longer be used to confirm a PaymentIntent.
+       */
+      expires_at?: number;
+
+      /**
+       * Max amount that can be captured using this SharedPaymentToken
+       */
+      max_amount: number;
+
+      /**
+       * The recurring schedule for the shared payment token's amount usage restrictions.
+       */
+      recurring?: UsageLimits.Recurring;
+
+      /**
+       * The recurring interval at which the shared payment token's amount usage restrictions reset.
+       */
+      recurring_interval?: UsageLimits.RecurringInterval;
     }
 
     export namespace UsageLimits {

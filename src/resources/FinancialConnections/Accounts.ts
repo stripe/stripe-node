@@ -479,6 +479,11 @@ export namespace Account {
     next_refresh_available_at: number | null;
 
     /**
+     * The lookback mode configured for the platform when this refresh was requested: `extended` or `standard`. This is not a guarantee of the transaction history range actually retrieved.
+     */
+    requested_lookback?: TransactionRefresh.RequestedLookback;
+
+    /**
      * The status of the last refresh attempt.
      */
     status: TransactionRefresh.Status;
@@ -616,6 +621,8 @@ export namespace Account {
   }
 
   export namespace TransactionRefresh {
+    export type RequestedLookback = 'extended' | 'standard' | OtherString;
+
     export type Status = 'failed' | 'pending' | 'succeeded' | OtherString;
   }
 }

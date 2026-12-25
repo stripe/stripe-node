@@ -659,6 +659,8 @@ declare namespace StripeConstructor {
   export type LineItem = Stripe_.LineItem;
   export type PaymentMethodBalance = Stripe_.PaymentMethodBalance;
   export type PricingExperimentAssignment = Stripe_.PricingExperimentAssignment;
+  export type PricingGroup = Stripe_.PricingGroup;
+  export type PricingGroupMembership = Stripe_.PricingGroupMembership;
   export type Profile = Stripe_.Profile;
   export type QuoteLine = Stripe_.QuoteLine;
   export type ReserveTransaction = Stripe_.ReserveTransaction;
@@ -4662,9 +4664,13 @@ declare namespace StripeConstructor {
       export namespace InvoicePdf {
         export type Block = Stripe_.InvoiceRenderingTemplateCreateParams.RenderingSettings.InvoicePdf.Block;
         export namespace Block {
+          export type CustomHtmlCel = Stripe_.InvoiceRenderingTemplateCreateParams.RenderingSettings.InvoicePdf.Block.CustomHtmlCel;
           export type CustomPlainText = Stripe_.InvoiceRenderingTemplateCreateParams.RenderingSettings.InvoicePdf.Block.CustomPlainText;
           export type CustomPlainTextCel = Stripe_.InvoiceRenderingTemplateCreateParams.RenderingSettings.InvoicePdf.Block.CustomPlainTextCel;
           export type Type = Stripe_.InvoiceRenderingTemplateCreateParams.RenderingSettings.InvoicePdf.Block.Type;
+          export namespace CustomHtmlCel {
+            export type Type = Stripe_.InvoiceRenderingTemplateCreateParams.RenderingSettings.InvoicePdf.Block.CustomHtmlCel.Type;
+          }
         }
       }
       export namespace LineItems {
@@ -4694,9 +4700,13 @@ declare namespace StripeConstructor {
       export namespace InvoicePdf {
         export type Block = Stripe_.InvoiceRenderingTemplateUpdateParams.RenderingSettings.InvoicePdf.Block;
         export namespace Block {
+          export type CustomHtmlCel = Stripe_.InvoiceRenderingTemplateUpdateParams.RenderingSettings.InvoicePdf.Block.CustomHtmlCel;
           export type CustomPlainText = Stripe_.InvoiceRenderingTemplateUpdateParams.RenderingSettings.InvoicePdf.Block.CustomPlainText;
           export type CustomPlainTextCel = Stripe_.InvoiceRenderingTemplateUpdateParams.RenderingSettings.InvoicePdf.Block.CustomPlainTextCel;
           export type Type = Stripe_.InvoiceRenderingTemplateUpdateParams.RenderingSettings.InvoicePdf.Block.Type;
+          export namespace CustomHtmlCel {
+            export type Type = Stripe_.InvoiceRenderingTemplateUpdateParams.RenderingSettings.InvoicePdf.Block.CustomHtmlCel.Type;
+          }
         }
       }
       export namespace LineItems {
@@ -4730,9 +4740,13 @@ declare namespace StripeConstructor {
       export namespace InvoicePdf {
         export type Block = Stripe_.InvoiceRenderingTemplate.RenderingSettings.InvoicePdf.Block;
         export namespace Block {
+          export type CustomHtmlCel = Stripe_.InvoiceRenderingTemplate.RenderingSettings.InvoicePdf.Block.CustomHtmlCel;
           export type CustomPlainText = Stripe_.InvoiceRenderingTemplate.RenderingSettings.InvoicePdf.Block.CustomPlainText;
           export type CustomPlainTextCel = Stripe_.InvoiceRenderingTemplate.RenderingSettings.InvoicePdf.Block.CustomPlainTextCel;
           export type Type = Stripe_.InvoiceRenderingTemplate.RenderingSettings.InvoicePdf.Block.Type;
+          export namespace CustomHtmlCel {
+            export type Type = Stripe_.InvoiceRenderingTemplate.RenderingSettings.InvoicePdf.Block.CustomHtmlCel.Type;
+          }
         }
       }
       export namespace LineItems {
@@ -16775,6 +16789,10 @@ declare namespace StripeConstructor {
       }
     }
   }
+  export namespace PricingGroup {
+    export type PricingType = Stripe_.PricingGroup.PricingType;
+    export type Type = Stripe_.PricingGroup.Type;
+  }
   export namespace Profile {
     export type Branding = Stripe_.Profile.Branding;
     export namespace Branding {
@@ -19596,6 +19614,7 @@ declare namespace StripeConstructor {
         }
       }
       export namespace TransactionRefresh {
+        export type RequestedLookback = Stripe_.FinancialConnections.Account.TransactionRefresh.RequestedLookback;
         export type Status = Stripe_.FinancialConnections.Account.TransactionRefresh.Status;
       }
     }
@@ -20563,6 +20582,7 @@ declare namespace StripeConstructor {
       export type AmountDetails = Stripe_.Issuing.Transaction.AmountDetails;
       export type AtmData = Stripe_.Issuing.Transaction.AtmData;
       export type CryptoTransaction = Stripe_.Issuing.Transaction.CryptoTransaction;
+      export type FlexibleCredential = Stripe_.Issuing.Transaction.FlexibleCredential;
       export type MerchantData = Stripe_.Issuing.Transaction.MerchantData;
       export type NetworkData = Stripe_.Issuing.Transaction.NetworkData;
       export type PurchaseDetails = Stripe_.Issuing.Transaction.PurchaseDetails;
@@ -20580,6 +20600,9 @@ declare namespace StripeConstructor {
         export namespace CryptoTransactionFailed {
           export type Fee = Stripe_.Issuing.Transaction.CryptoTransaction.CryptoTransactionFailed.Fee;
         }
+      }
+      export namespace FlexibleCredential {
+        export type Funding = Stripe_.Issuing.Transaction.FlexibleCredential.Funding;
       }
       export namespace NetworkData {
         export type RoutedNetwork = Stripe_.Issuing.Transaction.NetworkData.RoutedNetwork;
@@ -21269,9 +21292,9 @@ declare namespace StripeConstructor {
       }
     }
     export namespace IssuedTokenCreateParams {
-      export type UsageLimits = Stripe_.SharedPayment.IssuedTokenCreateParams.UsageLimits;
       export type ReferralFeeDetails = Stripe_.SharedPayment.IssuedTokenCreateParams.ReferralFeeDetails;
       export type SellerDetails = Stripe_.SharedPayment.IssuedTokenCreateParams.SellerDetails;
+      export type UsageLimits = Stripe_.SharedPayment.IssuedTokenCreateParams.UsageLimits;
       export namespace UsageLimits {
         export type Recurring = Stripe_.SharedPayment.IssuedTokenCreateParams.UsageLimits.Recurring;
         export type RecurringInterval = Stripe_.SharedPayment.IssuedTokenCreateParams.UsageLimits.RecurringInterval;
@@ -21290,9 +21313,17 @@ declare namespace StripeConstructor {
       export type UsageDetails = Stripe_.SharedPayment.IssuedToken.UsageDetails;
       export type UsageLimits = Stripe_.SharedPayment.IssuedToken.UsageLimits;
       export namespace NextAction {
+        export type ConfirmOtp = Stripe_.SharedPayment.IssuedToken.NextAction.ConfirmOtp;
+        export type InitiateOtp = Stripe_.SharedPayment.IssuedToken.NextAction.InitiateOtp;
         export type RedirectToUrl = Stripe_.SharedPayment.IssuedToken.NextAction.RedirectToUrl;
         export type Type = Stripe_.SharedPayment.IssuedToken.NextAction.Type;
         export type UseStripeSdk = Stripe_.SharedPayment.IssuedToken.NextAction.UseStripeSdk;
+        export namespace InitiateOtp {
+          export type AuthMethod = Stripe_.SharedPayment.IssuedToken.NextAction.InitiateOtp.AuthMethod;
+          export namespace AuthMethod {
+            export type Type = Stripe_.SharedPayment.IssuedToken.NextAction.InitiateOtp.AuthMethod.Type;
+          }
+        }
       }
       export namespace RiskDetails {
         export type Insights = Stripe_.SharedPayment.IssuedToken.RiskDetails.Insights;
@@ -31582,6 +31613,9 @@ declare namespace StripeConstructor {
           export type SharedPaymentTokenIssuer = Stripe_.V2.Core.FeeEntry.ChargedBy.SharedPaymentTokenIssuer;
           export type Stripe = Stripe_.V2.Core.FeeEntry.ChargedBy.Stripe;
           export type Type = Stripe_.V2.Core.FeeEntry.ChargedBy.Type;
+          export namespace Network {
+            export type CostType = Stripe_.V2.Core.FeeEntry.ChargedBy.Network.CostType;
+          }
         }
         export namespace Tax {
           export type Amount = Stripe_.V2.Core.FeeEntry.Tax.Amount;
@@ -36592,6 +36626,10 @@ declare namespace StripeConstructor {
   export type PriceCreatedEvent = Stripe_.PriceCreatedEvent;
   export type PriceDeletedEvent = Stripe_.PriceDeletedEvent;
   export type PriceUpdatedEvent = Stripe_.PriceUpdatedEvent;
+  export type PricingGroupCreatedEvent = Stripe_.PricingGroupCreatedEvent;
+  export type PricingGroupDeletedEvent = Stripe_.PricingGroupDeletedEvent;
+  export type PricingGroupUpdatedEvent = Stripe_.PricingGroupUpdatedEvent;
+  export type PricingGroupMembershipUpdatedEvent = Stripe_.PricingGroupMembershipUpdatedEvent;
   export type PrivacyRedactionJobCanceledEvent = Stripe_.PrivacyRedactionJobCanceledEvent;
   export type PrivacyRedactionJobCreatedEvent = Stripe_.PrivacyRedactionJobCreatedEvent;
   export type PrivacyRedactionJobReadyEvent = Stripe_.PrivacyRedactionJobReadyEvent;

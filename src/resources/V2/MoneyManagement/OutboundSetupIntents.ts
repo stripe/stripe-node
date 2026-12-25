@@ -59,7 +59,7 @@ export class OutboundSetupIntentResource extends StripeResource {
     ) as any;
   }
   /**
-   * Create an OutboundSetupIntent object from a bank account token.
+   * Create an Outbound Setup Intent object from a token.
    * @throws Stripe.BlockedByStripeError
    * @throws Stripe.InvalidPayoutMethodError
    * @throws Stripe.QuotaExceededError
