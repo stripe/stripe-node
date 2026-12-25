@@ -372,6 +372,7 @@ export namespace V2 {
 
       /**
        * The account or organization scopes that can supply events. Use this with `enabled_events` to define the subscription.
+       * When `event_payload` is `snapshot`, you can specify only one scope in `events_from`.
        * `@self`: Receive events from the account that owns the event destination.
        * `@accounts`: Receive events emitted from other accounts you manage, including your v1 and v2 accounts.
        * `@organization_members`: Receive events from accounts directly linked to the organization.
