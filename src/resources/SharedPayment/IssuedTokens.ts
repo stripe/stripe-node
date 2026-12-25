@@ -357,7 +357,11 @@ export namespace SharedPayment {
     seller_details: IssuedTokenCreateParams.SellerDetails;
 
     /**
+     * {% if $features.spt_issuer_scoped_creation_lifecycle %}
+     * Limits on how this SharedPaymentToken can be used. Tokens created without usage limits expire after 10 minutes. You can't resolve these tokens.
+     * {% else /%}
      * Limits on how this SharedPaymentToken can be used.
+     * {% /if %}
      */
     usage_limits: IssuedTokenCreateParams.UsageLimits;
 

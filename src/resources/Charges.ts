@@ -800,6 +800,11 @@ export namespace Charge {
       mandate?: string;
 
       /**
+       * The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+       */
+      payment_reference: string | null;
+
+      /**
        * Transit number of the bank account.
        */
       transit_number: string | null;
@@ -894,6 +899,11 @@ export namespace Charge {
        * ID of the mandate used to make this payment.
        */
       mandate?: string;
+
+      /**
+       * The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+       */
+      payment_reference: string | null;
     }
 
     export interface BacsDebit {
@@ -916,6 +926,11 @@ export namespace Charge {
        * ID of the mandate used to make this payment.
        */
       mandate: string | null;
+
+      /**
+       * The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+       */
+      payment_reference: string | null;
 
       /**
        * Sort code of the bank account. (e.g., `10-20-30`)
@@ -1723,6 +1738,11 @@ export namespace Charge {
       last4: string;
 
       /**
+       * The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+       */
+      payment_reference: string | null;
+
+      /**
        * The suffix of the bank account number.
        */
       suffix: string | null;
@@ -1994,6 +2014,11 @@ export namespace Charge {
        * Find the ID of the mandate used for this payment under the [payment_method_details.sepa_debit.mandate](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-sepa_debit-mandate) property on the Charge. Use this mandate ID to [retrieve the Mandate](https://docs.stripe.com/api/mandates/retrieve).
        */
       mandate: string | null;
+
+      /**
+       * The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+       */
+      payment_reference: string | null;
     }
 
     export interface Sequra {
@@ -2141,6 +2166,11 @@ export namespace Charge {
        * Reference number to locate ACH payments with customer's bank.
        */
       payment_reference: string | null;
+
+      /**
+       * Reference number of the ACH return entry sent by the customer's bank when this payment was returned.
+       */
+      return_reference: string | null;
 
       /**
        * Routing number of the bank account.

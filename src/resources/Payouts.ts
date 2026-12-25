@@ -234,7 +234,7 @@ export interface Payout {
   trace_id: Payout.TraceId | null;
 
   /**
-   * Can be `bank_account` or `card`.
+   * Can be `bank_account`, `card`, or `payout_method`.
    */
   type: Payout.Type;
 }
@@ -257,7 +257,7 @@ export namespace Payout {
     value: string | null;
   }
 
-  export type Type = 'bank_account' | 'card' | OtherString;
+  export type Type = 'bank_account' | 'card' | 'payout_method' | OtherString;
 }
 export interface PayoutCreateParams {
   /**

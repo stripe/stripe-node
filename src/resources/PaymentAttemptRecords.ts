@@ -589,6 +589,11 @@ export namespace PaymentAttemptRecord {
       mandate?: string;
 
       /**
+       * The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+       */
+      payment_reference: string | null;
+
+      /**
        * Transit number of the bank account.
        */
       transit_number: string | null;
@@ -683,6 +688,11 @@ export namespace PaymentAttemptRecord {
        * ID of the mandate used to make this payment.
        */
       mandate?: string;
+
+      /**
+       * The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+       */
+      payment_reference: string | null;
     }
 
     export interface BacsDebit {
@@ -705,6 +715,11 @@ export namespace PaymentAttemptRecord {
        * ID of the mandate used to make this payment.
        */
       mandate: string | null;
+
+      /**
+       * The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+       */
+      payment_reference: string | null;
 
       /**
        * Sort code of the bank account. (e.g., `10-20-30`)
@@ -1507,6 +1522,11 @@ export namespace PaymentAttemptRecord {
       last4: string;
 
       /**
+       * The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+       */
+      payment_reference: string | null;
+
+      /**
        * The suffix of the bank account number.
        */
       suffix: string | null;
@@ -1771,6 +1791,11 @@ export namespace PaymentAttemptRecord {
        * Find the ID of the mandate used for this payment under the [payment_method_details.sepa_debit.mandate](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-sepa_debit-mandate) property on the Charge. Use this mandate ID to [retrieve the Mandate](https://docs.stripe.com/api/mandates/retrieve).
        */
       mandate: string | null;
+
+      /**
+       * The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+       */
+      payment_reference: string | null;
     }
 
     export interface Sequra {

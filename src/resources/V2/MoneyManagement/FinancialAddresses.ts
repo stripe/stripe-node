@@ -78,13 +78,16 @@ export interface FinancialAddress {
   /**
    * The ID of the FinancialAccount this FinancialAddress corresponds to.
    */
-  financial_account: string;
+  financial_account?: string;
 
   /**
    * Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
    */
   livemode: boolean;
 
+  /**
+   * Open Enum. The currency the FinancialAddress settles into the FinancialAccount.
+   */
   settlement_currency: string;
 
   /**
@@ -204,12 +207,7 @@ export namespace V2 {
   export namespace MoneyManagement {
     export interface FinancialAddressCreateParams {
       /**
-       * The ID of the FinancialAccount the new FinancialAddress should be associated with.
-       */
-      financial_account: string;
-
-      /**
-       * The type of FinancialAddress to create. Must agree with which branch of financial_address_type_properties is set.
+       * The type of FinancialAddress to create: bank_account or crypto_wallet. Must agree with which branch of financial_address_type_properties is set. Cash FinancialAddresses are managed by FundingIntents and cannot be created through this endpoint.
        */
       type: FinancialAddressCreateParams.Type;
 
@@ -217,6 +215,11 @@ export namespace V2 {
        * Properties for creating a bank account FinancialAddress.
        */
       bank_account?: FinancialAddressCreateParams.BankAccount;
+
+      /**
+       * The ID of the FinancialAccount the new FinancialAddress should be associated with.
+       */
+      financial_account?: string;
     }
 
     export namespace FinancialAddressCreateParams {

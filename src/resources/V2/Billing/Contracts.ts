@@ -8,7 +8,12 @@ import {
   Decimal,
   Metadata,
 } from '../../../shared.js';
-import {RequestOptions, V2ListPromise, Response} from '../../../lib.js';
+import {
+  RequestOptions,
+  V2ListPromise,
+  Response,
+  ApiList,
+} from '../../../lib.js';
 import {DeletedObject} from './../../V2/DeletedObject.js';
 import {TermResource} from './Contracts/Terms.js';
 import {Stripe} from '../../../stripe.core.js';
@@ -798,6 +803,11 @@ export interface Contract {
   billing_settings?: Contract.BillingSettings;
 
   /**
+   * Details around the contract's cancellation, if applicable.
+   */
+  cancellation: Contract.Cancellation;
+
+  /**
    * Whether the customer is up to date with payments for the contract's invoices.
    */
   collection_status: Contract.CollectionStatus;
@@ -855,7 +865,7 @@ export interface Contract {
    * Present only when you include `terms` in the `include` parameter. If the contract has more terms than the response
    * contains, use the List contract terms endpoint to get all terms.
    */
-  terms?: Contract.Terms;
+  terms?: ApiList<ContractTerm>;
 
   /**
    * The test clock this contract's customer is attached to, if any.
@@ -902,6 +912,33 @@ export namespace Contract {
      * How Stripe calculates tax on the contract's invoices.
      */
     tax?: BillingSettings.Tax;
+  }
+
+  export interface Cancellation {
+    /**
+     * Cancellation comment supplied by the user.
+     */
+    comment?: string;
+
+    /**
+     * When cancellation takes effect.
+     */
+    effective_at?: Cancellation.EffectiveAt;
+
+    /**
+     * Feedback supplied by the user.
+     */
+    feedback?: Cancellation.Feedback;
+
+    /**
+     * Why the contract was canceled or scheduled for cancellation.
+     */
+    reason?: Cancellation.Reason;
+
+    /**
+     * When cancellation was requested.
+     */
+    requested_at?: Cancellation.RequestedAt;
   }
 
   export type CollectionStatus =
@@ -955,18 +992,6 @@ export namespace Contract {
     ended_at?: string;
   }
 
-  export interface Terms {
-    /**
-     * The terms.
-     */
-    data: Array<ContractTerm>;
-
-    /**
-     * Whether the contract has more terms than this list includes. Use the List contract terms API to get more terms.
-     */
-    has_more: boolean;
-  }
-
   export namespace BillingSettings {
     export type CollectionMethod = 'charge_automatically' | 'send_invoice';
 
@@ -996,6 +1021,38 @@ export namespace Contract {
 
     export namespace Tax {
       export type Type = 'automatic' | 'off';
+    }
+  }
+
+  export namespace Cancellation {
+    export interface EffectiveAt {
+      /**
+       * The effective timestamp.
+       */
+      timestamp: string;
+    }
+
+    export type Feedback =
+      | 'customer_service'
+      | 'low_quality'
+      | 'missing_features'
+      | 'other'
+      | 'switched_service'
+      | 'too_complex'
+      | 'too_expensive'
+      | 'unused'
+      | OtherString;
+
+    export type Reason =
+      | 'canceled_by_retention_policy'
+      | 'cancellation_requested'
+      | OtherString;
+
+    export interface RequestedAt {
+      /**
+       * The requested timestamp.
+       */
+      timestamp: string;
     }
   }
 }
@@ -1028,8 +1085,10 @@ export namespace V2 {
       billing_cycle_anchor?: ContractCreateParams.BillingCycleAnchor;
 
       /**
-       * The billing settings for the contract. In the flat format, omitting these settings
-       * or collection_method defaults collection_method to charge_automatically.
+       * Customize how Stripe calculates and collects the contract's invoices. All settings are optional. If you omit
+       * `collection_method`, Stripe charges the customer's payment method automatically (`charge_automatically`). Settings
+       * that you omit fall back to the defaults of the customer and your account, where they apply. If you omit `tax`,
+       * Stripe doesn't calculate tax (`off`).
        */
       billing_settings?: ContractCreateParams.BillingSettings;
 
@@ -1136,6 +1195,11 @@ export namespace V2 {
          * Details of the scheduled fee. Required when `type` is `scheduled_fee`.
          */
         scheduled_fee?: Term.ScheduledFee;
+
+        /**
+         * Required when `type` is `time_commitment`.
+         */
+        time_commitment?: Term.TimeCommitment;
 
         /**
          * The kind of term. You must also send the attribute with the same name. For example, if `type` is `scheduled_fee`,
@@ -1297,10 +1361,38 @@ export namespace V2 {
           service_period?: ScheduledFee.ServicePeriod;
         }
 
+        export interface TimeCommitment {
+          /**
+           * When the commitment ends. Omission means no end.
+           */
+          ends_at?: TimeCommitment.EndsAt;
+
+          /**
+           * Required when `type` is `notice_period`.
+           */
+          notice_period?: TimeCommitment.NoticePeriod;
+
+          /**
+           * Required when `type` is `recurring_interval`.
+           */
+          recurring_interval?: TimeCommitment.RecurringInterval;
+
+          /**
+           * When the commitment starts.
+           */
+          starts_at: TimeCommitment.StartsAt;
+
+          /**
+           * The type of cancellation restriction to impose.
+           */
+          type: TimeCommitment.Type;
+        }
+
         export type Type =
           | 'pricing_override'
           | 'recurring_price'
           | 'scheduled_fee'
+          | 'time_commitment'
           | OtherString;
 
         export namespace PricingOverride {
@@ -1573,6 +1665,79 @@ export namespace V2 {
             }
           }
         }
+
+        export namespace TimeCommitment {
+          export interface EndsAt {
+            /**
+             * The end timestamp. Required only when `type` is `timestamp`.
+             */
+            timestamp?: string;
+
+            /**
+             * The type of `ends_at`.
+             */
+            type: EndsAt.Type;
+          }
+
+          export interface NoticePeriod {
+            /**
+             * The interval type of notice period commitment.
+             */
+            interval: NoticePeriod.Interval;
+
+            /**
+             * The number of intervals in the notice period. Defaults to 1 when omitted.
+             */
+            interval_count?: number;
+          }
+
+          export interface RecurringInterval {
+            /**
+             * The interval type of recurring interval commitment.
+             */
+            interval: RecurringInterval.Interval;
+
+            /**
+             * The number of intervals in the recurring interval. Defaults to 1 when omitted.
+             */
+            interval_count?: number;
+          }
+
+          export interface StartsAt {
+            /**
+             * The start timestamp. Required only when `type` is `timestamp`.
+             */
+            timestamp?: string;
+
+            /**
+             * The type of `starts_at`.
+             */
+            type: StartsAt.Type;
+          }
+
+          export type Type =
+            | 'billing_period'
+            | 'full_term'
+            | 'notice_period'
+            | 'recurring_interval'
+            | OtherString;
+
+          export namespace EndsAt {
+            export type Type = 'never' | 'timestamp' | OtherString;
+          }
+
+          export namespace NoticePeriod {
+            export type Interval = 'day' | 'month' | 'week' | 'year';
+          }
+
+          export namespace RecurringInterval {
+            export type Interval = 'day' | 'month' | 'week' | 'year';
+          }
+
+          export namespace StartsAt {
+            export type Type = 'activation' | 'now' | 'timestamp' | OtherString;
+          }
+        }
       }
     }
   }
@@ -1607,6 +1772,11 @@ export namespace V2 {
        * Changes to how Stripe calculates and collects the contract's invoices. Omitted settings stay unchanged.
        */
       billing_settings?: ContractUpdateParams.BillingSettings;
+
+      /**
+       * Update scheduled cancellation. Applies before term actions.
+       */
+      cancellation?: ContractUpdateParams.Cancellation;
 
       /**
        * Your own reference number for the contract, for example `C-2026-0001`. You can change it only while the contract is
@@ -1685,6 +1855,13 @@ export namespace V2 {
         tax?: BillingSettings.Tax;
       }
 
+      export interface Cancellation {
+        /**
+         * Set `type` to `none` to remove a pending cancellation. Omission leaves it unchanged.
+         */
+        effective_at?: Cancellation.EffectiveAt;
+      }
+
       export type Include = 'billing_settings' | 'terms' | OtherString;
 
       export namespace Action {
@@ -1715,6 +1892,11 @@ export namespace V2 {
            * Details of the scheduled fee. Required when `type` is `scheduled_fee`.
            */
           scheduled_fee?: AddTerm.ScheduledFee;
+
+          /**
+           * Required when `type` is `time_commitment`.
+           */
+          time_commitment?: AddTerm.TimeCommitment;
 
           /**
            * The kind of term. You must also send the attribute with the same name. For example, if `type` is `scheduled_fee`,
@@ -1765,6 +1947,11 @@ export namespace V2 {
            * The term to update, by ID or `lookup_key`.
            */
           term: UpdateTerm.Term;
+
+          /**
+           * Must match the existing term's type. The time commitment type is immutable.
+           */
+          time_commitment?: UpdateTerm.TimeCommitment;
         }
 
         export namespace AddTerm {
@@ -1857,10 +2044,38 @@ export namespace V2 {
             service_period?: ScheduledFee.ServicePeriod;
           }
 
+          export interface TimeCommitment {
+            /**
+             * When the commitment ends. Omission means no end.
+             */
+            ends_at?: TimeCommitment.EndsAt;
+
+            /**
+             * Required when `type` is `notice_period`.
+             */
+            notice_period?: TimeCommitment.NoticePeriod;
+
+            /**
+             * Required when `type` is `recurring_interval`.
+             */
+            recurring_interval?: TimeCommitment.RecurringInterval;
+
+            /**
+             * When the commitment starts.
+             */
+            starts_at: TimeCommitment.StartsAt;
+
+            /**
+             * The type of cancellation restriction to impose.
+             */
+            type: TimeCommitment.Type;
+          }
+
           export type Type =
             | 'pricing_override'
             | 'recurring_price'
             | 'scheduled_fee'
+            | 'time_commitment'
             | OtherString;
 
           export namespace PricingOverride {
@@ -2133,6 +2348,83 @@ export namespace V2 {
               }
             }
           }
+
+          export namespace TimeCommitment {
+            export interface EndsAt {
+              /**
+               * The end timestamp. Required only when `type` is `timestamp`.
+               */
+              timestamp?: string;
+
+              /**
+               * The type of `ends_at`.
+               */
+              type: EndsAt.Type;
+            }
+
+            export interface NoticePeriod {
+              /**
+               * The interval type of notice period commitment.
+               */
+              interval: NoticePeriod.Interval;
+
+              /**
+               * The number of intervals in the notice period. Defaults to 1 when omitted.
+               */
+              interval_count?: number;
+            }
+
+            export interface RecurringInterval {
+              /**
+               * The interval type of recurring interval commitment.
+               */
+              interval: RecurringInterval.Interval;
+
+              /**
+               * The number of intervals in the recurring interval. Defaults to 1 when omitted.
+               */
+              interval_count?: number;
+            }
+
+            export interface StartsAt {
+              /**
+               * The start timestamp. Required only when `type` is `timestamp`.
+               */
+              timestamp?: string;
+
+              /**
+               * The type of `starts_at`.
+               */
+              type: StartsAt.Type;
+            }
+
+            export type Type =
+              | 'billing_period'
+              | 'full_term'
+              | 'notice_period'
+              | 'recurring_interval'
+              | OtherString;
+
+            export namespace EndsAt {
+              export type Type = 'never' | 'timestamp' | OtherString;
+            }
+
+            export namespace NoticePeriod {
+              export type Interval = 'day' | 'month' | 'week' | 'year';
+            }
+
+            export namespace RecurringInterval {
+              export type Interval = 'day' | 'month' | 'week' | 'year';
+            }
+
+            export namespace StartsAt {
+              export type Type =
+                | 'activation'
+                | 'now'
+                | 'timestamp'
+                | OtherString;
+            }
+          }
         }
 
         export namespace RemoveTerm {
@@ -2220,6 +2512,28 @@ export namespace V2 {
              * How you identify the term: `id` or `lookup_key`.
              */
             type: Term.Type;
+          }
+
+          export interface TimeCommitment {
+            /**
+             * When the commitment ends. `null` means the commitment has no end.
+             */
+            ends_at?: TimeCommitment.EndsAt;
+
+            /**
+             * Update the `notice_period` commitment.
+             */
+            notice_period?: TimeCommitment.NoticePeriod;
+
+            /**
+             * Update the `recurring_interval` commitment.
+             */
+            recurring_interval?: TimeCommitment.RecurringInterval;
+
+            /**
+             * When the commitment starts.
+             */
+            starts_at?: TimeCommitment.StartsAt;
           }
 
           export namespace PricingOverride {
@@ -2397,6 +2711,76 @@ export namespace V2 {
           export namespace Term {
             export type Type = 'id' | 'lookup_key';
           }
+
+          export namespace TimeCommitment {
+            export interface EndsAt {
+              /**
+               * The end timestamp. Required only when `type` is `timestamp`.
+               */
+              timestamp?: string;
+
+              /**
+               * The type of `ends_at`.
+               */
+              type: EndsAt.Type;
+            }
+
+            export interface NoticePeriod {
+              /**
+               * The interval type of notice period commitment.
+               */
+              interval: NoticePeriod.Interval;
+
+              /**
+               * The number of intervals in the notice period. Defaults to 1 when omitted.
+               */
+              interval_count?: number;
+            }
+
+            export interface RecurringInterval {
+              /**
+               * The interval type of recurring interval commitment.
+               */
+              interval: RecurringInterval.Interval;
+
+              /**
+               * The number of intervals in the recurring interval. Defaults to 1 when omitted.
+               */
+              interval_count?: number;
+            }
+
+            export interface StartsAt {
+              /**
+               * The start timestamp. Required only when `type` is `timestamp`.
+               */
+              timestamp?: string;
+
+              /**
+               * The type of `starts_at`.
+               */
+              type: StartsAt.Type;
+            }
+
+            export namespace EndsAt {
+              export type Type = 'never' | 'now' | 'timestamp' | OtherString;
+            }
+
+            export namespace NoticePeriod {
+              export type Interval = 'day' | 'month' | 'week' | 'year';
+            }
+
+            export namespace RecurringInterval {
+              export type Interval = 'day' | 'month' | 'week' | 'year';
+            }
+
+            export namespace StartsAt {
+              export type Type =
+                | 'activation'
+                | 'now'
+                | 'timestamp'
+                | OtherString;
+            }
+          }
         }
       }
 
@@ -2428,6 +2812,19 @@ export namespace V2 {
 
         export namespace Tax {
           export type Type = 'automatic' | 'off';
+        }
+      }
+
+      export namespace Cancellation {
+        export interface EffectiveAt {
+          /**
+           * The cancellation update to apply.
+           */
+          type: EffectiveAt.Type;
+        }
+
+        export namespace EffectiveAt {
+          export type Type = 'none' | OtherString;
         }
       }
     }
@@ -2482,6 +2879,21 @@ export namespace V2 {
   export namespace Billing {
     export interface ContractCancelParams {
       /**
+       * Optional cancellation comment.
+       */
+      comment?: string;
+
+      /**
+       * When cancellation takes effect. Requests immediate cancellation if omitted.
+       */
+      effective_at?: ContractCancelParams.EffectiveAt;
+
+      /**
+       * Optional cancellation feedback.
+       */
+      feedback?: ContractCancelParams.Feedback;
+
+      /**
        * Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
        * include them. For example, pass `include: ["terms"]` to get the terms.
        */
@@ -2502,6 +2914,29 @@ export namespace V2 {
     }
 
     export namespace ContractCancelParams {
+      export interface EffectiveAt {
+        /**
+         * The cancellation timestamp. Required only when `type` is `timestamp`.
+         */
+        timestamp?: string;
+
+        /**
+         * How to determine the cancellation timestamp.
+         */
+        type: EffectiveAt.Type;
+      }
+
+      export type Feedback =
+        | 'customer_service'
+        | 'low_quality'
+        | 'missing_features'
+        | 'other'
+        | 'switched_service'
+        | 'too_complex'
+        | 'too_expensive'
+        | 'unused'
+        | OtherString;
+
       export type Include = 'billing_settings' | 'terms' | OtherString;
 
       export type ProrationBehavior = 'none' | 'prorated' | OtherString;
@@ -2517,6 +2952,15 @@ export namespace V2 {
          * The term that this setting applies to, by ID or `lookup_key`.
          */
         term: Term.Term;
+      }
+
+      export namespace EffectiveAt {
+        export type Type =
+          | 'billing_period_end'
+          | 'now'
+          | 'timestamp'
+          | 'time_commitment_end'
+          | OtherString;
       }
 
       export namespace Term {

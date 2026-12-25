@@ -179,9 +179,10 @@ export namespace V2 {
       account: string;
 
       /**
-       * Specifies the Stripe-hosted flow for this Account Link. Set `type` and the matching options hash—for example,
-       * `account_onboarding`—to configure the flow, including which Account configurations to collect information for and
-       * any flow-specific collection or redirect options.
+       * What the account owner can do with the link, such as complete onboarding or update account information.
+       * Set `type` to `account_onboarding` to collect the information Stripe needs for the configurations
+       * already on the account. By default, Stripe asks only for information that's due now. Use
+       * `collection_options` to also ask for information that's due later.
        */
       use_case: AccountLinkCreateParams.UseCase;
     }

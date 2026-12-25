@@ -44,6 +44,11 @@ export interface ContractTerm {
   scheduled_fee?: ContractTerm.ScheduledFee;
 
   /**
+   * Present when `type` is `time_commitment`.
+   */
+  time_commitment?: ContractTerm.TimeCommitment;
+
+  /**
    * The kind of term. The attribute with the same name as the type holds the term's details. For example, if `type` is
    * `recurring_price`, then `recurring_price` holds the details of the term.
    */
@@ -136,10 +141,38 @@ export namespace ContractTerm {
     service_period?: ScheduledFee.ServicePeriod;
   }
 
+  export interface TimeCommitment {
+    /**
+     * When the commitment ends. `null` means the commitment has no end.
+     */
+    ends_at?: TimeCommitment.EndsAt;
+
+    /**
+     * Present when `type` is `notice_period`.
+     */
+    notice_period?: TimeCommitment.NoticePeriod;
+
+    /**
+     * Present when `type` is `recurring_interval`.
+     */
+    recurring_interval?: TimeCommitment.RecurringInterval;
+
+    /**
+     * When the commitment starts.
+     */
+    starts_at: TimeCommitment.StartsAt;
+
+    /**
+     * The type of cancellation restriction imposed by this commitment.
+     */
+    type: TimeCommitment.Type;
+  }
+
   export type Type =
     | 'pricing_override'
     | 'recurring_price'
     | 'scheduled_fee'
+    | 'time_commitment'
     | OtherString;
 
   export namespace PricingOverride {
@@ -322,6 +355,70 @@ export namespace ContractTerm {
          */
         timestamp: string;
       }
+    }
+  }
+
+  export namespace TimeCommitment {
+    export interface EndsAt {
+      /**
+       * The exclusive end time.
+       */
+      timestamp: string;
+    }
+
+    export interface NoticePeriod {
+      /**
+       * The interval type of notice period commitment.
+       */
+      interval: NoticePeriod.Interval;
+
+      /**
+       * The number of intervals in the notice period.
+       */
+      interval_count: number;
+    }
+
+    export interface RecurringInterval {
+      /**
+       * The interval type of recurring interval commitment.
+       */
+      interval: RecurringInterval.Interval;
+
+      /**
+       * The number of intervals in the recurring interval.
+       */
+      interval_count: number;
+    }
+
+    export interface StartsAt {
+      /**
+       * The start timestamp.
+       */
+      timestamp?: string;
+
+      /**
+       * The type of `starts_at`.
+       */
+      type: StartsAt.Type;
+    }
+
+    export type Type =
+      | 'billing_period'
+      | 'full_term'
+      | 'notice_period'
+      | 'recurring_interval'
+      | OtherString;
+
+    export namespace NoticePeriod {
+      export type Interval = 'day' | 'month' | 'week' | 'year';
+    }
+
+    export namespace RecurringInterval {
+      export type Interval = 'day' | 'month' | 'week' | 'year';
+    }
+
+    export namespace StartsAt {
+      export type Type = 'activation' | 'timestamp' | OtherString;
     }
   }
 }

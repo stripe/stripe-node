@@ -555,7 +555,7 @@ export class SessionResource extends StripeResource {
     ) as any;
   }
   /**
-   * When retrieving a Checkout Session, there is an includable line_items property containing the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.
+   * When retrieving a Checkout Session, expanding line_items includes only the first 10 items. Check has_more and use this endpoint to retrieve the remaining items with pagination.
    */
   listLineItems(
     id: string,
@@ -811,7 +811,7 @@ export interface Session {
   invoice_creation: Session.InvoiceCreation | null;
 
   /**
-   * The line items purchased by the customer.
+   * The line items purchased by the customer. When expanded, this list includes only the first 10 items. Check `has_more` and use the [list line items endpoint](https://docs.stripe.com/api/checkout/sessions/line_items) to retrieve the remaining items.
    */
   line_items?: ApiList<LineItem>;
 
@@ -1163,7 +1163,7 @@ export namespace Session {
     dropdown?: CustomField.Dropdown;
 
     /**
-     * String of your choice that your integration can use to reconcile this field. Must be unique to this field, alphanumeric, and up to 200 characters.
+     * String of your choice that your integration can use to reconcile this field. Must be unique to this field, contain only ASCII letters, digits, underscores, or hyphens, and be up to 200 characters.
      */
     key: string;
 
@@ -4086,7 +4086,7 @@ export namespace Checkout {
     adaptive_pricing?: SessionCreateParams.AdaptivePricing;
 
     /**
-     * Configure actions after a Checkout Session has expired. You can't set this parameter if `ui_mode` is `elements`.
+     * Configure actions after a Checkout Session has expired. You can't set this parameter if `ui_mode` is `elements` or `form`.
      */
     after_expiration?: SessionCreateParams.AfterExpiration;
 
@@ -4229,6 +4229,9 @@ export namespace Checkout {
 
     /**
      * Generate a post-purchase Invoice for one-time payments.
+     *
+     * You can't use `invoice_creation` with manual capture. If you set `payment_intent_data.capture_method` to `manual`, omit `invoice_creation`.
+     * For supported payment methods, [capture the Session's PaymentIntent](https://docs.stripe.com/api/payment_intents/capture) when its status is `requires_capture` and before the authorization expires.
      */
     invoice_creation?: SessionCreateParams.InvoiceCreation;
 
@@ -4574,7 +4577,7 @@ export namespace Checkout {
       dropdown?: CustomField.Dropdown;
 
       /**
-       * String of your choice that your integration can use to reconcile this field. Must be unique to this field, alphanumeric, and up to 200 characters.
+       * String of your choice that your integration can use to reconcile this field. Must be unique to this field, contain only ASCII letters, digits, underscores, or hyphens, and be up to 200 characters.
        */
       key: string;
 
