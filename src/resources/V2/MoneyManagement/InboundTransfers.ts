@@ -185,7 +185,7 @@ export namespace InboundTransfer {
       type: string;
 
       /**
-       * The destination US bank account identifier. eg "usba_***".
+       * The ID of the US bank account credential debited for this InboundTransfer, for example `usba_...`.
        */
       us_bank_account?: string;
     }

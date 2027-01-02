@@ -2,12 +2,52 @@
 
 import {StripeResource} from '../../../StripeResource.js';
 import {OtherString} from '../../../shared.js';
-import {RequestOptions, Response} from '../../../lib.js';
+import {RequestOptions, V2ListPromise, Response} from '../../../lib.js';
 
 export class QueryRunResource extends StripeResource {
   /**
-   * Submits a SQL query for execution against a dataset and returns a `QueryRun` object
-   * to track progress and retrieve results.
+   * Returns a list of `QueryRun` objects created through the API, most recent first. Listed
+   * `QueryRun` objects don't include `result`. Retrieve a `QueryRun` to access its result.
+   */
+  list(
+    params?: V2.Data.QueryRunListParams,
+    options?: RequestOptions
+  ): V2ListPromise<QueryRun> {
+    return this._makeRequest('GET', '/v2/data/query_runs', params, options, {
+      methodType: 'list',
+      responseSchema: {
+        kind: 'object',
+        fields: {
+          data: {
+            kind: 'array',
+            element: {
+              kind: 'object',
+              fields: {
+                result: {
+                  kind: 'object',
+                  fields: {
+                    col_count: {kind: 'int64_string'},
+                    file: {
+                      kind: 'object',
+                      fields: {size: {kind: 'int64_string'}},
+                    },
+                    row_count: {kind: 'int64_string'},
+                  },
+                },
+                usage: {
+                  kind: 'object',
+                  fields: {units: {kind: 'int64_string'}},
+                },
+              },
+            },
+          },
+        },
+      },
+    }) as any;
+  }
+  /**
+   * Submits a SQL query for execution and returns a `QueryRun` object to track progress
+   * and retrieve results.
    */
   create(
     params: V2.Data.QueryRunCreateParams,
@@ -25,6 +65,7 @@ export class QueryRunResource extends StripeResource {
               row_count: {kind: 'int64_string'},
             },
           },
+          usage: {kind: 'object', fields: {units: {kind: 'int64_string'}}},
         },
       },
     }) as any;
@@ -55,6 +96,7 @@ export class QueryRunResource extends StripeResource {
                 row_count: {kind: 'int64_string'},
               },
             },
+            usage: {kind: 'object', fields: {units: {kind: 'int64_string'}}},
           },
         },
       }
@@ -78,9 +120,11 @@ export interface QueryRun {
   created: string;
 
   /**
-   * The dataset that was queried.
+   * Execution duration, rounded to the nearest second, including engine queuing and result streaming.
+   * Excludes time queued before submission to the query engine and subsequent result-file preparation.
+   * Null while running or when execution timing is unavailable.
    */
-  dataset: QueryRun.Dataset;
+  execution_seconds?: number;
 
   /**
    * The file format of the result. Only applicable when the result is a file.
@@ -121,10 +165,22 @@ export interface QueryRun {
    * Additional details about the current state of the `QueryRun`.
    */
   status_details?: QueryRun.StatusDetails;
+
+  /**
+   * Timestamps of when the `QueryRun` entered each terminal status.
+   */
+  status_transitions: QueryRun.StatusTransitions;
+
+  /**
+   * The usage the `QueryRun` consumed, for example `{"units": "2"}`. Populated only when you request
+   * `usage` with `include` on retrieve or list. Null when you omit the include, always null on create,
+   * and null while the run is queued or running. Also null, permanently, when usage is unavailable for
+   * the run, such as a run that finished before usage charging was active for your account. Units are
+   * independent of credits, trials, and rates.
+   */
+  usage?: QueryRun.Usage;
 }
 export namespace QueryRun {
-  export type Dataset = 'analytical' | OtherString;
-
   export type Format = 'csv' | OtherString;
 
   export interface Query {
@@ -192,6 +248,32 @@ export namespace QueryRun {
      * Errors found in the submitted SQL. Populated when the failure was caused by invalid SQL.
      */
     query_errors: Array<StatusDetails.QueryError>;
+  }
+
+  export interface StatusTransitions {
+    /**
+     * Time at which the run was canceled.
+     */
+    canceled_at?: string;
+
+    /**
+     * Time at which the run failed.
+     */
+    failed_at?: string;
+
+    /**
+     * Time at which the run succeeded.
+     */
+    succeeded_at?: string;
+  }
+
+  export interface Usage {
+    /**
+     * The number of usage units the run consumed. This is a non-negative integer. It is 0 for a run that
+     * failed or was canceled, and for a run that did no billable work, such as one served from the query
+     * engine's cache or one that returned no rows. It is independent of credits, trials, and rates.
+     */
+    units: bigint;
   }
 
   export namespace Result {
@@ -353,11 +435,6 @@ export namespace V2 {
   export namespace Data {
     export interface QueryRunCreateParams {
       /**
-       * The dataset to query.
-       */
-      dataset: QueryRunCreateParams.Dataset;
-
-      /**
        * The file format for the result.
        */
       format: QueryRunCreateParams.Format;
@@ -382,8 +459,6 @@ export namespace V2 {
     }
 
     export namespace QueryRunCreateParams {
-      export type Dataset = 'analytical' | OtherString;
-
       export type Format = 'csv' | OtherString;
 
       export interface Query {
@@ -431,7 +506,73 @@ export namespace V2 {
     }
 
     export namespace QueryRunRetrieveParams {
-      export type Include = 'result.inline' | OtherString;
+      export type Include = 'result.inline' | 'usage' | OtherString;
+    }
+  }
+}
+export namespace V2 {
+  export namespace Data {
+    export interface QueryRunListParams {
+      /**
+       * If supplied, only return query runs created within this time range.
+       */
+      created?: QueryRunListParams.Created;
+
+      /**
+       * Any optional includes (see [include-dependent response values](https://docs.stripe.com/api-includable-response-values)).
+       */
+      include?: Array<QueryRunListParams.Include>;
+
+      /**
+       * The maximum number of results per page. Defaults to 10. Maximum is 100.
+       */
+      limit?: number;
+
+      /**
+       * If supplied, only return query runs that have any of these statuses.
+       */
+      statuses?: Array<QueryRunListParams.Status>;
+    }
+
+    export namespace QueryRunListParams {
+      export interface Created {
+        /**
+         * Only return runs created after this time.
+         *
+         * Numeric values are deprecated and are included only for backwards compatibility. The API does not accept them; use an RFC 3339 string instead.
+         */
+        gt?: string | number;
+
+        /**
+         * Only return runs created at or after this time.
+         *
+         * Numeric values are deprecated and are included only for backwards compatibility. The API does not accept them; use an RFC 3339 string instead.
+         */
+        gte?: string | number;
+
+        /**
+         * Only return runs created before this time.
+         *
+         * Numeric values are deprecated and are included only for backwards compatibility. The API does not accept them; use an RFC 3339 string instead.
+         */
+        lt?: string | number;
+
+        /**
+         * Only return runs created at or before this time.
+         *
+         * Numeric values are deprecated and are included only for backwards compatibility. The API does not accept them; use an RFC 3339 string instead.
+         */
+        lte?: string | number;
+      }
+
+      export type Include = 'usage' | OtherString;
+
+      export type Status =
+        | 'canceled'
+        | 'failed'
+        | 'running'
+        | 'succeeded'
+        | OtherString;
     }
   }
 }

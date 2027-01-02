@@ -386,7 +386,7 @@ export namespace TestHelpers {
       /**
        * The type of the PaymentMethod. An additional hash is included on the PaymentMethod with a name matching this value. It contains additional information specific to the PaymentMethod type.
        */
-      type: PaymentMethodData.Type;
+      type?: PaymentMethodData.Type;
 
       /**
        * If this is a `upi` PaymentMethod, this hash contains details about the UPI payment method.

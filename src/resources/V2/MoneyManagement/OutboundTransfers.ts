@@ -113,7 +113,7 @@ export interface OutboundTransfer {
   description?: string;
 
   /**
-   * The date when funds are expected to arrive in the payout method. This field is not set if the payout method is in a `failed`, `canceled`, or `returned` state.
+   * The date when funds are expected to arrive in the payout method. This field is not set if the OutboundTransfer is in a `failed` or `returned` state.
    * Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
    */
   expected_arrival_date?: string;
@@ -301,6 +301,7 @@ export namespace OutboundTransfer {
         | 'payout_method_declined'
         | 'payout_method_does_not_exist'
         | 'payout_method_expired'
+        | 'payout_method_invalid_account_number'
         | 'payout_method_unsupported'
         | 'payout_method_usage_frequency_limit_exceeded'
         | 'review_rejected'
@@ -314,6 +315,7 @@ export namespace OutboundTransfer {
 
     export namespace Returned {
       export type Reason =
+        | 'payout_method_account_type_incorrect'
         | 'payout_method_canceled_by_customer'
         | 'payout_method_closed'
         | 'payout_method_currency_unsupported'
@@ -402,7 +404,7 @@ export namespace V2 {
       delivery_options?: OutboundTransferCreateParams.DeliveryOptions;
 
       /**
-       * An arbitrary string attached to the OutboundTransfer. Often useful for displaying to users.
+       * An arbitrary string attached to the OutboundTransfer. Often useful for displaying to users. The description can not be longer than 100 characters and can only contain basic Latin characters and spaces. The following special characters are not allowed: <>\'"* .
        */
       description?: string;
 

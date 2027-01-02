@@ -7067,7 +7067,7 @@ export namespace InvoiceCreatePreviewParams {
           /**
            * The ID of the price object.
            */
-          price: string;
+          price?: string;
 
           /**
            * Quantity for this item.
@@ -7111,7 +7111,7 @@ export namespace InvoiceCreatePreviewParams {
           /**
            * The ID of the price object.
            */
-          price: string;
+          price?: string;
 
           /**
            * If an item with the `price` already exists, passing this will override the quantity on the subscription item that matches that price. Otherwise, the `items` array is cleared and a single new item is added with the supplied `quantity`.

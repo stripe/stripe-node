@@ -284,6 +284,11 @@ export namespace V2 {
           currency: string;
 
           /**
+           * The SWIFT code of the intermediary bank, if present.
+           */
+          intermediary_swift_code?: string;
+
+          /**
            * The routing number of the bank account, if present.
            */
           routing_number?: string;
@@ -430,6 +435,11 @@ export namespace V2 {
            * The currency of the bank account.
            */
           currency: string;
+
+          /**
+           * The SWIFT code of the intermediary bank, if present.
+           */
+          intermediary_swift_code?: string;
 
           /**
            * The routing number of the bank account, if present.

@@ -3988,7 +3988,7 @@ describe('Generated tests', function() {
         method: 'GET',
         path: '/v2/billing/contracts',
         response:
-          '{"data":[{"object":"v2.billing.contract","collection_status":"unpaid","collection_status_transitions":{},"contract_number":"contract_number","created":"1970-01-12T21:42:34.472Z","currency":"usd","customer":"customer","id":"obj_123","livemode":true,"status":"draft"}],"next_page_url":null,"previous_page_url":null}',
+          '{"data":[{"object":"v2.billing.contract","cancellation":{},"collection_status":"unpaid","collection_status_transitions":{},"contract_number":"contract_number","created":"1970-01-12T21:42:34.472Z","currency":"usd","customer":"customer","id":"obj_123","livemode":true,"status":"draft"}],"next_page_url":null,"previous_page_url":null}',
       },
     ]);
     const contracts = await stripe.v2.billing.contracts.list();
@@ -4001,7 +4001,7 @@ describe('Generated tests', function() {
         method: 'POST',
         path: '/v2/billing/contracts',
         response:
-          '{"object":"v2.billing.contract","collection_status":"unpaid","collection_status_transitions":{},"contract_number":"contract_number","created":"1970-01-12T21:42:34.472Z","currency":"usd","customer":"customer","id":"obj_123","livemode":true,"status":"draft"}',
+          '{"object":"v2.billing.contract","cancellation":{},"collection_status":"unpaid","collection_status_transitions":{},"contract_number":"contract_number","created":"1970-01-12T21:42:34.472Z","currency":"usd","customer":"customer","id":"obj_123","livemode":true,"status":"draft"}',
       },
     ]);
     const contract = await stripe.v2.billing.contracts.create({
@@ -4030,7 +4030,7 @@ describe('Generated tests', function() {
         method: 'GET',
         path: '/v2/billing/contracts/id_123',
         response:
-          '{"object":"v2.billing.contract","collection_status":"unpaid","collection_status_transitions":{},"contract_number":"contract_number","created":"1970-01-12T21:42:34.472Z","currency":"usd","customer":"customer","id":"obj_123","livemode":true,"status":"draft"}',
+          '{"object":"v2.billing.contract","cancellation":{},"collection_status":"unpaid","collection_status_transitions":{},"contract_number":"contract_number","created":"1970-01-12T21:42:34.472Z","currency":"usd","customer":"customer","id":"obj_123","livemode":true,"status":"draft"}',
       },
     ]);
     const contract = await stripe.v2.billing.contracts.retrieve('id_123');
@@ -4043,7 +4043,7 @@ describe('Generated tests', function() {
         method: 'POST',
         path: '/v2/billing/contracts/id_123',
         response:
-          '{"object":"v2.billing.contract","collection_status":"unpaid","collection_status_transitions":{},"contract_number":"contract_number","created":"1970-01-12T21:42:34.472Z","currency":"usd","customer":"customer","id":"obj_123","livemode":true,"status":"draft"}',
+          '{"object":"v2.billing.contract","cancellation":{},"collection_status":"unpaid","collection_status_transitions":{},"contract_number":"contract_number","created":"1970-01-12T21:42:34.472Z","currency":"usd","customer":"customer","id":"obj_123","livemode":true,"status":"draft"}',
       },
     ]);
     const contract = await stripe.v2.billing.contracts.update('id_123');
@@ -4056,7 +4056,7 @@ describe('Generated tests', function() {
         method: 'POST',
         path: '/v2/billing/contracts/id_123/activate',
         response:
-          '{"object":"v2.billing.contract","collection_status":"unpaid","collection_status_transitions":{},"contract_number":"contract_number","created":"1970-01-12T21:42:34.472Z","currency":"usd","customer":"customer","id":"obj_123","livemode":true,"status":"draft"}',
+          '{"object":"v2.billing.contract","cancellation":{},"collection_status":"unpaid","collection_status_transitions":{},"contract_number":"contract_number","created":"1970-01-12T21:42:34.472Z","currency":"usd","customer":"customer","id":"obj_123","livemode":true,"status":"draft"}',
       },
     ]);
     const contract = await stripe.v2.billing.contracts.activate('id_123');
@@ -4069,7 +4069,7 @@ describe('Generated tests', function() {
         method: 'POST',
         path: '/v2/billing/contracts/id_123/cancel',
         response:
-          '{"object":"v2.billing.contract","collection_status":"unpaid","collection_status_transitions":{},"contract_number":"contract_number","created":"1970-01-12T21:42:34.472Z","currency":"usd","customer":"customer","id":"obj_123","livemode":true,"status":"draft"}',
+          '{"object":"v2.billing.contract","cancellation":{},"collection_status":"unpaid","collection_status_transitions":{},"contract_number":"contract_number","created":"1970-01-12T21:42:34.472Z","currency":"usd","customer":"customer","id":"obj_123","livemode":true,"status":"draft"}',
       },
     ]);
     const contract = await stripe.v2.billing.contracts.cancel('id_123');
@@ -4082,7 +4082,7 @@ describe('Generated tests', function() {
         method: 'GET',
         path: '/v2/billing/contracts/contract_id_123/terms',
         response:
-          '{"data":[{"object":"v2.billing.contract_term","id":"obj_123","livemode":true,"type":"pricing_override"}],"next_page_url":null,"previous_page_url":null}',
+          '{"data":[{"object":"v2.billing.contract_term","id":"obj_123","livemode":true,"type":"scheduled_fee"}],"next_page_url":null,"previous_page_url":null}',
       },
     ]);
     const contractTerms = await stripe.v2.billing.contracts.terms.listContractTerms(
@@ -4097,7 +4097,7 @@ describe('Generated tests', function() {
         method: 'GET',
         path: '/v2/billing/contracts/contract_id_123/terms/id_123',
         response:
-          '{"object":"v2.billing.contract_term","id":"obj_123","livemode":true,"type":"pricing_override"}',
+          '{"object":"v2.billing.contract_term","id":"obj_123","livemode":true,"type":"scheduled_fee"}',
       },
     ]);
     const contractTerm = await stripe.v2.billing.contracts.terms.retrieveContractTerm(
@@ -4224,9 +4224,6 @@ describe('Generated tests', function() {
     const productCatalogImport = await stripe.v2.commerce.productCatalog.imports.create(
       {
         feed_type: 'pricing',
-        metadata: {
-          key: 'metadata',
-        },
         mode: 'upsert',
       }
     );
@@ -4518,7 +4515,7 @@ describe('Generated tests', function() {
         method: 'GET',
         path: '/v2/core/approval_requests',
         response:
-          '{"data":[{"object":"v2.core.approval_request","action":"refund.create","created":"1970-01-12T21:42:34.472Z","expires_at":"1970-01-10T15:36:51.170Z","id":"obj_123","livemode":true,"requested_by":{"type":"api_key"},"status":"failed"}],"next_page_url":null,"previous_page_url":null}',
+          '{"data":[{"object":"v2.core.approval_request","action":"tax.registration_application.submit","created":"1970-01-12T21:42:34.472Z","expires_at":"1970-01-10T15:36:51.170Z","id":"obj_123","livemode":true,"requested_by":{"type":"api_key"},"status":"failed"}],"next_page_url":null,"previous_page_url":null}',
       },
     ]);
     const approvalRequests = await stripe.v2.core.approvalRequests.list();
@@ -4531,7 +4528,7 @@ describe('Generated tests', function() {
         method: 'GET',
         path: '/v2/core/approval_requests/id_123',
         response:
-          '{"object":"v2.core.approval_request","action":"refund.create","created":"1970-01-12T21:42:34.472Z","expires_at":"1970-01-10T15:36:51.170Z","id":"obj_123","livemode":true,"requested_by":{"type":"api_key"},"status":"failed"}',
+          '{"object":"v2.core.approval_request","action":"tax.registration_application.submit","created":"1970-01-12T21:42:34.472Z","expires_at":"1970-01-10T15:36:51.170Z","id":"obj_123","livemode":true,"requested_by":{"type":"api_key"},"status":"failed"}',
       },
     ]);
     const approvalRequest = await stripe.v2.core.approvalRequests.retrieve(
@@ -4546,7 +4543,7 @@ describe('Generated tests', function() {
         method: 'POST',
         path: '/v2/core/approval_requests/id_123',
         response:
-          '{"object":"v2.core.approval_request","action":"refund.create","created":"1970-01-12T21:42:34.472Z","expires_at":"1970-01-10T15:36:51.170Z","id":"obj_123","livemode":true,"requested_by":{"type":"api_key"},"status":"failed"}',
+          '{"object":"v2.core.approval_request","action":"tax.registration_application.submit","created":"1970-01-12T21:42:34.472Z","expires_at":"1970-01-10T15:36:51.170Z","id":"obj_123","livemode":true,"requested_by":{"type":"api_key"},"status":"failed"}',
       },
     ]);
     const approvalRequest = await stripe.v2.core.approvalRequests.update(
@@ -4561,7 +4558,7 @@ describe('Generated tests', function() {
         method: 'POST',
         path: '/v2/core/approval_requests/id_123/cancel',
         response:
-          '{"object":"v2.core.approval_request","action":"refund.create","created":"1970-01-12T21:42:34.472Z","expires_at":"1970-01-10T15:36:51.170Z","id":"obj_123","livemode":true,"requested_by":{"type":"api_key"},"status":"failed"}',
+          '{"object":"v2.core.approval_request","action":"tax.registration_application.submit","created":"1970-01-12T21:42:34.472Z","expires_at":"1970-01-10T15:36:51.170Z","id":"obj_123","livemode":true,"requested_by":{"type":"api_key"},"status":"failed"}',
       },
     ]);
     const approvalRequest = await stripe.v2.core.approvalRequests.cancel(
@@ -5003,17 +5000,29 @@ describe('Generated tests', function() {
     expect(usBankAccount).not.to.be.null;
   });
 
+  it('test_v2_data_query_run_get', async function() {
+    const stripe = testUtils.createMockClient([
+      {
+        method: 'GET',
+        path: '/v2/data/query_runs',
+        response:
+          '{"data":[{"object":"v2.data.query_run","created":"1970-01-12T21:42:34.472Z","format":"csv","id":"obj_123","livemode":true,"query":{},"status":"running","status_transitions":{}}],"next_page_url":null,"previous_page_url":null}',
+      },
+    ]);
+    const queryRuns = await stripe.v2.data.queryRuns.list();
+    expect(queryRuns).not.to.be.null;
+  });
+
   it('test_v2_data_query_run_post', async function() {
     const stripe = testUtils.createMockClient([
       {
         method: 'POST',
         path: '/v2/data/query_runs',
         response:
-          '{"object":"v2.data.query_run","created":"1970-01-12T21:42:34.472Z","dataset":"analytical","format":"csv","id":"obj_123","livemode":true,"query":{},"status":"running"}',
+          '{"object":"v2.data.query_run","created":"1970-01-12T21:42:34.472Z","format":"csv","id":"obj_123","livemode":true,"query":{},"status":"running","status_transitions":{}}',
       },
     ]);
     const queryRun = await stripe.v2.data.queryRuns.create({
-      dataset: 'analytical',
       format: 'csv',
       query: {
         sql: 'sql',
@@ -5022,13 +5031,13 @@ describe('Generated tests', function() {
     expect(queryRun).not.to.be.null;
   });
 
-  it('test_v2_data_query_run_get', async function() {
+  it('test_v2_data_query_run_get_2', async function() {
     const stripe = testUtils.createMockClient([
       {
         method: 'GET',
         path: '/v2/data/query_runs/id_123',
         response:
-          '{"object":"v2.data.query_run","created":"1970-01-12T21:42:34.472Z","dataset":"analytical","format":"csv","id":"obj_123","livemode":true,"query":{},"status":"running"}',
+          '{"object":"v2.data.query_run","created":"1970-01-12T21:42:34.472Z","format":"csv","id":"obj_123","livemode":true,"query":{},"status":"running","status_transitions":{}}',
       },
     ]);
     const queryRun = await stripe.v2.data.queryRuns.retrieve('id_123');
@@ -5061,13 +5070,26 @@ describe('Generated tests', function() {
     expect(report).not.to.be.null;
   });
 
+  it('test_v2_data_report_run_get', async function() {
+    const stripe = testUtils.createMockClient([
+      {
+        method: 'GET',
+        path: '/v2/data/report_runs',
+        response:
+          '{"data":[{"object":"v2.data.report_run","created":"1970-01-12T21:42:34.472Z","format":"csv","id":"obj_123","livemode":true,"name":"name","parameters":{"int_key":123,"string_key":"value","boolean_key":true,"object_key":{"object_int_key":123,"object_string_key":"value","object_boolean_key":true},"array_key":[1,2,3]},"report":"report","status":"running","status_transitions":{}}],"next_page_url":null,"previous_page_url":null}',
+      },
+    ]);
+    const reportRuns = await stripe.v2.data.reportRuns.list();
+    expect(reportRuns).not.to.be.null;
+  });
+
   it('test_v2_data_report_run_post', async function() {
     const stripe = testUtils.createMockClient([
       {
         method: 'POST',
         path: '/v2/data/report_runs',
         response:
-          '{"object":"v2.data.report_run","created":"1970-01-12T21:42:34.472Z","format":"csv","id":"obj_123","livemode":true,"name":"name","parameters":{"int_key":123,"string_key":"value","boolean_key":true,"object_key":{"object_int_key":123,"object_string_key":"value","object_boolean_key":true},"array_key":[1,2,3]},"report":"report","status":"running"}',
+          '{"object":"v2.data.report_run","created":"1970-01-12T21:42:34.472Z","format":"csv","id":"obj_123","livemode":true,"name":"name","parameters":{"int_key":123,"string_key":"value","boolean_key":true,"object_key":{"object_int_key":123,"object_string_key":"value","object_boolean_key":true},"array_key":[1,2,3]},"report":"report","status":"running","status_transitions":{}}',
       },
     ]);
     const reportRun = await stripe.v2.data.reportRuns.create({
@@ -5091,13 +5113,13 @@ describe('Generated tests', function() {
     expect(reportRun).not.to.be.null;
   });
 
-  it('test_v2_data_report_run_get', async function() {
+  it('test_v2_data_report_run_get_2', async function() {
     const stripe = testUtils.createMockClient([
       {
         method: 'GET',
         path: '/v2/data/report_runs/id_123',
         response:
-          '{"object":"v2.data.report_run","created":"1970-01-12T21:42:34.472Z","format":"csv","id":"obj_123","livemode":true,"name":"name","parameters":{"int_key":123,"string_key":"value","boolean_key":true,"object_key":{"object_int_key":123,"object_string_key":"value","object_boolean_key":true},"array_key":[1,2,3]},"report":"report","status":"running"}',
+          '{"object":"v2.data.report_run","created":"1970-01-12T21:42:34.472Z","format":"csv","id":"obj_123","livemode":true,"name":"name","parameters":{"int_key":123,"string_key":"value","boolean_key":true,"object_key":{"object_int_key":123,"object_string_key":"value","object_boolean_key":true},"array_key":[1,2,3]},"report":"report","status":"running","status_transitions":{}}',
       },
     ]);
     const reportRun = await stripe.v2.data.reportRuns.retrieve('id_123');
@@ -5140,7 +5162,7 @@ describe('Generated tests', function() {
         method: 'GET',
         path: '/v2/data/schemas',
         response:
-          '{"data":[{"object":"v2.data.schema","columns":[{"description":"description","foreign_keys_from":[{"column":"column","schema":"schema","schema_name":"schema_name"}],"foreign_keys_to":[{"column":"column","schema":"schema","schema_name":"schema_name"}],"is_primary_key":true,"name":"name","type":"bigint"}],"dataset":"analytical","description":"description","id":"obj_123","livemode":true,"name":"name","refreshed_at":"1970-01-01T11:25:45.896Z","relevant_reports":[{"description":"description","id":"obj_123","name":"name"}]}],"next_page_url":null,"previous_page_url":null}',
+          '{"data":[{"object":"v2.data.schema","columns":[{"description":"description","foreign_keys_from":[{"column":"column","schema":"schema","schema_name":"schema_name"}],"foreign_keys_to":[{"column":"column","schema":"schema","schema_name":"schema_name"}],"is_primary_key":true,"name":"name","type":"bigint"}],"description":"description","id":"obj_123","livemode":true,"name":"name","refreshed_at":"1970-01-01T11:25:45.896Z","relevant_reports":[{"description":"description","id":"obj_123","name":"name"}]}],"next_page_url":null,"previous_page_url":null}',
       },
     ]);
     const schemas = await stripe.v2.data.schemas.list();
@@ -5153,7 +5175,7 @@ describe('Generated tests', function() {
         method: 'GET',
         path: '/v2/data/schemas/id_123',
         response:
-          '{"object":"v2.data.schema","columns":[{"description":"description","foreign_keys_from":[{"column":"column","schema":"schema","schema_name":"schema_name"}],"foreign_keys_to":[{"column":"column","schema":"schema","schema_name":"schema_name"}],"is_primary_key":true,"name":"name","type":"bigint"}],"dataset":"analytical","description":"description","id":"obj_123","livemode":true,"name":"name","refreshed_at":"1970-01-01T11:25:45.896Z","relevant_reports":[{"description":"description","id":"obj_123","name":"name"}]}',
+          '{"object":"v2.data.schema","columns":[{"description":"description","foreign_keys_from":[{"column":"column","schema":"schema","schema_name":"schema_name"}],"foreign_keys_to":[{"column":"column","schema":"schema","schema_name":"schema_name"}],"is_primary_key":true,"name":"name","type":"bigint"}],"description":"description","id":"obj_123","livemode":true,"name":"name","refreshed_at":"1970-01-01T11:25:45.896Z","relevant_reports":[{"description":"description","id":"obj_123","name":"name"}]}',
       },
     ]);
     const schema = await stripe.v2.data.schemas.retrieve('id_123');
@@ -5243,7 +5265,7 @@ describe('Generated tests', function() {
         method: 'GET',
         path: '/v2/iam/activity_logs',
         response:
-          '{"data":[{"object":"v2.iam.activity_log","actor":{"type":"api_key"},"context":"context","created":"1970-01-12T21:42:34.472Z","details":{"type":"scim"},"id":"obj_123","livemode":true,"type":"anomaly_detection_settings_updated"}],"next_page_url":null,"previous_page_url":null}',
+          '{"data":[{"object":"v2.iam.activity_log","actor":{"type":"api_key"},"context":"context","created":"1970-01-12T21:42:34.472Z","details":{"type":"account_security"},"id":"obj_123","livemode":true,"type":"user_two_step_authentication_backup_code_used"}],"next_page_url":null,"previous_page_url":null}',
       },
     ]);
     const activityLogs = await stripe.v2.iam.activityLogs.list();
@@ -5256,7 +5278,7 @@ describe('Generated tests', function() {
         method: 'GET',
         path: '/v2/iam/activity_logs/id_123',
         response:
-          '{"object":"v2.iam.activity_log","actor":{"type":"api_key"},"context":"context","created":"1970-01-12T21:42:34.472Z","details":{"type":"scim"},"id":"obj_123","livemode":true,"type":"anomaly_detection_settings_updated"}',
+          '{"object":"v2.iam.activity_log","actor":{"type":"api_key"},"context":"context","created":"1970-01-12T21:42:34.472Z","details":{"type":"account_security"},"id":"obj_123","livemode":true,"type":"user_two_step_authentication_backup_code_used"}',
       },
     ]);
     const activityLog = await stripe.v2.iam.activityLogs.retrieve('id_123');
@@ -5430,7 +5452,7 @@ describe('Generated tests', function() {
         method: 'GET',
         path: '/v2/money_management/financial_addresses',
         response:
-          '{"data":[{"object":"v2.money_management.financial_address","created":"1970-01-12T21:42:34.472Z","financial_account":"financial_account","id":"obj_123","livemode":true,"settlement_currency":"usd","status":"failed","type":"bank_account"}],"next_page_url":null,"previous_page_url":null}',
+          '{"data":[{"object":"v2.money_management.financial_address","created":"1970-01-12T21:42:34.472Z","id":"obj_123","livemode":true,"settlement_currency":"usd","status":"failed","type":"bank_account"}],"next_page_url":null,"previous_page_url":null}',
       },
     ]);
     const financialAddresses = await stripe.v2.moneyManagement.financialAddresses.list();
@@ -5443,12 +5465,11 @@ describe('Generated tests', function() {
         method: 'POST',
         path: '/v2/money_management/financial_addresses',
         response:
-          '{"object":"v2.money_management.financial_address","created":"1970-01-12T21:42:34.472Z","financial_account":"financial_account","id":"obj_123","livemode":true,"settlement_currency":"usd","status":"failed","type":"bank_account"}',
+          '{"object":"v2.money_management.financial_address","created":"1970-01-12T21:42:34.472Z","id":"obj_123","livemode":true,"settlement_currency":"usd","status":"failed","type":"bank_account"}',
       },
     ]);
     const financialAddress = await stripe.v2.moneyManagement.financialAddresses.create(
       {
-        financial_account: 'financial_account',
         type: 'bank_account',
       }
     );
@@ -5461,7 +5482,7 @@ describe('Generated tests', function() {
         method: 'GET',
         path: '/v2/money_management/financial_addresses/id_123',
         response:
-          '{"object":"v2.money_management.financial_address","created":"1970-01-12T21:42:34.472Z","financial_account":"financial_account","id":"obj_123","livemode":true,"settlement_currency":"usd","status":"failed","type":"bank_account"}',
+          '{"object":"v2.money_management.financial_address","created":"1970-01-12T21:42:34.472Z","id":"obj_123","livemode":true,"settlement_currency":"usd","status":"failed","type":"bank_account"}',
       },
     ]);
     const financialAddress = await stripe.v2.moneyManagement.financialAddresses.retrieve(
@@ -6290,7 +6311,7 @@ describe('Generated tests', function() {
         method: 'GET',
         path: '/v2/money_management/transactions',
         response:
-          '{"data":[{"object":"v2.money_management.transaction","amount":{"currency":"USD","value":96},"balance_impact":{"available":{"currency":"USD","value":35},"inbound_pending":{"currency":"USD","value":11},"outbound_pending":{"currency":"USD","value":60}},"category":"stripe_fee","created":"1970-01-12T21:42:34.472Z","financial_account":"financial_account","id":"obj_123","livemode":true,"regulatory_receipt":{"status":"pending"},"status":"pending","status_transitions":{}}],"next_page_url":null,"previous_page_url":null}',
+          '{"data":[{"object":"v2.money_management.transaction","amount":{"currency":"USD","value":96},"balance_impact":{"available":{"currency":"USD","value":35},"inbound_pending":{"currency":"USD","value":11},"outbound_pending":{"currency":"USD","value":60}},"category":"received_debit_reversal","created":"1970-01-12T21:42:34.472Z","financial_account":"financial_account","id":"obj_123","livemode":true,"regulatory_receipt":{"status":"pending"},"status":"pending","status_transitions":{}}],"next_page_url":null,"previous_page_url":null}',
       },
     ]);
     const transactions = await stripe.v2.moneyManagement.transactions.list();
@@ -6303,7 +6324,7 @@ describe('Generated tests', function() {
         method: 'GET',
         path: '/v2/money_management/transactions/id_123',
         response:
-          '{"object":"v2.money_management.transaction","amount":{"currency":"USD","value":96},"balance_impact":{"available":{"currency":"USD","value":35},"inbound_pending":{"currency":"USD","value":11},"outbound_pending":{"currency":"USD","value":60}},"category":"stripe_fee","created":"1970-01-12T21:42:34.472Z","financial_account":"financial_account","id":"obj_123","livemode":true,"regulatory_receipt":{"status":"pending"},"status":"pending","status_transitions":{}}',
+          '{"object":"v2.money_management.transaction","amount":{"currency":"USD","value":96},"balance_impact":{"available":{"currency":"USD","value":35},"inbound_pending":{"currency":"USD","value":11},"outbound_pending":{"currency":"USD","value":60}},"category":"received_debit_reversal","created":"1970-01-12T21:42:34.472Z","financial_account":"financial_account","id":"obj_123","livemode":true,"regulatory_receipt":{"status":"pending"},"status":"pending","status_transitions":{}}',
       },
     ]);
     const transaction = await stripe.v2.moneyManagement.transactions.retrieve(
@@ -6318,7 +6339,7 @@ describe('Generated tests', function() {
         method: 'POST',
         path: '/v2/money_management/transactions/id_123',
         response:
-          '{"object":"v2.money_management.transaction","amount":{"currency":"USD","value":96},"balance_impact":{"available":{"currency":"USD","value":35},"inbound_pending":{"currency":"USD","value":11},"outbound_pending":{"currency":"USD","value":60}},"category":"stripe_fee","created":"1970-01-12T21:42:34.472Z","financial_account":"financial_account","id":"obj_123","livemode":true,"regulatory_receipt":{"status":"pending"},"status":"pending","status_transitions":{}}',
+          '{"object":"v2.money_management.transaction","amount":{"currency":"USD","value":96},"balance_impact":{"available":{"currency":"USD","value":35},"inbound_pending":{"currency":"USD","value":11},"outbound_pending":{"currency":"USD","value":60}},"category":"received_debit_reversal","created":"1970-01-12T21:42:34.472Z","financial_account":"financial_account","id":"obj_123","livemode":true,"regulatory_receipt":{"status":"pending"},"status":"pending","status_transitions":{}}',
       },
     ]);
     const transaction = await stripe.v2.moneyManagement.transactions.update(
@@ -6334,7 +6355,7 @@ describe('Generated tests', function() {
         path:
           '/v2/money_management/transactions/id_123/refresh_regulatory_receipt',
         response:
-          '{"object":"v2.money_management.transaction","amount":{"currency":"USD","value":96},"balance_impact":{"available":{"currency":"USD","value":35},"inbound_pending":{"currency":"USD","value":11},"outbound_pending":{"currency":"USD","value":60}},"category":"stripe_fee","created":"1970-01-12T21:42:34.472Z","financial_account":"financial_account","id":"obj_123","livemode":true,"regulatory_receipt":{"status":"pending"},"status":"pending","status_transitions":{}}',
+          '{"object":"v2.money_management.transaction","amount":{"currency":"USD","value":96},"balance_impact":{"available":{"currency":"USD","value":35},"inbound_pending":{"currency":"USD","value":11},"outbound_pending":{"currency":"USD","value":60}},"category":"received_debit_reversal","created":"1970-01-12T21:42:34.472Z","financial_account":"financial_account","id":"obj_123","livemode":true,"regulatory_receipt":{"status":"pending"},"status":"pending","status_transitions":{}}',
       },
     ]);
     const transaction = await stripe.v2.moneyManagement.transactions.refreshRegulatoryReceipt(
@@ -6349,7 +6370,7 @@ describe('Generated tests', function() {
         method: 'GET',
         path: '/v2/money_management/transaction_entries',
         response:
-          '{"data":[{"object":"v2.money_management.transaction_entry","balance_impact":{"available":{"currency":"USD","value":35},"inbound_pending":{"currency":"USD","value":11},"outbound_pending":{"currency":"USD","value":60}},"created":"1970-01-12T21:42:34.472Z","effective_at":"1970-01-03T20:38:28.043Z","id":"obj_123","livemode":true,"transaction":"transaction","transaction_details":{"category":"stripe_fee","financial_account":"financial_account"}}],"next_page_url":null,"previous_page_url":null}',
+          '{"data":[{"object":"v2.money_management.transaction_entry","balance_impact":{"available":{"currency":"USD","value":35},"inbound_pending":{"currency":"USD","value":11},"outbound_pending":{"currency":"USD","value":60}},"created":"1970-01-12T21:42:34.472Z","effective_at":"1970-01-03T20:38:28.043Z","id":"obj_123","livemode":true,"transaction":"transaction","transaction_details":{"category":"received_debit_reversal","financial_account":"financial_account"}}],"next_page_url":null,"previous_page_url":null}',
       },
     ]);
     const transactionEntries = await stripe.v2.moneyManagement.transactionEntries.list();
@@ -6362,7 +6383,7 @@ describe('Generated tests', function() {
         method: 'GET',
         path: '/v2/money_management/transaction_entries/id_123',
         response:
-          '{"object":"v2.money_management.transaction_entry","balance_impact":{"available":{"currency":"USD","value":35},"inbound_pending":{"currency":"USD","value":11},"outbound_pending":{"currency":"USD","value":60}},"created":"1970-01-12T21:42:34.472Z","effective_at":"1970-01-03T20:38:28.043Z","id":"obj_123","livemode":true,"transaction":"transaction","transaction_details":{"category":"stripe_fee","financial_account":"financial_account"}}',
+          '{"object":"v2.money_management.transaction_entry","balance_impact":{"available":{"currency":"USD","value":35},"inbound_pending":{"currency":"USD","value":11},"outbound_pending":{"currency":"USD","value":60}},"created":"1970-01-12T21:42:34.472Z","effective_at":"1970-01-03T20:38:28.043Z","id":"obj_123","livemode":true,"transaction":"transaction","transaction_details":{"category":"received_debit_reversal","financial_account":"financial_account"}}',
       },
     ]);
     const transactionEntry = await stripe.v2.moneyManagement.transactionEntries.retrieve(
@@ -6881,7 +6902,6 @@ describe('Generated tests', function() {
 
     try {
       await realStripe.v2.moneyManagement.financialAddresses.create({
-        financial_account: 'financial_account',
         type: 'bank_account',
       });
       expect.fail('Expected error');
@@ -6930,6 +6950,30 @@ describe('Generated tests', function() {
       expect.fail('Expected error');
     } catch (err) {
       expect(err).to.be.instanceOf(FxQuoteNeedsRefreshError);
+    }
+  });
+
+  it('test_inactive_api_operation_confirmation_required_error', async function() {
+    const {
+      InactiveApiOperationConfirmationRequiredError,
+    } = require('../../src/Error.js');
+
+    nock('https://api.stripe.com')
+      .post('/v2/core/accounts')
+      .reply(400, {
+        error: {
+          type: 'inactive_api_operation_confirmation_required',
+          code: 'inactive_api_operation_confirmation_required',
+        },
+      });
+
+    try {
+      await realStripe.v2.core.accounts.create();
+      expect.fail('Expected error');
+    } catch (err) {
+      expect(err).to.be.instanceOf(
+        InactiveApiOperationConfirmationRequiredError
+      );
     }
   });
 

@@ -260,6 +260,11 @@ export namespace PayoutMethod {
     fingerprint?: string;
 
     /**
+     * The SWIFT code of the intermediary bank, if present.
+     */
+    intermediary_swift_code?: string;
+
+    /**
      * The last 4 digits of the account number.
      */
     last4: string;

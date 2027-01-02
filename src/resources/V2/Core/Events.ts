@@ -235,6 +235,7 @@ export namespace V2 {
   }
 }
 import {Core} from './index.js';
+import {Apps as V1Apps} from './../../Apps/index.js';
 import {Billing as V1Billing} from './../../Billing/index.js';
 import {BillingPortal as V1BillingPortal} from './../../BillingPortal/index.js';
 import {Checkout as V1Checkout} from './../../Checkout/index.js';
@@ -316,6 +317,9 @@ export type Event =
   | V1ApplicationFeeCreatedEvent
   | V1ApplicationFeeRefundUpdatedEvent
   | V1ApplicationFeeRefundedEvent
+  | V1AppsInstallCreatedEvent
+  | V1AppsInstallDeletedEvent
+  | V1AppsInstallUpdatedEvent
   | V1BalanceAvailableEvent
   | V1BalanceSettingsUpdatedEvent
   | V1BillingAlertTriggeredEvent
@@ -509,7 +513,6 @@ export type Event =
   | V1IssuingAuthorizationClosedEvent
   | V1IssuingAuthorizationCreatedEvent
   | V1IssuingAuthorizationExpiredEvent
-  | V1IssuingAuthorizationRequestEvent
   | V1IssuingAuthorizationReversedEvent
   | V1IssuingAuthorizationUpdatedEvent
   | V1IssuingCardActivatedEvent
@@ -710,6 +713,8 @@ export type Event =
   | V1TreasuryReceivedDebitSucceededEvent
   | V2BillingContractActivatedEvent
   | V2BillingContractCanceledEvent
+  | V2BillingContractCancellationScheduledEvent
+  | V2BillingContractCancellationUnscheduledEvent
   | V2BillingContractCollectionBlockedEvent
   | V2BillingContractCollectionCurrentEvent
   | V2BillingContractCollectionPastDueEvent
@@ -725,6 +730,9 @@ export type Event =
   | V2BillingContractTermRecurringPriceStartedEvent
   | V2BillingContractTermScheduledFeeServicePeriodEndedEvent
   | V2BillingContractTermScheduledFeeServicePeriodStartedEvent
+  | V2BillingContractTermTimeCommitmentEndedEvent
+  | V2BillingContractTermTimeCommitmentRenewedEvent
+  | V2BillingContractTermTimeCommitmentStartedEvent
   | V2BillingContractTermUpdatedEvent
   | V2CommerceProductCatalogImportsFailedEvent
   | V2CommerceProductCatalogImportsProcessingEvent
@@ -876,6 +884,9 @@ export type EventNotification =
   | V1ApplicationFeeCreatedEventNotification
   | V1ApplicationFeeRefundUpdatedEventNotification
   | V1ApplicationFeeRefundedEventNotification
+  | V1AppsInstallCreatedEventNotification
+  | V1AppsInstallDeletedEventNotification
+  | V1AppsInstallUpdatedEventNotification
   | V1BalanceAvailableEventNotification
   | V1BalanceSettingsUpdatedEventNotification
   | V1BillingAlertTriggeredEventNotification
@@ -1069,7 +1080,6 @@ export type EventNotification =
   | V1IssuingAuthorizationClosedEventNotification
   | V1IssuingAuthorizationCreatedEventNotification
   | V1IssuingAuthorizationExpiredEventNotification
-  | V1IssuingAuthorizationRequestEventNotification
   | V1IssuingAuthorizationReversedEventNotification
   | V1IssuingAuthorizationUpdatedEventNotification
   | V1IssuingCardActivatedEventNotification
@@ -1270,6 +1280,8 @@ export type EventNotification =
   | V1TreasuryReceivedDebitSucceededEventNotification
   | V2BillingContractActivatedEventNotification
   | V2BillingContractCanceledEventNotification
+  | V2BillingContractCancellationScheduledEventNotification
+  | V2BillingContractCancellationUnscheduledEventNotification
   | V2BillingContractCollectionBlockedEventNotification
   | V2BillingContractCollectionCurrentEventNotification
   | V2BillingContractCollectionPastDueEventNotification
@@ -1285,6 +1297,9 @@ export type EventNotification =
   | V2BillingContractTermRecurringPriceStartedEventNotification
   | V2BillingContractTermScheduledFeeServicePeriodEndedEventNotification
   | V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification
+  | V2BillingContractTermTimeCommitmentEndedEventNotification
+  | V2BillingContractTermTimeCommitmentRenewedEventNotification
+  | V2BillingContractTermTimeCommitmentStartedEventNotification
   | V2BillingContractTermUpdatedEventNotification
   | V2CommerceProductCatalogImportsFailedEventNotification
   | V2CommerceProductCatalogImportsProcessingEventNotification
@@ -1773,6 +1788,66 @@ export interface V1ApplicationFeeRefundedEventNotification
 }
 
 /**
+ * Occurs whenever a user installs a Stripe app. Sent to the app developer, embedding platform, and installing merchant.
+ */
+export interface V1AppsInstallCreatedEvent extends EventBase {
+  type: 'v1.apps.install.created';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<V1Apps.Install>;
+}
+export interface V1AppsInstallCreatedEventNotification
+  extends EventNotificationBase {
+  type: 'v1.apps.install.created';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<V1Apps.Install>;
+  fetchEvent(): Promise<V1AppsInstallCreatedEvent>;
+}
+
+/**
+ * Occurs whenever a user uninstalls a Stripe app. Sent to the app developer, embedding platform, and installing merchant.
+ */
+export interface V1AppsInstallDeletedEvent extends EventBase {
+  type: 'v1.apps.install.deleted';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<V1Apps.Install>;
+}
+export interface V1AppsInstallDeletedEventNotification
+  extends EventNotificationBase {
+  type: 'v1.apps.install.deleted';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<V1Apps.Install>;
+  fetchEvent(): Promise<V1AppsInstallDeletedEvent>;
+}
+
+/**
+ * Occurs whenever a user updates a Stripe app. Sent to the app developer, embedding platform, and installing merchant.
+ */
+export interface V1AppsInstallUpdatedEvent extends EventBase {
+  type: 'v1.apps.install.updated';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<V1Apps.Install>;
+}
+export interface V1AppsInstallUpdatedEventNotification
+  extends EventNotificationBase {
+  type: 'v1.apps.install.updated';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<V1Apps.Install>;
+  fetchEvent(): Promise<V1AppsInstallUpdatedEvent>;
+}
+
+/**
  * Occurs whenever your Stripe balance has been updated (e.g., when a charge is available to be paid out). By default, Stripe automatically transfers funds in your balance to your bank account on a daily basis. This event is not fired for negative transactions.
  */
 export interface V1BalanceAvailableEvent extends EventBase {
@@ -1998,7 +2073,7 @@ export interface V1BillingMeterErrorReportTriggeredEventNotification
 export namespace V1BillingMeterErrorReportTriggeredEvent {
   export interface Data {
     /**
-     * Extra field included in the event's `data` when fetched from /v2/events.
+     * Extra field included in the event's `data` when fetched from /v2/core/events.
      */
     developer_message_summary: string;
 
@@ -2058,6 +2133,7 @@ export namespace V1BillingMeterErrorReportTriggeredEvent {
           | 'meter_event_no_customer_defined'
           | 'meter_event_value_too_many_digits'
           | 'missing_dimension_payload_keys'
+          | 'missing_tenant_payload_keys'
           | 'no_meter'
           | 'timestamp_in_future'
           | 'timestamp_too_far_in_past'
@@ -2105,7 +2181,7 @@ export interface V1BillingMeterNoMeterFoundEventNotification
 export namespace V1BillingMeterNoMeterFoundEvent {
   export interface Data {
     /**
-     * Extra field included in the event's `data` when fetched from /v2/events.
+     * Extra field included in the event's `data` when fetched from /v2/core/events.
      */
     developer_message_summary: string;
 
@@ -2165,6 +2241,7 @@ export namespace V1BillingMeterNoMeterFoundEvent {
           | 'meter_event_no_customer_defined'
           | 'meter_event_value_too_many_digits'
           | 'missing_dimension_payload_keys'
+          | 'missing_tenant_payload_keys'
           | 'no_meter'
           | 'timestamp_in_future'
           | 'timestamp_too_far_in_past'
@@ -4504,10 +4581,18 @@ export interface V1EntitlementsActiveEntitlementSummaryEntitlementRemovedEventNo
 export interface V1EntitlementsActiveEntitlementSummaryUpdatedEvent
   extends EventBase {
   type: 'v1.entitlements.active_entitlement_summary.updated';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<V1Customer>;
 }
 export interface V1EntitlementsActiveEntitlementSummaryUpdatedEventNotification
   extends EventNotificationBase {
   type: 'v1.entitlements.active_entitlement_summary.updated';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<V1Customer>;
   fetchEvent(): Promise<V1EntitlementsActiveEntitlementSummaryUpdatedEvent>;
 }
 
@@ -5788,7 +5873,7 @@ export interface V1IssuingAuthorizationClosedEventNotification
 }
 
 /**
- * Occurs whenever an authorization is created.
+ * Occurs whenever an authorization is created. For verification authorizations, this event is only accessible via private preview.
  */
 export interface V1IssuingAuthorizationCreatedEvent extends EventBase {
   type: 'v1.issuing_authorization.created';
@@ -5828,26 +5913,6 @@ export interface V1IssuingAuthorizationExpiredEventNotification
 }
 
 /**
- * Represents a synchronous request for authorization, see [Using your integration to handle authorization requests](https://docs.stripe.com/issuing/purchases/authorizations#authorization-handling).
- */
-export interface V1IssuingAuthorizationRequestEvent extends EventBase {
-  type: 'v1.issuing_authorization.request';
-  // Object containing the reference to API resource relevant to the event.
-  related_object: V2.Core.Events.RelatedObject;
-  // Retrieves the object associated with the event.
-  fetchRelatedObject(): Promise<V1Issuing.Authorization>;
-}
-export interface V1IssuingAuthorizationRequestEventNotification
-  extends EventNotificationBase {
-  type: 'v1.issuing_authorization.request';
-  // Object containing the reference to API resource relevant to the event.
-  related_object: V2.Core.Events.RelatedObject;
-  // Retrieves the object associated with the event.
-  fetchRelatedObject(): Promise<V1Issuing.Authorization>;
-  fetchEvent(): Promise<V1IssuingAuthorizationRequestEvent>;
-}
-
-/**
  * Occurs whenever an authorization is reversed.
  */
 export interface V1IssuingAuthorizationReversedEvent extends EventBase {
@@ -5868,7 +5933,7 @@ export interface V1IssuingAuthorizationReversedEventNotification
 }
 
 /**
- * Occurs whenever an authorization is updated.
+ * Occurs whenever an authorization is updated. For verification authorizations, this event is only accessible via private preview.
  */
 export interface V1IssuingAuthorizationUpdatedEvent extends EventBase {
   type: 'v1.issuing_authorization.updated';
@@ -9696,6 +9761,49 @@ export interface V2BillingContractCanceledEventNotification
 }
 
 /**
+ * Occurs when cancellation of a Contract is scheduled or rescheduled for a future timestamp.
+ * Not emitted for immediate cancellation, failed scheduling, or `draft` Contracts.
+ */
+export interface V2BillingContractCancellationScheduledEvent extends EventBase {
+  type: 'v2.billing.contract.cancellation_scheduled';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Billing.Contract>;
+}
+export interface V2BillingContractCancellationScheduledEventNotification
+  extends EventNotificationBase {
+  type: 'v2.billing.contract.cancellation_scheduled';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Billing.Contract>;
+  fetchEvent(): Promise<V2BillingContractCancellationScheduledEvent>;
+}
+
+/**
+ * Occurs when an existing scheduled cancellation is removed from a Contract.
+ * Not emitted for `draft` Contracts or when no cancellation was scheduled.
+ */
+export interface V2BillingContractCancellationUnscheduledEvent
+  extends EventBase {
+  type: 'v2.billing.contract.cancellation_unscheduled';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Billing.Contract>;
+}
+export interface V2BillingContractCancellationUnscheduledEventNotification
+  extends EventNotificationBase {
+  type: 'v2.billing.contract.cancellation_unscheduled';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Billing.Contract>;
+  fetchEvent(): Promise<V2BillingContractCancellationUnscheduledEvent>;
+}
+
+/**
  * Occurs when a Contract's collection status transitions to blocked.
  */
 export interface V2BillingContractCollectionBlockedEvent extends EventBase {
@@ -10094,6 +10202,109 @@ export namespace V2BillingContractTermScheduledFeeServicePeriodStartedEvent {
 }
 
 /**
+ * Occurs when a Contract Term's time commitment ends, an active commitment is removed,
+ * or an active commitment is updated to end at or before the current time.
+ * Not emitted for `draft` Contracts or commitments already ended at creation or activation.
+ */
+export interface V2BillingContractTermTimeCommitmentEndedEvent
+  extends EventBase {
+  type: 'v2.billing.contract_term.time_commitment_ended';
+  // Retrieves data specific to this event.
+  data: V2BillingContractTermTimeCommitmentEndedEvent.Data;
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Billing.ContractTerm>;
+}
+export interface V2BillingContractTermTimeCommitmentEndedEventNotification
+  extends EventNotificationBase {
+  type: 'v2.billing.contract_term.time_commitment_ended';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Billing.ContractTerm>;
+  fetchEvent(): Promise<V2BillingContractTermTimeCommitmentEndedEvent>;
+}
+
+export namespace V2BillingContractTermTimeCommitmentEndedEvent {
+  export interface Data {
+    /**
+     * The Contract containing this term.
+     */
+    contract: string;
+  }
+}
+
+/**
+ * Occurs when a Contract Term's `recurring_interval` or `billing_period` time commitment
+ * enters a new commitment period. Not emitted at initial, final, or historical
+ * boundaries, or for `draft` Contracts.
+ */
+export interface V2BillingContractTermTimeCommitmentRenewedEvent
+  extends EventBase {
+  type: 'v2.billing.contract_term.time_commitment_renewed';
+  // Retrieves data specific to this event.
+  data: V2BillingContractTermTimeCommitmentRenewedEvent.Data;
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Billing.ContractTerm>;
+}
+export interface V2BillingContractTermTimeCommitmentRenewedEventNotification
+  extends EventNotificationBase {
+  type: 'v2.billing.contract_term.time_commitment_renewed';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Billing.ContractTerm>;
+  fetchEvent(): Promise<V2BillingContractTermTimeCommitmentRenewedEvent>;
+}
+
+export namespace V2BillingContractTermTimeCommitmentRenewedEvent {
+  export interface Data {
+    /**
+     * The Contract containing this term.
+     */
+    contract: string;
+  }
+}
+
+/**
+ * Occurs when a Contract Term's time commitment starts.
+ * Also occurs when activation, addition, or an update makes the commitment effective,
+ * including extending an ended commitment beyond the current time. Not emitted for
+ * `draft` Contracts or commitments already ended at creation or activation.
+ */
+export interface V2BillingContractTermTimeCommitmentStartedEvent
+  extends EventBase {
+  type: 'v2.billing.contract_term.time_commitment_started';
+  // Retrieves data specific to this event.
+  data: V2BillingContractTermTimeCommitmentStartedEvent.Data;
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Billing.ContractTerm>;
+}
+export interface V2BillingContractTermTimeCommitmentStartedEventNotification
+  extends EventNotificationBase {
+  type: 'v2.billing.contract_term.time_commitment_started';
+  // Object containing the reference to API resource relevant to the event.
+  related_object: V2.Core.Events.RelatedObject;
+  // Retrieves the object associated with the event.
+  fetchRelatedObject(): Promise<Billing.ContractTerm>;
+  fetchEvent(): Promise<V2BillingContractTermTimeCommitmentStartedEvent>;
+}
+
+export namespace V2BillingContractTermTimeCommitmentStartedEvent {
+  export interface Data {
+    /**
+     * The Contract containing this term.
+     */
+    contract: string;
+  }
+}
+
+/**
  * Occurs when a Contract Term is updated.
  */
 export interface V2BillingContractTermUpdatedEvent extends EventBase {
@@ -10411,6 +10622,7 @@ export namespace V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpda
       | 'afterpay_clearpay_payments'
       | 'alma_payments'
       | 'amazon_pay_payments'
+      | 'automatic_indirect_tax'
       | 'au_becs_debit_payments'
       | 'bacs_debit_payments'
       | 'bancontact_payments'
@@ -11869,7 +12081,7 @@ export interface V2MoneyManagementInboundTransferAvailableEventNotification
 export namespace V2MoneyManagementInboundTransferAvailableEvent {
   export interface Data {
     /**
-     * The transaction ID of the received credit.
+     * The ID of the Transaction that credited the InboundTransfer's funds to the FinancialAccount.
      */
     transaction_id: string;
   }
@@ -13381,6 +13593,9 @@ export declare namespace Events {
     V1ApplicationFeeCreatedEvent,
     V1ApplicationFeeRefundUpdatedEvent,
     V1ApplicationFeeRefundedEvent,
+    V1AppsInstallCreatedEvent,
+    V1AppsInstallDeletedEvent,
+    V1AppsInstallUpdatedEvent,
     V1BalanceAvailableEvent,
     V1BalanceSettingsUpdatedEvent,
     V1BillingAlertTriggeredEvent,
@@ -13574,7 +13789,6 @@ export declare namespace Events {
     V1IssuingAuthorizationClosedEvent,
     V1IssuingAuthorizationCreatedEvent,
     V1IssuingAuthorizationExpiredEvent,
-    V1IssuingAuthorizationRequestEvent,
     V1IssuingAuthorizationReversedEvent,
     V1IssuingAuthorizationUpdatedEvent,
     V1IssuingCardActivatedEvent,
@@ -13775,6 +13989,8 @@ export declare namespace Events {
     V1TreasuryReceivedDebitSucceededEvent,
     V2BillingContractActivatedEvent,
     V2BillingContractCanceledEvent,
+    V2BillingContractCancellationScheduledEvent,
+    V2BillingContractCancellationUnscheduledEvent,
     V2BillingContractCollectionBlockedEvent,
     V2BillingContractCollectionCurrentEvent,
     V2BillingContractCollectionPastDueEvent,
@@ -13790,6 +14006,9 @@ export declare namespace Events {
     V2BillingContractTermRecurringPriceStartedEvent,
     V2BillingContractTermScheduledFeeServicePeriodEndedEvent,
     V2BillingContractTermScheduledFeeServicePeriodStartedEvent,
+    V2BillingContractTermTimeCommitmentEndedEvent,
+    V2BillingContractTermTimeCommitmentRenewedEvent,
+    V2BillingContractTermTimeCommitmentStartedEvent,
     V2BillingContractTermUpdatedEvent,
     V2CommerceProductCatalogImportsFailedEvent,
     V2CommerceProductCatalogImportsProcessingEvent,
@@ -13939,6 +14158,9 @@ export declare namespace Events {
     V1ApplicationFeeCreatedEventNotification,
     V1ApplicationFeeRefundUpdatedEventNotification,
     V1ApplicationFeeRefundedEventNotification,
+    V1AppsInstallCreatedEventNotification,
+    V1AppsInstallDeletedEventNotification,
+    V1AppsInstallUpdatedEventNotification,
     V1BalanceAvailableEventNotification,
     V1BalanceSettingsUpdatedEventNotification,
     V1BillingAlertTriggeredEventNotification,
@@ -14132,7 +14354,6 @@ export declare namespace Events {
     V1IssuingAuthorizationClosedEventNotification,
     V1IssuingAuthorizationCreatedEventNotification,
     V1IssuingAuthorizationExpiredEventNotification,
-    V1IssuingAuthorizationRequestEventNotification,
     V1IssuingAuthorizationReversedEventNotification,
     V1IssuingAuthorizationUpdatedEventNotification,
     V1IssuingCardActivatedEventNotification,
@@ -14333,6 +14554,8 @@ export declare namespace Events {
     V1TreasuryReceivedDebitSucceededEventNotification,
     V2BillingContractActivatedEventNotification,
     V2BillingContractCanceledEventNotification,
+    V2BillingContractCancellationScheduledEventNotification,
+    V2BillingContractCancellationUnscheduledEventNotification,
     V2BillingContractCollectionBlockedEventNotification,
     V2BillingContractCollectionCurrentEventNotification,
     V2BillingContractCollectionPastDueEventNotification,
@@ -14348,6 +14571,9 @@ export declare namespace Events {
     V2BillingContractTermRecurringPriceStartedEventNotification,
     V2BillingContractTermScheduledFeeServicePeriodEndedEventNotification,
     V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification,
+    V2BillingContractTermTimeCommitmentEndedEventNotification,
+    V2BillingContractTermTimeCommitmentRenewedEventNotification,
+    V2BillingContractTermTimeCommitmentStartedEventNotification,
     V2BillingContractTermUpdatedEventNotification,
     V2CommerceProductCatalogImportsFailedEventNotification,
     V2CommerceProductCatalogImportsProcessingEventNotification,
