@@ -140,7 +140,7 @@ export interface OutboundRoute {
   response_handling?: OutboundRoute.ResponseHandling;
 }
 export namespace OutboundRoute {
-  export type ContentType = 'FORM_URLENCODED' | 'JSON' | OtherString;
+  export type ContentType = 'FORM_URLENCODED' | 'JSON' | 'XML' | OtherString;
 
   export interface Operation {
     /**
@@ -618,7 +618,11 @@ export namespace V2 {
       }
 
       export namespace OutboundRouteCreateParams {
-        export type ContentType = 'FORM_URLENCODED' | 'JSON' | OtherString;
+        export type ContentType =
+          | 'FORM_URLENCODED'
+          | 'JSON'
+          | 'XML'
+          | OtherString;
 
         export interface Operation {
           /**
@@ -1108,7 +1112,11 @@ export namespace V2 {
       }
 
       export namespace OutboundRouteUpdateParams {
-        export type ContentType = 'FORM_URLENCODED' | 'JSON' | OtherString;
+        export type ContentType =
+          | 'FORM_URLENCODED'
+          | 'JSON'
+          | 'XML'
+          | OtherString;
 
         export interface Operation {
           /**

@@ -334,6 +334,10 @@ export namespace Event {
     | 'price.created'
     | 'price.deleted'
     | 'price.updated'
+    | 'pricing_group.created'
+    | 'pricing_group.deleted'
+    | 'pricing_group.updated'
+    | 'pricing_group_membership.updated'
     | 'privacy.redaction_job.canceled'
     | 'privacy.redaction_job.created'
     | 'privacy.redaction_job.ready'
@@ -590,6 +594,8 @@ import {Payout} from './Payouts.js';
 import {Person} from './Persons.js';
 import {Plan} from './Plans.js';
 import {Price} from './Prices.js';
+import {PricingGroup} from './PricingGroups.js';
+import {PricingGroupMembership} from './PricingGroupMemberships.js';
 import {Product} from './Products.js';
 import {PromotionCode} from './PromotionCodes.js';
 import {Quote} from './Quotes.js';
@@ -808,6 +814,10 @@ export type Event =
   | PriceCreatedEvent
   | PriceDeletedEvent
   | PriceUpdatedEvent
+  | PricingGroupCreatedEvent
+  | PricingGroupDeletedEvent
+  | PricingGroupUpdatedEvent
+  | PricingGroupMembershipUpdatedEvent
   | PrivacyRedactionJobCanceledEvent
   | PrivacyRedactionJobCreatedEvent
   | PrivacyRedactionJobReadyEvent
@@ -4226,6 +4236,70 @@ export namespace PriceUpdatedEvent {
     object: Price;
 
     previous_attributes?: Partial<Price>;
+  }
+}
+
+/**
+ * Occurs when the pricing groups API creates a group and assigns its profile config.
+ */
+export interface PricingGroupCreatedEvent extends EventBase {
+  type: 'pricing_group.created';
+  data: PricingGroupCreatedEvent.Data;
+}
+
+export namespace PricingGroupCreatedEvent {
+  export interface Data extends Event.Data {
+    object: PricingGroup;
+
+    previous_attributes?: Partial<PricingGroup>;
+  }
+}
+
+/**
+ * Occurs when the pricing groups API deletes a group. Contains the group as it appeared before deletion. No membership or pricing config events are sent for its members.
+ */
+export interface PricingGroupDeletedEvent extends EventBase {
+  type: 'pricing_group.deleted';
+  data: PricingGroupDeletedEvent.Data;
+}
+
+export namespace PricingGroupDeletedEvent {
+  export interface Data extends Event.Data {
+    object: PricingGroup;
+
+    previous_attributes?: Partial<PricingGroup>;
+  }
+}
+
+/**
+ * Occurs when the pricing groups API changes a group's display name or assigned profile config. A combined update emits one event for the group.
+ */
+export interface PricingGroupUpdatedEvent extends EventBase {
+  type: 'pricing_group.updated';
+  data: PricingGroupUpdatedEvent.Data;
+}
+
+export namespace PricingGroupUpdatedEvent {
+  export interface Data extends Event.Data {
+    object: PricingGroup;
+
+    previous_attributes?: Partial<PricingGroup>;
+  }
+}
+
+/**
+ * Occurs when the Accounts API or pricing group membership API updates a connected account's effective pricing groups.
+ */
+export interface PricingGroupMembershipUpdatedEvent extends EventBase {
+  type: 'pricing_group_membership.updated';
+  data: PricingGroupMembershipUpdatedEvent.Data;
+}
+
+export namespace PricingGroupMembershipUpdatedEvent {
+  export interface Data extends Event.Data {
+    object: PricingGroupMembership;
+
+    previous_attributes?: Partial<PricingGroupMembership>;
   }
 }
 

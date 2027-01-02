@@ -14204,7 +14204,7 @@ export namespace PaymentIntentCreateParams {
          * This value is base64-encoded and is retrieved from your Token Service
          * Provider.
          */
-        cryptogram: string;
+        cryptogram?: string;
 
         /**
          * The dynamic CVC (dCVC) for an externally provisioned American Express or
@@ -23676,7 +23676,7 @@ export namespace PaymentIntentUpdateParams {
          * This value is base64-encoded and is retrieved from your Token Service
          * Provider.
          */
-        cryptogram: string;
+        cryptogram?: string;
 
         /**
          * The dynamic CVC (dCVC) for an externally provisioned American Express or
@@ -36174,7 +36174,7 @@ export namespace PaymentIntentConfirmParams {
          * This value is base64-encoded and is retrieved from your Token Service
          * Provider.
          */
-        cryptogram: string;
+        cryptogram?: string;
 
         /**
          * The dynamic CVC (dCVC) for an externally provisioned American Express or

@@ -3733,7 +3733,7 @@ export namespace SetupIntentCreateParams {
          * This value is base64-encoded and is retrieved from your Token Service
          * Provider.
          */
-        cryptogram: string;
+        cryptogram?: string;
 
         /**
          * The dynamic CVC (dCVC) for an externally provisioned American Express or
@@ -6188,7 +6188,7 @@ export namespace SetupIntentUpdateParams {
          * This value is base64-encoded and is retrieved from your Token Service
          * Provider.
          */
-        cryptogram: string;
+        cryptogram?: string;
 
         /**
          * The dynamic CVC (dCVC) for an externally provisioned American Express or
@@ -8642,7 +8642,7 @@ export namespace SetupIntentConfirmParams {
          * This value is base64-encoded and is retrieved from your Token Service
          * Provider.
          */
-        cryptogram: string;
+        cryptogram?: string;
 
         /**
          * The dynamic CVC (dCVC) for an externally provisioned American Express or

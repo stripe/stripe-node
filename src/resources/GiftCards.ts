@@ -153,7 +153,7 @@ export interface GiftCard {
   livemode: boolean;
 }
 export namespace GiftCard {
-  export type Brand = 'svs' | OtherString;
+  export type Brand = 'fiserv_valuelink' | 'svs' | OtherString;
 }
 export interface GiftCardCreateParams {
   /**
@@ -187,7 +187,7 @@ export interface GiftCardCreateParams {
   pin?: string;
 }
 export namespace GiftCardCreateParams {
-  export type Brand = 'svs' | OtherString;
+  export type Brand = 'fiserv_valuelink' | 'svs' | OtherString;
 }
 export interface GiftCardRetrieveParams {
   /**

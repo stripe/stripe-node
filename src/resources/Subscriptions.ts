@@ -1433,6 +1433,8 @@ export interface Subscription {
 
   /**
    * The most recent invoice this subscription has generated over its lifecycle (for example, when it cycles or is updated).
+   *
+   * If the latest invoice is revised using invoice revisions, then the revised invoice will be attached as the latest invoice when it is finalized.
    */
   latest_invoice: string | Invoice | null;
 
@@ -1821,7 +1823,7 @@ export namespace Subscription {
     trial_end: number | null;
 
     /**
-     * Indicates if a plan's `trial_period_days` should be applied to the subscription. Setting `trial_end` per subscription is preferred, and this defaults to `false`. Setting this flag to `true` together with `trial_end` is not allowed. See [Using trial periods on subscriptions](https://docs.stripe.com/billing/subscriptions/trials/free-trials) to learn more.
+     * Indicates whether the subscription inherits a plan's `trial_period_days` or the trial period of a price specified in `items[].price`. Setting `trial_end` per subscription is preferred, and this defaults to `false`. Setting this flag to `true` together with `trial_end` is not allowed. See [Using trial periods on subscriptions](https://docs.stripe.com/billing/subscriptions/trials/free-trials) to learn more.
      */
     trial_from_plan: boolean | null;
   }
@@ -3000,7 +3002,7 @@ export interface SubscriptionCreateParams {
   trial_end?: 'now' | number;
 
   /**
-   * Indicates if a plan's `trial_period_days` should be applied to the subscription. Setting `trial_end` per subscription is preferred, and this defaults to `false`. Setting this flag to `true` together with `trial_end` is not allowed. See [Using trial periods on subscriptions](https://docs.stripe.com/billing/subscriptions/trials/free-trials) to learn more.
+   * Indicates whether the subscription inherits a plan's `trial_period_days` or the trial period of a price specified in `items[].price`. Setting `trial_end` per subscription is preferred, and this defaults to `false`. Setting this flag to `true` together with `trial_end` is not allowed. See [Using trial periods on subscriptions](https://docs.stripe.com/billing/subscriptions/trials/free-trials) to learn more.
    */
   trial_from_plan?: boolean;
 
@@ -4796,7 +4798,7 @@ export interface SubscriptionUpdateParams {
   trial_end?: 'now' | number;
 
   /**
-   * Indicates if a plan's `trial_period_days` should be applied to the subscription. Setting `trial_end` per subscription is preferred, and this defaults to `false`. Setting this flag to `true` together with `trial_end` is not allowed. See [Using trial periods on subscriptions](https://docs.stripe.com/billing/subscriptions/trials/free-trials) to learn more.
+   * Indicates whether the subscription inherits a plan's `trial_period_days` or the trial period of a price specified in `items[].price`. Setting `trial_end` per subscription is preferred, and this defaults to `false`. Setting this flag to `true` together with `trial_end` is not allowed. See [Using trial periods on subscriptions](https://docs.stripe.com/billing/subscriptions/trials/free-trials) to learn more.
    */
   trial_from_plan?: boolean;
 

@@ -2020,7 +2020,7 @@ export namespace PaymentMethod {
   }
 
   export namespace GiftCard {
-    export type Brand = 'svs' | OtherString;
+    export type Brand = 'fiserv_valuelink' | 'svs' | OtherString;
   }
 
   export namespace IdBankTransfer {

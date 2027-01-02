@@ -441,6 +441,11 @@ export interface Transaction {
   dispute: string | Dispute | null;
 
   /**
+   * Details about the credential used on this transaction, if flexed.
+   */
+  flexible_credential?: Transaction.FlexibleCredential | null;
+
+  /**
    * If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
    */
   livemode: boolean;
@@ -552,6 +557,13 @@ export namespace Transaction {
      * The crypto transaction variant for this array entry.
      */
     type: string;
+  }
+
+  export interface FlexibleCredential {
+    /**
+     * The funding source of the secondary credential.
+     */
+    funding?: FlexibleCredential.Funding;
   }
 
   export interface MerchantData {
@@ -892,6 +904,10 @@ export namespace Transaction {
         type: string;
       }
     }
+  }
+
+  export namespace FlexibleCredential {
+    export type Funding = 'credit' | 'debit' | 'prepaid' | OtherString;
   }
 
   export namespace NetworkData {

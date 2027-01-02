@@ -6851,7 +6851,7 @@ describe('Generated tests', function() {
         method: 'GET',
         path: '/v2/core/vault/outbound_routes',
         response:
-          '{"data":[{"object":"v2.core.vault.outbound_route","content_type":"FORM_URLENCODED","created":"1970-01-12T21:42:34.472Z","host":"host","id":"obj_123","livemode":true,"name":"name","operation":{"type":"POST"},"proxy_url":"proxy_url"}],"next_page_url":null,"previous_page_url":null}',
+          '{"data":[{"object":"v2.core.vault.outbound_route","content_type":"JSON","created":"1970-01-12T21:42:34.472Z","host":"host","id":"obj_123","livemode":true,"name":"name","operation":{"type":"POST"},"proxy_url":"proxy_url"}],"next_page_url":null,"previous_page_url":null}',
       },
     ]);
     const outboundRoutes = await stripe.v2.core.vault.outboundRoutes.list();
@@ -6864,11 +6864,11 @@ describe('Generated tests', function() {
         method: 'POST',
         path: '/v2/core/vault/outbound_routes',
         response:
-          '{"object":"v2.core.vault.outbound_route","content_type":"FORM_URLENCODED","created":"1970-01-12T21:42:34.472Z","host":"host","id":"obj_123","livemode":true,"name":"name","operation":{"type":"POST"},"proxy_url":"proxy_url"}',
+          '{"object":"v2.core.vault.outbound_route","content_type":"JSON","created":"1970-01-12T21:42:34.472Z","host":"host","id":"obj_123","livemode":true,"name":"name","operation":{"type":"POST"},"proxy_url":"proxy_url"}',
       },
     ]);
     const outboundRoute = await stripe.v2.core.vault.outboundRoutes.create({
-      content_type: 'FORM_URLENCODED',
+      content_type: 'JSON',
       host: 'host',
       name: 'name',
       operation: {
@@ -6896,7 +6896,7 @@ describe('Generated tests', function() {
         method: 'GET',
         path: '/v2/core/vault/outbound_routes/id_123',
         response:
-          '{"object":"v2.core.vault.outbound_route","content_type":"FORM_URLENCODED","created":"1970-01-12T21:42:34.472Z","host":"host","id":"obj_123","livemode":true,"name":"name","operation":{"type":"POST"},"proxy_url":"proxy_url"}',
+          '{"object":"v2.core.vault.outbound_route","content_type":"JSON","created":"1970-01-12T21:42:34.472Z","host":"host","id":"obj_123","livemode":true,"name":"name","operation":{"type":"POST"},"proxy_url":"proxy_url"}',
       },
     ]);
     const outboundRoute = await stripe.v2.core.vault.outboundRoutes.retrieve(
@@ -6911,7 +6911,7 @@ describe('Generated tests', function() {
         method: 'POST',
         path: '/v2/core/vault/outbound_routes/id_123',
         response:
-          '{"object":"v2.core.vault.outbound_route","content_type":"FORM_URLENCODED","created":"1970-01-12T21:42:34.472Z","host":"host","id":"obj_123","livemode":true,"name":"name","operation":{"type":"POST"},"proxy_url":"proxy_url"}',
+          '{"object":"v2.core.vault.outbound_route","content_type":"JSON","created":"1970-01-12T21:42:34.472Z","host":"host","id":"obj_123","livemode":true,"name":"name","operation":{"type":"POST"},"proxy_url":"proxy_url"}',
       },
     ]);
     const outboundRoute = await stripe.v2.core.vault.outboundRoutes.update(

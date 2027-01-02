@@ -524,7 +524,7 @@ export namespace Treasury {
       export namespace FinancialAddresses {
         export interface Aba {
           /**
-           * Requested bank partner
+           * Specify `financial_addresses.aba.bank` only when creating the FinancialAccount to request a bank partner for its ABA FinancialAddress.
            */
           bank?: Aba.Bank;
 
@@ -768,7 +768,7 @@ export namespace Treasury {
       export namespace FinancialAddresses {
         export interface Aba {
           /**
-           * Requested bank partner
+           * Specify `financial_addresses.aba.bank` only when creating the FinancialAccount to request a bank partner for its ABA FinancialAddress.
            */
           bank?: Aba.Bank;
 
@@ -1012,7 +1012,7 @@ export namespace Treasury {
     export namespace FinancialAddresses {
       export interface Aba {
         /**
-         * Requested bank partner
+         * Specify `financial_addresses.aba.bank` only when creating the FinancialAccount to request a bank partner for its ABA FinancialAddress.
          */
         bank?: Aba.Bank;
 
