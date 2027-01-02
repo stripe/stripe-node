@@ -14724,6 +14724,7 @@ declare namespace StripeConstructor {
               export type Kanji = Stripe_.V2.Core.AccountCreateParams.Identity.BusinessDetails.ScriptAddresses.Kanji;
             }
             export namespace ScriptNames {
+              export type Chinese = Stripe_.V2.Core.AccountCreateParams.Identity.BusinessDetails.ScriptNames.Chinese;
               export type Kana = Stripe_.V2.Core.AccountCreateParams.Identity.BusinessDetails.ScriptNames.Kana;
               export type Kanji = Stripe_.V2.Core.AccountCreateParams.Identity.BusinessDetails.ScriptNames.Kanji;
             }
@@ -14775,6 +14776,7 @@ declare namespace StripeConstructor {
               export type Kanji = Stripe_.V2.Core.AccountCreateParams.Identity.Individual.ScriptAddresses.Kanji;
             }
             export namespace ScriptNames {
+              export type Chinese = Stripe_.V2.Core.AccountCreateParams.Identity.Individual.ScriptNames.Chinese;
               export type Kana = Stripe_.V2.Core.AccountCreateParams.Identity.Individual.ScriptNames.Kana;
               export type Kanji = Stripe_.V2.Core.AccountCreateParams.Identity.Individual.ScriptNames.Kanji;
             }
@@ -15640,6 +15642,7 @@ declare namespace StripeConstructor {
               export type Kanji = Stripe_.V2.Core.Account.Identity.BusinessDetails.ScriptAddresses.Kanji;
             }
             export namespace ScriptNames {
+              export type Chinese = Stripe_.V2.Core.Account.Identity.BusinessDetails.ScriptNames.Chinese;
               export type Kana = Stripe_.V2.Core.Account.Identity.BusinessDetails.ScriptNames.Kana;
               export type Kanji = Stripe_.V2.Core.Account.Identity.BusinessDetails.ScriptNames.Kanji;
             }
@@ -15695,6 +15698,7 @@ declare namespace StripeConstructor {
               export type Kanji = Stripe_.V2.Core.Account.Identity.Individual.ScriptAddresses.Kanji;
             }
             export namespace ScriptNames {
+              export type Chinese = Stripe_.V2.Core.Account.Identity.Individual.ScriptNames.Chinese;
               export type Kana = Stripe_.V2.Core.Account.Identity.Individual.ScriptNames.Kana;
               export type Kanji = Stripe_.V2.Core.Account.Identity.Individual.ScriptNames.Kanji;
             }
@@ -15906,6 +15910,7 @@ declare namespace StripeConstructor {
               export type Kanji = Stripe_.V2.Core.AccountTokenCreateParams.Identity.BusinessDetails.ScriptAddresses.Kanji;
             }
             export namespace ScriptNames {
+              export type Chinese = Stripe_.V2.Core.AccountTokenCreateParams.Identity.BusinessDetails.ScriptNames.Chinese;
               export type Kana = Stripe_.V2.Core.AccountTokenCreateParams.Identity.BusinessDetails.ScriptNames.Kana;
               export type Kanji = Stripe_.V2.Core.AccountTokenCreateParams.Identity.BusinessDetails.ScriptNames.Kanji;
             }
@@ -15957,6 +15962,7 @@ declare namespace StripeConstructor {
               export type Kanji = Stripe_.V2.Core.AccountTokenCreateParams.Identity.Individual.ScriptAddresses.Kanji;
             }
             export namespace ScriptNames {
+              export type Chinese = Stripe_.V2.Core.AccountTokenCreateParams.Identity.Individual.ScriptNames.Chinese;
               export type Kana = Stripe_.V2.Core.AccountTokenCreateParams.Identity.Individual.ScriptNames.Kana;
               export type Kanji = Stripe_.V2.Core.AccountTokenCreateParams.Identity.Individual.ScriptNames.Kanji;
             }
@@ -16091,6 +16097,7 @@ declare namespace StripeConstructor {
           export type Kanji = Stripe_.V2.Core.AccountPerson.ScriptAddresses.Kanji;
         }
         export namespace ScriptNames {
+          export type Chinese = Stripe_.V2.Core.AccountPerson.ScriptNames.Chinese;
           export type Kana = Stripe_.V2.Core.AccountPerson.ScriptNames.Kana;
           export type Kanji = Stripe_.V2.Core.AccountPerson.ScriptNames.Kanji;
         }
@@ -16851,6 +16858,12 @@ declare namespace StripeConstructor {
     export type V1ApplicationFeeRefundUpdatedEventNotification = Stripe_.V2.Core.Events.V1ApplicationFeeRefundUpdatedEventNotification;
     export type V1ApplicationFeeRefundedEvent = Stripe_.V2.Core.Events.V1ApplicationFeeRefundedEvent;
     export type V1ApplicationFeeRefundedEventNotification = Stripe_.V2.Core.Events.V1ApplicationFeeRefundedEventNotification;
+    export type V1AppsInstallCreatedEvent = Stripe_.V2.Core.Events.V1AppsInstallCreatedEvent;
+    export type V1AppsInstallCreatedEventNotification = Stripe_.V2.Core.Events.V1AppsInstallCreatedEventNotification;
+    export type V1AppsInstallDeletedEvent = Stripe_.V2.Core.Events.V1AppsInstallDeletedEvent;
+    export type V1AppsInstallDeletedEventNotification = Stripe_.V2.Core.Events.V1AppsInstallDeletedEventNotification;
+    export type V1AppsInstallUpdatedEvent = Stripe_.V2.Core.Events.V1AppsInstallUpdatedEvent;
+    export type V1AppsInstallUpdatedEventNotification = Stripe_.V2.Core.Events.V1AppsInstallUpdatedEventNotification;
     export type V1BalanceAvailableEvent = Stripe_.V2.Core.Events.V1BalanceAvailableEvent;
     export type V1BalanceAvailableEventNotification = Stripe_.V2.Core.Events.V1BalanceAvailableEventNotification;
     export type V1BalanceSettingsUpdatedEvent = Stripe_.V2.Core.Events.V1BalanceSettingsUpdatedEvent;
@@ -17237,8 +17250,6 @@ declare namespace StripeConstructor {
     export type V1IssuingAuthorizationCreatedEventNotification = Stripe_.V2.Core.Events.V1IssuingAuthorizationCreatedEventNotification;
     export type V1IssuingAuthorizationExpiredEvent = Stripe_.V2.Core.Events.V1IssuingAuthorizationExpiredEvent;
     export type V1IssuingAuthorizationExpiredEventNotification = Stripe_.V2.Core.Events.V1IssuingAuthorizationExpiredEventNotification;
-    export type V1IssuingAuthorizationRequestEvent = Stripe_.V2.Core.Events.V1IssuingAuthorizationRequestEvent;
-    export type V1IssuingAuthorizationRequestEventNotification = Stripe_.V2.Core.Events.V1IssuingAuthorizationRequestEventNotification;
     export type V1IssuingAuthorizationReversedEvent = Stripe_.V2.Core.Events.V1IssuingAuthorizationReversedEvent;
     export type V1IssuingAuthorizationReversedEventNotification = Stripe_.V2.Core.Events.V1IssuingAuthorizationReversedEventNotification;
     export type V1IssuingAuthorizationUpdatedEvent = Stripe_.V2.Core.Events.V1IssuingAuthorizationUpdatedEvent;

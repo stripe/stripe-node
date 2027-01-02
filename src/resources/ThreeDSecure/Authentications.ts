@@ -524,7 +524,12 @@ export namespace Authentication {
       | OtherString;
 
     export namespace Challenge {
-      export type Type = 'mandated' | 'preferred' | OtherString;
+      export type Type =
+        | 'issuer_requested'
+        | 'mandated'
+        | 'preferred'
+        | 'trust_list_prompt_requested'
+        | OtherString;
     }
 
     export namespace DataShare {
@@ -532,7 +537,14 @@ export namespace Authentication {
     }
 
     export namespace Frictionless {
-      export type Type = 'low_risk' | 'none' | OtherString;
+      export type Type =
+        | 'low_risk'
+        | 'low_value'
+        | 'none'
+        | 'sca_already_performed'
+        | 'secure_corporate_payment'
+        | 'trust_list'
+        | OtherString;
     }
   }
 
@@ -646,6 +658,12 @@ export namespace Authentication {
       | '04'
       | '05'
       | '06'
+      | '07'
+      | '08'
+      | '09'
+      | '10'
+      | '11'
+      | '13'
       | OtherString;
 
     export type RreqTransStatus =
@@ -1019,7 +1037,12 @@ export namespace ThreeDSecure {
         | OtherString;
 
       export namespace Challenge {
-        export type Type = 'mandated' | 'preferred' | OtherString;
+        export type Type =
+          | 'issuer_requested'
+          | 'mandated'
+          | 'preferred'
+          | 'trust_list_prompt_requested'
+          | OtherString;
       }
 
       export namespace DataShare {
@@ -1027,7 +1050,14 @@ export namespace ThreeDSecure {
       }
 
       export namespace Frictionless {
-        export type Type = 'low_risk' | 'none' | OtherString;
+        export type Type =
+          | 'low_risk'
+          | 'low_value'
+          | 'none'
+          | 'sca_already_performed'
+          | 'secure_corporate_payment'
+          | 'trust_list'
+          | OtherString;
       }
     }
 
